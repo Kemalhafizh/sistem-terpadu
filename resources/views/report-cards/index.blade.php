@@ -227,15 +227,20 @@
                                                 @endif
                                             </td>
 
-                                            <td class="px-6 py-4 whitespace-nowrap text-center space-x-1">
-                                                <a href="{{ route('report-cards.pdf', ['student' => $student, 'report_type' => $selectedReportType ?? 'pas']) }}" target="_blank" class="inline-flex items-center px-3 py-1 bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-bold rounded-lg shadow-sm transition-colors">
-                                                    Pratinjau PDF
-                                                </a>
-                                                @if($officialPdf)
-                                                    <a href="{{ route('report-cards.files.show', $officialPdf->id) }}" target="_blank" class="inline-flex items-center px-3 py-1 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg shadow-sm transition-colors">
-                                                        PDF Resmi
+                                            <td class="px-6 py-4 whitespace-nowrap text-center">
+                                                <div class="inline-flex flex-wrap items-center justify-center gap-1.5">
+                                                    <a href="{{ route('report-cards.pdf', ['student' => $student, 'report_type' => $selectedReportType ?? 'pas']) }}" target="_blank" class="inline-flex items-center px-3 py-1 bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors">
+                                                        {{ __('Pratinjau PDF') }}
                                                     </a>
-                                                @endif
+                                                    @if($officialPdf)
+                                                        <a href="{{ route('report-cards.files.show', $officialPdf->id) }}" target="_blank" class="inline-flex items-center px-3 py-1 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors">
+                                                            {{ __('PDF Resmi') }}
+                                                        </a>
+                                                    @endif
+                                                    <a href="{{ route('p5.reports.show', $student) }}" class="inline-flex items-center px-3 py-1 bg-primary-50 dark:bg-primary-950/50 text-primary-700 dark:text-primary-300 border border-primary-200 dark:border-primary-800 hover:bg-primary-100 dark:hover:bg-primary-900/60 text-xs font-semibold rounded-lg transition-colors">
+                                                        {{ __('Rapor P5') }}
+                                                    </a>
+                                                </div>
                                             </td>
                                         </tr>
                                     @empty

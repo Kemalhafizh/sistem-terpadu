@@ -64,7 +64,10 @@
           <!-- Quick Menu Buttons -->
           <div class="flex flex-wrap gap-3 w-full lg:w-auto">
             <a href="{{ route('parent-portal.report-card', $student) }}" class="flex-1 lg:flex-none text-center px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 hover:border-white/25 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200">
-               Rapor Akademik
+               {{ __('Rapor Akademik') }}
+            </a>
+            <a href="{{ route('p5.reports.show', $student) }}" class="flex-1 lg:flex-none text-center px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 hover:border-white/25 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200">
+               {{ __('Rapor Projek P5') }}
             </a>
             <a href="{{ route('parent-portal.daily-assessments', $student) }}" class="flex-1 lg:flex-none text-center px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 hover:border-white/25 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200">
                Nilai Harian
