@@ -15,12 +15,15 @@ class MobileCapabilities
      */
     public static function for(User $user): array
     {
+        $translatedFeatures = trans('mobile_features.features');
+        $featureLabels = is_array($translatedFeatures) ? $translatedFeatures : [];
+
         $features = [];
         foreach (self::registry() as $key => $feature) {
             if (self::allows($user, $feature['endpoint'])) {
                 $features[] = [
                     'key' => $key,
-                    'title' => $feature['title'],
+                    'title' => is_string($featureLabels[$key] ?? null) ? $featureLabels[$key] : $feature['title'],
                     'group' => $feature['group'],
                     'hardware' => $feature['hardware'] ?? [],
                 ];
@@ -59,6 +62,14 @@ class MobileCapabilities
     /** @return array<string, string> */
     public static function groups(): array
     {
-        return config('mobile_features.groups', []);
+        $translatedGroups = trans('mobile_features.groups');
+        $groupLabels = is_array($translatedGroups) ? $translatedGroups : [];
+
+        $groups = [];
+        foreach (config('mobile_features.groups', []) as $key => $title) {
+            $groups[$key] = is_string($groupLabels[$key] ?? null) ? $groupLabels[$key] : $title;
+        }
+
+        return $groups;
     }
 }

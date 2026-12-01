@@ -6,6 +6,7 @@ use App\Events\EmergencyBroadcastEvent;
 use App\Http\Controllers\Controller;
 use App\Models\Attendance;
 use App\Models\Billing;
+use App\Models\EmployeeAttendance;
 use App\Models\ExamAttempt;
 use App\Models\Payment;
 use App\Models\Student;
@@ -14,6 +15,7 @@ use App\Models\User;
 use App\Models\WorkflowRequest;
 use App\Services\ApprovalInboxService;
 use App\Services\WorkflowService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -61,13 +63,10 @@ class AdminMobileDashboardController extends Controller
     /**
      * Detailed KPI list for executive view.
      *
-     * follow-up: this used to return only 3 fields with a comment
-     * literally saying "Dummy or expanded KPI details" for the other three
-     * the roadmap named (teacher attendance %, SPP payment ratio per
-     * cohort, CBT server usage). Those three are now computed from real
-     * data below — except teacher attendance, which has no backing data
-     * anywhere in this schema (see note on that key) and is left null
-     * rather than invented.
+     * Computes SPP payment ratio by academic year, real concurrent & daily CBT
+     * exam attempts, monthly cash receipts from `payments`, and today's teacher
+     * attendance rate from `employee_attendances` (honestly reported as null
+     * when no teacher attendance rows have been recorded today).
      */
     public function kpiDetail(Request $request)
     {
@@ -101,6 +100,29 @@ class AdminMobileDashboardController extends Controller
         $activeCbtSessions = ExamAttempt::where('status', 'in_progress')->count();
         $cbtSessionsToday = ExamAttempt::whereDate('created_at', now()->toDateString())->count();
 
+        // Real teacher attendance rate from HRD `employee_attendances` for today.
+        // Consistent with EmployeeAttendanceRecap: `hadir` and `terlambat` count
+        // as present; days without recorded teacher scans stay null (never fabricated).
+        $teacherAttendanceToday = EmployeeAttendance::query()
+            ->join('employees', 'employees.id', '=', 'employee_attendances.employee_id')
+            ->join('users', 'users.id', '=', 'employees.user_id')
+            ->whereNull('employees.deleted_at')
+            ->whereNull('users.deleted_at')
+            ->whereIn('users.role', ['guru', 'teacher'])
+            ->whereDate('employee_attendances.date', now()->toDateString())
+            ->toBase()
+            ->selectRaw("COUNT(*) as total, SUM(CASE WHEN employee_attendances.status IN ('hadir', 'terlambat') THEN 1 ELSE 0 END) as present")
+            ->first();
+
+        $teacherAttendanceRecorded = (int) ($teacherAttendanceToday->total ?? 0);
+        $teacherAttendancePresent = (int) ($teacherAttendanceToday->present ?? 0);
+        $teacherAttendanceRate = $teacherAttendanceRecorded > 0
+            ? round(($teacherAttendancePresent / $teacherAttendanceRecorded) * 100, 2)
+            : null;
+        $teacherAttendanceNote = $teacherAttendanceRecorded > 0
+            ? "Dihitung dari {$teacherAttendancePresent} guru hadir/terlambat dari {$teacherAttendanceRecorded} catatan presensi guru hari ini."
+            : 'Belum ada data presensi guru tercatat hari ini pada tabel employee_attendances.';
+
         return response()->json([
             'success' => true,
             'data' => [
@@ -118,16 +140,8 @@ class AdminMobileDashboardController extends Controller
                     'active_sessions' => $activeCbtSessions,
                     'sessions_today' => $cbtSessionsToday,
                 ],
-                // No Attendance/attendance-like record for TEACHERS exists in
-                // this schema (Attendance is student_id-scoped only; a
-                // teacher's `recorded_by` on a student's attendance row isn't
-                // a reliable presence signal — a teacher can record it
-                // without personally taking that class, or not record any
-                // class at all on a day they're actually present). Rather
-                // than approximate this into a misleading percentage, it's
-                // reported honestly as null.
-                'teacher_attendance_rate' => null,
-                'teacher_attendance_rate_note' => 'Tidak ada data presensi guru di skema saat ini — belum ada tabel/kolom yang mencatat kehadiran guru itu sendiri (Attendance hanya mencatat kehadiran siswa).',
+                'teacher_attendance_rate' => $teacherAttendanceRate,
+                'teacher_attendance_rate_note' => $teacherAttendanceNote,
             ],
         ]);
     }
@@ -223,17 +237,31 @@ class AdminMobileDashboardController extends Controller
     }
 
     /**
-     * Decides the current step through the workflow engine, as the web does:
-     * only the step's role (or its delegate) may decide, approval advances to
-     * the next step, and the final decision updates the request's record.
-     * This used to mark any request approved outright, skipping every step.
+     * Decides the current step through the workflow engine (legacy admin/principal route).
      */
-    public function processApproval(Request $request, $id)
+    public function processApproval(Request $request, $id): JsonResponse
     {
         $this->authorizeAdmin($request);
-        $request->validate([
-            'action' => 'required|in:approve,reject',
-            'notes' => 'nullable|string',
+
+        return $this->decideWorkflowRequest($request, $id);
+    }
+
+    /**
+     * Unified workflow approval decision endpoint (`POST /api/v1/approvals/{id}/action`)
+     * for all authorized staff, vice principals, delegates, and leadership roles.
+     * Step authorization, Plt/active position verification, delegation, and anti-self-approval
+     * are strictly enforced inside WorkflowService.
+     */
+    public function processUnifiedApproval(Request $request, $id): JsonResponse
+    {
+        return $this->decideWorkflowRequest($request, $id);
+    }
+
+    private function decideWorkflowRequest(Request $request, $id): JsonResponse
+    {
+        $validated = $request->validate([
+            'action' => 'required|in:approve,reject,revise',
+            'notes' => 'required_if:action,revise|nullable|string|max:1000',
         ]);
 
         $workflowRequest = WorkflowRequest::findOrFail($id);
@@ -245,16 +273,28 @@ class AdminMobileDashboardController extends Controller
             ], 400);
         }
 
-        if ($request->action === 'approve') {
-            $this->workflow->approve($workflowRequest, $request->user(), $request->notes);
+        $notes = isset($validated['notes']) ? trim((string) $validated['notes']) : null;
+        $notes = $notes !== '' ? $notes : null;
+
+        if ($validated['action'] === 'approve') {
+            $this->workflow->approve($workflowRequest, $request->user(), $notes);
+        } elseif ($validated['action'] === 'revise') {
+            if ($notes === null) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Catatan revisi wajib diisi.',
+                ], 422);
+            }
+            $this->workflow->revise($workflowRequest, $request->user(), $notes);
         } else {
-            $this->workflow->reject($workflowRequest, $request->user(), $request->notes);
+            $this->workflow->reject($workflowRequest, $request->user(), $notes);
         }
 
         $workflowRequest->refresh();
         $message = match ($workflowRequest->status) {
             'approved' => 'Pengajuan disetujui.',
             'rejected' => 'Pengajuan ditolak.',
+            'revision' => 'Pengajuan dikembalikan untuk direvisi.',
             default => 'Disetujui. Pengajuan diteruskan ke langkah berikutnya.',
         };
 

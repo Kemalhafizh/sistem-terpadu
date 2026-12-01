@@ -36,6 +36,7 @@ return [
         'student.schedule' => ['title' => 'Jadwal Pelajaran', 'group' => 'akademik', 'endpoint' => 'GET student/schedule'],
         'student.grades' => ['title' => 'Nilai', 'group' => 'akademik', 'endpoint' => 'GET student/grades'],
         'student.rapor' => ['title' => 'E-Rapor', 'group' => 'akademik', 'endpoint' => 'GET rapor/current'],
+        'academic.p5_reports' => ['title' => 'Rapor Projek P5', 'group' => 'akademik', 'endpoint' => 'GET p5/report'],
         'student.remedials' => ['title' => 'Remedial', 'group' => 'akademik', 'endpoint' => 'GET assessments/student/remedials'],
         'student.cbt' => ['title' => 'Ujian CBT', 'group' => 'akademik', 'endpoint' => 'GET student/cbt/exams'],
         'student.elearning' => ['title' => 'Kelas Online', 'group' => 'akademik', 'endpoint' => 'GET elearning/classes/student'],
@@ -96,6 +97,7 @@ return [
         // ── Manajemen (operator & pimpinan) ──────────────────────────────
         'admin.dashboard' => ['title' => 'Dasbor Sekolah', 'group' => 'manajemen', 'endpoint' => 'GET mobile/admin/dashboard'],
         'admin.approvals' => ['title' => 'Persetujuan', 'group' => 'manajemen', 'endpoint' => 'GET mobile/admin/approvals'],
+        'approvals.inbox' => ['title' => 'Kotak Persetujuan', 'group' => 'manajemen', 'endpoint' => 'GET approvals/pending'],
         'admin.broadcast' => ['title' => 'Siaran Darurat', 'group' => 'manajemen', 'endpoint' => 'POST mobile/admin/emergency-broadcast'],
         'admin.class_sessions' => ['title' => 'Monitor Sesi Kelas', 'group' => 'manajemen', 'endpoint' => 'GET admin/class-sessions'],
 
@@ -103,5 +105,6 @@ return [
         'announcements' => ['title' => 'Pengumuman', 'group' => 'layanan', 'endpoint' => 'GET announcements'],
         'notifications' => ['title' => 'Notifikasi', 'group' => 'layanan', 'endpoint' => 'GET notifications'],
         'profile.change_requests' => ['title' => 'Perubahan Data Diri', 'group' => 'layanan', 'endpoint' => 'GET profile-change-requests', 'hardware' => ['camera']],
+        'sarpras.damage_reports' => ['title' => 'Lapor Kerusakan Sarpras', 'group' => 'layanan', 'endpoint' => 'GET assets/damage-reports/my', 'hardware' => ['camera']],
     ],
 ];

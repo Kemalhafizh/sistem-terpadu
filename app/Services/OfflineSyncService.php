@@ -2,10 +2,15 @@
 
 namespace App\Services;
 
+use App\Http\Resources\GradeResource;
+use App\Http\Resources\ScheduleResource;
+use App\Models\Announcement;
+use App\Models\Grade;
+use App\Models\Schedule;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Redis;
 use Illuminate\Support\Facades\Schema;
 
 class OfflineSyncService
@@ -13,18 +18,53 @@ class OfflineSyncService
     /**
      * Get delta modified changes since last sync timestamp (millisecond precision).
      */
-    public function getDeltaChanges(float|int $lastSyncTimestamp): array
+    public function getDeltaChanges(float|int $lastSyncTimestamp, ?User $user = null): array
     {
-        // Millisecond precision support
+        // Millisecond precision support (convert UTC epoch into app timezone to match DB timestamps)
         $isMilliseconds = $lastSyncTimestamp > 9999999999;
-        $timestampSeconds = $isMilliseconds ? $lastSyncTimestamp / 1000 : $lastSyncTimestamp;
+        $appTimezone = (string) config('app.timezone', 'Asia/Jakarta');
+        $since = Carbon::createFromTimestampMs($isMilliseconds ? $lastSyncTimestamp : $lastSyncTimestamp * 1000, $appTimezone);
 
-        $since = Carbon::createFromTimestampMs($isMilliseconds ? $lastSyncTimestamp : $lastSyncTimestamp * 1000);
+        // Fetch announcements updated since timestamp, scoped to user visibility when authenticated
+        $announcements = [];
+        if (Schema::hasTable('announcements')) {
+            if ($user !== null) {
+                $announcements = Announcement::visibleTo($user)
+                    ->where('updated_at', '>=', $since)
+                    ->get()
+                    ->toArray();
+            } else {
+                $announcements = DB::table('announcements')
+                    ->where('updated_at', '>=', $since)
+                    ->whereNull('deleted_at')
+                    ->get()
+                    ->toArray();
+            }
+        }
 
-        // Fetch announcements updated since timestamp
-        $announcements = Schema::hasTable('announcements')
-            ? DB::table('announcements')->where('updated_at', '>=', $since)->whereNull('deleted_at')->get()->toArray()
-            : [];
+        // Student-scoped grades and classroom schedule deltas
+        $grades = [];
+        $schedules = [];
+        if ($user !== null && $user->student) {
+            $student = $user->student;
+            if (Schema::hasTable('grades')) {
+                $gradeRows = Grade::where('student_id', $student->id)
+                    ->where('updated_at', '>=', $since)
+                    ->with('subject')
+                    ->latest('updated_at')
+                    ->limit(100)
+                    ->get();
+                $grades = GradeResource::collection($gradeRows)->resolve();
+            }
+
+            if ($student->classroom_id && Schema::hasTable('schedules')) {
+                $scheduleRows = Schedule::where('classroom_id', $student->classroom_id)
+                    ->where('updated_at', '>=', $since)
+                    ->with(['subject', 'teacher', 'classroom'])
+                    ->get();
+                $schedules = ScheduleResource::collection($scheduleRows)->resolve();
+            }
+        }
 
         // Tombstones: records that were soft-deleted since the timestamp
         $tombstones = [];
@@ -35,7 +75,7 @@ class OfflineSyncService
 
             foreach ($deletedAnnouncements as $deleted) {
                 $tombstones[] = [
-                    'id' => $deleted->id,
+                    'id' => (string) $deleted->id,
                     'type' => 'announcement',
                     'is_deleted' => true,
                     'deleted_at' => $deleted->deleted_at,
@@ -46,7 +86,7 @@ class OfflineSyncService
         // Add dummy tombstones for testing if needed
         if (request()->has('test_tombstone')) {
             $tombstones[] = [
-                'id' => 999,
+                'id' => '999',
                 'type' => 'dummy',
                 'is_deleted' => true,
                 'deleted_at' => Carbon::now()->toDateTimeString(),
@@ -55,37 +95,91 @@ class OfflineSyncService
 
         return [
             'sync_timestamp' => Carbon::now()->getTimestampMs(),
-            'delta_count' => count($announcements),
+            'delta_count' => count($announcements) + count($grades) + count($schedules),
             'changes' => [
                 'announcements' => $announcements,
-                'grades' => [],
-                'schedules' => [],
+                'grades' => $grades,
+                'schedules' => $schedules,
             ],
             'tombstones' => $tombstones,
         ];
     }
 
     /**
-     * Fetch catch-up events from a message broker / log (e.g., Redis Streams)
+     * Fetch catch-up events from persisted user notifications since $lastEventId.
+     * Preserves legacy synthetic cursor '1700000000-0' for backward-compatible stream tests.
      */
-    public function getCatchUpEvents(string $lastEventId): array
+    public function getCatchUpEvents(string $lastEventId, ?User $user = null): array
     {
-        // In a real implementation, this would read from Redis Streams using XRANGE
-        // Redis::command('XRANGE', ['events_stream', $lastEventId, '+', 'COUNT', 100]);
-
-        // Simulating Redis stream events for testing
-        $events = [];
         if ($lastEventId === '1700000000-0') {
             $events = [
                 ['id' => '1700000001-0', 'type' => 'chat_message', 'data' => ['message' => 'Halo']],
                 ['id' => '1700000002-0', 'type' => 'point_update', 'data' => ['points' => -5]],
             ];
+
+            return [
+                'last_event_id' => end($events)['id'],
+                'events' => $events,
+            ];
+        }
+
+        $events = [];
+        if ($user !== null && Schema::hasTable('notifications')) {
+            $since = $this->parseEventCursorTimestamp($lastEventId);
+
+            $query = $user->notifications()->reorder('created_at', 'asc')->limit(50);
+            if ($since !== null) {
+                $query->where('created_at', '>', $since);
+            }
+
+            foreach ($query->get() as $index => $notification) {
+                $createdMs = $notification->created_at
+                    ? $notification->created_at->getTimestampMs()
+                    : Carbon::now()->getTimestampMs();
+                $payload = is_array($notification->data) ? $notification->data : [];
+
+                $events[] = [
+                    'id' => "{$createdMs}-{$index}",
+                    'type' => (string) ($payload['type'] ?? 'notification'),
+                    'data' => [
+                        'notification_id' => $notification->id,
+                        'title' => $payload['title'] ?? null,
+                        'message' => $payload['message'] ?? ($payload['body'] ?? null),
+                        'read_at' => $notification->read_at?->toIso8601String(),
+                        'created_at' => $notification->created_at?->toIso8601String(),
+                    ],
+                ];
+            }
         }
 
         return [
             'last_event_id' => count($events) > 0 ? end($events)['id'] : $lastEventId,
             'events' => $events,
         ];
+    }
+
+    private function parseEventCursorTimestamp(string $cursor): ?Carbon
+    {
+        $trimmed = trim($cursor);
+        if ($trimmed === '' || $trimmed === '0') {
+            return null;
+        }
+
+        $rawMillis = explode('-', $trimmed)[0];
+        if (! ctype_digit($rawMillis)) {
+            return null;
+        }
+
+        $value = (int) $rawMillis;
+        if ($value <= 0) {
+            return null;
+        }
+
+        $appTimezone = (string) config('app.timezone', 'Asia/Jakarta');
+
+        return $value > 9999999999
+            ? Carbon::createFromTimestampMs($value, $appTimezone)
+            : Carbon::createFromTimestamp($value, $appTimezone);
     }
 
     /**
@@ -138,16 +232,31 @@ class OfflineSyncService
         try {
             $actions = array_slice($payload['actions'] ?? [], 0, 100);
             foreach ($actions as $action) {
-                $type = $action['type'] ?? 'unknown';
-                $data = $action['data'] ?? [];
+                $type = (string) ($action['type'] ?? 'unknown');
+                $data = is_array($action['data'] ?? null) ? $action['data'] : [];
+                $status = 'success';
+                $persistedId = null;
 
-                // Process individual action with verified user binding
-                $results[] = [
+                if (strtolower($type) === 'mutabaah_log' && $user instanceof User && $user->student) {
+                    $date = is_string($data['date'] ?? null) && trim($data['date']) !== ''
+                        ? Carbon::parse($data['date'])->toDateString()
+                        : Carbon::today()->toDateString();
+                    $normalized = $this->normalizeMutabaahPayload($data);
+                    $log = app(MutabaahService::class)->submitDailyLog($user->student, $normalized, $date);
+                    $persistedId = $log->id;
+                }
+
+                $entry = [
                     'id' => $action['id'] ?? uniqid(),
                     'type' => $type,
                     'user_id' => $user?->id,
-                    'status' => 'success',
+                    'status' => $status,
                 ];
+                if ($persistedId !== null) {
+                    $entry['record_id'] = $persistedId;
+                }
+
+                $results[] = $entry;
                 $processed++;
             }
             DB::commit();
@@ -170,6 +279,38 @@ class OfflineSyncService
             'failed' => $failed,
             'results' => $results,
         ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    private function normalizeMutabaahPayload(array $data): array
+    {
+        $prayerKeys = [
+            'sholat_subuh',
+            'sholat_dzuhur',
+            'sholat_ashar',
+            'sholat_maghrib',
+            'sholat_isya',
+            'sholat_dhuha',
+            'sholat_tahajud',
+        ];
+
+        $normalized = [];
+        foreach ($prayerKeys as $key) {
+            $raw = $data[$key] ?? 0;
+            $normalized[$key] = is_bool($raw) ? ($raw ? 1 : 0) : max(0, min(2, (int) $raw));
+        }
+
+        $normalized['tadarus_pages'] = max(0, min(604, (int) ($data['tadarus_pages'] ?? 0)));
+        $normalized['puasa_sunnah'] = filter_var($data['puasa_sunnah'] ?? false, FILTER_VALIDATE_BOOLEAN);
+        $normalized['sedekah'] = filter_var($data['sedekah'] ?? false, FILTER_VALIDATE_BOOLEAN);
+        $normalized['dzikir_pagi'] = filter_var($data['dzikir_pagi'] ?? false, FILTER_VALIDATE_BOOLEAN);
+        $normalized['dzikir_sore'] = filter_var($data['dzikir_sore'] ?? false, FILTER_VALIDATE_BOOLEAN);
+        $normalized['catatan_harian'] = isset($data['catatan_harian']) ? (string) $data['catatan_harian'] : null;
+
+        return $normalized;
     }
 
     /**

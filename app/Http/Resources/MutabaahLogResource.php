@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use Carbon\CarbonInterface;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -14,7 +15,7 @@ class MutabaahLogResource extends JsonResource
             'item_name' => $this->item->name ?? 'Amalan Harian',
             'category' => $this->item->category ?? 'Harian',
             'is_completed' => (bool) ($this->mutabaah_item_id ? $this->is_completed : ($this->score >= 80)),
-            'date' => $this->date,
+            'date' => $this->date instanceof CarbonInterface ? $this->date->toDateString() : (string) $this->date,
             'score' => $this->score,
             'sholat_subuh' => $this->sholat_subuh,
             'sholat_dzuhur' => $this->sholat_dzuhur,

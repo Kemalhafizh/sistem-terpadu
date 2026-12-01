@@ -18,8 +18,10 @@ use App\Models\ExamAttempt;
 use App\Models\Grade;
 use App\Models\Schedule;
 use App\Services\CbtService;
+use App\Services\MutabaahService;
 use App\Traits\ApiResponseTrait;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Gate;
 
 /**
@@ -166,9 +168,94 @@ class ApiStudentController extends Controller
             return $this->errorResponse(__('Data siswa tidak ditemukan'), 404);
         }
 
-        $mutabaahLogs = $student->mutabaahLogs()->with('item')->latest()->take(50)->get();
+        $mutabaahLogs = $student->mutabaahLogs()->with('item')->latest('date')->latest('id')->take(50)->get();
 
         return $this->successResponse(MutabaahLogResource::collection($mutabaahLogs), __('Data Mutaba\'ah Yaumiyah berhasil diambil'));
+    }
+
+    /**
+     * Store or update a student's daily Mutaba'ah Yaumiyah worship log.
+     * Accepts integer values (0 = tidak, 1 = munfarid, 2 = berjamaah) or booleans
+     * for prayer fields, computes daily score, and recalculates weekly summary.
+     */
+    public function storeMutabaah(Request $request, MutabaahService $mutabaahService)
+    {
+        $student = $request->user()->student;
+
+        if (! $student) {
+            return $this->errorResponse(__('Data siswa tidak ditemukan'), 404);
+        }
+
+        $prayerFields = [
+            'sholat_subuh',
+            'sholat_dzuhur',
+            'sholat_ashar',
+            'sholat_maghrib',
+            'sholat_isya',
+            'sholat_dhuha',
+            'sholat_tahajud',
+        ];
+
+        $normalized = [];
+        foreach ($prayerFields as $field) {
+            if ($request->has($field)) {
+                $raw = $request->input($field);
+                if (is_bool($raw)) {
+                    $normalized[$field] = $raw ? 1 : 0;
+                } elseif (is_string($raw) && in_array(strtolower($raw), ['true', 'false'], true)) {
+                    $normalized[$field] = strtolower($raw) === 'true' ? 1 : 0;
+                }
+            }
+        }
+        if ($normalized !== []) {
+            $request->merge($normalized);
+        }
+
+        $validated = $request->validate([
+            'date' => 'nullable|date|before_or_equal:today',
+            'sholat_subuh' => 'nullable|integer|in:0,1,2',
+            'sholat_dzuhur' => 'nullable|integer|in:0,1,2',
+            'sholat_ashar' => 'nullable|integer|in:0,1,2',
+            'sholat_maghrib' => 'nullable|integer|in:0,1,2',
+            'sholat_isya' => 'nullable|integer|in:0,1,2',
+            'sholat_dhuha' => 'nullable|integer|in:0,1,2',
+            'sholat_tahajud' => 'nullable|integer|in:0,1,2',
+            'tadarus_pages' => 'nullable|integer|min:0|max:604',
+            'puasa_sunnah' => 'nullable|boolean',
+            'sedekah' => 'nullable|boolean',
+            'dzikir_pagi' => 'nullable|boolean',
+            'dzikir_sore' => 'nullable|boolean',
+            'catatan_harian' => 'nullable|string|max:1000',
+        ]);
+
+        $date = isset($validated['date'])
+            ? Carbon::parse($validated['date'])->toDateString()
+            : now()->toDateString();
+
+        $payload = [
+            'sholat_subuh' => (int) ($validated['sholat_subuh'] ?? 0),
+            'sholat_dzuhur' => (int) ($validated['sholat_dzuhur'] ?? 0),
+            'sholat_ashar' => (int) ($validated['sholat_ashar'] ?? 0),
+            'sholat_maghrib' => (int) ($validated['sholat_maghrib'] ?? 0),
+            'sholat_isya' => (int) ($validated['sholat_isya'] ?? 0),
+            'sholat_dhuha' => (int) ($validated['sholat_dhuha'] ?? 0),
+            'sholat_tahajud' => (int) ($validated['sholat_tahajud'] ?? 0),
+            'tadarus_pages' => (int) ($validated['tadarus_pages'] ?? 0),
+            'puasa_sunnah' => (bool) ($validated['puasa_sunnah'] ?? false),
+            'sedekah' => (bool) ($validated['sedekah'] ?? false),
+            'dzikir_pagi' => (bool) ($validated['dzikir_pagi'] ?? false),
+            'dzikir_sore' => (bool) ($validated['dzikir_sore'] ?? false),
+            'catatan_harian' => $validated['catatan_harian'] ?? null,
+        ];
+
+        $log = $mutabaahService->submitDailyLog($student, $payload, $date);
+        $status = $log->wasRecentlyCreated ? 201 : 200;
+
+        return $this->successResponse(
+            new MutabaahLogResource($log->loadMissing('item')),
+            __('Amalan ibadah harian berhasil disimpan'),
+            $status
+        );
     }
 
     /**

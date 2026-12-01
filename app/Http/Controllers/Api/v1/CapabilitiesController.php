@@ -17,21 +17,22 @@ class CapabilitiesController extends Controller
     public function __invoke(Request $request): JsonResponse
     {
         $user = $request->user();
+        $locale = app()->getLocale();
         $features = MobileCapabilities::for($user);
         $keys = array_column($features, 'key');
 
         return response()->json([
             'success' => true,
-            'message' => 'Daftar fitur untuk akun ini.',
+            'message' => __('mobile_features.list_message'),
             'data' => [
                 'role' => $user->role,
                 'features' => $features,
                 'groups' => collect(MobileCapabilities::groups())
                     ->map(fn (string $title, string $key) => ['key' => $key, 'title' => $title])
                     ->values(),
-                // Changes whenever the set of features changes, so the app can
-                // cache the list and notice when it must rebuild its menus.
-                'version' => substr(sha1(implode(',', $keys)), 0, 12),
+                // Changes whenever the feature set or locale changes, so the app
+                // refreshes its cached menu titles immediately on language switch.
+                'version' => substr(sha1($locale.'|'.implode(',', $keys)), 0, 12),
             ],
         ]);
     }
