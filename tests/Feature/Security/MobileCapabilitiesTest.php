@@ -139,3 +139,77 @@ test('only superadmin has every feature', function () {
         expect(count(capabilityKeys(capabilityUser($role))))->toBeLessThan(count($all), "$role has everything");
     }
 });
+
+test('fase 5 capabilities p5 reports, sarpras damage reports, and unified approvals inbox follow route middleware', function () {
+    foreach (['student', 'parent', 'guru', 'waka_kurikulum', 'admin'] as $memberRole) {
+        expect(capabilityKeys(capabilityUser($memberRole)))
+            ->toContain('academic.p5_reports', 'sarpras.damage_reports');
+    }
+
+    foreach (['alumni', 'merchant'] as $externalRole) {
+        expect(capabilityKeys(capabilityUser($externalRole)))
+            ->not->toContain('academic.p5_reports')
+            ->not->toContain('sarpras.damage_reports')
+            ->not->toContain('approvals.inbox');
+    }
+
+    foreach (['guru', 'waka_kurikulum', 'waka_kesiswaan', 'staf_tu', 'kepala_sekolah', 'admin'] as $staffRole) {
+        expect(capabilityKeys(capabilityUser($staffRole)))->toContain('approvals.inbox');
+    }
+
+    foreach (['student', 'siswa', 'parent', 'orang_tua'] as $nonStaffRole) {
+        expect(capabilityKeys(capabilityUser($nonStaffRole)))->not->toContain('approvals.inbox');
+    }
+});
+
+test('every capability group and feature has non-empty id, en, and ar translations', function () {
+    $configGroups = array_keys(config('mobile_features.groups', []));
+    $configFeatures = array_keys(config('mobile_features.features', []));
+
+    foreach (['id', 'en', 'ar'] as $locale) {
+        $file = base_path("lang/{$locale}/mobile_features.php");
+        expect(file_exists($file))->toBeTrue("Missing lang/{$locale}/mobile_features.php");
+        $translations = require $file;
+
+        expect($translations['list_message'] ?? '')->not->toBeEmpty();
+        expect(array_keys($translations['groups'] ?? []))->toEqualCanonicalizing($configGroups);
+        expect(array_keys($translations['features'] ?? []))->toEqualCanonicalizing($configFeatures);
+
+        foreach ($translations['groups'] as $key => $label) {
+            expect(trim((string) $label))->not->toBeEmpty("Empty group label {$key} in {$locale}");
+        }
+        foreach ($translations['features'] as $key => $label) {
+            expect(trim((string) $label))->not->toBeEmpty("Empty feature label {$key} in {$locale}");
+        }
+    }
+});
+
+test('capabilities endpoint localizes group and feature titles across id, en, and ar with distinct version hashes', function () {
+    $student = capabilityUser('student');
+    Sanctum::actingAs($student);
+
+    $this->putJson('/api/v1/me/locale', ['locale' => 'id'])->assertOk();
+    $idRes = $this->getJson('/api/v1/me/capabilities')->assertOk();
+
+    $this->putJson('/api/v1/me/locale', ['locale' => 'en'])->assertOk();
+    $enRes = $this->getJson('/api/v1/me/capabilities')->assertOk();
+
+    $this->putJson('/api/v1/me/locale', ['locale' => 'ar'])->assertOk();
+    $arRes = $this->getJson('/api/v1/me/capabilities')->assertOk();
+
+    $findFeature = fn ($res, string $key) => collect($res->json('data.features'))->firstWhere('key', $key);
+    $findGroup = fn ($res, string $key) => collect($res->json('data.groups'))->firstWhere('key', $key);
+
+    expect($idRes->json('message'))->toBe('Daftar fitur untuk akun ini.')
+        ->and($enRes->json('message'))->toBe('Available features for this account.')
+        ->and($arRes->json('message'))->toBe('قائمة الميزات المتاحة لهذا الحساب.')
+        ->and($findFeature($idRes, 'academic.p5_reports')['title'])->toBe('Rapor Projek P5')
+        ->and($findFeature($enRes, 'academic.p5_reports')['title'])->toBe('P5 Project Report')
+        ->and($findFeature($arRes, 'academic.p5_reports')['title'])->toBe('تقرير مشروع P5')
+        ->and($findFeature($idRes, 'sarpras.damage_reports')['hardware'])->toBe(['camera'])
+        ->and($findGroup($idRes, 'akademik')['title'])->toBe('Akademik')
+        ->and($findGroup($enRes, 'akademik')['title'])->toBe('Academics')
+        ->and($findGroup($arRes, 'akademik')['title'])->toBe('الأكاديمية')
+        ->and($idRes->json('data.version'))->not->toBe($enRes->json('data.version'))
+        ->and($enRes->json('data.version'))->not->toBe($arRes->json('data.version'));
+});

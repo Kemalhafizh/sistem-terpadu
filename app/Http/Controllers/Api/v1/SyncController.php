@@ -25,7 +25,7 @@ class SyncController extends Controller
     public function getDelta(Request $request)
     {
         $since = (int) $request->query('since', 0);
-        $delta = $this->syncService->getDeltaChanges($since);
+        $delta = $this->syncService->getDeltaChanges($since, $request->user());
 
         // Last-Modified reflects this delta's own real
         // "as of" instant (sync_timestamp is Carbon::now() at compute
@@ -69,15 +69,8 @@ class SyncController extends Controller
      */
     public function catchUp(Request $request)
     {
-        $lastEventId = $request->query('last_event_id', '0');
-        // NOTE (found while wiring FASE 74.2 network validation): the
-        // underlying stream here is still a hardcoded placeholder — see
-        // OfflineSyncService::getCatchUpEvents() — so in practice this
-        // event id is always distinct only for that one hardcoded test
-        // id. The ETag below is still real (hashed off whatever this
-        // call actually returns), it just won't vary much until the
-        // Redis Streams backing store is implemented.
-        $events = $this->syncService->getCatchUpEvents($lastEventId);
+        $lastEventId = (string) $request->query('last_event_id', '0');
+        $events = $this->syncService->getCatchUpEvents($lastEventId, $request->user());
 
         return $this->successResponseWithValidators($events, null, 'Catch-up events retrieved successfully');
     }

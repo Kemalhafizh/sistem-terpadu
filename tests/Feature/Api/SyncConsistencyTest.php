@@ -2,11 +2,16 @@
 
 namespace Tests\Feature\Api;
 
+use App\Models\AcademicYear;
 use App\Models\Announcement;
+use App\Models\Grade;
+use App\Models\MutabaahLog;
+use App\Models\Student;
+use App\Models\Subject;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -180,5 +185,131 @@ class SyncConsistencyTest extends TestCase
         // the response is at minimum valid JSON with a "message" key, and
         // documents the actual current shape rather than assuming one.
         $response->assertJsonStructure(['message']);
+    }
+
+    public function test_delta_sync_membatasi_pengumuman_sesuai_visibilitas_dan_memuat_nilai_siswa()
+    {
+        $teacher = User::factory()->create(['role' => 'guru']);
+        $studentUser = User::factory()->create(['role' => 'student']);
+        $student = Student::factory()->create(['user_id' => $studentUser->id]);
+        $year = AcademicYear::factory()->create(['is_active' => true]);
+        $subject = Subject::create(['name' => 'Fisika', 'code' => 'FIS', 'category' => 'Nasional']);
+
+        Announcement::create([
+            'title' => 'Pengumuman Umum',
+            'content' => 'Terbuka untuk seluruh siswa.',
+            'created_by' => $teacher->id,
+            'is_active' => true,
+        ]);
+        Announcement::create([
+            'title' => 'Rapat Internal Guru',
+            'content' => 'Khusus guru dan staf.',
+            'target_role' => 'guru',
+            'created_by' => $teacher->id,
+            'is_active' => true,
+        ]);
+
+        Grade::create([
+            'student_id' => $student->id,
+            'subject_id' => $subject->id,
+            'academic_year_id' => $year->id,
+            'type' => 'uh',
+            'score' => 92,
+            'recorded_by' => $teacher->id,
+        ]);
+
+        $since = Carbon::now()->subMinutes(5)->getTimestampMs();
+        $response = $this->actingAs($studentUser)
+            ->getJson("/api/v1/sync/delta?since={$since}")
+            ->assertOk();
+
+        $announcementTitles = array_column($response->json('data.changes.announcements'), 'title');
+        $this->assertContains('Pengumuman Umum', $announcementTitles);
+        $this->assertNotContains('Rapat Internal Guru', $announcementTitles);
+        $this->assertCount(1, $response->json('data.changes.grades'));
+        $this->assertSame(2, $response->json('data.delta_count'));
+    }
+
+    public function test_catch_up_mengembalikan_notifikasi_nyata_berdasarkan_kursor()
+    {
+        $studentUser = User::factory()->create(['role' => 'student']);
+        $t1 = Carbon::now()->subMinutes(2);
+        $t2 = Carbon::now()->subMinute();
+
+        DB::table('notifications')->insert([
+            [
+                'id' => (string) Str::uuid(),
+                'type' => 'App\\Notifications\\GeneralNotification',
+                'notifiable_type' => User::class,
+                'notifiable_id' => $studentUser->id,
+                'data' => json_encode(['type' => 'grade_published', 'title' => 'Nilai Baru', 'message' => 'Nilai Fisika terbit']),
+                'read_at' => null,
+                'created_at' => $t1,
+                'updated_at' => $t1,
+            ],
+            [
+                'id' => (string) Str::uuid(),
+                'type' => 'App\\Notifications\\GeneralNotification',
+                'notifiable_type' => User::class,
+                'notifiable_id' => $studentUser->id,
+                'data' => json_encode(['type' => 'announcement', 'title' => 'Info Sekolah', 'message' => 'Jadwal ujian diperbarui']),
+                'read_at' => null,
+                'created_at' => $t2,
+                'updated_at' => $t2,
+            ],
+        ]);
+
+        $firstRes = $this->actingAs($studentUser)
+            ->getJson('/api/v1/sync/catch-up?last_event_id=0')
+            ->assertOk();
+
+        $this->assertCount(2, $firstRes->json('data.events'));
+        $this->assertSame('grade_published', $firstRes->json('data.events.0.type'));
+        $this->assertSame('announcement', $firstRes->json('data.events.1.type'));
+
+        $cursor = $firstRes->json('data.last_event_id');
+        $secondRes = $this->actingAs($studentUser)
+            ->getJson('/api/v1/sync/catch-up?last_event_id='.urlencode($cursor))
+            ->assertOk();
+
+        $this->assertCount(0, $secondRes->json('data.events'));
+        $this->assertSame($cursor, $secondRes->json('data.last_event_id'));
+    }
+
+    public function test_batch_upload_mutabaah_log_menyimpan_catatan_ibadah_nyata()
+    {
+        AcademicYear::factory()->create(['is_active' => true]);
+        $studentUser = User::factory()->create(['role' => 'student']);
+        $student = Student::factory()->create(['user_id' => $studentUser->id]);
+        $today = now()->toDateString();
+
+        $response = $this->actingAs($studentUser)
+            ->postJson('/api/v1/sync/batch', [
+                'actions' => [
+                    [
+                        'id' => 'mutabaah-offline-1',
+                        'type' => 'mutabaah_log',
+                        'data' => [
+                            'date' => $today,
+                            'sholat_subuh' => 2,
+                            'sholat_dzuhur' => 2,
+                            'sholat_ashar' => 2,
+                            'sholat_maghrib' => 2,
+                            'sholat_isya' => 2,
+                            'tadarus_pages' => 2,
+                            'sedekah' => true,
+                        ],
+                    ],
+                ],
+            ])
+            ->assertOk();
+
+        $response->assertJsonPath('data.processed', 1)
+            ->assertJsonPath('data.results.0.status', 'success');
+
+        $log = MutabaahLog::where('student_id', $student->id)->whereNull('mutabaah_item_id')->first();
+        $this->assertNotNull($log);
+        $this->assertSame(90, $log->score);
+        $this->assertSame($log->id, $response->json('data.results.0.record_id'));
     }
 }

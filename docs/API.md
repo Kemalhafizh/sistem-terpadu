@@ -73,7 +73,8 @@ Catatan konvensi data:
 - `POST /api/v1/logout`: Pencabutan token sesi aktif.
 - `GET /api/v1/me`: Ringkasan profil pengguna yang sedang login.
 - `PUT /api/v1/me/locale`: Pembaruan bahasa pilihan pengguna (`id`, `en`, `ar`).
-- `GET /api/v1/mobile/config`: Konfigurasi aplikasi dan daftar kapabilitas fitur (`capabilities`) sesuai peran pengguna.
+- `GET /api/v1/me/capabilities`: Daftar kapabilitas fitur dan grup menu terlokalisasi 3 bahasa (`Accept-Language: id|en|ar`) dengan hash `version` berbasis fitur & bahasa aktif.
+- `GET /api/v1/mobile/config`: Konfigurasi aplikasi mobile, versi minimum, dan metadata layanan.
 
 ### B. Sesi Kelas & Presensi QR per Mata Pelajaran
 Kontrak lengkap tersedia di [`docs/modules/class_sessions.md`](modules/class_sessions.md).
@@ -88,9 +89,10 @@ Kontrak lengkap tersedia di [`docs/modules/class_sessions.md`](modules/class_ses
 - `GET /api/v1/student/profile`: Profil akademik siswa.
 - `GET /api/v1/student/schedule`: Jadwal pelajaran pada tahun ajaran aktif.
 - `GET /api/v1/student/grades`: Daftar nilai akademik.
-- `GET /api/v1/student/remedials`: Daftar jadwal dan nilai remedial siswa.
+- `GET /api/v1/assessments/student/remedials`: Daftar jadwal dan nilai remedial siswa.
 - `GET /api/v1/student/billings`: Daftar tagihan SPP/biaya pendidikan dan riwayat pembayaran.
 - `GET /api/v1/student/points`: Catatan poin kedisiplinan, prestasi, surat peringatan resmi (`warning_letters`), dan ambang batas dinamis sekolah (`thresholds`).
+- `GET /api/v1/student/mutabaah` & `POST /api/v1/student/mutabaah`: Riwayat dan pencatatan harian ibadah Mutaba'ah Yaumiyah (mendukung nilai sholat integer `0..2` maupun boolean, hitung skor otomatis, dan rekap mingguan).
 
 ### D. Fitur Orang Tua (`/api/v1/parent/*`)
 Seluruh endpoint memvalidasi kepemilikan relasi orang tua-anak (`StudentDataAccess`):
@@ -103,9 +105,9 @@ Seluruh endpoint memvalidasi kepemilikan relasi orang tua-anak (`StudentDataAcce
 ### E. Fitur Guru & Wali Kelas (`/api/v1/teacher/*`)
 - `GET /api/v1/teacher/schedule` & `GET /api/v1/teacher/classes`: Jadwal mengajar dan daftar kelas yang diampu.
 - `GET /api/v1/teacher/journals` & `POST /api/v1/teacher/journals`: Jurnal mengajar harian.
-- `GET /api/v1/teacher/daily-assessments` & `POST .../scores`: Penilaian harian dan input nilai.
+- `GET /api/v1/assessments/teacher` & `POST /api/v1/assessments/{id}/batch-scores`: Penilaian harian dan input nilai.
 - `GET /api/v1/teacher/cbt/exams`: Pengawasan ujian CBT dan pembukaan kunci peserta.
-- `GET /api/v1/teacher/leave-requests` & `POST .../decide`: Tinjauan izin/sakit siswa oleh wali kelas atau eskalasi Waka Kesiswaan (`approve`, `reject`, `revoke`).
+- `GET /api/v1/teacher/leave-requests` & `POST .../approve|reject|revoke`: Tinjauan izin/sakit siswa oleh wali kelas atau eskalasi Waka Kesiswaan.
 - `GET /api/v1/student-leave-requests/{leaveRequest}/attachment`: Unduhan lampiran surat izin/dokter privat terproteksi Anti-IDOR.
 
 ### F. Rapor Resmi, Projek P5, Perubahan Identitas, Sarpras & Kotak Masuk Persetujuan
@@ -113,10 +115,11 @@ Seluruh endpoint memvalidasi kepemilikan relasi orang tua-anak (`StudentDataAcce
 - `GET /api/v1/p5/report`: Rapor Projek Penguatan Profil Pelajar Pancasila (`D4`) beserta fase (`E`/`F`), catatan proses, dan predikat dimensi (`MB`, `SB`, `BSH`, `SAB`, atau `null` bila belum dinilai).
 - `GET /api/v1/profile-change-requests`, `POST /api/v1/profile-change-requests`, `POST .../cancel`, & `GET .../evidence`: Pengajuan perubahan data identitas terverifikasi dengan bukti dokumen privat (`K4`).
 - `GET /api/v1/assets/scan/{asset}`, `POST /api/v1/assets/scan/{asset}/report`, `GET /api/v1/assets/damage-reports/my`, & `GET /api/v1/assets/damage-reports/{ticket}/attachment`: Pemindaian stiker QR inventaris aset, pelaporan foto kerusakan terpadu, dan pratinjau bukti privat terproteksi Anti-IDOR (`I3`).
-- `GET /api/v1/approvals/inbox` & `POST /api/v1/approvals/{module}/{id}/{action}`: Kotak masuk persetujuan terpadu lintas modul (`approve`, `reject`, `revision`) bagi pimpinan dan pejabat aktif.
+- `GET /api/v1/approvals/pending` & `POST /api/v1/approvals/{id}/action`: Kotak masuk persetujuan terpadu lintas modul serta eksekusi keputusan `WorkflowRequest` (`approve`, `reject`, `revise`) bagi seluruh pejabat/staf/delegasi yang berwenang.
 
-### G. Bimbingan Konseling, UKS & Keislaman
+### G. Bimbingan Konseling, UKS, Sinkronisasi & Keislaman
 - `POST /api/v1/counseling/bullying-reports`: Pelaporan perundungan (termasuk opsi anonim).
-- `GET /api/v1/counseling/sessions` & `POST /api/v1/counseling/sessions`: Sesi konseling BK.
-- `GET /api/v1/uks/visits` & `POST /api/v1/uks/visits`: Riwayat dan pencatatan kunjungan UKS.
-- `GET /api/v1/mutabaah/*` & `GET /api/v1/tahsin/*`: Pencatatan ibadah harian dan setoran Tahsin.
+- `GET /api/v1/counseling/dashboard` & `POST /api/v1/counseling/sessions`: Dasbor dan sesi konseling BK.
+- `GET /api/v1/uks/visits/my` & `POST /api/v1/uks/visits`: Riwayat dan pencatatan kunjungan UKS.
+- `GET /api/v1/student/mutabaah`, `POST /api/v1/student/mutabaah`, & `GET/POST /api/v1/tahsin/submissions`: Pencatatan ibadah harian dan setoran Tahsin.
+- `GET /api/v1/sync/delta`, `POST /api/v1/sync/batch`, `GET /api/v1/sync/catch-up`, & `GET /api/v1/sync/check-version`: Mesin sinkronisasi delta terlingkup pengguna, unggah batch offline (termasuk `mutabaah_log`), serta catch-up notifikasi.

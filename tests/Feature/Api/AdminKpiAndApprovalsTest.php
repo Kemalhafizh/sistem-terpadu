@@ -5,6 +5,8 @@ namespace Tests\Feature\Api;
 use App\Models\AcademicYear;
 use App\Models\Attendance;
 use App\Models\Billing;
+use App\Models\Employee;
+use App\Models\EmployeeAttendance;
 use App\Models\Exam;
 use App\Models\ExamAttempt;
 use App\Models\Payment;
@@ -252,5 +254,100 @@ class AdminKpiAndApprovalsTest extends TestCase
 
         $this->getJson('/api/v1/mobile/admin/approvals')->assertStatus(403);
         $this->getJson('/api/v1/mobile/admin/kpi')->assertStatus(403);
+    }
+
+    public function test_kpi_detail_menghitung_persentase_kehadiran_guru_nyata_dari_employee_attendances()
+    {
+        Sanctum::actingAs($this->adminUser);
+        $today = now()->toDateString();
+
+        $statuses = ['hadir', 'hadir', 'terlambat', 'izin'];
+        foreach ($statuses as $idx => $status) {
+            $teacherUser = User::factory()->create(['role' => 'guru']);
+            $employee = Employee::create([
+                'user_id' => $teacherUser->id,
+                'employee_number' => 'NIY-GURU-'.$idx.'-'.$teacherUser->id,
+                'position' => 'Guru',
+                'employment_status' => 'gty',
+            ]);
+            EmployeeAttendance::create([
+                'employee_id' => $employee->id,
+                'date' => $today,
+                'status' => $status,
+            ]);
+            // Yesterday record must not affect today's rate
+            EmployeeAttendance::create([
+                'employee_id' => $employee->id,
+                'date' => now()->subDay()->toDateString(),
+                'status' => 'alfa',
+            ]);
+        }
+
+        // Non-teacher staff attendance must not pollute teacher_attendance_rate
+        $tuUser = User::factory()->create(['role' => 'staf_tu']);
+        $tuEmployee = Employee::create([
+            'user_id' => $tuUser->id,
+            'employee_number' => 'NIY-TU-'.$tuUser->id,
+            'position' => 'Staf TU',
+            'employment_status' => 'gty',
+        ]);
+        EmployeeAttendance::create([
+            'employee_id' => $tuEmployee->id,
+            'date' => $today,
+            'status' => 'alfa',
+        ]);
+
+        $response = $this->getJson('/api/v1/mobile/admin/kpi')->assertOk();
+
+        // 3 present (2 hadir + 1 terlambat) out of 4 teacher attendance rows today = 75%
+        $response->assertJsonPath('data.teacher_attendance_rate', 75);
+        $this->assertStringContainsString('3 guru hadir/terlambat dari 4', (string) $response->json('data.teacher_attendance_rate_note'));
+    }
+
+    public function test_unified_approval_action_mengizinkan_waka_approve_revise_dan_tolak_anti_self_approval()
+    {
+        $requester = User::factory()->create(['role' => 'guru']);
+        $waka = User::factory()->create(['role' => 'waka_kurikulum']);
+        $kepsek = User::factory()->create(['role' => 'kepala_sekolah']);
+        $student = User::factory()->create(['role' => 'student']);
+
+        $workflowRequest = $this->startLeaveWorkflow($requester, ['waka_kurikulum', 'kepala_sekolah'], 'Persetujuan Kurikulum', 'Mohon ditinjau');
+
+        // Student is blocked at middleware
+        Sanctum::actingAs($student);
+        $this->postJson("/api/v1/approvals/{$workflowRequest->id}/action", ['action' => 'approve'])->assertForbidden();
+
+        // Waka Kurikulum previously got 403 on mobile/admin/approvals/{id}/action,
+        // now succeeds on unified POST /api/v1/approvals/{id}/action.
+        Sanctum::actingAs($waka);
+        $this->postJson("/api/v1/approvals/{$workflowRequest->id}/action", [
+            'action' => 'approve',
+            'notes' => 'Disetujui Waka Kurikulum',
+        ])
+            ->assertOk()
+            ->assertJsonPath('message', 'Disetujui. Pengajuan diteruskan ke langkah berikutnya.');
+
+        $this->assertSame('in_review', $workflowRequest->fresh()->status);
+        $this->assertSame(2, (int) $workflowRequest->fresh()->current_step);
+
+        // Step 2 belongs to kepala_sekolah: revise requires non-empty notes (422 without notes)
+        Sanctum::actingAs($kepsek);
+        $this->postJson("/api/v1/approvals/{$workflowRequest->id}/action", [
+            'action' => 'revise',
+        ])->assertUnprocessable();
+
+        $this->postJson("/api/v1/approvals/{$workflowRequest->id}/action", [
+            'action' => 'revise',
+            'notes' => 'Lampirkan jadwal pengganti terlebih dahulu.',
+        ])
+            ->assertOk()
+            ->assertJsonPath('message', 'Pengajuan dikembalikan untuk direvisi.');
+
+        $this->assertSame('revision', $workflowRequest->fresh()->status);
+
+        // Anti-self-approval: waka cannot approve own workflow request
+        $ownRequest = $this->startLeaveWorkflow($waka, ['waka_kurikulum'], 'Pengajuan Mandiri');
+        Sanctum::actingAs($waka);
+        $this->postJson("/api/v1/approvals/{$ownRequest->id}/action", ['action' => 'approve'])->assertForbidden();
     }
 }

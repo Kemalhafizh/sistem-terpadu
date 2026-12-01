@@ -166,6 +166,7 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
             Route::get('points', [ApiStudentController::class, 'points']);
             Route::get('tahfidz', [ApiStudentController::class, 'tahfidz']);
             Route::get('mutabaah', [ApiStudentController::class, 'mutabaah']);
+            Route::post('mutabaah', [ApiStudentController::class, 'storeMutabaah']);
             Route::get('cbt/exams', [ApiStudentController::class, 'cbtExams']);
             Route::get('cbt/exams/{id}/questions', [ApiStudentController::class, 'cbtExamQuestions']);
             Route::post('cbt/exams/{id}/submit', [ApiStudentController::class, 'cbtSubmitExam']);
@@ -448,9 +449,13 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
             Route::post('/emergency-broadcast', [AdminMobileDashboardController::class, 'broadcastEmergency']);
         });
 
-        // Priority 6 Unified Cross-Module Approval Inbox for all authorized staff/teachers
-        Route::get('approvals/pending', [AdminMobileDashboardController::class, 'unifiedPendingApprovals'])
-            ->middleware('role:admin,superadmin,kepsek,kepala_sekolah,waka_kurikulum,waka_kesiswaan,waka_sarpras,waka_humas,staf_tu,bendahara,pustakawan,petugas_uks,bk,guru,teacher,wali_kelas');
+        // Priority 6 Unified Cross-Module Approval Inbox & Inline Workflow Decision for all authorized staff/teachers
+        Route::prefix('approvals')
+            ->middleware('role:admin,superadmin,kepsek,kepala_sekolah,waka_kurikulum,waka_kesiswaan,waka_sarpras,waka_humas,staf_tu,bendahara,pustakawan,petugas_uks,bk,guru,teacher,wali_kelas')
+            ->group(function () {
+                Route::get('pending', [AdminMobileDashboardController::class, 'unifiedPendingApprovals']);
+                Route::post('{id}/action', [AdminMobileDashboardController::class, 'processUnifiedApproval'])->whereNumber('id');
+            });
 
         Route::prefix('documents')->middleware('auth:sanctum')->group(function () {
             Route::get('/reports', [DocumentMobileApiController::class, 'reportList'])->middleware('role:student,siswa');

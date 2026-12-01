@@ -91,18 +91,6 @@ parameters:
 			path: app/Http/Controllers/Api/v1/ApiParentController.php
 
 		-
-			message: '#^Relation ''classroom'' is not found in App\\Models\\Schedule model\.$#'
-			identifier: larastan.relationExistence
-			count: 1
-			path: app/Http/Controllers/Api/v1/ApiStudentController.php
-
-		-
-			message: '#^Relation ''classroom'' is not found in App\\Models\\Schedule model\.$#'
-			identifier: larastan.relationExistence
-			count: 1
-			path: app/Http/Controllers/Api/v1/ApiTeacherController.php
-
-		-
 			message: '#^Relation ''recipient'' is not found in App\\Models\\ParentMessage model\.$#'
 			identifier: larastan.relationExistence
 			count: 1
@@ -194,12 +182,6 @@ parameters:
 
 		-
 			message: '#^Relation ''billing'' is not found in App\\Models\\Payment model\.$#'
-			identifier: larastan.relationExistence
-			count: 1
-			path: app/Http/Controllers/DashboardController.php
-
-		-
-			message: '#^Relation ''classroom'' is not found in App\\Models\\Schedule model\.$#'
 			identifier: larastan.relationExistence
 			count: 1
 			path: app/Http/Controllers/DashboardController.php
@@ -414,7 +396,6 @@ parameters:
 			count: 3
 			path: app/Http/Controllers/LibraryCirculationController.php
 
-
 		-
 			message: '#^Relation ''creator'' is not found in App\\Models\\LibraryBook model\.$#'
 			identifier: larastan.relationExistence
@@ -470,12 +451,6 @@ parameters:
 			path: app/Http/Controllers/MpkController.php
 
 		-
-			message: '#^Relation ''verifier'' is not found in App\\Models\\MutabaahLog model\.$#'
-			identifier: larastan.relationExistence
-			count: 1
-			path: app/Http/Controllers/MutabaahController.php
-
-		-
 			message: '#^Relation ''candidates'' is not found in App\\Models\\OsisElection model\.$#'
 			identifier: larastan.relationExistence
 			count: 3
@@ -522,12 +497,6 @@ parameters:
 			identifier: larastan.relationExistence
 			count: 1
 			path: app/Http/Controllers/RoomController.php
-
-		-
-			message: '#^Relation ''classroom'' is not found in App\\Models\\Schedule model\.$#'
-			identifier: larastan.relationExistence
-			count: 5
-			path: app/Http/Controllers/ScheduleController.php
 
 		-
 			message: '#^Relation ''room'' is not found in App\\Models\\Schedule model\.$#'
@@ -636,12 +605,6 @@ parameters:
 			identifier: larastan.relationExistence
 			count: 1
 			path: app/Http/Controllers/TahfidzController.php
-
-		-
-			message: '#^Relation ''classroom'' is not found in App\\Models\\Schedule model\.$#'
-			identifier: larastan.relationExistence
-			count: 1
-			path: app/Http/Controllers/TeachingJournalController.php
 
 		-
 			message: '#^Relation ''assignee'' is not found in App\\Models\\Ticket model\.$#'

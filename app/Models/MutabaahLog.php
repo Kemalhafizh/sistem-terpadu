@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class MutabaahLog extends Model
 {
@@ -104,17 +105,20 @@ class MutabaahLog extends Model
         return min(100, (int) round($points));
     }
 
-    public function student()
+    /** @return BelongsTo<Student, $this> */
+    public function student(): BelongsTo
     {
         return $this->belongsTo(Student::class);
     }
 
-    public function item()
+    /** @return BelongsTo<MutabaahItem, $this> */
+    public function item(): BelongsTo
     {
         return $this->belongsTo(MutabaahItem::class, 'mutabaah_item_id');
     }
 
-    public function verifier()
+    /** @return BelongsTo<User, $this> */
+    public function verifier(): BelongsTo
     {
         return $this->belongsTo(User::class, 'verified_by');
     }

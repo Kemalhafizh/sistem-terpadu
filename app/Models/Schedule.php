@@ -27,7 +27,8 @@ class Schedule extends Model
         return $this->belongsTo(AcademicYear::class);
     }
 
-    public function classroom()
+    /** @return BelongsTo<Classroom, $this> */
+    public function classroom(): BelongsTo
     {
         return $this->belongsTo(Classroom::class);
     }
