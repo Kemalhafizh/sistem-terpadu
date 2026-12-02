@@ -112,4 +112,5 @@ return [
     'dapodik_sync_queue' => 'Dapodik Sync Queue',
     'academic_cycle' => 'Academic Cycle',
     'p5_projects' => 'P5 Projects',
+    'p5_report' => 'P5 Project Report',
 ];

@@ -112,4 +112,5 @@ return [
     'dapodik_sync_queue' => 'قائمة مزامنة دابوديك',
     'academic_cycle' => 'الدورة الأكاديمية',
     'p5_projects' => 'مشاريع P5',
+    'p5_report' => 'تقرير مشاريع P5',
 ];

@@ -1,14 +1,19 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex justify-between items-center">
+        <div class="flex flex-wrap justify-between items-center gap-3">
             <div>
-                <h2 class="font-black text-2xl text-gray-900 leading-tight">Rapor Hasil Belajar</h2>
-                <p class="text-sm font-semibold text-gray-500 mt-1">Laporan Nilai Akademik Resmi Siswa</p>
+                <h2 class="font-semibold text-xl text-slate-900 dark:text-slate-100 leading-tight">{{ __('Rapor Hasil Belajar') }}</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{{ __('Laporan Nilai Akademik Resmi Siswa') }}</p>
             </div>
-            <a href="{{ route('parent-portal.dashboard') }}" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl text-xs font-bold transition-all flex items-center gap-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
-                Kembali ke Dashboard
-            </a>
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="{{ route('p5.reports.show', $student) }}" class="px-3.5 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-lg text-xs font-semibold transition-colors inline-flex items-center gap-1.5">
+                    <span>{{ __('Rapor Projek P5') }}</span>
+                </a>
+                <a href="{{ route('parent-portal.dashboard') }}" class="px-3.5 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-medium transition-colors inline-flex items-center gap-1.5">
+                    <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    <span>{{ __('Kembali ke Dashboard') }}</span>
+                </a>
+            </div>
         </div>
     </x-slot>
 
