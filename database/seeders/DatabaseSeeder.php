@@ -18,6 +18,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        if (app()->isProduction()) {
+            throw new \RuntimeException('Demo DatabaseSeeder dilarang dijalankan pada lingkungan production demi keamanan akun.');
+        }
+
         DB::transaction(function () {
             $this->call([
                 // Core Identity and Academics

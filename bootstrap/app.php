@@ -79,7 +79,9 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         $middleware->appendToGroup('api', [
+            SystemLockdownMiddleware::class,
             EnsureActiveAccount::class,
+            EnsurePasswordChanged::class,
             // Messages in the language the user picked (see SetLocale).
             SetLocale::class,
             IdempotencyMiddleware::class,

@@ -40,6 +40,9 @@ class NoFabricatedRandomnessTest extends TestCase
         'app/Services/Auth/WhatsappPasswordResetService.php' => [
             'random_int' => 'Kode OTP reset kata sandi WhatsApp 6 digit dari CSPRNG.',
         ],
+        'app/Models/Registration.php' => [
+            'random_int' => 'Kode registrasi unik SPMB non-sekuensial dari CSPRNG.',
+        ],
     ];
 
     /** @var array<string, array<string, int>> file => call => how many remain */

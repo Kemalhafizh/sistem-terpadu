@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="user-theme" content="{{ auth()->check() ? auth()->user()->preferred_theme : 'system' }}">
     <meta name="user-authenticated" content="{{ auth()->check() ? 'true' : 'false' }}">
+    <meta name="current-user-id" content="{{ auth()->check() ? auth()->id() : '' }}">
 
     <title>{{ isset($title) ? $title . ' — ' : '' }}{{ $appearance->app_name }}</title>
 
@@ -203,7 +204,10 @@
         <div class="bg-red-600 text-white p-3 text-center text-xs font-black uppercase tracking-widest z-50 flex items-center justify-center gap-4">
             <svg class="w-4 h-4 animate-pulse" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
             <span>MAINTENANCE MODE: ANDA SEDANG MENYAMAR SEBAGAI {{ auth()->user()->name }}</span>
-            <a href="{{ route('admin.impersonate.leave') }}" class="px-4 py-1 bg-white text-red-600 rounded-lg hover:bg-gray-100 transition-all font-bold">KEMBALI KE ADMIN</a>
+            <form method="POST" action="{{ route('admin.impersonate.leave') }}" class="inline">
+                @csrf
+                <button type="submit" class="px-4 py-1 bg-white text-red-600 rounded-lg hover:bg-gray-100 transition-all font-bold">KEMBALI KE ADMIN</button>
+            </form>
         </div>
     @endif
 

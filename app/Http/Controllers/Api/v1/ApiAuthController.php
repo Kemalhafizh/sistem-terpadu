@@ -7,6 +7,7 @@ use App\Models\AcademicYear;
 use App\Models\Classroom;
 use App\Models\Student;
 use App\Services\Auth\UserIdentifierResolver;
+use App\Services\TotpSecurityService;
 use App\Support\Access\RoleLabel;
 use App\Support\Access\StudentDataAccess;
 use App\Support\Locale;
@@ -41,6 +42,8 @@ class ApiAuthController extends Controller
             'identifier' => 'nullable|string|max:255',
             'password' => 'required',
             'device_name' => 'required|string|max:255',
+            'totp_code' => 'nullable|string|max:20',
+            'two_factor_code' => 'nullable|string|max:20',
         ]);
 
         $identifier = trim((string) ($request->input('email') ?: $request->input('identifier')));
@@ -53,6 +56,27 @@ class ApiAuthController extends Controller
 
         if (($user->account_status ?? 'aktif') === 'nonaktif') {
             return $this->errorResponse(__('Akun Anda telah dinonaktifkan. Hubungi administrator sekolah.'), 403);
+        }
+
+        if (method_exists($user, 'hasTotpEnabled') && $user->hasTotpEnabled()) {
+            $totpInput = (string) ($request->input('totp_code') ?? $request->input('two_factor_code') ?? '');
+            if ($totpInput === '') {
+                return response()->json([
+                    'success' => false,
+                    'code' => 'TWO_FACTOR_REQUIRED',
+                    'two_factor_required' => true,
+                    'message' => __('Akun ini dilindungi autentikasi dua faktor (2FA). Masukkan kode TOTP atau kode pemulihan.'),
+                ], 403);
+            }
+
+            if (! app(TotpSecurityService::class)->verifyUserTotpOrRecoveryCode($user, $totpInput)) {
+                return response()->json([
+                    'success' => false,
+                    'code' => 'INVALID_TWO_FACTOR_CODE',
+                    'two_factor_required' => true,
+                    'message' => __('Kode autentikasi dua faktor (2FA) tidak valid.'),
+                ], 401);
+            }
         }
 
         // --- TOKEN ROTATION ---

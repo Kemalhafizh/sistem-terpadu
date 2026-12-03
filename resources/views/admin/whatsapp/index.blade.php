@@ -88,7 +88,7 @@
                             <!-- Fonnte Token -->
                             <div>
                                 <label for="whatsapp_api_token" class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Fonnte API Token</label>
-                                <input type="password" id="whatsapp_api_token" name="whatsapp_api_token" value="{{ $settings['api_token'] }}" placeholder="••••••••••••••••" class="w-full text-xs bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 text-gray-800 dark:text-white focus:ring-primary-500 focus:border-primary-500">
+                                <input type="password" id="whatsapp_api_token" name="whatsapp_api_token" value="" autocomplete="new-password" placeholder="{{ !empty($settings['has_api_token']) ? 'Token tersimpan terenkripsi — isi untuk mengganti' : '••••••••••••••••' }}" class="w-full text-xs bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 text-gray-800 dark:text-white focus:ring-primary-500 focus:border-primary-500">
                             </div>
 
                             <!-- Sender Phone -->

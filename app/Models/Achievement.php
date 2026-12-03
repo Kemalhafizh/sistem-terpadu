@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Route;
 
 class Achievement extends Model
 {
@@ -81,6 +82,13 @@ class Achievement extends Model
      */
     public function toMobileItemArray(): array
     {
+        $certificateUrl = null;
+        if ($this->certificate_path) {
+            $certificateUrl = Route::has('api.v1.achievements.certificate')
+                ? route('api.v1.achievements.certificate', ['achievement' => $this->id])
+                : null;
+        }
+
         return [
             'id' => (int) $this->id,
             'title' => (string) $this->title,
@@ -89,7 +97,7 @@ class Achievement extends Model
             'organizer' => (string) $this->organizer,
             'date' => $this->event_date ? $this->event_date->format('Y-m-d') : now()->format('Y-m-d'),
             'verification_status' => (string) $this->verification_status,
-            'certificate_url' => $this->certificate_path ? asset('storage/'.$this->certificate_path) : null,
+            'certificate_url' => $certificateUrl,
             'points_earned' => (int) ($this->points_earned ?? 0),
         ];
     }

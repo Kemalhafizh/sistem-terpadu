@@ -73,4 +73,12 @@ return [
         'is_3ds' => true,
     ],
 
+    'android' => [
+        'package_name' => env('ANDROID_APP_PACKAGE_NAME', 'com.sultanagung1.sista'),
+        'sha256_fingerprints' => array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env('ANDROID_APP_SHA256_CERT_FINGERPRINTS', ''))
+        ))),
+    ],
+
 ];

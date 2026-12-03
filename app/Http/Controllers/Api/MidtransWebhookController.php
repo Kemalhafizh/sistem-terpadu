@@ -18,14 +18,18 @@ class MidtransWebhookController extends Controller
     public function handleWebhook(Request $request)
     {
         $payload = $request->all();
-        Log::info('Midtrans Webhook Callback Received:', $payload);
+        $safeLogPayload = $payload;
+        if (isset($safeLogPayload['signature_key'])) {
+            $safeLogPayload['signature_key'] = '[REDACTED]';
+        }
+        Log::info('Midtrans Webhook Callback Received:', $safeLogPayload);
 
         $orderId = $payload['order_id'] ?? null;
         $statusCode = $payload['status_code'] ?? null;
         $grossAmount = $payload['gross_amount'] ?? null;
         $signatureKey = $payload['signature_key'] ?? null;
         $transactionStatus = $payload['transaction_status'] ?? null;
-        $fraudStatus = $payload['fraud_status'] ?? null;
+        $fraudStatus = $payload['fraudStatus'] ?? ($payload['fraud_status'] ?? null);
         $paymentType = $payload['payment_type'] ?? 'bank_transfer';
 
         if (! $orderId || ! $statusCode || ! $grossAmount || (float) $grossAmount <= 0) {
@@ -48,7 +52,10 @@ class MidtransWebhookController extends Controller
 
             $expectedSignature = hash('sha512', $orderId.$statusCode.$grossAmount.$serverKey);
             if (! hash_equals($expectedSignature, (string) $signatureKey)) {
-                Log::warning("Midtrans Webhook Signature Mismatch! Expected: $expectedSignature, Received: $signatureKey");
+                Log::warning('Midtrans Webhook Signature Mismatch', [
+                    'order_id' => $orderId,
+                    'ip' => $request->ip(),
+                ]);
 
                 return response()->json(['message' => 'Invalid Signature'], 403);
             }
@@ -77,8 +84,11 @@ class MidtransWebhookController extends Controller
         }
 
         $success = false;
-        $isCapturedAccepted = $transactionStatus === 'settlement'
-            || ($transactionStatus === 'capture' && in_array((string) $fraudStatus, ['', 'accept'], true));
+        $isStatusSuccess = in_array((string) $statusCode, ['200', '201'], true);
+        $isCapturedAccepted = $isStatusSuccess && (
+            $transactionStatus === 'settlement'
+            || ($transactionStatus === 'capture' && in_array((string) $fraudStatus, ['', 'accept'], true))
+        );
 
         if ($isCapturedAccepted) {
             DB::transaction(function () use ($billing, $grossAmount, $paymentType, $orderId, &$success) {

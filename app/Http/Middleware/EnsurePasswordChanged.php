@@ -16,9 +16,34 @@ class EnsurePasswordChanged
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $user = $request->user();
+        $user = ($request->bearerToken() ? $request->user('sanctum') : null) ?? $request->user();
 
         if ($user && $user->must_change_password) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                $allowedApiPaths = [
+                    'api/v1/me',
+                    'api/v1/me/password',
+                    'api/v1/me/locale',
+                    'api/v1/me/capabilities',
+                    'api/v1/profile',
+                    'api/v1/logout',
+                    'api/v1/refresh-token',
+                ];
+
+                foreach ($allowedApiPaths as $pattern) {
+                    if ($request->is($pattern)) {
+                        return $next($request);
+                    }
+                }
+
+                return response()->json([
+                    'success' => false,
+                    'code' => 'PASSWORD_CHANGE_REQUIRED',
+                    'must_change_password' => true,
+                    'message' => __('Demi keamanan, silakan ubah kata sandi sementara Anda terlebih dahulu.'),
+                ], 403);
+            }
+
             $allowed = [
                 'password.force-change',
                 'password.force-change.update',

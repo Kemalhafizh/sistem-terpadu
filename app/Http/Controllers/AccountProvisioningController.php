@@ -163,7 +163,7 @@ class AccountProvisioningController extends Controller
     }
 
     /**
-     * Generate & download printable DomPDF credential sheet for a classroom.
+     * Generate & download printable DomPDF credential sheet for a classroom (never resets already-activated accounts on GET).
      */
     public function classroomCredentialSheet(Request $request, string $classroom)
     {
@@ -175,7 +175,32 @@ class AccountProvisioningController extends Controller
             $sheetData = $this->provisioningService->issueClassroomCredentialSheet(
                 $request->user(),
                 $targetClassroom,
-                ! $request->boolean('reset_all')
+                true
+            );
+        } catch (AuthorizationException $e) {
+            abort(403, $e->getMessage());
+        }
+
+        $safeName = Str::slug((string) $targetClassroom->name, '_');
+
+        return $this->provisioningService->buildClassroomCredentialPdf($sheetData)
+            ->download("lembar_akun_rombel_{$safeName}.pdf");
+    }
+
+    /**
+     * Explicitly reset all classroom student credentials via CSRF-protected POST and download the new PDF sheet.
+     */
+    public function resetAllClassroomCredentials(Request $request, string $classroom)
+    {
+        $targetClassroom = is_numeric($classroom)
+            ? Classroom::findOrFail((int) $classroom)
+            : Classroom::where('uuid', $classroom)->firstOrFail();
+
+        try {
+            $sheetData = $this->provisioningService->issueClassroomCredentialSheet(
+                $request->user(),
+                $targetClassroom,
+                false
             );
         } catch (AuthorizationException $e) {
             abort(403, $e->getMessage());

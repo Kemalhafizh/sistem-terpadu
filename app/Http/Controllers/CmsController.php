@@ -7,6 +7,7 @@ use App\Models\CmsPage;
 use App\Models\CmsPost;
 use App\Models\CmsTestimonial;
 use App\Models\Setting;
+use App\Support\SafeHtmlSanitizer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
@@ -75,6 +76,7 @@ class CmsController extends Controller
             'show_in_nav' => 'boolean',
         ]);
 
+        $validated['content'] = SafeHtmlSanitizer::clean($validated['content']);
         $validated['is_published'] = $request->has('is_published');
         $validated['show_in_nav'] = $request->has('show_in_nav');
 
@@ -104,6 +106,7 @@ class CmsController extends Controller
             'show_in_nav' => 'boolean',
         ]);
 
+        $validated['content'] = SafeHtmlSanitizer::clean($validated['content']);
         $validated['is_published'] = $request->has('is_published');
         $validated['show_in_nav'] = $request->has('show_in_nav');
 
@@ -154,6 +157,7 @@ class CmsController extends Controller
             'published_at' => 'nullable|date',
         ]);
 
+        $validated['body'] = SafeHtmlSanitizer::clean($validated['body']);
         $validated['is_published'] = $request->has('is_published');
         $validated['author_id'] = auth()->id();
 
@@ -193,6 +197,7 @@ class CmsController extends Controller
             'published_at' => 'nullable|date',
         ]);
 
+        $validated['body'] = SafeHtmlSanitizer::clean($validated['body']);
         $validated['is_published'] = $request->has('is_published');
 
         if ($request->hasFile('cover_image')) {

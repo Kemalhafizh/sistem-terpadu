@@ -42,10 +42,12 @@ class WhatsappController extends Controller
             'pending' => WhatsappLog::where('status', 'pending')->count(),
         ];
 
-        // Fetch settings
+        // Fetch settings without exposing raw secret API tokens to the HTML DOM
+        $storedToken = Setting::get('whatsapp_api_token', '');
         $settings = [
             'sandbox_mode' => Setting::get('whatsapp_sandbox_mode', '1'),
-            'api_token' => Setting::get('whatsapp_api_token', ''),
+            'api_token' => '',
+            'has_api_token' => filled($storedToken),
             'sender' => Setting::get('whatsapp_sender', ''),
             'enable_attendance' => Setting::get('whatsapp_enable_attendance', '1'),
             'enable_point' => Setting::get('whatsapp_enable_point', '1'),
@@ -109,7 +111,11 @@ class WhatsappController extends Controller
     public function updateSettings(Request $request)
     {
         Setting::set('whatsapp_sandbox_mode', $request->has('whatsapp_sandbox_mode') ? '1' : '0');
-        Setting::set('whatsapp_api_token', $request->whatsapp_api_token ?? '');
+        if ($request->boolean('clear_whatsapp_api_token')) {
+            Setting::set('whatsapp_api_token', '', 'whatsapp', 'encrypted');
+        } elseif ($request->filled('whatsapp_api_token')) {
+            Setting::set('whatsapp_api_token', trim((string) $request->input('whatsapp_api_token')), 'whatsapp', 'encrypted');
+        }
         Setting::set('whatsapp_sender', $request->whatsapp_sender ?? '');
         Setting::set('whatsapp_enable_attendance', $request->has('whatsapp_enable_attendance') ? '1' : '0');
         Setting::set('whatsapp_enable_point', $request->has('whatsapp_enable_point') ? '1' : '0');

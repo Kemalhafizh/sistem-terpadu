@@ -20,15 +20,20 @@ class WellKnownController extends Controller
      */
     public function assetLinks(): JsonResponse
     {
+        $configured = config('services.android.sha256_fingerprints', []);
+        $fingerprints = is_array($configured)
+            ? array_values(array_filter(array_map('trim', $configured)))
+            : array_values(array_filter(array_map('trim', explode(',', (string) $configured))));
+
+        $packageName = (string) config('services.android.package_name', 'com.sultanagung1.sista');
+
         $manifest = [
             [
                 'relation' => ['delegate_permission/common.handle_all_urls'],
                 'target' => [
                     'namespace' => 'android_app',
-                    'package_name' => 'sch.id.sultanagung1.sista',
-                    'sha256_cert_fingerprints' => [
-                        '14:6D:E9:7C:15:3F:B4:72:0D:37:A6:2A:4B:9B:9D:69:B5:12:34:56:78:90:AB:CD:EF:12:34:56:78:90:AB:CD',
-                    ],
+                    'package_name' => $packageName,
+                    'sha256_cert_fingerprints' => $fingerprints,
                 ],
             ],
         ];

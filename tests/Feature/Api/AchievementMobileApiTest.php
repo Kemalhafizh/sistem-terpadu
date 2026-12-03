@@ -96,7 +96,11 @@ test('peran siswa dan guru diizinkan mengakses daftar prestasi', function () {
 // ─────────────────────────────────────────────────────────────────────────────
 
 test('siswa dapat mengunggah prestasi baru via payload Base64', function () {
+    Storage::fake('local');
     Sanctum::actingAs($this->studentUser);
+
+    // Valid 1x1 PNG binary (finfo magic-byte verified — POF-07)
+    $validPngBase64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
 
     $payload = [
         'title' => 'Juara 1 Lomba Karya Ilmiah Remaja (LKIR) Nasional',
@@ -104,7 +108,7 @@ test('siswa dapat mengunggah prestasi baru via payload Base64', function () {
         'level' => 'NASIONAL',
         'organizer' => 'Badan Riset dan Inovasi Nasional (BRIN)',
         'date' => '2026-08-10',
-        'image_base64' => base64_encode('fake_image_content_certificate'),
+        'image_base64' => $validPngBase64,
     ];
 
     $response = $this->postJson('/api/v1/achievements/upload', $payload);
@@ -133,6 +137,7 @@ test('siswa dapat mengunggah prestasi baru via payload Base64', function () {
 });
 
 test('siswa dapat mengunggah prestasi baru via multipart file PDF atau gambar', function () {
+    Storage::fake('local');
     Sanctum::actingAs($this->studentUser);
 
     $file = UploadedFile::fake()->create('sertifikat_osn.pdf', 1024, 'application/pdf');
@@ -155,7 +160,8 @@ test('siswa dapat mengunggah prestasi baru via multipart file PDF atau gambar', 
 
     $achievement = Achievement::where('student_id', $this->student->id)->latest()->first();
     expect($achievement->certificate_path)->not->toBeNull();
-    Storage::disk('public')->assertExists($achievement->certificate_path);
+    Storage::disk('local')->assertExists($achievement->certificate_path);
+    Storage::disk('public')->assertMissing($achievement->certificate_path);
 });
 
 test('upload ditolak jika berkas melebihi ukuran maksimal 5MB atau format tidak valid', function () {

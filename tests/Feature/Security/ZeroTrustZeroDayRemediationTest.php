@@ -266,7 +266,7 @@ class ZeroTrustZeroDayRemediationTest extends TestCase
         // Admin impersonating Student A
         $this->actingAs($this->adminUser);
 
-        $response = $this->get(route('admin.impersonate.take', $this->studentUserA));
+        $response = $this->post(route('admin.impersonate.take', $this->studentUserA));
         $response->assertRedirect(route('dashboard'));
         $this->assertEquals($this->studentUserA->id, auth()->id());
         $this->assertEquals($this->adminUser->id, session('impersonate_by'));
@@ -279,7 +279,7 @@ class ZeroTrustZeroDayRemediationTest extends TestCase
         ])->assertStatus(403);
 
         // Return from impersonation
-        $leaveResponse = $this->get(route('admin.impersonate.leave'));
+        $leaveResponse = $this->post(route('admin.impersonate.leave'));
         $leaveResponse->assertRedirect(route('users.index'));
         $this->assertEquals($this->adminUser->id, auth()->id());
         $this->assertFalse(session()->has('impersonate_by'));

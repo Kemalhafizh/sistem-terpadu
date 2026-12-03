@@ -31,13 +31,38 @@ function openDatabase() {
     });
 }
 
+function getCurrentUserId() {
+    return document.querySelector('meta[name="current-user-id"]')?.getAttribute('content')?.trim() || '';
+}
+
+async function clearOfflineQueue() {
+    try {
+        const db = await openDatabase();
+        return await new Promise((resolve, reject) => {
+            const transaction = db.transaction([STORE_NAME], 'readwrite');
+            const store = transaction.objectStore(STORE_NAME);
+            const request = store.clear();
+            request.onsuccess = () => resolve();
+            request.onerror = (event) => reject(event.target.error);
+        });
+    } catch (_) {
+        // Ignore IndexedDB unavailability in private browsing
+    }
+}
+
 // Add a request to the offline queue
 async function enqueueRequest(url, method, formData, typeName) {
+    const currentUserId = getCurrentUserId();
+    if (!currentUserId) {
+        throw new Error('Cannot enqueue offline mutation without an authenticated user session.');
+    }
+
     const db = await openDatabase();
     
     // Convert FormData to a serializable object, handling Blobs/Files natively
     const data = {};
     for (const [key, value] of formData.entries()) {
+        if (key === '_token') continue; // Never persist stale CSRF tokens
         if (value instanceof File && value.size > 0) {
             data[key] = {
                 isBlob: true,
@@ -53,6 +78,7 @@ async function enqueueRequest(url, method, formData, typeName) {
     }
 
     const item = {
+        userId: currentUserId,
         url,
         method,
         data,
@@ -112,19 +138,42 @@ async function dequeueRequest(id) {
     });
 }
 
-// Sync all queued requests back to the server
+// Sync all queued requests back to the server (strictly isolated to the originating user account)
 async function syncOfflineQueue() {
+    const currentUserId = getCurrentUserId();
+    if (!currentUserId) {
+        return;
+    }
+
     const queue = await getQueuedRequests();
     if (queue.length === 0) return;
 
-    console.log(`[Offline Sync] Found ${queue.length} pending requests to sync.`);
-    showSyncingToast(queue.length);
+    const ownItems = [];
+    for (const item of queue) {
+        if (!item.userId || String(item.userId) !== currentUserId) {
+            // Purge orphaned or cross-account mutations left behind on a shared lab/staff PC
+            await dequeueRequest(item.id);
+            continue;
+        }
+        ownItems.push(item);
+    }
+
+    if (ownItems.length === 0) return;
+
+    console.log(`[Offline Sync] Found ${ownItems.length} pending requests to sync.`);
+    showSyncingToast(ownItems.length);
 
     let successCount = 0;
     const activeCsrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
 
-    for (const item of queue) {
+    for (const item of ownItems) {
         try {
+            const targetUrl = new URL(item.url, window.location.origin);
+            if (targetUrl.origin !== window.location.origin) {
+                await dequeueRequest(item.id);
+                continue;
+            }
+
             // Reconstruct FormData
             const formData = new FormData();
             for (const [key, value] of Object.entries(item.data)) {
@@ -135,12 +184,12 @@ async function syncOfflineQueue() {
                 }
             }
 
-            // Fresh CSRF token replacement to prevent 419 errors
+            // Fresh CSRF token replacement for the SAME verified user session
             if (activeCsrfToken) {
                 formData.set('_token', activeCsrfToken);
             }
 
-            const response = await fetch(item.url, {
+            const response = await fetch(targetUrl.toString(), {
                 method: item.method,
                 headers: {
                     'X-Requested-With': 'XMLHttpRequest',
@@ -171,6 +220,13 @@ async function syncOfflineQueue() {
         }, 1500);
     }
 }
+
+document.addEventListener('submit', (event) => {
+    const form = event.target;
+    if (form instanceof HTMLFormElement && form.action && form.action.endsWith('/logout')) {
+        clearOfflineQueue();
+    }
+});
 
 // Helper to show a offline-saved toast matching the SISTA UI theme
 function showOfflineSavedToast(typeName) {

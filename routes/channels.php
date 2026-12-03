@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\Exam;
-use App\Models\ParentMessage;
 use App\Models\Student;
 use App\Models\User;
 use Illuminate\Support\Facades\Broadcast;
@@ -27,18 +26,23 @@ Broadcast::channel('chat.{studentId}', function (User $user, int $studentId) {
         return false;
     }
 
-    // Parent of the student, the homeroom teacher, admin/superadmin, or —
-    // covering BK/other staff a parent messaged who aren't the homeroom
-    // teacher — anyone who already has a message thread about this student.
+    // Legacy student-level channel is strictly restricted to the student's parent,
+    // current homeroom teacher, and system administrators. Non-homeroom threads
+    // (such as confidential BK counseling) must use chat.{studentId}.pair.{u1}.{u2}.
     return (int) $student->parent_id === (int) $user->id ||
            (int) $student->classroom?->teacher_id === (int) $user->id ||
            $user->role === 'admin' ||
-           $user->role === 'superadmin' ||
-           ParentMessage::where('student_id', $studentId)
-               ->where(function ($q) use ($user) {
-                   $q->where('sender_id', $user->id)->orWhere('recipient_id', $user->id);
-               })
-               ->exists();
+           $user->role === 'superadmin';
+});
+
+Broadcast::channel('chat.{studentId}.pair.{userA}.{userB}', function (User $user, int $studentId, int $userA, int $userB) {
+    if (! Student::whereKey($studentId)->exists()) {
+        return false;
+    }
+
+    $uid = (int) $user->id;
+
+    return $uid === (int) $userA || $uid === (int) $userB;
 });
 
 Broadcast::channel('forum.thread.{threadId}', function (User $user, int $threadId) {

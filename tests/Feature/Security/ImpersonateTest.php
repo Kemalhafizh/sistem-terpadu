@@ -14,8 +14,10 @@ beforeEach(function () {
 
 // ── TAKE (Start Impersonate) ──────────────────────────────────────────
 
-test('admin can impersonate a non-admin user', function () {
-    $response = $this->actingAs($this->admin)->get(route('admin.impersonate.take', $this->guru));
+test('admin can impersonate a non-admin user via POST and GET is rejected', function () {
+    $this->actingAs($this->admin)->get(route('admin.impersonate.take', $this->guru))->assertStatus(405);
+
+    $response = $this->actingAs($this->admin)->post(route('admin.impersonate.take', $this->guru));
 
     $response->assertRedirect(route('dashboard'));
     $response->assertSessionHas('success');
@@ -34,7 +36,7 @@ test('admin can impersonate a non-admin user', function () {
 test('admin cannot impersonate another admin', function () {
     $otherAdmin = User::factory()->create(['role' => 'admin']);
 
-    $response = $this->actingAs($this->admin)->get(route('admin.impersonate.take', $otherAdmin));
+    $response = $this->actingAs($this->admin)->post(route('admin.impersonate.take', $otherAdmin));
 
     $response->assertRedirect();
     $response->assertSessionHas('error');
@@ -44,13 +46,13 @@ test('admin cannot impersonate another admin', function () {
 });
 
 test('non-admin cannot impersonate anyone', function () {
-    $response = $this->actingAs($this->guru)->get(route('admin.impersonate.take', $this->studentUser));
+    $response = $this->actingAs($this->guru)->post(route('admin.impersonate.take', $this->studentUser));
 
     $response->assertStatus(403);
 });
 
 test('student cannot impersonate anyone', function () {
-    $response = $this->actingAs($this->studentUser)->get(route('admin.impersonate.take', $this->guru));
+    $response = $this->actingAs($this->studentUser)->post(route('admin.impersonate.take', $this->guru));
 
     $response->assertStatus(403);
 });
@@ -59,7 +61,7 @@ test('student cannot impersonate anyone', function () {
 
 test('admin can leave impersonation and return to own account', function () {
     // Setup: start impersonation first
-    $this->actingAs($this->admin)->get(route('admin.impersonate.take', $this->guru));
+    $this->actingAs($this->admin)->post(route('admin.impersonate.take', $this->guru));
 
     // Now leave
     $response = $this->actingAs($this->guru)
@@ -67,7 +69,7 @@ test('admin can leave impersonation and return to own account', function () {
             'impersonate_by' => $this->admin->id,
             'impersonate_start_time' => now(),
         ])
-        ->get(route('admin.impersonate.leave'));
+        ->post(route('admin.impersonate.leave'));
 
     $response->assertRedirect(route('users.index'));
     $response->assertSessionHas('success');
@@ -80,7 +82,7 @@ test('admin can leave impersonation and return to own account', function () {
 });
 
 test('leave without active impersonation just redirects', function () {
-    $response = $this->actingAs($this->admin)->get(route('admin.impersonate.leave'));
+    $response = $this->actingAs($this->admin)->post(route('admin.impersonate.leave'));
 
     $response->assertRedirect(route('dashboard'));
 });

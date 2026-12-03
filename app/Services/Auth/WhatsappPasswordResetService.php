@@ -15,6 +15,14 @@ class WhatsappPasswordResetService
 
     public const MAX_ATTEMPTS = 5;
 
+    private const PRIVILEGED_NON_SELF_RESET_ROLES = [
+        'superadmin',
+        'admin',
+        'kepala_sekolah',
+        'kepsek',
+        'bendahara',
+    ];
+
     public function __construct(
         protected UserIdentifierResolver $identifierResolver,
         protected WhatsappService $whatsappService
@@ -48,13 +56,16 @@ class WhatsappPasswordResetService
             throw new \DomainException(__('Layanan OTP WhatsApp belum aktif. Hubungi Wali Kelas atau Tata Usaha untuk reset password.'));
         }
 
-        $user = $this->identifierResolver->findByIdentifier($identifier);
-        if (! $user || blank($user->phone_number)) {
-            throw new \DomainException(__('Akun dengan nomor WhatsApp terdaftar tidak ditemukan. Hubungi Wali Kelas atau Tata Usaha.'));
-        }
+        $genericRejection = __('Permintaan OTP tidak dapat diproses untuk identitas ini. Hubungi Wali Kelas atau Tata Usaha.');
 
-        if (($user->account_status ?? 'aktif') === 'nonaktif') {
-            throw new \DomainException(__('Akun Anda sedang nonaktif. Hubungi Tata Usaha sekolah.'));
+        $user = $this->identifierResolver->findByIdentifier($identifier);
+        if (
+            ! $user
+            || blank($user->phone_number)
+            || ($user->account_status ?? 'aktif') === 'nonaktif'
+            || in_array((string) $user->role, self::PRIVILEGED_NON_SELF_RESET_ROLES, true)
+        ) {
+            throw new \DomainException($genericRejection);
         }
 
         $throttleKey = $this->throttleKey($user->id);
@@ -84,7 +95,7 @@ class WhatsappPasswordResetService
         Cache::put($throttleKey, $sentCount + 1, now()->addMinutes(15));
 
         return [
-            'phone_masked' => $this->maskPhone((string) $user->phone_number),
+            'phone_masked' => '****',
             'expires_in_minutes' => self::OTP_TTL_MINUTES,
         ];
     }
@@ -96,7 +107,7 @@ class WhatsappPasswordResetService
         }
 
         $user = $this->identifierResolver->findByIdentifier($identifier);
-        if (! $user) {
+        if (! $user || in_array((string) $user->role, self::PRIVILEGED_NON_SELF_RESET_ROLES, true)) {
             throw new \DomainException(__('Akun tidak ditemukan atau kode OTP tidak valid.'));
         }
 
