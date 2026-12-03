@@ -10,6 +10,10 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
+        if (app()->isProduction()) {
+            throw new \RuntimeException('UserSeeder dengan kata sandi bawaan dilarang dijalankan di production.');
+        }
+
         $users = [
             // Executive Superadmin (Akun Tunggal Ultimate Root Power)
             ['name' => 'Superadmin Ultimate YBWSA', 'email' => 'superadmin@sultanagung1.sch.id', 'role' => 'superadmin'],

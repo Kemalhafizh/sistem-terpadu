@@ -3,10 +3,13 @@
 namespace App\Http\Controllers\Api\v1;
 
 use App\Http\Controllers\Controller;
+use App\Models\Achievement;
 use App\Models\Student;
 use App\Services\AchievementService;
+use App\Support\Access\StudentDataAccess;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * @group Achievement & Portfolio Mobile API v1
@@ -31,8 +34,11 @@ class AchievementMobileApiController extends Controller
         $user = $request->user();
         $student = $user?->student;
 
-        if (! $student && $request->filled('student_id') && in_array($user?->role, ['guru', 'admin', 'superadmin'], true)) {
+        if (! $student && $request->filled('student_id') && in_array($user?->role, ['guru', 'teacher', 'wali_kelas', 'waka_kesiswaan', 'admin', 'superadmin', 'kepala_sekolah', 'kepsek'], true)) {
             $student = Student::find($request->student_id);
+            if ($student && ! in_array($user->role, ['admin', 'superadmin', 'waka_kesiswaan', 'kepala_sekolah', 'kepsek'], true)) {
+                StudentDataAccess::authorizeStudentRecord($user, $student);
+            }
         }
 
         if (! $student) {
@@ -42,6 +48,38 @@ class AchievementMobileApiController extends Controller
         $data = $this->service->getAchievements($student);
 
         return response()->json($data);
+    }
+
+    /**
+     * GET /api/v1/achievements/{achievement}/certificate
+     * Stream private achievement certificate with strict IDOR ownership & role checks.
+     */
+    public function downloadCertificate(Request $request, Achievement $achievement)
+    {
+        $user = $request->user();
+        $student = $achievement->student;
+        if (! $user || ! $student) {
+            abort(404);
+        }
+
+        if (! in_array($user->role, ['admin', 'superadmin', 'waka_kesiswaan', 'kepala_sekolah', 'kepsek'], true)) {
+            StudentDataAccess::authorizeStudentRecord($user, $student);
+        }
+
+        $path = $achievement->certificate_path;
+        if (! $path) {
+            abort(404);
+        }
+
+        if (Storage::disk('local')->exists($path)) {
+            return Storage::disk('local')->response($path);
+        }
+
+        if (Storage::disk('public')->exists($path)) {
+            return Storage::disk('public')->response($path);
+        }
+
+        abort(404);
     }
 
     /**

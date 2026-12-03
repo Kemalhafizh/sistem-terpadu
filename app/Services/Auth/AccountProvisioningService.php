@@ -310,6 +310,7 @@ class AccountProvisioningService
                             'password' => Hash::make($studentTempPassword),
                             'must_change_password' => true,
                         ])->save();
+                        $studentUser->tokens()->delete();
                         $resetCount++;
                     } else {
                         $studentActivated = true;
@@ -329,6 +330,7 @@ class AccountProvisioningService
                             'password' => Hash::make($parentTempPassword),
                             'must_change_password' => true,
                         ])->save();
+                        $parentUser->tokens()->delete();
                         $processedParentPasswords[$parentUser->id] = $parentTempPassword;
                         $resetCount++;
                     } else {

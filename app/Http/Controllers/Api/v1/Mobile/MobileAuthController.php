@@ -9,6 +9,7 @@ use App\Models\MobileBiometricCredential;
 use App\Models\User;
 use App\Services\Auth\UserIdentifierResolver;
 use App\Services\Mobile\PushNotificationService;
+use App\Services\TotpSecurityService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -45,6 +46,8 @@ class MobileAuthController extends Controller
             'apns_token' => 'nullable|string',
             'os_version' => 'nullable|string|max:50',
             'app_version' => 'nullable|string|max:50',
+            'totp_code' => 'nullable|string|max:20',
+            'two_factor_code' => 'nullable|string|max:20',
         ]);
 
         try {
@@ -66,6 +69,33 @@ class MobileAuthController extends Controller
                     'message' => 'Akun Anda telah dinonaktifkan. Hubungi administrator sekolah.',
                 ], 403);
             }
+
+            if (method_exists($user, 'hasTotpEnabled') && $user->hasTotpEnabled()) {
+                $totpInput = (string) ($validated['totp_code'] ?? $validated['two_factor_code'] ?? '');
+                if ($totpInput === '') {
+                    return response()->json([
+                        'success' => false,
+                        'code' => 'TWO_FACTOR_REQUIRED',
+                        'two_factor_required' => true,
+                        'message' => 'Akun ini dilindungi autentikasi dua faktor (2FA). Masukkan kode TOTP atau kode pemulihan.',
+                    ], 403);
+                }
+
+                if (! app(TotpSecurityService::class)->verifyUserTotpOrRecoveryCode($user, $totpInput)) {
+                    return response()->json([
+                        'success' => false,
+                        'code' => 'INVALID_TWO_FACTOR_CODE',
+                        'two_factor_required' => true,
+                        'message' => 'Kode autentikasi dua faktor (2FA) tidak valid.',
+                    ], 401);
+                }
+            }
+
+            // Revoke stale tokens bound to the same physical device before issuing a fresh token
+            $user->tokens()->whereIn('name', [
+                "MobileApp-{$validated['device_id']}",
+                "Biometric-{$validated['device_id']}",
+            ])->delete();
 
             // Generate Sanctum Personal Access Token with device context
             $token = $user->createToken("MobileApp-{$validated['device_id']}", ['*'])->plainTextToken;
@@ -204,6 +234,7 @@ class MobileAuthController extends Controller
 
             $credential->update(['last_used_at' => now()]);
 
+            $user->tokens()->where('name', "Biometric-{$validated['device_id']}")->delete();
             $token = $user->createToken("Biometric-{$validated['device_id']}")->plainTextToken;
 
             return response()->json([
@@ -216,6 +247,7 @@ class MobileAuthController extends Controller
                     'name' => $user->name,
                     'email' => $user->email,
                     'role' => $user->role,
+                    'must_change_password' => (bool) $user->must_change_password,
                 ],
             ], 200);
         } catch (Throwable $e) {

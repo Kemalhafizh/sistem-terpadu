@@ -21,9 +21,13 @@ class ImpersonateController extends Controller
             abort(403, 'Akses ditolak.');
         }
 
-        // Prevent impersonating fellow admins or superadmins for security stability
-        if ($user->isAdmin() || (method_exists($user, 'isSuperAdmin') && $user->isSuperAdmin()) || in_array($user->role, ['admin', 'superadmin'])) {
-            return back()->with('error', 'Anda tidak dapat menyamar sebagai sesama Admin.');
+        // Prevent impersonating fellow admins, leadership, or financial treasurers
+        if (
+            $user->isAdmin()
+            || (method_exists($user, 'isSuperAdmin') && $user->isSuperAdmin())
+            || in_array($user->role, ['admin', 'superadmin', 'kepala_sekolah', 'kepsek', 'bendahara', 'staf_keuangan'], true)
+        ) {
+            return back()->with('error', 'Anda tidak dapat menyamar sebagai sesama Admin atau pejabat otorisasi.');
         }
 
         // Store original admin ID and start time in session

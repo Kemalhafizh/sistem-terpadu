@@ -95,16 +95,17 @@ class Registration extends Model
     public static function generateRegistrationNumber()
     {
         $year = date('Y');
-        $lastRegistration = self::whereYear('created_at', $year)->latest('id')->first();
+        $alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        $maxIdx = strlen($alphabet) - 1;
 
-        if ($lastRegistration) {
-            // Ambil 4 digit terakhir
-            $lastNumber = (int) substr($lastRegistration->registration_number, -4);
-            $newNumber = str_pad($lastNumber + 1, 4, '0', STR_PAD_LEFT);
-        } else {
-            $newNumber = '0001';
-        }
+        do {
+            $code = '';
+            for ($i = 0; $i < 8; $i++) {
+                $code .= $alphabet[random_int(0, $maxIdx)];
+            }
+            $candidate = "SPMB-{$year}-{$code}";
+        } while (self::withTrashed()->where('registration_number', $candidate)->exists());
 
-        return "SPMB-{$year}-{$newNumber}";
+        return $candidate;
     }
 }

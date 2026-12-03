@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Services\Mobile;
 
+use App\Models\MobileBiometricCredential;
 use App\Models\User;
 use App\Models\UserDeviceToken;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -212,12 +214,29 @@ class PushNotificationService
     }
 
     /**
-     * Revoke and delete a specific device registration.
+     * Revoke and delete a specific device registration, its Sanctum access tokens,
+     * and any registered biometric credentials bound to that device.
      */
     public function revokeDevice(User $user, string $deviceId): bool
     {
-        return UserDeviceToken::where('user_id', $user->id)
-            ->where('device_id', $deviceId)
-            ->delete() > 0;
+        return DB::transaction(function () use ($user, $deviceId): bool {
+            $deletedPush = UserDeviceToken::where('user_id', $user->id)
+                ->where('device_id', $deviceId)
+                ->delete();
+
+            $deletedTokens = $user->tokens()
+                ->whereIn('name', [
+                    "MobileApp-{$deviceId}",
+                    "Biometric-{$deviceId}",
+                    $deviceId,
+                ])
+                ->delete();
+
+            $deletedBio = MobileBiometricCredential::where('user_id', $user->id)
+                ->where('device_id', $deviceId)
+                ->delete();
+
+            return ($deletedPush + $deletedTokens + $deletedBio) > 0;
+        });
     }
 }

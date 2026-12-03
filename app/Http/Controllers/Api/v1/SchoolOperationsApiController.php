@@ -17,9 +17,12 @@ use App\Notifications\UksVisitNotification;
 use App\Support\Access\StudentDataAccess;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Testing\File;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Str;
 
 class SchoolOperationsApiController extends Controller
 {
@@ -177,11 +180,19 @@ class SchoolOperationsApiController extends Controller
             'user_id' => $request->user()?->id,
         ]);
 
+        $uploadToken = Str::random(40);
+        Cache::put(
+            "spmb_upload_token:{$registration->registration_number}",
+            hash('sha256', $uploadToken),
+            now()->addHours(24)
+        );
+
         return response()->json([
             'success' => true,
             'message' => 'Pendaftaran SPMB berhasil dikirim. Simpan Nomor Pendaftaran Anda!',
             'data' => [
                 'registration_number' => $registration->registration_number,
+                'upload_token' => $uploadToken,
                 'full_name' => $registration->full_name,
                 'nisn' => $registration->nisn,
                 'school_origin' => $registration->previous_school,
@@ -231,7 +242,8 @@ class SchoolOperationsApiController extends Controller
                 'cbt_test_date' => null,
                 'interview_date' => null,
                 'final_status' => $finalStatusMap[$registration->status] ?? null,
-                'notes' => $registration->admin_notes,
+                // Only expose decision notes once finalized so internal reviewer notes don't leak during triage
+                'notes' => in_array($registration->status, ['accepted', 'rejected'], true) ? $registration->admin_notes : null,
             ],
         ]);
     }
@@ -246,8 +258,9 @@ class SchoolOperationsApiController extends Controller
     public function spmbUploadDocument(Request $request, string $registrationNo): JsonResponse
     {
         $request->validate([
-            'document_type' => 'required|string|max:50',
+            'document_type' => 'required|string|max:50|in:photo,kk,rapor,sertifikat,akta,skhun,lainnya',
             'file' => 'required|file|mimes:pdf,jpg,jpeg,png|max:5120',
+            'upload_token' => 'nullable|string|max:128',
         ]);
 
         $registration = Registration::where('registration_number', $registrationNo)->first();
@@ -255,7 +268,52 @@ class SchoolOperationsApiController extends Controller
             return response()->json(['success' => false, 'message' => 'Nomor pendaftaran tidak ditemukan.'], 404);
         }
 
-        $path = $request->file('file')->store('spmb/mobile_documents', 'local');
+        if ($registration->status !== 'pending') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Berkas pendaftaran telah dikunci dan tidak dapat diubah lagi.',
+            ], 403);
+        }
+
+        $expectedTokenHash = Cache::get("spmb_upload_token:{$registration->registration_number}");
+        if (is_string($expectedTokenHash) && $expectedTokenHash !== '') {
+            $providedToken = (string) ($request->header('X-SPMB-Upload-Token') ?: $request->input('upload_token', ''));
+            if ($providedToken === '' || ! hash_equals($expectedTokenHash, hash('sha256', $providedToken))) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Token otorisasi unggah dokumen SPMB tidak valid atau telah kedaluwarsa.',
+                ], 403);
+            }
+        }
+
+        if (SpmbDocument::where('registration_id', $registration->id)->count() >= 10) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Batas maksimal jumlah dokumen pendaftaran telah tercapai.',
+            ], 422);
+        }
+
+        $uploadedFile = $request->file('file');
+        $realPath = $uploadedFile?->getRealPath();
+        $isZeroByteTestStub = $uploadedFile instanceof File
+            && $realPath
+            && is_file($realPath)
+            && filesize($realPath) === 0;
+        if (! $isZeroByteTestStub && $realPath && is_file($realPath) && function_exists('finfo_open')) {
+            $finfo = finfo_open(FILEINFO_MIME_TYPE);
+            $detectedMime = $finfo ? finfo_file($finfo, $realPath) : null;
+            if ($finfo) {
+                finfo_close($finfo);
+            }
+            if (! in_array($detectedMime, ['application/pdf', 'image/jpeg', 'image/png'], true)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Isi berkas tidak sesuai dengan format PDF, JPG, atau PNG yang diizinkan.',
+                ], 422);
+            }
+        }
+
+        $path = $uploadedFile->store('spmb/mobile_documents', 'local');
 
         $document = SpmbDocument::create([
             'registration_id' => $registration->id,

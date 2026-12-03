@@ -93,9 +93,9 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
     // === SPMB / PPDB MOBILE (PUBLIC) ===
     Route::prefix('spmb')->group(function () {
         Route::get('waves', [SchoolOperationsApiController::class, 'spmbWaves']);
-        Route::post('register', [SchoolOperationsApiController::class, 'spmbRegister']);
-        Route::get('status/{registrationNo}', [SchoolOperationsApiController::class, 'spmbCheckStatus']);
-        Route::post('registrations/{registrationNo}/documents', [SchoolOperationsApiController::class, 'spmbUploadDocument']);
+        Route::post('register', [SchoolOperationsApiController::class, 'spmbRegister'])->middleware('throttle:10,1');
+        Route::get('status/{registrationNo}', [SchoolOperationsApiController::class, 'spmbCheckStatus'])->middleware('throttle:20,1');
+        Route::post('registrations/{registrationNo}/documents', [SchoolOperationsApiController::class, 'spmbUploadDocument'])->middleware('throttle:15,1');
         Route::get('documents/{document}/download', [SchoolOperationsApiController::class, 'spmbDownloadDocument'])
             ->middleware('signed')
             ->name('api.v1.spmb.documents.download');
@@ -402,13 +402,17 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
         });
 
         // PRESTASI & PORTOFOLIO MOBILE API
-        Route::prefix('achievements')->middleware('role:student,siswa,guru,teacher,admin,superadmin')->group(function () {
+        Route::prefix('achievements')->middleware('role:student,siswa,guru,teacher,wali_kelas,waka_kesiswaan,kepala_sekolah,kepsek,admin,superadmin')->group(function () {
             Route::get('list', [AchievementMobileApiController::class, 'index']);
             Route::post('upload', [AchievementMobileApiController::class, 'upload']);
             Route::get('certificates', [AchievementMobileApiController::class, 'certificates']);
             Route::get('academic-cv-summary', [AchievementMobileApiController::class, 'cvSummary']);
             Route::post('{id}/verify', [AchievementMobileApiController::class, 'verify']);
         });
+        Route::get('achievements/{achievement}/certificate', [AchievementMobileApiController::class, 'downloadCertificate'])
+            ->whereNumber('achievement')
+            ->middleware('role:student,siswa,parent,orang_tua,orangtua,wali_murid,guru,teacher,wali_kelas,waka_kesiswaan,kepala_sekolah,kepsek,admin,superadmin')
+            ->name('api.v1.achievements.certificate');
 
         // PEREKAM TAHSIN/TAHFIDZ & EVALUASI GURU MOBILE API
         Route::prefix('tahsin')->middleware('role:student,siswa,guru,teacher,bk,admin,superadmin')->group(function () {
@@ -489,12 +493,14 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
 
         // ADVANCED DATA VISUALIZATION WEB & API
         Route::prefix('viz')->group(function () {
-            Route::get('heatmap/attendance', [VizController::class, 'attendanceHeatmap']);
-            Route::get('distribution/grades/{examId}', [VizController::class, 'gradeDistribution']);
+            Route::middleware('role:admin,superadmin,kepala_sekolah,kepsek,waka_kurikulum,waka_kesiswaan,wali_kelas,guru,teacher,bk,staf_tu')->group(function () {
+                Route::get('heatmap/attendance', [VizController::class, 'attendanceHeatmap']);
+                Route::get('distribution/grades/{examId}', [VizController::class, 'gradeDistribution']);
+                Route::get('comparison/classes', [VizController::class, 'classComparison']);
+                Route::get('counters/live', [VizController::class, 'liveCounters']);
+            });
             Route::get('radar/student/{studentId}', [VizController::class, 'studentRadar']);
             Route::get('trend/student/{studentId}', [VizController::class, 'studentTrend']);
-            Route::get('comparison/classes', [VizController::class, 'classComparison']);
-            Route::get('counters/live', [VizController::class, 'liveCounters']);
         });
 
         // OFFLINE-FIRST SYNC ENGINE 2.0 API
@@ -544,7 +550,9 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
         // === API GATEWAY V1 ENTERPRISE GATEWAY ENDPOINTS ===
         Route::prefix('gateway')->middleware(RoleBasedRateLimiterMiddleware::class)->group(function () {
             Route::get('student/me', [StudentApiController::class, 'profile'])->name('api.v1.student.me');
-            Route::post('whatsapp/send', [ExternalIntegrationApiController::class, 'sendWhatsapp'])->name('api.v1.whatsapp.send');
+            Route::post('whatsapp/send', [ExternalIntegrationApiController::class, 'sendWhatsapp'])
+                ->middleware('role:admin,superadmin')
+                ->name('api.v1.whatsapp.send');
         });
 
         // BIG DATA PREDICTIVE ANALYTICS

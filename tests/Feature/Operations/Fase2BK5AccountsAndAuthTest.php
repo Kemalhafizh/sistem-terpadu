@@ -9,6 +9,7 @@ use App\Models\Student;
 use App\Models\User;
 use App\Models\WhatsappLog;
 use App\Services\RegistrationService;
+use App\Services\WhatsappService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
@@ -292,6 +293,18 @@ test('whatsapp otp password reset and api put me/password clear must_change_pass
         'must_change_password' => true,
     ]);
 
+    $capturedPlainMessage = null;
+    $realWa = new WhatsappService;
+    $mockWa = Mockery::mock(WhatsappService::class)->makePartial();
+    $mockWa->shouldReceive('sendMessage')
+        ->once()
+        ->andReturnUsing(function (string $recipient, string $message, ?string $type = null) use ($realWa, &$capturedPlainMessage) {
+            $capturedPlainMessage = $message;
+
+            return $realWa->sendMessage($recipient, $message, $type);
+        });
+    app()->instance(WhatsappService::class, $mockWa);
+
     // Request OTP via API
     $this->postJson('/api/v1/auth/whatsapp-otp/request', [
         'identifier' => '081277778888',
@@ -299,9 +312,12 @@ test('whatsapp otp password reset and api put me/password clear must_change_pass
         ->assertJsonPath('success', true);
 
     $log = WhatsappLog::where('recipient', '6281277778888')->latest('id')->firstOrFail();
-    preg_match('/\*(\d{6})\*/', $log->message, $matches);
+    expect($log->message)->toContain('[REDACTED-OTP]');
+
+    preg_match('/\*(\d{6})\*/', (string) $capturedPlainMessage, $matches);
     $otp = $matches[1] ?? '';
-    expect($otp)->toHaveLength(6);
+    expect($otp)->toHaveLength(6)
+        ->and($log->message)->not->toContain($otp);
 
     // Wrong OTP rejected
     $this->postJson('/api/v1/auth/whatsapp-otp/reset', [

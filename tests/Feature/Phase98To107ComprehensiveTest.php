@@ -74,34 +74,38 @@ test('Smart notification preferences and digest work correctly', function () {
 
 test('Advanced data visualization endpoints return complete metrics', function () {
     $own = Student::factory()->create(['user_id' => $this->user->id])->id;
+    $staffUser = User::factory()->create(['role' => 'guru', 'must_change_password' => false]);
 
-    // 1. Heatmap attendance
-    $heatmapResp = $this->actingAs($this->user)->getJson('/api/v1/viz/heatmap/attendance');
+    // Student cannot inspect school-wide aggregates (POF-07)
+    $this->actingAs($this->user)->getJson('/api/v1/viz/heatmap/attendance')->assertForbidden();
+
+    // 1. Heatmap attendance (staff)
+    $heatmapResp = $this->actingAs($staffUser)->getJson('/api/v1/viz/heatmap/attendance');
     $heatmapResp->assertStatus(200)
         ->assertJsonStructure(['success', 'data']);
 
-    // 2. Grade distribution
-    $distResp = $this->actingAs($this->user)->getJson('/api/v1/viz/distribution/grades/1');
+    // 2. Grade distribution (staff)
+    $distResp = $this->actingAs($staffUser)->getJson('/api/v1/viz/distribution/grades/1');
     $distResp->assertStatus(200)
         ->assertJsonStructure(['success', 'data' => ['exam_id', 'count', 'mean', 'median', 'standard_deviation', 'buckets']]);
 
-    // 3. Radar student
+    // 3. Radar student (own student)
     $radarResp = $this->actingAs($this->user)->getJson("/api/v1/viz/radar/student/{$own}");
     $radarResp->assertStatus(200)
         ->assertJsonStructure(['success', 'data' => ['student_id', 'dimensions', 'benchmark_average']]);
 
-    // 4. Trend student
+    // 4. Trend student (own student)
     $trendResp = $this->actingAs($this->user)->getJson("/api/v1/viz/trend/student/{$own}");
     $trendResp->assertStatus(200)
         ->assertJsonStructure(['success', 'data' => ['student_id', 'metric', 'points', 'months']]);
 
-    // 5. Class comparison
-    $compResp = $this->actingAs($this->user)->getJson('/api/v1/viz/comparison/classes');
+    // 5. Class comparison (staff)
+    $compResp = $this->actingAs($staffUser)->getJson('/api/v1/viz/comparison/classes');
     $compResp->assertStatus(200)
         ->assertJsonStructure(['success', 'data']);
 
-    // 6. Live counters
-    $countersResp = $this->actingAs($this->user)->getJson('/api/v1/viz/counters/live');
+    // 6. Live counters (staff)
+    $countersResp = $this->actingAs($staffUser)->getJson('/api/v1/viz/counters/live');
     $countersResp->assertStatus(200)
         ->assertJsonStructure(['success', 'data' => ['active_students_online', 'attendance_today_percentage', 'active_cbt_exams', 'unpaid_billings_count']]);
 });

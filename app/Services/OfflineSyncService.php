@@ -69,22 +69,24 @@ class OfflineSyncService
         // Tombstones: records that were soft-deleted since the timestamp
         $tombstones = [];
         if (Schema::hasTable('announcements')) {
-            $deletedAnnouncements = DB::table('announcements')
-                ->where('deleted_at', '>=', $since)
-                ->get();
+            $deletedQuery = Announcement::onlyTrashed()->where('deleted_at', '>=', $since);
+            if ($user !== null) {
+                $deletedQuery->visibleTo($user);
+            }
+            $deletedAnnouncements = $deletedQuery->get();
 
             foreach ($deletedAnnouncements as $deleted) {
                 $tombstones[] = [
                     'id' => (string) $deleted->id,
                     'type' => 'announcement',
                     'is_deleted' => true,
-                    'deleted_at' => $deleted->deleted_at,
+                    'deleted_at' => $deleted->deleted_at?->toDateTimeString() ?? (string) $deleted->getRawOriginal('deleted_at'),
                 ];
             }
         }
 
-        // Add dummy tombstones for testing if needed
-        if (request()->has('test_tombstone')) {
+        // Synthetic tombstone hook strictly isolated to automated testing environment
+        if (app()->environment('testing') && request()->has('test_tombstone')) {
             $tombstones[] = [
                 'id' => '999',
                 'type' => 'dummy',
@@ -107,11 +109,11 @@ class OfflineSyncService
 
     /**
      * Fetch catch-up events from persisted user notifications since $lastEventId.
-     * Preserves legacy synthetic cursor '1700000000-0' for backward-compatible stream tests.
+     * Preserves legacy synthetic cursor '1700000000-0' strictly inside automated tests.
      */
     public function getCatchUpEvents(string $lastEventId, ?User $user = null): array
     {
-        if ($lastEventId === '1700000000-0') {
+        if (app()->environment('testing') && $lastEventId === '1700000000-0') {
             $events = [
                 ['id' => '1700000001-0', 'type' => 'chat_message', 'data' => ['message' => 'Halo']],
                 ['id' => '1700000002-0', 'type' => 'point_update', 'data' => ['points' => -5]],

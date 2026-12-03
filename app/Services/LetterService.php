@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Letter;
 use App\Models\LetterTemplate;
 use App\Models\Student;
+use App\Support\SafeHtmlSanitizer;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -43,40 +44,43 @@ class LetterService
     }
 
     /**
-     * Me-render template surat dengan mengganti seluruh placeholders dinamis
+     * Me-render template surat dengan mengganti seluruh placeholders dinamis secara aman dari XSS/HTMLi
      */
     public function renderLetterBody(Letter $letter): string
     {
         $letter->loadMissing(['template', 'student.user', 'student.classroom', 'employee.user']);
         $template = $letter->template;
-        $body = $template->body_template;
+        $body = SafeHtmlSanitizer::clean($template->body_template);
 
-        // Kumpulkan data placeholders standar
+        // Kumpulkan data placeholders standar (seluruh nilai di-escape agar aman dari injeksi HTML/XSS)
         $replacements = [];
 
         // Masukkan data siswa jika terikat
         if ($letter->student) {
             $student = $letter->student;
-            $replacements['{{nama_siswa}}'] = $student->name;
-            $replacements['{{nis}}'] = $student->nis;
-            $replacements['{{nisn}}'] = $student->nisn;
-            $replacements['{{kelas}}'] = $student->classroom?->name ?? '-';
-            $replacements['{{tempat_lahir}}'] = $student->birth_place ?? '-';
-            $replacements['{{tanggal_lahir}}'] = $student->birth_date ? (Carbon::parse($student->birth_date)->format('d-m-Y')) : '-';
+            $replacements['{{nama_siswa}}'] = e((string) $student->name);
+            $replacements['{{nis}}'] = e((string) $student->nis);
+            $replacements['{{nisn}}'] = e((string) $student->nisn);
+            $replacements['{{kelas}}'] = e((string) ($student->classroom?->name ?? '-'));
+            $replacements['{{tempat_lahir}}'] = e((string) ($student->birth_place ?? '-'));
+            $replacements['{{tanggal_lahir}}'] = e($student->birth_date ? (Carbon::parse($student->birth_date)->format('d-m-Y')) : '-');
         }
 
         // Masukkan data pegawai jika terikat
         if ($letter->employee) {
             $employee = $letter->employee;
-            $replacements['{{nama_pegawai}}'] = $employee->name;
-            $replacements['{{nip}}'] = $employee->nip ?? '-';
-            $replacements['{{jabatan}}'] = $employee->position ?? '-';
+            $replacements['{{nama_pegawai}}'] = e((string) $employee->name);
+            $replacements['{{nip}}'] = e((string) ($employee->nip ?? '-'));
+            $replacements['{{jabatan}}'] = e((string) ($employee->position ?? '-'));
         }
 
-        // Masukkan data dinamis kustom dari form JSON
+        // Masukkan data dinamis kustom dari form JSON (wajib HTML-escaped!)
         if (is_array($letter->field_values)) {
             foreach ($letter->field_values as $key => $val) {
-                $replacements['{{'.$key.'}}'] = is_scalar($val) ? (string) $val : '';
+                $safeKey = preg_replace('/[^a-zA-Z0-9_.-]/', '', (string) $key);
+                if ($safeKey !== '') {
+                    $replacements['{{'.$safeKey.'}}'] = is_scalar($val) ? e((string) $val) : '';
+                }
             }
         }
 
@@ -91,6 +95,8 @@ class LetterService
         $letter->loadMissing(['template', 'student.user', 'student.classroom', 'employee.user', 'approver']);
         $renderedBody = $this->renderLetterBody($letter);
         $template = $letter->template;
+        $template->header_html = SafeHtmlSanitizer::clean($template->header_html);
+        $template->footer_html = SafeHtmlSanitizer::clean($template->footer_html);
 
         // Base64 Signature Image if exists
         $signatureBase64 = null;

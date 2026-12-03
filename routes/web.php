@@ -269,8 +269,8 @@ Route::middleware('auth')->group(function () {
         });
     });
 
-    // Impersonate Leave (Accessible by any auth user who is currently impersonating)
-    Route::get('admin/impersonate-leave', [ImpersonateController::class, 'leave'])->name('admin.impersonate.leave');
+    // Impersonate Leave (CSRF-protected POST; accessible by any auth user currently impersonating)
+    Route::post('admin/impersonate-leave', [ImpersonateController::class, 'leave'])->name('admin.impersonate.leave');
 
     // Unified Notification Center & Enterprise Inbox
     Route::get('notifications', [NotificationCenterController::class, 'index'])->name('notifications.index');
@@ -1123,6 +1123,7 @@ Route::middleware('auth')->group(function () {
         Route::get('student-accounts', [AccountProvisioningController::class, 'studentAccounts'])->name('student-accounts.index');
         Route::post('users/{user}/reset-password', [AccountProvisioningController::class, 'resetPassword'])->name('users.reset-password');
         Route::get('classrooms/{classroom}/credentials-pdf', [AccountProvisioningController::class, 'classroomCredentialSheet'])->name('classrooms.credentials-pdf');
+        Route::post('classrooms/{classroom}/credentials-pdf/reset-all', [AccountProvisioningController::class, 'resetAllClassroomCredentials'])->name('classrooms.credentials-pdf.reset-all');
     });
 
     // K5 & K4 Operator Routes (TU & Admin)
@@ -1150,7 +1151,7 @@ Route::middleware('auth')->group(function () {
         Route::get('settings', [SettingController::class, 'index'])->name('admin.settings.index');
         Route::put('settings', [SettingController::class, 'update'])->name('admin.settings.update');
 
-        Route::get('admin/impersonate/{user}', [ImpersonateController::class, 'take'])->name('admin.impersonate.take');
+        Route::post('admin/impersonate/{user}', [ImpersonateController::class, 'take'])->name('admin.impersonate.take');
 
         // WhatsApp Gateway Simulator & Settings
         Route::get('admin/whatsapp', [WhatsappController::class, 'index'])->name('admin.whatsapp.index');

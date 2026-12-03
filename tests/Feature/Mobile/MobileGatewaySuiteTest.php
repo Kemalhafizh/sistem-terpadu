@@ -185,7 +185,7 @@ class MobileGatewaySuiteTest extends TestCase
         $androidRes = $this->getJson('/.well-known/assetlinks.json');
         $androidRes->assertStatus(200);
         $this->assertEquals('android_app', $androidRes->json('0.target.namespace'));
-        $this->assertEquals('sch.id.sultanagung1.sista', $androidRes->json('0.target.package_name'));
+        $this->assertEquals('com.sultanagung1.sista', $androidRes->json('0.target.package_name'));
 
         // Apple Universal Links (AASA)
         $appleRes = $this->getJson('/.well-known/apple-app-site-association');

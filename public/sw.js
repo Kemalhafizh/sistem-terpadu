@@ -110,5 +110,14 @@ self.addEventListener('push', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
     event.notification.close();
-    event.waitUntil(clients.openWindow(event.notification.data || '/'));
+    let safeTarget = '/';
+    try {
+        const candidate = new URL(String(event.notification.data || '/'), self.location.origin);
+        if (candidate.origin === self.location.origin) {
+            safeTarget = candidate.pathname + candidate.search + candidate.hash;
+        }
+    } catch (e) {
+        safeTarget = '/';
+    }
+    event.waitUntil(clients.openWindow(safeTarget));
 });

@@ -198,7 +198,7 @@
             <div class="print-sheet w-[21cm] min-h-[29.7cm] bg-white text-black p-[2cm] shadow-2xl border border-gray-200 dark:border-transparent rounded font-serif text-[12pt] leading-relaxed relative flex flex-col justify-between">
                 <div>
                     @if($letter->template->header_html)
-                        {!! $letter->template->header_html !!}
+                        {!! \App\Support\SafeHtmlSanitizer::clean($letter->template->header_html) !!}
                     @else
                         <div class="flex border-b-4 border-double border-black pb-3 mb-6 items-center">
                             <div class="w-[80px] text-center pr-4">

@@ -30,12 +30,14 @@ class WhatsappService
             ? (string) $sandboxSetting === '1'
             : (bool) config('services.whatsapp.sandbox', true);
 
+        $loggedMessage = $this->redactSensitiveMessage($message, $type);
+
         if ($isSandbox) {
             // Simulate delivery failure if phone number contains "999" (great for error state testing)
             if (str_contains($normalized, '999') || str_contains($recipient, 'failed')) {
                 return WhatsappLog::create([
                     'recipient' => $normalized,
-                    'message' => $message,
+                    'message' => $loggedMessage,
                     'type' => $type,
                     'status' => 'failed',
                     'error_message' => 'Simulated WhatsApp Gateway delivery failure (Sandbox Mode).',
@@ -45,7 +47,7 @@ class WhatsappService
 
             return WhatsappLog::create([
                 'recipient' => $normalized,
-                'message' => $message,
+                'message' => $loggedMessage,
                 'type' => $type,
                 'status' => 'sent',
                 'payload' => json_encode(['simulation' => true, 'target' => $normalized]),
@@ -58,7 +60,7 @@ class WhatsappService
         if (! $token) {
             return WhatsappLog::create([
                 'recipient' => $normalized,
-                'message' => $message,
+                'message' => $loggedMessage,
                 'type' => $type,
                 'status' => 'failed',
                 'error_message' => 'API Token is missing in system settings.',
@@ -79,21 +81,21 @@ class WhatsappService
             if ($response->successful() && isset($body['status']) && $body['status'] == true) {
                 return WhatsappLog::create([
                     'recipient' => $normalized,
-                    'message' => $message,
+                    'message' => $loggedMessage,
                     'type' => $type,
                     'status' => 'sent',
-                    'payload' => json_encode($body),
+                    'payload' => json_encode($this->redactSensitivePayload($body)),
                 ]);
             } else {
                 $err = $body['reason'] ?? 'Unknown error response from Fonnte API.';
 
                 return WhatsappLog::create([
                     'recipient' => $normalized,
-                    'message' => $message,
+                    'message' => $loggedMessage,
                     'type' => $type,
                     'status' => 'failed',
                     'error_message' => $err,
-                    'payload' => json_encode($body),
+                    'payload' => json_encode($this->redactSensitivePayload($body)),
                 ]);
             }
         } catch (\Exception $e) {
@@ -101,13 +103,43 @@ class WhatsappService
 
             return WhatsappLog::create([
                 'recipient' => $normalized,
-                'message' => $message,
+                'message' => $loggedMessage,
                 'type' => $type,
                 'status' => 'failed',
                 'error_message' => 'HTTP Exception: '.$e->getMessage(),
                 'payload' => json_encode(['exception' => $e->getMessage()]),
             ]);
         }
+    }
+
+    /**
+     * Redact one-time passwords and sensitive tokens before persisting to whatsapp_logs.
+     */
+    private function redactSensitiveMessage(string $message, ?string $type): string
+    {
+        if ($type === 'password_reset_otp' || stripos($message, 'OTP') !== false) {
+            return (string) preg_replace('/\*?\b\d{4,8}\b\*?/', '*[REDACTED-OTP]*', $message);
+        }
+
+        return $message;
+    }
+
+    private function redactSensitivePayload(mixed $body): mixed
+    {
+        if (! is_array($body)) {
+            return $body;
+        }
+
+        $sanitized = $body;
+        foreach (['token', 'authorization', 'message'] as $key) {
+            if (isset($sanitized[$key]) && is_string($sanitized[$key])) {
+                $sanitized[$key] = $key === 'message'
+                    ? $this->redactSensitiveMessage($sanitized[$key], null)
+                    : '[REDACTED]';
+            }
+        }
+
+        return $sanitized;
     }
 
     /**

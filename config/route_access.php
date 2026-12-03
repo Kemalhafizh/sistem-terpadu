@@ -45,7 +45,7 @@ return [
         'GET messages/search-users',
         'POST pwa/subscribe',
         // Two-factor setup / elevation and leaving impersonation apply to any authenticated session.
-        'GET admin/impersonate-leave',
+        'POST admin/impersonate-leave',
         'GET admin/security/2fa',
         'POST admin/security/2fa/confirm',
         'POST admin/security/2fa/disable',

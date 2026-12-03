@@ -58,14 +58,16 @@ class CbtEnterpriseService
             'questions' => $payload,
         ]);
 
-        $key = $this->deriveExamKey($exam);
+        $key = $this->deriveExamKey($exam, $student);
         $iv = openssl_random_pseudo_bytes(16);
         $encrypted = openssl_encrypt($jsonPayload, 'aes-256-cbc', $key, OPENSSL_RAW_DATA, $iv);
+        $hmac = hash_hmac('sha256', $iv.$encrypted, $key, true);
 
         return [
             'exam_id' => $exam->id,
             'encrypted_data' => base64_encode($encrypted),
             'iv' => base64_encode($iv),
+            'hmac' => base64_encode($hmac),
             'format' => 'aes-256-cbc',
             'fetched_at' => now()->toIso8601String(),
         ];
@@ -96,7 +98,7 @@ class CbtEnterpriseService
             ];
         }
 
-        $key = $this->deriveExamKey($exam);
+        $key = $this->deriveExamKey($exam, $student);
 
         return [
             'accessible' => true,
@@ -345,12 +347,12 @@ class CbtEnterpriseService
     }
 
     /**
-     * Derive a cryptographic 32-byte key for an exam incorporating application secret.
+     * Derive a cryptographic 32-byte key bound to both the exam and the authenticated student.
      */
-    protected function deriveExamKey(Exam $exam): string
+    protected function deriveExamKey(Exam $exam, Student $student): string
     {
         $appKey = (string) config('app.key', 'cbt_default_salt_super_web_2026');
 
-        return hash_hmac('sha256', "cbt_exam_{$exam->id}_{$exam->uuid}_{$exam->created_at}", $appKey, true);
+        return hash_hmac('sha256', "cbt_exam_{$exam->id}_{$exam->uuid}_student_{$student->id}_{$exam->created_at}", $appKey, true);
     }
 }
