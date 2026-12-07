@@ -19,6 +19,21 @@ class Setting extends Model
 
     private const ENCRYPTED_PREFIX = 'enc:';
 
+    /**
+     * Daftar kunci pengaturan sensitif yang wajib tersimpan terenkripsi at-rest.
+     *
+     * @return list<string>
+     */
+    public static function encryptedKeys(): array
+    {
+        return self::ENCRYPTED_KEYS;
+    }
+
+    public static function isEncryptedValue(mixed $value): bool
+    {
+        return is_string($value) && str_starts_with($value, self::ENCRYPTED_PREFIX);
+    }
+
     public static function get($key, $default = null)
     {
         $raw = Cache::rememberForever("setting_{$key}", function () use ($key) {

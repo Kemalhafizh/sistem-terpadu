@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
 
 class Registration extends Model
 {
@@ -15,6 +16,8 @@ class Registration extends Model
 
     protected $fillable = [
         'registration_number',
+        'upload_token_hash',
+        'upload_token_expires_at',
         'full_name',
         'email',
         'nisn',
@@ -47,14 +50,39 @@ class Registration extends Model
         'has_reregistered',
     ];
 
+    protected $hidden = [
+        'upload_token_hash',
+    ];
+
     protected $casts = [
         'rapor_scores' => 'array',
         'achievement_data' => 'array',
         'tahfidz_data' => 'array',
         'birth_date' => 'date',
+        'upload_token_expires_at' => 'datetime',
         'has_paid_registration' => 'boolean',
         'has_reregistered' => 'boolean',
     ];
+
+    /**
+     * Terbitkan token unggah dokumen SPMB sekali pakai (berlaku 24 jam secara default),
+     * simpan hash SHA-256 secara persisten di database agar tetap fail-closed meski cache dibersihkan.
+     */
+    public function issueUploadToken(int $ttlHours = 24): string
+    {
+        $plainToken = Str::random(40);
+        $hash = hash('sha256', $plainToken);
+        $expiresAt = now()->addHours($ttlHours);
+
+        $this->forceFill([
+            'upload_token_hash' => $hash,
+            'upload_token_expires_at' => $expiresAt,
+        ])->save();
+
+        Cache::put("spmb_upload_token:{$this->registration_number}", $hash, $expiresAt);
+
+        return $plainToken;
+    }
 
     public function academicYear()
     {

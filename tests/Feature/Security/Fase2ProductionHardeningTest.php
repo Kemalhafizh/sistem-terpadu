@@ -97,11 +97,20 @@ test('spmb photos and documents stay on private local disk with authorized and s
     $this->actingAs($studentUser)->get(route('spmb.admin.photo', $registration))->assertForbidden();
     $this->actingAs($admin)->get(route('spmb.admin.photo', $registration))->assertOk();
 
-    // API SPMB document upload stores on local disk and returns temporary signed URL
-    $uploadResponse = $this->postJson("/api/v1/spmb/registrations/{$registration->registration_number}/documents", [
+    // API SPMB document upload fails closed without X-SPMB-Upload-Token
+    $this->postJson("/api/v1/spmb/registrations/{$registration->registration_number}/documents", [
         'document_type' => 'kk',
         'file' => UploadedFile::fake()->create('kk.pdf', 100, 'application/pdf'),
-    ])->assertCreated();
+    ])->assertForbidden();
+
+    $uploadToken = $registration->issueUploadToken(24);
+
+    // API SPMB document upload stores on local disk and returns temporary signed URL
+    $uploadResponse = $this->withHeader('X-SPMB-Upload-Token', $uploadToken)
+        ->postJson("/api/v1/spmb/registrations/{$registration->registration_number}/documents", [
+            'document_type' => 'kk',
+            'file' => UploadedFile::fake()->create('kk.pdf', 100, 'application/pdf'),
+        ])->assertCreated();
 
     $document = SpmbDocument::findOrFail($uploadResponse->json('data.id'));
     Storage::disk('local')->assertExists($document->file_path);
