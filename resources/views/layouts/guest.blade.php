@@ -45,7 +45,14 @@
 
     <!-- Custom CSS Override -->
     @if($appearance->custom_css)
-        {!! '<' . 'style>' . $appearance->custom_css . '</' . 'style>' !!}
+        @php
+            $__custom_css = trim((string) $appearance->custom_css);
+            $__custom_css = preg_replace('/<\s*\/?\s*[a-zA-Z][^>]*>/', '', $__custom_css) ?? '';
+            $__custom_css = str_ireplace(['</style', '<script', '</script'], '', $__custom_css);
+        @endphp
+        @if($__custom_css !== '')
+            <style>{!! $__custom_css !!}</style>
+        @endif
     @endif
 </head>
 <body class="font-sans text-slate-800 dark:text-slate-100 antialiased min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-4 sm:p-6 md:p-8 relative">

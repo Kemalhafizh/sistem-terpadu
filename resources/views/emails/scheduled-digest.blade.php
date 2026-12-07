@@ -72,7 +72,7 @@
             
             <!-- Content -->
             <div class="content">
-                {!! $htmlContent !!}
+                {!! \App\Support\SafeHtmlSanitizer::clean($htmlContent) !!}
             </div>
             
             <!-- Footer -->

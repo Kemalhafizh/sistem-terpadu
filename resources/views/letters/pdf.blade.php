@@ -114,7 +114,7 @@
 <body>
     <!-- Kop Surat -->
     @if($template->header_html)
-        {!! $template->header_html !!}
+        {!! \App\Support\SafeHtmlSanitizer::clean($template->header_html) !!}
     @else
         <table class="header-table">
             <tr>
@@ -139,7 +139,7 @@
 
     <!-- Isi Surat -->
     <div class="content">
-        {!! $renderedBody !!}
+        {!! \App\Support\SafeHtmlSanitizer::clean($renderedBody) !!}
     </div>
 
     <!-- Tanda Tangan & Penutup -->

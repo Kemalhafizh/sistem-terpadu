@@ -91,7 +91,7 @@
                             <span class="w-1.5 h-4 bg-primary-600 rounded-full mr-2"></span> Agenda Rapat
                         </h4>
                         <div class="prose max-w-none text-xs leading-relaxed text-gray-600 font-medium">
-                            {!! $agendaHtml ?: '<p class="italic text-gray-400">Tidak ada agenda tertulis.</p>' !!}
+                            {!! \App\Support\SafeHtmlSanitizer::clean($agendaHtml ?: '<p class="italic text-gray-400">Tidak ada agenda tertulis.</p>') !!}
                         </div>
                     </div>
 
@@ -101,7 +101,7 @@
                             <span class="w-1.5 h-4 bg-primary-600 rounded-full mr-2"></span> Pembahasan & Diskusi
                         </h4>
                         <div class="prose max-w-none text-xs leading-relaxed text-gray-600 font-medium">
-                            {!! $discussionHtml ?: '<p class="italic text-gray-400">Tidak ada rincian pembahasan tertulis.</p>' !!}
+                            {!! \App\Support\SafeHtmlSanitizer::clean($discussionHtml ?: '<p class="italic text-gray-400">Tidak ada rincian pembahasan tertulis.</p>') !!}
                         </div>
                     </div>
 
@@ -111,7 +111,7 @@
                             <span class="w-1.5 h-4 bg-emerald-600 rounded-full mr-2"></span> Hasil Keputusan Rapat
                         </h4>
                         <div class="prose max-w-none text-xs leading-relaxed text-gray-600 font-medium p-4 bg-emerald-50/20 border border-emerald-100/50 rounded-2xl">
-                            {!! $decisionsHtml ?: '<p class="italic text-gray-400">Belum ada keputusan tertulis yang dirumuskan.</p>' !!}
+                            {!! \App\Support\SafeHtmlSanitizer::clean($decisionsHtml ?: '<p class="italic text-gray-400">Belum ada keputusan tertulis yang dirumuskan.</p>') !!}
                         </div>
                     </div>
                 </div>

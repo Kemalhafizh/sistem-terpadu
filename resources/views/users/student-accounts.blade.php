@@ -59,6 +59,12 @@
                         <a href="{{ route('classrooms.credentials-pdf', $selectedClassroom->id) }}" class="inline-flex items-center px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold uppercase rounded-lg transition-colors">
                             Cetak Lembar Akun Rombel (PDF)
                         </a>
+                        <form method="POST" action="{{ route('classrooms.credentials-pdf.reset-all', $selectedClassroom->id) }}" onsubmit="return confirm('Reset kata sandi seluruh siswa di rombel ini (termasuk akun yang sudah aktif) dan unduh lembar kredensial baru?')">
+                            @csrf
+                            <button type="submit" class="inline-flex items-center px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold uppercase rounded-lg transition-colors">
+                                Reset &amp; Cetak Ulang Semua Kredensial
+                            </button>
+                        </form>
                     @endif
 
                     @if ($canBulkProvision)

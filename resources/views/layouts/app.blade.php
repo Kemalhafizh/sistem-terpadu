@@ -59,17 +59,13 @@
 
     @if($appearance->custom_css)
         @php
-            $__custom_css = trim($appearance->custom_css);
-            if (strlen($__custom_css) > 0) {
-                if (strpos($__custom_css, '<' . 'style') === 0) {
-                    echo $__custom_css;
-                } else {
-                    $styleStart = '<' . 'style' . '>';
-                    $styleEnd = '<' . '/' . 'style' . '>';
-                    echo $styleStart . $__custom_css . $styleEnd;
-                }
-            }
+            $__custom_css = trim((string) $appearance->custom_css);
+            $__custom_css = preg_replace('/<\s*\/?\s*[a-zA-Z][^>]*>/', '', $__custom_css) ?? '';
+            $__custom_css = str_ireplace(['</style', '<script', '</script'], '', $__custom_css);
         @endphp
+        @if($__custom_css !== '')
+            <style>{!! $__custom_css !!}</style>
+        @endif
     @endif
 
     <!-- Theme Manager -->

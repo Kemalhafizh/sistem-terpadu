@@ -109,19 +109,19 @@
         <!-- 1. Agenda -->
         <div class="section-title">1. Agenda Rapat</div>
         <div class="section-content">
-            {!! $agendaHtml ?: '<i>Tidak ada agenda tertulis.</i>' !!}
+            {!! \App\Support\SafeHtmlSanitizer::clean($agendaHtml ?: '<i>Tidak ada agenda tertulis.</i>') !!}
         </div>
 
         <!-- 2. Pembahasan -->
         <div class="section-title">2. Pembahasan & Diskusi</div>
         <div class="section-content">
-            {!! $discussionHtml ?: '<i>Tidak ada pembahasan tertulis.</i>' !!}
+            {!! \App\Support\SafeHtmlSanitizer::clean($discussionHtml ?: '<i>Tidak ada pembahasan tertulis.</i>') !!}
         </div>
 
         <!-- 3. Keputusan -->
         <div class="section-title">3. Keputusan Rapat</div>
         <div class="section-content" style="background-color: #f9fafb; padding: 8px; border-radius: 4px; border: 1px solid #e5e7eb;">
-            {!! $decisionsHtml ?: '<i>Tidak ada keputusan penting tertulis.</i>' !!}
+            {!! \App\Support\SafeHtmlSanitizer::clean($decisionsHtml ?: '<i>Tidak ada keputusan penting tertulis.</i>') !!}
         </div>
 
         <!-- 4. Kehadiran -->
