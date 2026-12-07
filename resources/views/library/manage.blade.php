@@ -128,7 +128,7 @@
                             </div>
                             <script>
                                 new QRCode(document.getElementById("print-qrcode"), {
-                                    text: "${uuid}",
+                                    text: ${JSON.stringify(String(rawUuid ?? ''))},
                                     width: 110,
                                     height: 110,
                                     colorDark: "#064e3b"

@@ -194,27 +194,40 @@
     </div>
 
     <script>
+        function escapeLogHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, function (ch) {
+                return ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;',
+                })[ch];
+            });
+        }
+
         function showLogDetail(log) {
             const modal = document.getElementById('logModal');
             const content = document.getElementById('modalContent');
-            
+            const auditableShort = String(log.auditable_type || '').split('\\').pop();
+
             let html = `
                 <div class="grid grid-cols-2 gap-4 mb-6 p-4 bg-gray-50 rounded-2xl border border-gray-100">
                     <div>
                         <p class="text-[9px] font-black text-gray-400 uppercase">Waktu</p>
-                        <p class="text-xs font-bold text-gray-700">${log.created_at}</p>
+                        <p class="text-xs font-bold text-gray-700">${escapeLogHtml(log.created_at)}</p>
                     </div>
                     <div>
                         <p class="text-[9px] font-black text-gray-400 uppercase">Pengguna</p>
-                        <p class="text-xs font-bold text-gray-700">${log.user ? log.user.name : 'System'}</p>
+                        <p class="text-xs font-bold text-gray-700">${escapeLogHtml(log.user ? log.user.name : 'System')}</p>
                     </div>
                     <div>
                         <p class="text-[9px] font-black text-gray-400 uppercase">Aktivitas</p>
-                        <span class="px-2 py-0.5 rounded text-[8px] font-black uppercase bg-primary-100 text-primary-700">${log.event}</span>
+                        <span class="px-2 py-0.5 rounded text-[8px] font-black uppercase bg-primary-100 text-primary-700">${escapeLogHtml(log.event)}</span>
                     </div>
                     <div>
                         <p class="text-[9px] font-black text-gray-400 uppercase">Objek</p>
-                        <p class="text-xs font-bold text-gray-700">${log.auditable_type.split('\\').pop()} (ID: ${log.auditable_id})</p>
+                        <p class="text-xs font-bold text-gray-700">${escapeLogHtml(auditableShort)} (ID: ${escapeLogHtml(log.auditable_id)})</p>
                     </div>
                 </div>
                 
@@ -234,14 +247,16 @@
             const allKeys = new Set([...Object.keys(log.old_values || {}), ...Object.keys(log.new_values || {})]);
             
             allKeys.forEach(key => {
-                const oldVal = log.old_values ? log.old_values[key] : '-';
-                const newVal = log.new_values ? log.new_values[key] : '-';
+                const oldVal = log.old_values && Object.prototype.hasOwnProperty.call(log.old_values, key) ? log.old_values[key] : '-';
+                const newVal = log.new_values && Object.prototype.hasOwnProperty.call(log.new_values, key) ? log.new_values[key] : '-';
+                const oldDisplay = typeof oldVal === 'object' && oldVal !== null ? JSON.stringify(oldVal) : oldVal;
+                const newDisplay = typeof newVal === 'object' && newVal !== null ? JSON.stringify(newVal) : newVal;
                 
                 html += `
                     <tr>
-                        <td class="py-3 font-bold text-gray-800">${key}</td>
-                        <td class="py-3 text-rose-500 line-through">${typeof oldVal === 'object' ? JSON.stringify(oldVal) : oldVal}</td>
-                        <td class="py-3 text-emerald-600 font-bold">${typeof newVal === 'object' ? JSON.stringify(newVal) : newVal}</td>
+                        <td class="py-3 font-bold text-gray-800">${escapeLogHtml(key)}</td>
+                        <td class="py-3 text-rose-500 line-through">${escapeLogHtml(oldDisplay)}</td>
+                        <td class="py-3 text-emerald-600 font-bold">${escapeLogHtml(newDisplay)}</td>
                     </tr>
                 `;
             });

@@ -43,8 +43,18 @@
              notes: {{ Js::from($isEdit ? ($letter->notes ?? '') : '') }},
              students: {{ Js::from($studentPreviewList) }},
              employees: {{ Js::from($employeePreviewList) }},
-             bodyTemplate: {{ Js::from($template->body_template) }},
+             bodyTemplate: {{ Js::from(\App\Support\SafeHtmlSanitizer::clean($template->body_template)) }},
              requiredFields: {{ Js::from($template->required_fields) }},
+
+             escapeHtml(value) {
+                 return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+                     '&': '&amp;',
+                     '<': '&lt;',
+                     '>': '&gt;',
+                     '"': '&quot;',
+                     "'": '&#39;',
+                 }[ch]));
+             },
 
              init() {
                  this.requiredFields.forEach(field => {
@@ -66,12 +76,12 @@
                  if (this.student_id) {
                      let s = this.students.find(x => x.id == this.student_id);
                      if (s) {
-                         body = body.replace(/\{\{nama_siswa\}\}/g, s.name || '-');
-                         body = body.replace(/\{\{nis\}\}/g, s.nis || '-');
-                         body = body.replace(/\{\{nisn\}\}/g, s.nisn || '-');
-                         body = body.replace(/\{\{kelas\}\}/g, s.classroom ? s.classroom.name : '-');
-                         body = body.replace(/\{\{tempat_lahir\}\}/g, s.birth_place || '-');
-                         body = body.replace(/\{\{tanggal_lahir\}\}/g, s.birth_date ? new Date(s.birth_date).toLocaleDateString('id-ID', {day:'numeric', month:'numeric', year:'numeric'}) : '-');
+                         body = body.replace(/\{\{nama_siswa\}\}/g, this.escapeHtml(s.name || '-'));
+                         body = body.replace(/\{\{nis\}\}/g, this.escapeHtml(s.nis || '-'));
+                         body = body.replace(/\{\{nisn\}\}/g, this.escapeHtml(s.nisn || '-'));
+                         body = body.replace(/\{\{kelas\}\}/g, this.escapeHtml(s.classroom ? s.classroom.name : '-'));
+                         body = body.replace(/\{\{tempat_lahir\}\}/g, this.escapeHtml(s.birth_place || '-'));
+                         body = body.replace(/\{\{tanggal_lahir\}\}/g, this.escapeHtml(s.birth_date ? new Date(s.birth_date).toLocaleDateString('id-ID', {day:'numeric', month:'numeric', year:'numeric'}) : '-'));
                      }
                  } else {
                      body = body.replace(/\{\{nama_siswa\}\}/g, '<span class=\"text-amber-500 font-extrabold underline\">[Nama Siswa]</span>');
@@ -85,9 +95,9 @@
                  if (this.employee_id) {
                      let e = this.employees.find(x => x.id == this.employee_id);
                      if (e) {
-                         body = body.replace(/\{\{nama_pegawai\}\}/g, e.name || '-');
-                         body = body.replace(/\{\{nip\}\}/g, e.nip || '-');
-                         body = body.replace(/\{\{jabatan\}\}/g, e.position || '-');
+                         body = body.replace(/\{\{nama_pegawai\}\}/g, this.escapeHtml(e.name || '-'));
+                         body = body.replace(/\{\{nip\}\}/g, this.escapeHtml(e.nip || '-'));
+                         body = body.replace(/\{\{jabatan\}\}/g, this.escapeHtml(e.position || '-'));
                      }
                  } else {
                      body = body.replace(/\{\{nama_pegawai\}\}/g, '<span class=\"text-amber-500 font-extrabold underline\">[Nama Pegawai]</span>');
@@ -97,9 +107,11 @@
 
                  for (let key in this.field_values) {
                      let val = this.field_values[key];
-                     let replacement = val ? val : `<span class=\"text-amber-500 font-extrabold underline\">[${key}]</span>`;
-                     let re = new RegExp(`\\{\\{${key}\\}\\}`, 'g');
-                     body = body.replace(re, replacement);
+                     let safeKey = this.escapeHtml(key);
+                     let replacement = val ? this.escapeHtml(val) : `<span class=\"text-amber-500 font-extrabold underline\">[${safeKey}]</span>`;
+                     let regexKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                     let re = new RegExp(`\\{\\{${regexKey}\\}\\}`, 'g');
+                     body = body.replace(re, () => replacement);
                  }
 
                  return body;
@@ -189,7 +201,7 @@
                 <div class="w-[21cm] min-h-[29.7cm] bg-white text-black p-[2cm] shadow-2xl border border-gray-300 rounded font-serif text-[12pt] leading-relaxed relative flex flex-col justify-between">
                     <div>
                         @if($template->header_html)
-                            {!! $template->header_html !!}
+                            {!! \App\Support\SafeHtmlSanitizer::clean($template->header_html) !!}
                         @else
                             <div class="flex border-b-4 border-double border-black pb-3 mb-6 items-center">
                                 <div class="w-[80px] text-center pr-4">

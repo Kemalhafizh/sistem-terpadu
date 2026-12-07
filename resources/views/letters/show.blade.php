@@ -219,7 +219,7 @@
                     </div>
 
                     <div class="text-justify font-serif text-[12pt] leading-relaxed">
-                        {!! $renderedBody !!}
+                        {!! \App\Support\SafeHtmlSanitizer::clean($renderedBody) !!}
                     </div>
                 </div>
 

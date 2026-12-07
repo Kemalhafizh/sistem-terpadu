@@ -387,32 +387,49 @@
 
             document.getElementById('borrow-student-id').value = student.id;
 
-            // Render Riwayat Pinjaman Aktif Siswa
+            // Render Riwayat Pinjaman Aktif Siswa secara aman (anti DOM-XSS)
             const loansContainer = document.getElementById('student-loans-container');
-            loansContainer.innerHTML = '';
+            loansContainer.textContent = '';
 
             if (student.active_loans.length === 0) {
-                loansContainer.innerHTML = `
-                    <div class="p-6 bg-white border border-gray-100 rounded-2xl text-center text-xs text-gray-400">
-                        Siswa tidak memiliki peminjaman aktif saat ini.
-                    </div>
-                `;
+                const emptyBox = document.createElement('div');
+                emptyBox.className = 'p-6 bg-white border border-gray-100 rounded-2xl text-center text-xs text-gray-400';
+                emptyBox.textContent = 'Siswa tidak memiliki peminjaman aktif saat ini.';
+                loansContainer.appendChild(emptyBox);
             } else {
                 student.active_loans.forEach(loan => {
-                    const overdueBadge = loan.is_overdue 
-                        ? `<div class="text-[8px] text-red-500 font-black uppercase mt-1 animate-pulse">OVERDUE (Denda: Rp ${loan.fine})</div>`
-                        : '';
-                    
-                    loansContainer.innerHTML += `
-                        <div class="p-4 bg-white border ${loan.is_overdue ? 'border-red-100 bg-red-50/10' : 'border-gray-100'} rounded-2xl flex items-center justify-between">
-                            <div class="flex-1 min-w-0 pr-4">
-                                <h5 class="text-xs font-black text-gray-900 leading-tight truncate">${loan.title}</h5>
-                                <p class="text-[9px] text-gray-400 font-bold uppercase mt-0.5">Jatuh Tempo: ${loan.due_at}</p>
-                                ${overdueBadge}
-                            </div>
-                            <button onclick="confirmReturn('${loan.id}', '${loan.title}', ${loan.fine})" class="px-2.5 py-1.5 bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white rounded-lg text-[9px] font-black transition-all">Kembalikan</button>
-                        </div>
-                    `;
+                    const card = document.createElement('div');
+                    card.className = `p-4 bg-white border ${loan.is_overdue ? 'border-red-100 bg-red-50/10' : 'border-gray-100'} rounded-2xl flex items-center justify-between`;
+
+                    const infoWrap = document.createElement('div');
+                    infoWrap.className = 'flex-1 min-w-0 pr-4';
+
+                    const titleEl = document.createElement('h5');
+                    titleEl.className = 'text-xs font-black text-gray-900 leading-tight truncate';
+                    titleEl.textContent = String(loan.title ?? '');
+                    infoWrap.appendChild(titleEl);
+
+                    const dueEl = document.createElement('p');
+                    dueEl.className = 'text-[9px] text-gray-400 font-bold uppercase mt-0.5';
+                    dueEl.textContent = `Jatuh Tempo: ${String(loan.due_at ?? '')}`;
+                    infoWrap.appendChild(dueEl);
+
+                    if (loan.is_overdue) {
+                        const overdueEl = document.createElement('div');
+                        overdueEl.className = 'text-[8px] text-red-500 font-black uppercase mt-1 animate-pulse';
+                        overdueEl.textContent = `OVERDUE (Denda: Rp ${String(loan.fine ?? 0)})`;
+                        infoWrap.appendChild(overdueEl);
+                    }
+
+                    const returnBtn = document.createElement('button');
+                    returnBtn.type = 'button';
+                    returnBtn.className = 'px-2.5 py-1.5 bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white rounded-lg text-[9px] font-black transition-all';
+                    returnBtn.textContent = 'Kembalikan';
+                    returnBtn.addEventListener('click', () => confirmReturn(loan.id, String(loan.title ?? ''), Number(loan.fine ?? 0)));
+
+                    card.appendChild(infoWrap);
+                    card.appendChild(returnBtn);
+                    loansContainer.appendChild(card);
                 });
             }
 

@@ -62,7 +62,7 @@
                     </form>
 
                     @if (isset($classrooms) && $classrooms->isNotEmpty())
-                        <div class="flex items-center gap-2" x-data="{ clsId: '{{ $classrooms->first()->id }}' }">
+                        <div class="flex flex-wrap items-center gap-2" x-data="{ clsId: '{{ $classrooms->first()->id }}' }">
                             <select x-model="clsId" class="py-2 px-3 border border-gray-300 dark:border-slate-700 bg-gray-50 dark:bg-slate-900 rounded-lg text-xs text-gray-700 dark:text-slate-300">
                                 @foreach ($classrooms as $classroom)
                                     <option value="{{ $classroom->id }}">{{ $classroom->name }} ({{ $classroom->academic_year }})</option>
@@ -71,6 +71,12 @@
                             <a :href="'{{ url('classrooms') }}/' + clsId + '/credentials-pdf'" class="inline-flex items-center px-3.5 py-2 bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold uppercase rounded-lg">
                                 Cetak Lembar Akun Rombel
                             </a>
+                            <form method="POST" :action="'{{ url('classrooms') }}/' + clsId + '/credentials-pdf/reset-all'" class="inline" onsubmit="return confirm('Reset kata sandi seluruh siswa di rombel terpilih (termasuk yang sudah aktif) dan unduh lembar kredensial baru?')">
+                                @csrf
+                                <button type="submit" class="inline-flex items-center px-3.5 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold uppercase rounded-lg">
+                                    Reset Semua &amp; Cetak PDF
+                                </button>
+                            </form>
                         </div>
                     @endif
                 </div>

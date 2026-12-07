@@ -92,7 +92,7 @@
             <span class="text-[10px] font-black uppercase text-indigo-500 tracking-wider">Pratinjau Formula Matematika / Saintek (Live Preview):</span>
             <span class="text-[9px] font-mono text-gray-400">Gunakan $...$ (Inline) atau $$...$$ (Display Block)</span>
         </div>
-        <div id="latex-preview-box-{{ $targetId }}" class="text-sm font-semibold text-gray-800 dark:text-gray-100 min-h-[1.5rem]" x-html="latexPreview">
+        <div id="latex-preview-box-{{ $targetId }}" class="text-sm font-semibold text-gray-800 dark:text-gray-100 min-h-[1.5rem]" x-text="latexPreview">
         </div>
     </div>
 </div>
