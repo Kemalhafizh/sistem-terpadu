@@ -14,11 +14,21 @@ Accept: application/json
 Accept-Language: id
 ```
 
-### B. Rotasi Token Perangkat
-Saat login melalui `POST /api/v1/login` dengan parameter `device_name`, token lama pada perangkat yang sama dicabut secara otomatis sebelum token baru diterbitkan.
+### B. Rotasi Token Perangkat, 2FA, & Kode Keamanan API
+- Saat login melalui `POST /api/v1/login` (atau `POST /api/v1/mobile/auth/login`), kirim parameter opsional `device_id` (UUID perangkat stabil) di samping `device_name`. Token Sanctum diikat ke nama `MobileApp-{device_id}` sehingga pencabutan perangkat melalui `DELETE /api/v1/mobile/devices/{deviceId}` turut mencabut token login, kredensial biometrik, dan token push FCM secara atomik.
+- Respons `data.user` dari `POST /api/v1/login` dan `GET /api/v1/me` menyertakan `id` (numerik), `uuid`, `role`, `preferred_locale`, serta flag `must_change_password`.
+- Akun yang mengaktifkan 2FA (TOTP) wajib menyertakan `totp_code` atau `two_factor_code` saat login:
+  - `403` (`code: "TWO_FACTOR_REQUIRED"`, `two_factor_required: true`) bila kode belum dikirim.
+  - `401` (`code: "INVALID_TWO_FACTOR_CODE"`) bila kode TOTP / kode pemulihan tidak valid.
+- Middleware keamanan global API menegakkan kode status standar berikut:
+  - `403` (`code: "ACCOUNT_INACTIVE"`): akun dinonaktifkan (klien wajib membersihkan sesi lokal).
+  - `403` (`code: "PASSWORD_CHANGE_REQUIRED"`, `must_change_password: true`): kata sandi sementara wajib diganti via `PUT /api/v1/me/password` sebelum mengakses endpoint lain (hanya `/me`, `/me/password`, `/me/locale`, `/me/capabilities`, `/profile`, `/logout`, dan `/refresh-token` yang diizinkan).
+  - `503` (`code: "SYSTEM_LOCKDOWN"`): mode Lockdown Darurat keamanan aktif (hanya admin/superadmin pada rute darurat).
+  - `403` (`code: "IP_BLOCKED"`): alamat IP klien masuk daftar blokir.
 
 ### C. Pembatasan Permintaan (Rate Limiting)
 - Endpoint autentikasi (`/api/v1/login`): maksimal 5 percobaan per menit.
+- Endpoint publik SPMB: `POST /api/v1/spmb/register` (`10/menit`), `GET /api/v1/spmb/status/{registrationNo}` (`20/menit`), `POST /api/v1/spmb/registrations/{registrationNo}/documents` (`15/menit`).
 - Endpoint API terautentikasi: maksimal 60 permintaan per menit per akun/IP.
 
 ---
@@ -69,12 +79,14 @@ Catatan konvensi data:
 ## 3. Ringkasan Kelompok Endpoint (`/api/v1`)
 
 ### A. Autentikasi, Profil & Konfigurasi Sesi
-- `POST /api/v1/login`: Autentikasi pengguna dan penerbitan token Sanctum.
+- `POST /api/v1/login`: Autentikasi pengguna (Email/NIS/NISN/NIP/No. HP + password + `device_name` + opsional `device_id` & `totp_code`/`two_factor_code`) dan penerbitan token Sanctum.
 - `POST /api/v1/logout`: Pencabutan token sesi aktif.
-- `GET /api/v1/me`: Ringkasan profil pengguna yang sedang login.
+- `PUT /api/v1/me/password`: Perubahan kata sandi, pembersihan flag `must_change_password`, dan pencabutan token sesi perangkat lain.
+- `GET /api/v1/me`: Ringkasan profil pengguna yang sedang login (mencakup `id` numerik & `uuid`).
 - `PUT /api/v1/me/locale`: Pembaruan bahasa pilihan pengguna (`id`, `en`, `ar`).
 - `GET /api/v1/me/capabilities`: Daftar kapabilitas fitur dan grup menu terlokalisasi 3 bahasa (`Accept-Language: id|en|ar`) dengan hash `version` berbasis fitur & bahasa aktif.
 - `GET /api/v1/mobile/config`: Konfigurasi aplikasi mobile, versi minimum, dan metadata layanan.
+- `POST/GET/DELETE /api/v1/mobile/devices`: Pendaftaran token push FCM, daftar perangkat aktif, dan pencabutan atomik perangkat (token push + token Sanctum `MobileApp-{deviceId}`/`Biometric-{deviceId}` + kredensial biometrik).
 
 ### B. Sesi Kelas & Presensi QR per Mata Pelajaran
 Kontrak lengkap tersedia di [`docs/modules/class_sessions.md`](modules/class_sessions.md).
@@ -93,6 +105,7 @@ Kontrak lengkap tersedia di [`docs/modules/class_sessions.md`](modules/class_ses
 - `GET /api/v1/student/billings`: Daftar tagihan SPP/biaya pendidikan dan riwayat pembayaran.
 - `GET /api/v1/student/points`: Catatan poin kedisiplinan, prestasi, surat peringatan resmi (`warning_letters`), dan ambang batas dinamis sekolah (`thresholds`).
 - `GET /api/v1/student/mutabaah` & `POST /api/v1/student/mutabaah`: Riwayat dan pencatatan harian ibadah Mutaba'ah Yaumiyah (mendukung nilai sholat integer `0..2` maupun boolean, hitung skor otomatis, dan rekap mingguan).
+- `GET /api/v1/student/cbt/exams/{id}/encrypted-payload` & `GET .../decryption-key`: Paket soal terenkripsi AES-256-CBC berkunci unik per siswa dilengkapi `hmac` (*Encrypt-then-MAC* `HMAC-SHA256(iv || ciphertext, key)`).
 
 ### D. Fitur Orang Tua (`/api/v1/parent/*`)
 Seluruh endpoint memvalidasi kepemilikan relasi orang tua-anak (`StudentDataAccess`):
@@ -100,7 +113,7 @@ Seluruh endpoint memvalidasi kepemilikan relasi orang tua-anak (`StudentDataAcce
 - `GET /api/v1/parent/child/{studentUuid}/summary`: Ringkasan perkembangan akademik, kehadiran, dan tagihan anak.
 - `GET /api/v1/parent/child/{studentUuid}/points`: Riwayat poin kedisiplinan anak, daftar SP resmi, dan ambang dinamis sekolah (`thresholds`).
 - `GET /api/v1/parent/leave-requests` & `POST /api/v1/parent/leave-requests`: Pengajuan dan pemantauan izin/sakit anak (`C3`), termasuk persetujuan otomatis sakit 1 hari dan pembatalan (`POST .../cancel`).
-- `GET /api/v1/parent/messages` & `POST /api/v1/parent/messages`: Obrolan dengan wali kelas.
+- `GET /api/v1/parent/messages` & `POST /api/v1/parent/messages`: Obrolan orang tua dengan wali kelas atau konselor BK. Kanal real-time Reverb diisolasi per pasangan peserta melalui `private-chat.{studentId}.pair.{minUserId}.{maxUserId}` dan `private-user.{userId}` agar percakapan konseling BK tidak bocor ke wali kelas.
 
 ### E. Fitur Guru & Wali Kelas (`/api/v1/teacher/*`)
 - `GET /api/v1/teacher/schedule` & `GET /api/v1/teacher/classes`: Jadwal mengajar dan daftar kelas yang diampu.
@@ -110,9 +123,11 @@ Seluruh endpoint memvalidasi kepemilikan relasi orang tua-anak (`StudentDataAcce
 - `GET /api/v1/teacher/leave-requests` & `POST .../approve|reject|revoke`: Tinjauan izin/sakit siswa oleh wali kelas atau eskalasi Waka Kesiswaan.
 - `GET /api/v1/student-leave-requests/{leaveRequest}/attachment`: Unduhan lampiran surat izin/dokter privat terproteksi Anti-IDOR.
 
-### F. Rapor Resmi, Projek P5, Perubahan Identitas, Sarpras & Kotak Masuk Persetujuan
+### F. Rapor Resmi, Projek P5, Prestasi, SPMB, Perubahan Identitas, Sarpras & Persetujuan
 - `GET /api/v1/rapor/current`, `GET /api/v1/rapor/child/{childId}`, `POST /api/v1/rapor/generate-pdf`, `GET /api/v1/rapor/verify/{hash}`, & `GET /api/v1/rapor/files/{pdf}`: Detail nilai rapor semester, verifikasi sertifikat SHA-256, dan unduhan PDF rapor resmi bertanda tangan (`D5`).
 - `GET /api/v1/p5/report`: Rapor Projek Penguatan Profil Pelajar Pancasila (`D4`) beserta fase (`E`/`F`), catatan proses, dan predikat dimensi (`MB`, `SB`, `BSH`, `SAB`, atau `null` bila belum dinilai).
+- `GET /api/v1/achievements/list`, `POST /api/v1/achievements/upload`, `GET /api/v1/achievements/certificates`, & `GET /api/v1/achievements/{achievement}/certificate`: Pengelolaan prestasi siswa dengan penyimpanan bukti pada disk privat `local`, validasi *magic bytes* MIME, dan stream sertifikat terautentikasi Anti-IDOR.
+- `GET /api/v1/spmb/waves`, `POST /api/v1/spmb/register`, `GET /api/v1/spmb/status/{registrationNo}`, & `POST /api/v1/spmb/registrations/{registrationNo}/documents`: Pendaftaran SPMB menghasilkan kode non-sekuensial (`SPMB-YYYY-XXXXXXXX`) dan `upload_token` 40 karakter (berlaku 24 jam, tersimpan dalam bentuk hash SHA-256 persisten). Unggah dokumen bersifat *fail-closed*: wajib menyertakan header `X-SPMB-Upload-Token`, status pendaftaran masih `pending`, maksimal 10 berkas, dan lolos pemeriksaan *magic bytes* (`PDF`/`JPG`/`PNG`).
 - `GET /api/v1/profile-change-requests`, `POST /api/v1/profile-change-requests`, `POST .../cancel`, & `GET .../evidence`: Pengajuan perubahan data identitas terverifikasi dengan bukti dokumen privat (`K4`).
 - `GET /api/v1/assets/scan/{asset}`, `POST /api/v1/assets/scan/{asset}/report`, `GET /api/v1/assets/damage-reports/my`, & `GET /api/v1/assets/damage-reports/{ticket}/attachment`: Pemindaian stiker QR inventaris aset, pelaporan foto kerusakan terpadu, dan pratinjau bukti privat terproteksi Anti-IDOR (`I3`).
 - `GET /api/v1/approvals/pending` & `POST /api/v1/approvals/{id}/action`: Kotak masuk persetujuan terpadu lintas modul serta eksekusi keputusan `WorkflowRequest` (`approve`, `reject`, `revise`) bagi seluruh pejabat/staf/delegasi yang berwenang.

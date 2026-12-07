@@ -22,7 +22,6 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
-use Illuminate\Support\Str;
 
 class SchoolOperationsApiController extends Controller
 {
@@ -180,12 +179,7 @@ class SchoolOperationsApiController extends Controller
             'user_id' => $request->user()?->id,
         ]);
 
-        $uploadToken = Str::random(40);
-        Cache::put(
-            "spmb_upload_token:{$registration->registration_number}",
-            hash('sha256', $uploadToken),
-            now()->addHours(24)
-        );
+        $uploadToken = $registration->issueUploadToken(24);
 
         return response()->json([
             'success' => true,
@@ -275,15 +269,36 @@ class SchoolOperationsApiController extends Controller
             ], 403);
         }
 
-        $expectedTokenHash = Cache::get("spmb_upload_token:{$registration->registration_number}");
-        if (is_string($expectedTokenHash) && $expectedTokenHash !== '') {
-            $providedToken = (string) ($request->header('X-SPMB-Upload-Token') ?: $request->input('upload_token', ''));
-            if ($providedToken === '' || ! hash_equals($expectedTokenHash, hash('sha256', $providedToken))) {
+        // Fail-closed: token unggah wajib tersedia, belum kedaluwarsa, dan cocok secara constant-time.
+        $expectedTokenHash = null;
+        if (is_string($registration->upload_token_hash) && $registration->upload_token_hash !== '') {
+            if ($registration->upload_token_expires_at !== null && $registration->upload_token_expires_at->isPast()) {
                 return response()->json([
                     'success' => false,
+                    'code' => 'SPMB_UPLOAD_TOKEN_INVALID',
                     'message' => 'Token otorisasi unggah dokumen SPMB tidak valid atau telah kedaluwarsa.',
                 ], 403);
             }
+            $expectedTokenHash = $registration->upload_token_hash;
+        } else {
+            $cachedHash = Cache::get("spmb_upload_token:{$registration->registration_number}");
+            if (is_string($cachedHash) && $cachedHash !== '') {
+                $expectedTokenHash = $cachedHash;
+            }
+        }
+
+        $providedToken = trim((string) ($request->header('X-SPMB-Upload-Token') ?: $request->input('upload_token', '')));
+        if (
+            ! is_string($expectedTokenHash)
+            || $expectedTokenHash === ''
+            || $providedToken === ''
+            || ! hash_equals($expectedTokenHash, hash('sha256', $providedToken))
+        ) {
+            return response()->json([
+                'success' => false,
+                'code' => 'SPMB_UPLOAD_TOKEN_INVALID',
+                'message' => 'Token otorisasi unggah dokumen SPMB tidak valid atau telah kedaluwarsa.',
+            ], 403);
         }
 
         if (SpmbDocument::where('registration_id', $registration->id)->count() >= 10) {

@@ -19,11 +19,16 @@ Repositori menyediakan berkas `Dockerfile` (multi-stage build) dan `docker-compo
    ```bash
    cp .env.example .env
    ```
-   Pastikan variabel berikut diatur untuk lingkungan produksi:
+   Pastikan variabel berikut diatur untuk lingkungan produksi (`docker-compose.prod.yml` menolak start apabila kredensial DB/Redis kosong):
    ```env
    APP_ENV=production
    APP_DEBUG=false
    APP_URL=https://sista.sultanagung1.sch.id
+   DB_ROOT_PASSWORD=<sandi-kuat-root-mysql>
+   DB_PASSWORD=<sandi-kuat-mysql>
+   REDIS_PASSWORD=<sandi-kuat-redis>
+   ANDROID_APP_PACKAGE_NAME=com.sultanagung1.sista
+   ANDROID_APP_SHA256_CERT_FINGERPRINTS=<SHA256-KEYSTORE-RILIS>
    ```
 
 3. **Bangun dan jalankan container:**
@@ -31,6 +36,7 @@ Repositori menyediakan berkas `Dockerfile` (multi-stage build) dan `docker-compo
    docker compose -f docker-compose.prod.yml up -d --build
    docker compose -f docker-compose.prod.yml exec app php artisan key:generate --force
    docker compose -f docker-compose.prod.yml exec app php artisan migrate --force
+   docker compose -f docker-compose.prod.yml exec app php artisan security:encrypt-sensitive-settings
    docker compose -f docker-compose.prod.yml exec app php artisan config:cache
    docker compose -f docker-compose.prod.yml exec app php artisan route:cache
    docker compose -f docker-compose.prod.yml exec app php artisan view:cache

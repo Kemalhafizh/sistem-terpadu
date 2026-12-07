@@ -42,12 +42,14 @@ class ApiAuthController extends Controller
             'identifier' => 'nullable|string|max:255',
             'password' => 'required',
             'device_name' => 'required|string|max:255',
+            'device_id' => 'nullable|string|max:255',
             'totp_code' => 'nullable|string|max:20',
             'two_factor_code' => 'nullable|string|max:20',
         ]);
 
         $identifier = trim((string) ($request->input('email') ?: $request->input('identifier')));
-        $deviceName = $request->input('device_name', 'Android Device');
+        $deviceName = (string) $request->input('device_name', 'Android Device');
+        $deviceId = trim((string) $request->input('device_id', ''));
         $user = app(UserIdentifierResolver::class)->findByIdentifier($identifier);
 
         if (! $user || ! Hash::check($request->password, $user->password)) {
@@ -80,14 +82,26 @@ class ApiAuthController extends Controller
         }
 
         // --- TOKEN ROTATION ---
-        // Bersihkan token lama dengan nama perangkat yang sama sebelum membuat token baru
-        $user->tokens()->where('name', $deviceName)->delete();
+        // Jika device_id tersedia, ikat nama token ke MobileApp-{deviceId} agar konsisten
+        // dengan pencabutan perangkat pada PushNotificationService::revokeDevice().
+        if ($deviceId !== '') {
+            $tokenName = "MobileApp-{$deviceId}";
+            $user->tokens()->whereIn('name', [
+                $tokenName,
+                "Biometric-{$deviceId}",
+                $deviceId,
+            ])->delete();
+        } else {
+            $tokenName = $deviceName;
+            $user->tokens()->where('name', $deviceName)->delete();
+        }
 
-        $token = $user->createToken($deviceName)->plainTextToken;
+        $token = $user->createToken($tokenName)->plainTextToken;
 
         return $this->successResponse([
             'token' => $token,
             'user' => [
+                'id' => (int) $user->id,
                 'uuid' => $user->uuid,
                 'name' => $user->name,
                 'email' => $user->email,
@@ -203,6 +217,7 @@ class ApiAuthController extends Controller
         }
 
         return $this->successResponse([
+            'id' => (int) $user->id,
             'uuid' => $user->uuid,
             'name' => $user->name,
             'email' => $user->email,

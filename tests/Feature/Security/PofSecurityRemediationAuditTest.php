@@ -11,6 +11,7 @@ use App\Models\LetterTemplate;
 use App\Models\MobileBiometricCredential;
 use App\Models\ParentMessage;
 use App\Models\QuestionBank;
+use App\Models\Registration;
 use App\Models\Setting;
 use App\Models\SpmbPeriod;
 use App\Models\SpmbTrack;
@@ -24,6 +25,7 @@ use App\Services\LetterService;
 use App\Services\TotpSecurityService;
 use App\Support\SafeHtmlSanitizer;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
@@ -395,4 +397,175 @@ test('POF-07: CBT encryption key is isolated per student, BK chat broadcasts sta
         'phone' => '08123456789',
         'message' => 'Test',
     ])->assertForbidden();
+});
+
+test('POF-04/POF-09 follow-up: standard API login returns numeric user.id and binds device_id token so revokeDevice revokes it cleanly', function () {
+    $user = User::factory()->create([
+        'email' => 'device.bind@sultanagung1.sch.id',
+        'password' => Hash::make('StrongPass2026!'),
+        'role' => 'student',
+        'must_change_password' => false,
+    ]);
+    Student::factory()->create(['user_id' => $user->id]);
+
+    $loginRes = $this->postJson('/api/v1/login', [
+        'email' => $user->email,
+        'password' => 'StrongPass2026!',
+        'device_name' => 'Android Device',
+        'device_id' => 'android-uuid-device-01',
+    ])->assertOk()
+        ->assertJsonPath('data.user.id', $user->id)
+        ->assertJsonPath('data.user.uuid', $user->uuid);
+
+    $device1Token = (string) $loginRes->json('data.token');
+    expect($user->tokens()->where('name', 'MobileApp-android-uuid-device-01')->exists())->toBeTrue();
+
+    // /api/v1/me also includes numeric id alongside uuid
+    $this->withHeader('Authorization', 'Bearer '.$device1Token)
+        ->getJson('/api/v1/me')
+        ->assertOk()
+        ->assertJsonPath('data.id', $user->id)
+        ->assertJsonPath('data.uuid', $user->uuid);
+
+    // Refreshing token preserves MobileApp-{device_id} naming
+    $refreshedRes = $this->withHeader('Authorization', 'Bearer '.$device1Token)
+        ->postJson('/api/v1/refresh-token')
+        ->assertOk();
+    $refreshedToken = (string) $refreshedRes->json('data.token');
+    expect($refreshedToken)->not->toBeEmpty()
+        ->and($user->tokens()->where('name', 'MobileApp-android-uuid-device-01')->exists())->toBeTrue();
+
+    // Another device logs in with a different device_id and revokes device 01
+    $device2Login = $this->postJson('/api/v1/login', [
+        'email' => $user->email,
+        'password' => 'StrongPass2026!',
+        'device_name' => 'Android Device',
+        'device_id' => 'android-uuid-device-02',
+    ])->assertOk();
+    $device2Token = (string) $device2Login->json('data.token');
+
+    $this->withHeader('Authorization', 'Bearer '.$device2Token)
+        ->deleteJson('/api/v1/mobile/devices/android-uuid-device-01')
+        ->assertOk();
+
+    // Device 01 token must be revoked while device 02 stays active
+    expect($user->tokens()->where('name', 'MobileApp-android-uuid-device-01')->exists())->toBeFalse()
+        ->and($user->tokens()->where('name', 'MobileApp-android-uuid-device-02')->exists())->toBeTrue();
+});
+
+test('POF-06 follow-up: SPMB upload_token is fail-closed when missing, survives cache flush via DB hash, rejects expired tokens, and hides hash', function () {
+    Storage::fake('local');
+
+    $year = AcademicYear::factory()->create(['is_active' => true]);
+    $period = SpmbPeriod::create([
+        'academic_year_id' => $year->id,
+        'name' => 'SPMB Fail-Closed',
+        'total_quota' => 50,
+        'status' => 'open',
+    ]);
+    SpmbWave::create([
+        'spmb_period_id' => $period->id,
+        'name' => 'Gelombang 1',
+        'registration_start' => now()->subDay()->toDateString(),
+        'registration_end' => now()->addDays(10)->toDateString(),
+        'announcement_date' => now()->addDays(15)->toDateString(),
+        'quota' => 50,
+        'registration_fee' => 100000,
+        'status' => 'open',
+    ]);
+    SpmbTrack::create([
+        'spmb_period_id' => $period->id,
+        'name' => 'Reguler',
+        'quota' => 50,
+    ]);
+
+    // 1. Legacy/orphan pending registration without any upload token fails closed with 403
+    $orphan = Registration::factory()->create([
+        'registration_number' => 'SPMB-2026-ORPHAN01',
+        'status' => 'pending',
+        'upload_token_hash' => null,
+        'upload_token_expires_at' => null,
+    ]);
+    $this->postJson("/api/v1/spmb/registrations/{$orphan->registration_number}/documents", [
+        'document_type' => 'kk',
+        'file' => UploadedFile::fake()->createWithContent('kk.pdf', "%PDF-1.4\n%%EOF"),
+    ])->assertForbidden()
+        ->assertJsonPath('code', 'SPMB_UPLOAD_TOKEN_INVALID');
+
+    // 2. Registered applicant gets persistent DB hash (hidden from serialization) that survives Cache::flush()
+    $regRes = $this->postJson('/api/v1/spmb/register', [
+        'full_name' => 'Calon Siswa Persisten',
+        'nisn' => '0099112233',
+        'school_origin' => 'SMPN 2 Semarang',
+        'phone_number' => '081234561111',
+        'track_name' => 'Reguler',
+    ])->assertCreated();
+
+    $regNo = (string) $regRes->json('data.registration_number');
+    $uploadToken = (string) $regRes->json('data.upload_token');
+    $registration = Registration::where('registration_number', $regNo)->firstOrFail();
+
+    expect($registration->upload_token_hash)->toBe(hash('sha256', $uploadToken))
+        ->and(array_key_exists('upload_token_hash', $registration->toArray()))->toBeFalse();
+
+    Cache::flush();
+
+    $this->withHeader('X-SPMB-Upload-Token', $uploadToken)
+        ->postJson("/api/v1/spmb/registrations/{$regNo}/documents", [
+            'document_type' => 'kk',
+            'file' => UploadedFile::fake()->createWithContent('kk.pdf', "%PDF-1.4\n%%EOF"),
+        ])->assertCreated();
+
+    // 3. Once upload_token_expires_at passes, even the original token is rejected (fail-closed)
+    $registration->forceFill(['upload_token_expires_at' => now()->subMinute()])->save();
+
+    $this->withHeader('X-SPMB-Upload-Token', $uploadToken)
+        ->postJson("/api/v1/spmb/registrations/{$regNo}/documents", [
+            'document_type' => 'rapor',
+            'file' => UploadedFile::fake()->createWithContent('rapor.pdf', "%PDF-1.4\n%%EOF"),
+        ])->assertForbidden()
+        ->assertJsonPath('code', 'SPMB_UPLOAD_TOKEN_INVALID');
+});
+
+test('POF-02 follow-up: security:encrypt-sensitive-settings encrypts legacy plaintext settings idempotently without echoing secrets', function () {
+    $legacyToken = 'legacy-plain-whatsapp-secret-987654';
+    DB::table('settings')->updateOrInsert(
+        ['key' => 'whatsapp_api_token'],
+        [
+            'value' => $legacyToken,
+            'group' => 'whatsapp',
+            'type' => 'text',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]
+    );
+    Cache::forget('setting_whatsapp_api_token');
+
+    // Dry-run detects plaintext without mutating DB and never prints the raw secret
+    $this->artisan('security:encrypt-sensitive-settings', ['--dry-run' => true])
+        ->expectsOutputToContain('whatsapp_api_token')
+        ->doesntExpectOutputToContain($legacyToken)
+        ->assertExitCode(0);
+
+    expect(DB::table('settings')->where('key', 'whatsapp_api_token')->value('value'))
+        ->toBe($legacyToken);
+
+    // Real execution encrypts in-place with enc: prefix and keeps decrypted value intact
+    $this->artisan('security:encrypt-sensitive-settings')
+        ->expectsOutputToContain('[ENCRYPTED] whatsapp_api_token')
+        ->doesntExpectOutputToContain($legacyToken)
+        ->assertExitCode(0);
+
+    $encryptedRaw = (string) DB::table('settings')->where('key', 'whatsapp_api_token')->value('value');
+    expect($encryptedRaw)->toStartWith('enc:')
+        ->and($encryptedRaw)->not->toContain($legacyToken)
+        ->and(Setting::get('whatsapp_api_token'))->toBe($legacyToken);
+
+    // Re-running is idempotent and leaves ciphertext untouched
+    $this->artisan('security:encrypt-sensitive-settings')
+        ->expectsOutputToContain('sudah terenkripsi')
+        ->assertExitCode(0);
+
+    expect(DB::table('settings')->where('key', 'whatsapp_api_token')->value('value'))
+        ->toBe($encryptedRaw);
 });
