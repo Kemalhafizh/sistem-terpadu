@@ -127,7 +127,7 @@
                             </div>
                             
                             @if($submission->file_path)
-                                <a href="{{ asset($submission->file_path) }}" target="_blank" class="px-4 py-2 bg-gray-50 dark:bg-slate-900 border border-gray-100 dark:border-slate-800 text-xs font-bold text-gray-600 dark:text-slate-300 rounded-xl hover:text-emerald-600 transition-colors">
+                                <a href="{{ route('elearning.submission.download', $submission->id) }}" target="_blank" class="px-4 py-2 bg-gray-50 dark:bg-slate-900 border border-gray-100 dark:border-slate-800 text-xs font-bold text-gray-600 dark:text-slate-300 rounded-xl hover:text-emerald-600 transition-colors">
                                     Lihat Lembar Jawaban Saya
                                 </a>
                             @endif

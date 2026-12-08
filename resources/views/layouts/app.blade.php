@@ -16,26 +16,32 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    @php
+        $__safe_font = \App\Support\SafeCssSanitizer::cleanFontFamily($appearance->font_family);
+        $__safe_primary = preg_match('/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/', (string) $appearance->primary_color) ? $appearance->primary_color : '#3b82f6';
+        $__safe_secondary = preg_match('/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/', (string) $appearance->secondary_color) ? $appearance->secondary_color : '#8b5cf6';
+        $__safe_sidebar = preg_match('/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/', (string) $appearance->sidebar_color) ? $appearance->sidebar_color : '#0f172a';
+    @endphp
     @if(app()->getLocale() === 'ar')
         <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
     @else
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family={{ str_replace(' ', '+', $appearance->font_family) }}:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family={{ str_replace(' ', '+', $__safe_font) }}:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     @endif
 
     <!-- Dynamic Appearance Branding Styles -->
     <style>
         :root {
-            --color-primary-500: {{ $appearance->primary_color }} !important;
-            --color-primary-600: {{ $appearance->secondary_color }} !important;
-            --color-primary-700: {{ $appearance->secondary_color }} !important;
-            --color-primary-800: {{ $appearance->sidebar_color }} !important;
-            --color-primary-900: {{ $appearance->sidebar_color }} !important;
-            --color-primary-950: {{ $appearance->sidebar_color }} !important;
+            --color-primary-500: {{ $__safe_primary }} !important;
+            --color-primary-600: {{ $__safe_secondary }} !important;
+            --color-primary-700: {{ $__safe_secondary }} !important;
+            --color-primary-800: {{ $__safe_sidebar }} !important;
+            --color-primary-900: {{ $__safe_sidebar }} !important;
+            --color-primary-950: {{ $__safe_sidebar }} !important;
             
             @if(app()->getLocale() === 'ar')
                 --font-sans: 'Cairo', 'Amiri', ui-sans-serif, system-ui, sans-serif !important;
             @else
-                --font-sans: '{{ $appearance->font_family }}', 'Inter', ui-sans-serif, system-ui, sans-serif !important;
+                --font-sans: '{{ $__safe_font }}', 'Inter', ui-sans-serif, system-ui, sans-serif !important;
             @endif
         }
         
@@ -59,9 +65,7 @@
 
     @if($appearance->custom_css)
         @php
-            $__custom_css = trim((string) $appearance->custom_css);
-            $__custom_css = preg_replace('/<\s*\/?\s*[a-zA-Z][^>]*>/', '', $__custom_css) ?? '';
-            $__custom_css = str_ireplace(['</style', '<script', '</script'], '', $__custom_css);
+            $__custom_css = \App\Support\SafeCssSanitizer::clean($appearance->custom_css);
         @endphp
         @if($__custom_css !== '')
             <style>{!! $__custom_css !!}</style>

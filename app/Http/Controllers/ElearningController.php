@@ -16,6 +16,7 @@ use App\Services\ElearningService;
 use App\Support\Access\Roles;
 use App\Support\Access\StudentDataAccess;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ElearningController extends Controller
@@ -280,9 +281,9 @@ class ElearningController extends Controller
         $filePath = null;
         if ($request->hasFile('file')) {
             $file = $request->file('file');
-            $fileName = time().'_'.$student->nis.'_'.$elearningAssignment->id.'.'.$file->getClientOriginalExtension();
-            $file->move(public_path('uploads/submissions'), $fileName);
-            $filePath = 'uploads/submissions/'.$fileName;
+            $extension = strtolower($file->getClientOriginalExtension() ?: ($file->extension() ?: 'bin'));
+            $fileName = time().'_'.Str::uuid().'.'.$extension;
+            $filePath = $file->storeAs('private/elearning/submissions', $fileName, 'local');
         }
 
         ElearningSubmission::updateOrCreate(
@@ -298,6 +299,49 @@ class ElearningController extends Controller
         );
 
         return back()->with('success', 'Tugas berhasil dikumpulkan secara aman.');
+    }
+
+    /**
+     * Download or preview a student submission securely (owner student, class teacher, or admin).
+     */
+    public function downloadSubmission(ElearningSubmission $elearningSubmission)
+    {
+        $user = auth()->user();
+        $elearningSubmission->loadMissing('assignment.elearningClass');
+
+        $classTeacherId = $elearningSubmission->assignment?->elearningClass?->teacher_id;
+        $isOwnerStudent = $user->student && (int) $user->student->id === (int) $elearningSubmission->student_id;
+        $isClassTeacher = $classTeacherId !== null && (int) $classTeacherId === (int) $user->id;
+        $isAdmin = $this->userHasAnyRole($user, ['admin', 'superadmin']);
+
+        if (! $isOwnerStudent && ! $isClassTeacher && ! $isAdmin) {
+            abort(403, 'Anda tidak memiliki hak akses untuk mengunduh berkas pengerjaan ini.');
+        }
+
+        $relativePath = (string) ($elearningSubmission->file_path ?? '');
+        if ($relativePath === '' || str_contains($relativePath, '..')) {
+            abort(404, 'Berkas pengerjaan tidak ditemukan.');
+        }
+
+        $localDisk = Storage::disk('local');
+        if ($localDisk->exists($relativePath)) {
+            return $localDisk->response($relativePath);
+        }
+
+        // Legacy fallback for submissions stored before private disk migration
+        $publicDisk = Storage::disk('public');
+        if ($publicDisk->exists($relativePath)) {
+            return $publicDisk->response($relativePath);
+        }
+
+        $legacyPublicFile = public_path(ltrim($relativePath, '/'));
+        $publicRoot = realpath(public_path('uploads/submissions'));
+        $resolvedLegacy = realpath($legacyPublicFile);
+        if ($resolvedLegacy && $publicRoot && str_starts_with($resolvedLegacy, $publicRoot) && is_file($resolvedLegacy)) {
+            return response()->file($resolvedLegacy);
+        }
+
+        abort(404, 'Berkas pengerjaan tidak ditemukan.');
     }
 
     /**

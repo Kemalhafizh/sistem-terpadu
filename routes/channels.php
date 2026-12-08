@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Exam;
+use App\Models\ParentMessage;
 use App\Models\Student;
 use App\Models\User;
 use Illuminate\Support\Facades\Broadcast;
@@ -36,17 +37,51 @@ Broadcast::channel('chat.{studentId}', function (User $user, int $studentId) {
 });
 
 Broadcast::channel('chat.{studentId}.pair.{userA}.{userB}', function (User $user, int $studentId, int $userA, int $userB) {
-    if (! Student::whereKey($studentId)->exists()) {
+    if ($userA <= 0 || $userB <= 0 || $userA >= $userB) {
         return false;
     }
 
     $uid = (int) $user->id;
+    if ($uid !== $userA && $uid !== $userB) {
+        return false;
+    }
 
-    return $uid === (int) $userA || $uid === (int) $userB;
-});
+    $student = Student::with('classroom:id,teacher_id')->find($studentId);
+    if (! $student) {
+        return false;
+    }
 
-Broadcast::channel('forum.thread.{threadId}', function (User $user, int $threadId) {
-    return auth()->check();
+    $parentId = (int) ($student->parent_id ?? 0);
+    if ($parentId <= 0 || ($parentId !== $userA && $parentId !== $userB)) {
+        return false;
+    }
+
+    $staffParticipantId = ($parentId === $userA) ? $userB : $userA;
+    $homeroomTeacherId = (int) ($student->classroom?->teacher_id ?? 0);
+
+    if ($homeroomTeacherId > 0 && $staffParticipantId === $homeroomTeacherId) {
+        return true;
+    }
+
+    $staffUser = User::query()->select(['id', 'role'])->find($staffParticipantId);
+    if (! $staffUser) {
+        return false;
+    }
+
+    if (in_array(strtolower((string) $staffUser->role), ['guru', 'wali_kelas', 'bk', 'konselor'], true)) {
+        return true;
+    }
+
+    return ParentMessage::query()
+        ->where('student_id', $studentId)
+        ->where(function ($query) use ($userA, $userB) {
+            $query->where(function ($pair) use ($userA, $userB) {
+                $pair->where('sender_id', $userA)->where('recipient_id', $userB);
+            })->orWhere(function ($pair) use ($userA, $userB) {
+                $pair->where('sender_id', $userB)->where('recipient_id', $userA);
+            });
+        })
+        ->exists();
 });
 
 Broadcast::channel('dashboard', function (User $user) {

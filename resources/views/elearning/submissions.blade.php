@@ -110,7 +110,7 @@
                                         <td class="py-4 px-6 text-right" x-data="{ openGrade: false }">
                                             <div class="flex items-center justify-end space-x-2">
                                                 @if($sub->file_path)
-                                                    <a href="{{ asset($sub->file_path) }}" target="_blank" class="px-3 py-1.5 bg-gray-50 hover:bg-gray-100 dark:bg-slate-900 dark:border-slate-800 text-gray-700 dark:text-slate-300 border border-gray-100 rounded-lg transition-all" title="Buka berkas pengerjaan">
+                                                    <a href="{{ route('elearning.submission.download', $sub->id) }}" target="_blank" class="px-3 py-1.5 bg-gray-50 hover:bg-gray-100 dark:bg-slate-900 dark:border-slate-800 text-gray-700 dark:text-slate-300 border border-gray-100 rounded-lg transition-all" title="Buka berkas pengerjaan">
                                                         Buka File
                                                     </a>
                                                 @endif
