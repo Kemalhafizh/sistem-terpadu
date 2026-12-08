@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 use App\Events\ChatMessageSent;
 use App\Models\AcademicYear;
+use App\Models\AppearanceSetting;
 use App\Models\Classroom;
+use App\Models\ElearningAssignment;
+use App\Models\ElearningClass;
+use App\Models\ElearningSubmission;
 use App\Models\Exam;
 use App\Models\Letter;
 use App\Models\LetterTemplate;
@@ -23,6 +27,7 @@ use App\Models\UserDeviceToken;
 use App\Services\CbtEnterpriseService;
 use App\Services\LetterService;
 use App\Services\TotpSecurityService;
+use App\Support\SafeCssSanitizer;
 use App\Support\SafeHtmlSanitizer;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
@@ -568,4 +573,196 @@ test('POF-02 follow-up: security:encrypt-sensitive-settings encrypts legacy plai
 
     expect(DB::table('settings')->where('key', 'whatsapp_api_token')->value('value'))
         ->toBe($encryptedRaw);
+});
+
+test('post-FE audit: chat pair broadcast channel enforces canonical pair, parent ownership, and authorized staff roles while forum channel stays removed', function () {
+    config([
+        'broadcasting.default' => 'pusher',
+        'broadcasting.connections.pusher.driver' => 'pusher',
+        'broadcasting.connections.pusher.key' => 'local-key',
+        'broadcasting.connections.pusher.secret' => 'local-secret',
+        'broadcasting.connections.pusher.app_id' => 'sistem-terpadu',
+        'broadcasting.connections.pusher.options.host' => 'localhost',
+        'broadcasting.connections.pusher.options.port' => 8080,
+        'broadcasting.connections.pusher.options.scheme' => 'http',
+    ]);
+    require base_path('routes/channels.php');
+
+    $parent = User::factory()->create(['role' => 'parent']);
+    $homeroom = User::factory()->create(['role' => 'guru']);
+    $bkCounselor = User::factory()->create(['role' => 'bk']);
+    $otherStudentUser = User::factory()->create(['role' => 'student']);
+    $otherParent = User::factory()->create(['role' => 'parent']);
+
+    $classroom = Classroom::factory()->create(['teacher_id' => $homeroom->id]);
+    $student = Student::factory()->create([
+        'parent_id' => $parent->id,
+        'classroom_id' => $classroom->id,
+    ]);
+
+    [$homeroomMin, $homeroomMax] = [min($parent->id, $homeroom->id), max($parent->id, $homeroom->id)];
+    [$bkMin, $bkMax] = [min($parent->id, $bkCounselor->id), max($parent->id, $bkCounselor->id)];
+    [$attackerWithParentMin, $attackerWithParentMax] = [min($parent->id, $otherStudentUser->id), max($parent->id, $otherStudentUser->id)];
+    [$attackerWithOtherParentMin, $attackerWithOtherParentMax] = [min($otherParent->id, $homeroom->id), max($otherParent->id, $homeroom->id)];
+
+    // Legitimate parent <-> homeroom teacher canonical pair succeeds for both participants
+    $this->actingAs($parent)->postJson('/broadcasting/auth', [
+        'channel_name' => "private-chat.{$student->id}.pair.{$homeroomMin}.{$homeroomMax}",
+        'socket_id' => '1234.5678',
+    ])->assertOk();
+
+    $this->actingAs($homeroom)->postJson('/broadcasting/auth', [
+        'channel_name' => "private-chat.{$student->id}.pair.{$homeroomMin}.{$homeroomMax}",
+        'socket_id' => '1234.5678',
+    ])->assertOk();
+
+    // Legitimate parent <-> BK counselor canonical pair succeeds for both participants
+    $this->actingAs($parent)->postJson('/broadcasting/auth', [
+        'channel_name' => "private-chat.{$student->id}.pair.{$bkMin}.{$bkMax}",
+        'socket_id' => '1234.5678',
+    ])->assertOk();
+
+    $this->actingAs($bkCounselor)->postJson('/broadcasting/auth', [
+        'channel_name' => "private-chat.{$student->id}.pair.{$bkMin}.{$bkMax}",
+        'socket_id' => '1234.5678',
+    ])->assertOk();
+
+    // Attacker student naming themselves + victim parent in pair channel is rejected (403)
+    $this->actingAs($otherStudentUser)->postJson('/broadcasting/auth', [
+        'channel_name' => "private-chat.{$student->id}.pair.{$attackerWithParentMin}.{$attackerWithParentMax}",
+        'socket_id' => '1234.5678',
+    ])->assertForbidden();
+
+    // Unrelated parent naming themselves + student's homeroom teacher on student channel is rejected (403)
+    $this->actingAs($otherParent)->postJson('/broadcasting/auth', [
+        'channel_name' => "private-chat.{$student->id}.pair.{$attackerWithOtherParentMin}.{$attackerWithOtherParentMax}",
+        'socket_id' => '1234.5678',
+    ])->assertForbidden();
+
+    // Non-canonical reversed order or self-pair is rejected (403)
+    $this->actingAs($parent)->postJson('/broadcasting/auth', [
+        'channel_name' => "private-chat.{$student->id}.pair.{$homeroomMax}.{$homeroomMin}",
+        'socket_id' => '1234.5678',
+    ])->assertForbidden();
+
+    $this->actingAs($parent)->postJson('/broadcasting/auth', [
+        'channel_name' => "private-chat.{$student->id}.pair.{$parent->id}.{$parent->id}",
+        'socket_id' => '1234.5678',
+    ])->assertForbidden();
+
+    // Cut-module forum channel must no longer authorize
+    $this->actingAs($parent)->postJson('/broadcasting/auth', [
+        'channel_name' => 'private-forum.thread.1',
+        'socket_id' => '1234.5678',
+    ])->assertForbidden();
+});
+
+test('post-FE audit: SafeCssSanitizer and Appearance layouts block nested style breakouts, CSS escapes, and malicious font names while keeping valid CSS', function () {
+    $nestedPayload = '</st</styleyle><scri</scriptpt>alert(1)</script><img src=x onerror=alert(1)>';
+    $obfuscatedPayload = ".x { width: expression(alert(1)); background: url(java/*x*/script:alert(1)); color: url(\\6a avascript:alert(2)); }\n@import url('https://evil.test/steal.css');";
+    $validCss = '.card > .title { border: 1px solid #3b82f6; color: red; }';
+
+    $sanitizedNested = SafeCssSanitizer::clean($nestedPayload);
+    expect($sanitizedNested)->not->toContain('<')
+        ->and(strtolower($sanitizedNested))->not->toContain('</style')
+        ->and(strtolower($sanitizedNested))->not->toContain('<script');
+
+    $sanitizedObfuscated = SafeCssSanitizer::clean($obfuscatedPayload);
+    expect(strtolower($sanitizedObfuscated))->not->toContain('expression(')
+        ->and(strtolower($sanitizedObfuscated))->not->toContain('javascript:')
+        ->and(strtolower($sanitizedObfuscated))->not->toContain('@import');
+
+    expect(SafeCssSanitizer::clean($validCss))->toBe($validCss);
+
+    // Controller rejects crafted font_family containing CSS/style breakout characters and sanitizes saved custom_css
+    $admin = User::factory()->create(['role' => 'admin']);
+    $this->actingAs($admin)->put(route('admin.appearance.update'), [
+        'app_name' => 'SMA Sultan Agung',
+        'primary_color' => '#3b82f6',
+        'secondary_color' => '#8b5cf6',
+        'accent_color' => '#06b6d4',
+        'sidebar_color' => '#0f172a',
+        'font_family' => "Inter';}</style><script>alert(1)</script>",
+        'footer_text' => 'Copyright 2026',
+    ])->assertSessionHasErrors('font_family');
+
+    $this->actingAs($admin)->put(route('admin.appearance.update'), [
+        'app_name' => 'SMA Sultan Agung',
+        'primary_color' => '#3b82f6',
+        'secondary_color' => '#8b5cf6',
+        'accent_color' => '#06b6d4',
+        'sidebar_color' => '#0f172a',
+        'font_family' => 'Plus Jakarta Sans',
+        'custom_css' => $nestedPayload."\n".$validCss,
+        'footer_text' => 'Copyright 2026',
+    ])->assertRedirect(route('admin.appearance.index'));
+
+    // Even if raw DB contains un-sanitized legacy payload, layouts still sanitize on render
+    $setting = AppearanceSetting::firstOrFail();
+    $setting->update(['custom_css' => $nestedPayload."\n".$validCss]);
+    Cache::forget('appearance_settings');
+
+    auth()->logout();
+    $guestHtml = $this->get('/login')->assertOk()->getContent();
+    expect($guestHtml)->not->toContain('<script>alert(1)</script>')
+        ->and($guestHtml)->not->toContain('<img src=x')
+        ->and($guestHtml)->toContain('.card > .title');
+});
+
+test('post-FE audit: elearning assignment submissions store files privately on local disk and enforce owner/teacher/admin download authorization', function () {
+    Storage::fake('local');
+
+    $teacher = User::factory()->create(['role' => 'guru']);
+    $otherTeacher = User::factory()->create(['role' => 'guru']);
+    $studentUser = User::factory()->create(['role' => 'student']);
+    $otherStudentUser = User::factory()->create(['role' => 'student']);
+    $admin = User::factory()->create(['role' => 'admin']);
+
+    $classroom = Classroom::factory()->create(['teacher_id' => $teacher->id]);
+    $subject = Subject::factory()->create();
+
+    $student = Student::factory()->create([
+        'user_id' => $studentUser->id,
+        'classroom_id' => $classroom->id,
+    ]);
+    Student::factory()->create([
+        'user_id' => $otherStudentUser->id,
+        'classroom_id' => $classroom->id,
+    ]);
+
+    $elearningClass = ElearningClass::create([
+        'subject_id' => $subject->id,
+        'classroom_id' => $classroom->id,
+        'teacher_id' => $teacher->id,
+        'name' => 'Matematika XI',
+    ]);
+    $assignment = ElearningAssignment::create([
+        'elearning_class_id' => $elearningClass->id,
+        'title' => 'Latihan Bab 1',
+        'description' => 'Kerjakan soal nomor 1-5.',
+        'due_at' => now()->addDays(2),
+        'allow_late' => false,
+    ]);
+
+    $this->actingAs($studentUser)
+        ->post(route('elearning.assignment.submit', $assignment->uuid), [
+            'file' => UploadedFile::fake()->createWithContent('jawaban.pdf', "%PDF-1.4\n%%EOF"),
+        ])->assertRedirect();
+
+    $submission = ElearningSubmission::where('elearning_assignment_id', $assignment->id)
+        ->where('student_id', $student->id)
+        ->firstOrFail();
+
+    expect($submission->file_path)->toStartWith('private/elearning/submissions/')
+        ->and($submission->file_path)->not->toContain($student->nis);
+    Storage::disk('local')->assertExists($submission->file_path);
+
+    // Owner student, class teacher, and admin may download
+    $this->actingAs($studentUser)->get(route('elearning.submission.download', $submission->id))->assertOk();
+    $this->actingAs($teacher)->get(route('elearning.submission.download', $submission->id))->assertOk();
+    $this->actingAs($admin)->get(route('elearning.submission.download', $submission->id))->assertOk();
+
+    // Other classmate and unrelated teacher receive 403 Forbidden
+    $this->actingAs($otherStudentUser)->get(route('elearning.submission.download', $submission->id))->assertForbidden();
+    $this->actingAs($otherTeacher)->get(route('elearning.submission.download', $submission->id))->assertForbidden();
 });

@@ -1226,6 +1226,7 @@ Route::middleware('auth')->group(function () {
         Route::get('elearning/class/{elearningClass}/material/{material}', [ElearningController::class, 'showMaterial'])->name('elearning.material.show');
         Route::post('elearning/material/{material}/comment', [ElearningController::class, 'storeComment'])->name('elearning.comment.store');
         Route::delete('elearning/material/{material}/comment/{comment}', [ElearningController::class, 'deleteComment'])->name('elearning.comment.destroy');
+        Route::get('elearning/submission/{elearningSubmission}/download', [ElearningController::class, 'downloadSubmission'])->name('elearning.submission.download');
     });
 
     // Student Actions

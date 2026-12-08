@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\AppearanceSetting;
+use App\Support\SafeCssSanitizer;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
@@ -69,11 +70,11 @@ class AppearanceService
     public function generateCssVariables(AppearanceSetting $setting): string
     {
         // Fallback checks
-        $primary = $setting->primary_color ?: '#3b82f6';
-        $secondary = $setting->secondary_color ?: '#8b5cf6';
-        $accent = $setting->accent_color ?: '#06b6d4';
-        $sidebar = $setting->sidebar_color ?: '#0f172a';
-        $font = $setting->font_family ?: 'Inter';
+        $primary = preg_match('/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/', (string) $setting->primary_color) ? $setting->primary_color : '#3b82f6';
+        $secondary = preg_match('/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/', (string) $setting->secondary_color) ? $setting->secondary_color : '#8b5cf6';
+        $accent = preg_match('/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/', (string) $setting->accent_color) ? $setting->accent_color : '#06b6d4';
+        $sidebar = preg_match('/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/', (string) $setting->sidebar_color) ? $setting->sidebar_color : '#0f172a';
+        $font = SafeCssSanitizer::cleanFontFamily($setting->font_family);
 
         $css = "
         :root {
@@ -85,8 +86,9 @@ class AppearanceService
         }
         ";
 
-        if ($setting->custom_css) {
-            $css .= "\n/* Kustom CSS Tambahan */\n".$setting->custom_css;
+        $cleanCustomCss = SafeCssSanitizer::clean($setting->custom_css);
+        if ($cleanCustomCss !== '') {
+            $css .= "\n/* Kustom CSS Tambahan */\n".$cleanCustomCss;
         }
 
         return $css;
@@ -98,6 +100,7 @@ class AppearanceService
     public function saveSettings(array $data): void
     {
         $settings = $this->getSettings();
+
         $updateData = [];
 
         // Handle text/config fields
@@ -109,7 +112,14 @@ class AppearanceService
 
         foreach ($fields as $field) {
             if (array_key_exists($field, $data)) {
-                $updateData[$field] = $data[$field];
+                if ($field === 'custom_css') {
+                    $cleanedCss = SafeCssSanitizer::clean($data[$field]);
+                    $updateData[$field] = $cleanedCss !== '' ? $cleanedCss : null;
+                } elseif ($field === 'font_family') {
+                    $updateData[$field] = SafeCssSanitizer::cleanFontFamily($data[$field]);
+                } else {
+                    $updateData[$field] = $data[$field];
+                }
             }
         }
 

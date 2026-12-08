@@ -68,7 +68,9 @@ Hasilnya, persetujuan rutin harian dan mingguan tidak lagi menumpuk di Kepala Se
 | Guru mapel | Batas input nilai rapor | Pengingat dari kegiatan kunci "batas input nilai". Wali kelas melihat mapel mana yang belum lengkap |
 | Kepala TU | Impor sidik jari, tagihan, surat | Impor file sekali per bulan, tagihan massal, template surat |
 
+---
 
+## 2. Hak Akses Berlapis Tiga
 
 Akses seseorang adalah **gabungan** dari tiga lapis. Satu orang boleh memegang beberapa jabatan sekaligus (*double role*).
 
