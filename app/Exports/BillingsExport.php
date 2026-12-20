@@ -3,7 +3,7 @@
 namespace App\Exports;
 
 use App\Models\Billing;
-use Illuminate\Support\Collection;
+use Illuminate\Database\Eloquent\Builder;
 use Maatwebsite\Excel\Concerns\FromQuery;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
@@ -11,11 +11,13 @@ use Maatwebsite\Excel\Concerns\WithMapping;
 class BillingsExport implements FromQuery, WithHeadings, WithMapping
 {
     /**
-     * @return Collection
+     * @return Builder<Billing>
      */
-    public function query()
+    public function query(): Builder
     {
-        return Billing::query()->with(['student.user', 'category', 'academicYear']);
+        return Billing::query()
+            ->with(['student.user', 'category', 'academicYear'])
+            ->orderBy('id');
     }
 
     public function headings(): array
@@ -32,7 +34,7 @@ class BillingsExport implements FromQuery, WithHeadings, WithMapping
         ];
     }
 
-    public function map($billing): array
+    public function map(mixed $billing): array
     {
         return [
             '#'.$billing->id,

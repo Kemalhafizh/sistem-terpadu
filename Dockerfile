@@ -1,4 +1,4 @@
-FROM php:8.4-fpm AS base
+FROM php:8.5-fpm AS base
 
 # Arguments defined in docker-compose.yml
 ARG user
@@ -21,9 +21,9 @@ RUN apt-get update && apt-get install -y \
     supervisor \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# Install PHP extensions (both MySQL and SQLite for flexibility)
+# Install PHP extensions (OPcache is compiled into PHP 8.5 core by default)
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
-    && docker-php-ext-install pdo_mysql pdo_sqlite mbstring exif pcntl bcmath gd zip opcache
+    && docker-php-ext-install pdo_mysql pdo_sqlite mbstring exif pcntl bcmath gd zip
 
 # Configure OPcache for production performance
 RUN { \
@@ -64,8 +64,8 @@ COPY --chown=$user:$user . /var/www
 # Install Composer dependencies (no dev)
 RUN composer install --no-dev --optimize-autoloader --no-interaction --no-progress
 
-# Install Node.js for Vite build
-RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+# Install Node.js 26 LTS for Vite build
+RUN curl -fsSL https://deb.nodesource.com/setup_26.x | bash - \
     && apt-get install -y nodejs \
     && npm ci --ignore-scripts \
     && npm run build \

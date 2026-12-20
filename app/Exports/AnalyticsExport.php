@@ -3,9 +3,10 @@
 namespace App\Exports;
 
 use App\Services\AnalyticsService;
+use Maatwebsite\Excel\Concerns\Export;
 use Maatwebsite\Excel\Concerns\WithMultipleSheets;
 
-class AnalyticsExport implements WithMultipleSheets
+class AnalyticsExport implements Export, WithMultipleSheets
 {
     protected $analyticsService;
 

@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Maatwebsite\Excel\Concerns\Import;
 use Maatwebsite\Excel\Facades\Excel;
 
 class ImportExportService
@@ -232,7 +233,7 @@ class ImportExportService
      */
     public function parseUploadedFile(UploadedFile $file): array
     {
-        $sheets = Excel::toArray(new class {}, $file);
+        $sheets = Excel::toArray(new class implements Import {}, $file);
         $rows = $sheets[0] ?? [];
 
         if (empty($rows)) {

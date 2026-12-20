@@ -22,7 +22,7 @@ class GenericExport implements FromCollection, WithHeadings, WithMapping
         $this->mapCallback = $mapCallback;
     }
 
-    public function collection()
+    public function collection(): Collection
     {
         return $this->collection;
     }
@@ -32,7 +32,7 @@ class GenericExport implements FromCollection, WithHeadings, WithMapping
         return $this->headings;
     }
 
-    public function map($row): array
+    public function map(mixed $row): array
     {
         return ($this->mapCallback)($row);
     }

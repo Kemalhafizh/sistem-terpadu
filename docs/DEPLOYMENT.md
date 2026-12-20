@@ -44,14 +44,14 @@ Repositori menyediakan berkas `Dockerfile` (multi-stage build) dan `docker-compo
 
 ---
 
-## 2. Deployment VPS Langsung (Ubuntu / Debian, Nginx, PHP 8.4, Systemd)
+## 2. Deployment VPS Langsung (Ubuntu / Debian, Nginx, PHP 8.5, Systemd)
 
 ### A. Instalasi Paket Server
 ```bash
 sudo add-apt-repository ppa:ondrej/php -y
 sudo apt update
-sudo apt install nginx php8.4-fpm php8.4-cli php8.4-sqlite3 php8.4-mysql php8.4-pgsql \
-  php8.4-mbstring php8.4-xml php8.4-curl php8.4-zip php8.4-gd unzip git -y
+sudo apt install nginx php8.5-fpm php8.5-cli php8.5-sqlite3 php8.5-mysql php8.5-pgsql \
+  php8.5-mbstring php8.5-xml php8.5-curl php8.5-zip php8.5-gd unzip git -y
 ```
 
 ### B. Penyiapan Aplikasi
@@ -92,7 +92,7 @@ server {
     error_page 404 /index.php;
 
     location ~ \.php$ {
-        fastcgi_pass unix:/var/run/php/php8.4-fpm.sock;
+        fastcgi_pass unix:/var/run/php/php8.5-fpm.sock;
         fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
         include fastcgi_params;
     }
@@ -116,7 +116,7 @@ User=www-data
 Group=www-data
 Restart=always
 WorkingDirectory=/var/www/sistem-terpadu
-ExecStart=/usr/bin/php8.4 /var/www/sistem-terpadu/artisan queue:work --sleep=3 --tries=3 --max-time=3600
+ExecStart=/usr/bin/php8.5 /var/www/sistem-terpadu/artisan queue:work --sleep=3 --tries=3 --max-time=3600
 
 [Install]
 WantedBy=multi-user.target
@@ -133,7 +133,7 @@ User=www-data
 Group=www-data
 Restart=always
 WorkingDirectory=/var/www/sistem-terpadu
-ExecStart=/usr/bin/php8.4 /var/www/sistem-terpadu/artisan reverb:start --host=127.0.0.1 --port=8080
+ExecStart=/usr/bin/php8.5 /var/www/sistem-terpadu/artisan reverb:start --host=127.0.0.1 --port=8080
 
 [Install]
 WantedBy=multi-user.target
