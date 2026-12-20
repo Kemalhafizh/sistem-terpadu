@@ -25,6 +25,7 @@ use App\Http\Controllers\Api\v1\CounselingMobileApiController;
 use App\Http\Controllers\Api\v1\DailyAssessmentMobileApiController;
 use App\Http\Controllers\Api\v1\DisciplineMobileApiController;
 use App\Http\Controllers\Api\v1\DocumentMobileApiController;
+use App\Http\Controllers\Api\v1\DutyAndGatePassApiController;
 use App\Http\Controllers\Api\v1\ElearningMobileApiController;
 use App\Http\Controllers\Api\v1\ElectiveSurveyApiController;
 use App\Http\Controllers\Api\v1\ERaporApiController;
@@ -89,6 +90,9 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
     Route::get('rapor/files/{pdf}', [ERaporApiController::class, 'downloadPdf'])
         ->middleware('signed')
         ->name('api.v1.rapor.files.show');
+    Route::get('gate-pass/verify/{token}', [DutyAndGatePassApiController::class, 'verifyPublic'])
+        ->middleware('throttle:60,1')
+        ->name('api.v1.gate-pass.verify');
 
     // === SPMB / PPDB MOBILE (PUBLIC) ===
     Route::prefix('spmb')->group(function () {
@@ -198,6 +202,9 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
             Route::put('elective-survey/choices', [ElectiveSurveyApiController::class, 'submitChoices']);
             Route::get('next-classroom', [ElectiveSurveyApiController::class, 'studentNextClassroom']);
             Route::get('enrollment-history', [ElectiveSurveyApiController::class, 'studentEnrollmentHistory']);
+
+            // C8: Izin Keluar & Gate Pass QR Siswa
+            Route::get('gate-passes', [DutyAndGatePassApiController::class, 'studentGatePasses']);
         });
 
         // === NEW ORANG TUA SCOPED ===
@@ -211,6 +218,7 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
             Route::get('child/{student}/points', [ApiParentController::class, 'childPoints']);
             Route::get('child/{student}/elective-survey', [ElectiveSurveyApiController::class, 'parentChildSurvey']);
             Route::get('child/{student}/enrollment-history', [ElectiveSurveyApiController::class, 'parentChildEnrollmentHistory']);
+            Route::get('child/{student}/gate-passes', [DutyAndGatePassApiController::class, 'parentChildGatePasses']);
             Route::get('messages', [ApiParentController::class, 'messages']);
             Route::post('messages', [ApiParentController::class, 'sendMessage']);
 
@@ -218,6 +226,9 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
             Route::get('leave-requests', [StudentLeaveApiController::class, 'parentIndex']);
             Route::post('leave-requests', [StudentLeaveApiController::class, 'store']);
             Route::post('leave-requests/{leaveRequest}/cancel', [StudentLeaveApiController::class, 'cancel']);
+
+            // C8: Riwayat Gate Pass & Keterlambatan Anak
+            Route::get('gate-passes', [DutyAndGatePassApiController::class, 'parentGatePasses']);
         });
 
         // C3: Persetujuan Izin / Sakit Siswa (Wali Kelas / Guru / Waka Kesiswaan / Admin)
@@ -227,6 +238,35 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
             Route::post('{leaveRequest}/reject', [StudentLeaveApiController::class, 'reject']);
             Route::post('{leaveRequest}/revoke', [StudentLeaveApiController::class, 'revoke']);
         });
+
+        // C6-C8: Operasional Piket Harian SMA, Guru Pengganti (Inval), Buku Piket, Gate Pass QR & Keterlambatan Gerbang Pagi
+        Route::prefix('piket')
+            ->middleware('role:guru,teacher,wali_kelas,bk,waka_kurikulum,waka_kesiswaan,kepala_sekolah,kepsek,staf_tu,petugas_uks,admin,superadmin')
+            ->group(function () {
+                Route::get('board', [DutyAndGatePassApiController::class, 'board']);
+
+                Route::get('schedules', [DutyAndGatePassApiController::class, 'schedules']);
+                Route::post('schedules', [DutyAndGatePassApiController::class, 'upsertSchedule']);
+                Route::delete('schedules/{schedule}', [DutyAndGatePassApiController::class, 'deleteSchedule'])->whereNumber('schedule');
+
+                Route::get('substitutions', [DutyAndGatePassApiController::class, 'substitutions']);
+                Route::post('substitutions', [DutyAndGatePassApiController::class, 'assignSubstitution']);
+                Route::post('substitutions/{substitution}/cancel', [DutyAndGatePassApiController::class, 'cancelSubstitution']);
+                Route::get('substitutions/recap', [DutyAndGatePassApiController::class, 'substitutionRecap']);
+
+                Route::get('daily-logs', [DutyAndGatePassApiController::class, 'dailyLogs']);
+                Route::post('daily-logs', [DutyAndGatePassApiController::class, 'saveDailyLog']);
+                Route::post('daily-logs/{log}/submit', [DutyAndGatePassApiController::class, 'submitDailyLog']);
+                Route::post('daily-logs/{log}/review', [DutyAndGatePassApiController::class, 'reviewDailyLog']);
+
+                Route::get('gate-passes', [DutyAndGatePassApiController::class, 'gatePasses']);
+                Route::post('gate-passes', [DutyAndGatePassApiController::class, 'createGatePass']);
+                Route::post('gate-passes/verify-exit', [DutyAndGatePassApiController::class, 'verifyGateExit']);
+                Route::post('gate-passes/verify-return', [DutyAndGatePassApiController::class, 'verifyGateReturn']);
+                Route::post('gate-passes/{pass}/approve', [DutyAndGatePassApiController::class, 'approveGatePass']);
+                Route::post('gate-passes/{pass}/reject', [DutyAndGatePassApiController::class, 'rejectGatePass']);
+                Route::post('tardy', [DutyAndGatePassApiController::class, 'recordTardy']);
+            });
 
         // === NEW GURU & BK SCOPED ===
         Route::prefix('teacher')->middleware('role:guru,teacher,bk')->group(function () {

@@ -10,7 +10,9 @@ use App\Models\Schedule;
 use App\Models\SchedulePreset;
 use App\Models\SessionAttendance;
 use App\Models\Student;
+use App\Models\StudentGatePass;
 use App\Models\StudentLeaveRequest;
+use App\Models\TeacherSubstitution;
 use App\Models\TeachingJournal;
 use App\Models\User;
 use App\Services\Mobile\FcmNotificationService;
@@ -171,6 +173,27 @@ class ClassSessionService
             $this->materialize($schedule, $date);
         }
 
+        // Also materialize any schedule assigned to this teacher as an inval substitute today.
+        $substitutions = TeacherSubstitution::query()
+            ->with('schedule')
+            ->where('duty_date', $date)
+            ->where('substitute_teacher_id', $teacher->id)
+            ->where('mode', TeacherSubstitution::MODE_INVAL_TEACHER)
+            ->whereIn('status', [TeacherSubstitution::STATUS_ASSIGNED, TeacherSubstitution::STATUS_COMPLETED])
+            ->get();
+
+        foreach ($substitutions as $sub) {
+            if ($sub->schedule) {
+                $session = $this->materialize($sub->schedule, $date);
+                if ($session && (int) ($session->substitute_teacher_id ?? 0) !== (int) $teacher->id) {
+                    $session->forceFill([
+                        'substitute_teacher_id' => $teacher->id,
+                        'substitution_mode' => $sub->mode,
+                    ])->save();
+                }
+            }
+        }
+
         return $this->withListData(ClassSession::forTeacher($teacher->id)->forDate($date))
             ->orderBy('scheduled_start')
             ->get();
@@ -186,12 +209,22 @@ class ClassSessionService
     public function start(User $teacher, int $scheduleId, ?string $topic = null, ?Carbon $now = null): ClassSession
     {
         $now ??= now();
+        $date = $now->toDateString();
 
         $schedule = Schedule::find($scheduleId);
         if (! $schedule) {
             throw new ClassSessionException(__('Jadwal tidak ditemukan.'), 404, errorCode: 'schedule_not_found');
         }
-        if ((int) $schedule->teacher_id !== (int) $teacher->id) {
+
+        $activeSubstitution = TeacherSubstitution::query()
+            ->where('schedule_id', $schedule->id)
+            ->where('duty_date', $date)
+            ->where('substitute_teacher_id', $teacher->id)
+            ->where('mode', TeacherSubstitution::MODE_INVAL_TEACHER)
+            ->where('status', TeacherSubstitution::STATUS_ASSIGNED)
+            ->first();
+
+        if ((int) $schedule->teacher_id !== (int) $teacher->id && ! $activeSubstitution) {
             throw new ClassSessionException(__('Anda tidak dijadwalkan mengajar pada jadwal ini.'), 403, errorCode: 'not_your_schedule');
         }
         if ($schedule->day !== self::dayName($now)) {
@@ -202,12 +235,12 @@ class ClassSessionService
             throw new ClassSessionException(__('Jadwal ini bukan milik tahun ajaran aktif.'), 422, errorCode: 'schedule_not_current_year');
         }
 
-        $session = $this->materialize($schedule, $now->toDateString());
+        $session = $this->materialize($schedule, $date);
         if (! $session) {
             throw new ClassSessionException(__('Jam pelajaran untuk jadwal ini belum dikonfigurasi. Hubungi Waka Kurikulum.'), 422, errorCode: 'lesson_hours_missing');
         }
 
-        $session = DB::transaction(function () use ($session, $topic, $now) {
+        $session = DB::transaction(function () use ($session, $topic, $now, $activeSubstitution) {
             /** @var ClassSession $session */
             $session = ClassSession::whereKey($session->id)->lockForUpdate()->firstOrFail();
 
@@ -224,12 +257,23 @@ class ClassSessionService
                 throw new ClassSessionException(__('Waktu jadwal kelas ini sudah lewat.'), 422, errorCode: 'outside_schedule_window');
             }
 
-            $session->update([
+            $updates = [
                 'status' => ClassSession::STATUS_ACTIVE,
                 'actual_start' => $now,
                 'qr_secret' => Str::random(64),
                 'topic' => $topic !== null && trim($topic) !== '' ? trim($topic) : $session->topic,
-            ]);
+            ];
+
+            if ($activeSubstitution) {
+                $updates['substitute_teacher_id'] = $activeSubstitution->substitute_teacher_id;
+                $updates['substitution_mode'] = $activeSubstitution->mode;
+            }
+
+            $session->update($updates);
+
+            if ($activeSubstitution && (int) ($activeSubstitution->class_session_id ?? 0) !== (int) $session->id) {
+                $activeSubstitution->update(['class_session_id' => $session->id]);
+            }
 
             $this->populateRoster($session, $now);
 
@@ -244,7 +288,8 @@ class ClassSessionService
     /**
      * Snapshot the classroom roster as "alpha" (rule 6): anyone who doesn't
      * check in before the session closes stays alpha. Approved student leaves
-     * (C3) or daily S/I entries are pre-marked as "sakit"/"izin" automatically.
+     * (C3), daily S/I entries, or active overlapping gate passes (C8) are
+     * pre-marked as "sakit"/"izin" automatically.
      */
     private function populateRoster(ClassSession $session, Carbon $now): void
     {
@@ -274,11 +319,22 @@ class ClassSessionService
             ->get()
             ->keyBy('student_id');
 
-        $rows = $studentIds->map(function ($studentId) use ($session, $now, $approvedLeaves, $dailyExcused) {
+        $activeGatePasses = StudentGatePass::query()
+            ->whereIn('student_id', $studentIds)
+            ->where('pass_date', $sessionDate)
+            ->whereIn('pass_type', StudentGatePass::SESSION_EXCUSE_TYPES)
+            ->whereIn('status', StudentGatePass::ACTIVE_EXCUSE_STATUSES)
+            ->get()
+            ->filter(fn (StudentGatePass $pass) => $pass->overlapsClassSession($session))
+            ->keyBy('student_id');
+
+        $rows = $studentIds->map(function ($studentId) use ($session, $now, $approvedLeaves, $dailyExcused, $activeGatePasses) {
             /** @var StudentLeaveRequest|null $leave */
             $leave = $approvedLeaves->get($studentId);
             /** @var Attendance|null $daily */
             $daily = $dailyExcused->get($studentId);
+            /** @var StudentGatePass|null $gatePass */
+            $gatePass = $activeGatePasses->get($studentId);
 
             if ($leave) {
                 $status = $leave->sessionAttendanceStatus();
@@ -286,6 +342,14 @@ class ClassSessionService
                 $recordedBy = $leave->decided_by ?? $leave->submitted_by;
                 $leaveRequestId = $leave->id;
                 $notes = 'Izin disetujui ('.strtoupper($leave->type).'): '.$leave->reason;
+            } elseif ($gatePass) {
+                $status = $gatePass->pass_type === StudentGatePass::TYPE_PULANG_SAKIT_UKS
+                    ? SessionAttendance::STATUS_SAKIT
+                    : SessionAttendance::STATUS_IZIN;
+                $method = SessionAttendance::METHOD_MANUAL_TEACHER;
+                $recordedBy = $gatePass->approved_by ?? $gatePass->requested_by;
+                $leaveRequestId = null;
+                $notes = $gatePass->typeLabel().': '.$gatePass->reason;
             } elseif ($daily) {
                 $status = $daily->status === 'S' ? SessionAttendance::STATUS_SAKIT : SessionAttendance::STATUS_IZIN;
                 $method = SessionAttendance::METHOD_MANUAL_TEACHER;
@@ -359,6 +423,11 @@ class ClassSessionService
                 'topic' => $topic !== null && trim($topic) !== '' ? trim($topic) : $locked->topic,
             ]);
 
+            TeacherSubstitution::query()
+                ->where('class_session_id', $locked->id)
+                ->where('status', TeacherSubstitution::STATUS_ASSIGNED)
+                ->update(['status' => TeacherSubstitution::STATUS_COMPLETED]);
+
             return $locked;
         });
 
@@ -425,7 +494,7 @@ class ClassSessionService
 
         try {
             $journal = TeachingJournal::create([
-                'user_id' => $session->teacher_id,
+                'user_id' => $session->effectiveTeacherId(),
                 'subject_id' => $session->subject_id,
                 'classroom_id' => $session->classroom_id,
                 'academic_year_id' => $session->academic_year_id,
@@ -967,7 +1036,7 @@ class ClassSessionService
     {
         $session = $this->findSession($sessionId);
 
-        if ((int) $session->teacher_id !== (int) $teacher->id && ! in_array($teacher->role, ['admin', 'superadmin'], true)) {
+        if (! $session->isAssignedTeacher($teacher) && ! in_array($teacher->role, ['admin', 'superadmin'], true)) {
             throw new ClassSessionException(__('Anda bukan guru pengampu sesi kelas ini.'), 403, errorCode: 'not_your_schedule');
         }
 
@@ -990,7 +1059,7 @@ class ClassSessionService
     public function withListData($query)
     {
         return $query
-            ->with(['subject', 'classroom', 'teacher'])
+            ->with(['subject', 'classroom', 'teacher', 'substituteTeacher:id,name'])
             ->withCount([
                 'attendances as total_students',
                 'attendances as present_count' => fn ($q) => $q->whereIn('status', SessionAttendance::PRESENT_STATUSES),
@@ -1051,7 +1120,7 @@ class ClassSessionService
             $session = $this->materialize($schedule, $date);
             if ($session && $this->claimReminder($session, 'start_reminder_sent_at', ClassSession::STATUS_SCHEDULED, $now)) {
                 $session->loadMissing(['subject', 'classroom']);
-                $this->push([$session->teacher_id],
+                $this->push([$session->effectiveTeacherId()],
                     "Sesi {$session->subject?->name} {$session->classroom?->name} dimulai {$lead} menit lagi",
                     'Tap untuk memulai kelas.',
                     ['type' => 'class_session_start_reminder', 'session_id' => (string) $session->id, 'schedule_id' => (string) $schedule->id]
@@ -1067,7 +1136,7 @@ class ClassSessionService
                 || ! $this->claimReminder($session, 'end_reminder_sent_at', ClassSession::STATUS_ACTIVE, $now)) {
                 continue;
             }
-            $this->push([$session->teacher_id],
+            $this->push([$session->effectiveTeacherId()],
                 "Sesi {$session->subject?->name} {$session->classroom?->name} berakhir {$lead} menit lagi",
                 $session->absent_count > 0 ? "{$session->absent_count} siswa belum absen." : 'Semua siswa sudah tercatat.',
                 ['type' => 'class_session_end_reminder', 'session_id' => (string) $session->id]
@@ -1163,7 +1232,8 @@ class ClassSessionService
 
     private function notifyStudentsSessionStarted(ClassSession $session): void
     {
-        $session->loadMissing(['subject', 'teacher']);
+        $session->loadMissing(['subject', 'teacher', 'substituteTeacher']);
+        $teacherName = $session->substituteTeacher?->name ?? $session->teacher?->name;
         $userIds = Student::whereIn('id', $session->attendances()->pluck('student_id'))
             ->whereNotNull('user_id')
             ->pluck('user_id')
@@ -1171,7 +1241,7 @@ class ClassSessionService
 
         $this->push($userIds,
             "Sesi {$session->subject?->name} dimulai!",
-            "Segera scan QR dari layar {$session->teacher?->name}.",
+            "Segera scan QR dari layar {$teacherName}.",
             ['type' => 'class_session_started', 'session_id' => (string) $session->id]
         );
     }
@@ -1193,7 +1263,7 @@ class ClassSessionService
         );
 
         if ($auto) {
-            $this->push([$session->teacher_id],
+            $this->push([$session->effectiveTeacherId()],
                 "Sesi {$subject} {$session->classroom?->name} ditutup otomatis",
                 "{$session->absent_count} siswa tercatat alpha.",
                 ['type' => 'class_session_auto_closed', 'session_id' => (string) $session->id]

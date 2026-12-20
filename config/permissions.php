@@ -57,6 +57,12 @@ return [
             'sensitive' => false,
             'implies_roles' => ['waka_kurikulum'],
         ],
+        'piket.kelola' => [
+            'label' => 'Kelola Piket Harian, Guru Pengganti (Inval) & Izin Keluar Gerbang (Gate Pass)',
+            'module' => 'kurikulum',
+            'sensitive' => false,
+            'implies_roles' => [],
+        ],
         'kesiswaan.kelola' => [
             'label' => 'Kelola Kesiswaan, Ekstrakurikuler & Kedisiplinan',
             'module' => 'kesiswaan',
@@ -163,6 +169,7 @@ return [
                 'akademik.kelola_struktur',
                 'kurikulum.kelola',
                 'kurikulum.kelola_p5',
+                'piket.kelola',
                 'kesiswaan.kelola',
                 'sarpras.kelola',
                 'humas.kelola',
@@ -183,6 +190,7 @@ return [
                 'kurikulum.kelola',
                 'kurikulum.kelola_p5',
                 'kurikulum.tetapkan_kenaikan',
+                'piket.kelola',
             ],
         ],
         [
@@ -197,6 +205,17 @@ return [
             ],
         ],
         [
+            'code' => 'koordinator_piket',
+            'name' => 'Koordinator Piket Harian',
+            'description' => 'Mengelola roster guru piket, penugasan guru pengganti (inval), gate pass izin keluar siswa, dan buku piket harian.',
+            'allowed_account_types' => ['guru'],
+            'is_system' => false,
+            'is_active' => true,
+            'permissions' => [
+                'piket.kelola',
+            ],
+        ],
+        [
             'code' => 'waka_kesiswaan',
             'name' => 'Waka Kesiswaan',
             'description' => 'Wakil Kepala Sekolah bidang Kesiswaan, kedisiplinan, OSIS/MPK, dan ekstrakurikuler.',
@@ -205,6 +224,7 @@ return [
             'is_active' => true,
             'permissions' => [
                 'pimpinan.dasbor',
+                'piket.kelola',
                 'kesiswaan.kelola',
                 'bk.catatan_rahasia',
             ],
