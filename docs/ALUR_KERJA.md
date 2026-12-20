@@ -278,6 +278,33 @@ Format setiap alur: **Pemilik** · **Pemicu** · **Langkah** · **Status** · **
 - **Pemilik:** Guru mapel. **Menyetujui:** Waka Kurikulum.
 - **Status:** `draft → submitted → approved / revision_needed` (`lesson_plans`, `syllabi`).
 
+#### C6. Piket Harian & Buku Piket Sekolah · `[Tersedia]`
+- **Pemilik:** Koordinator Piket / Waka Kurikulum / Waka Kesiswaan (`piket.kelola`) serta Guru Piket yang terjadwal pada hari tersebut (otomatis mendapat hak Lapis 3 melalui `duty_teacher_schedules`).
+- **Langkah:**
+  1. Waka Kurikulum / Koordinator Piket menetapkan jadwal roster guru piket per hari (Senin–Sabtu) pada `duty_teacher_schedules`.
+  2. Setiap pagi papan piket (`GET /api/v1/piket/board`, `/piket`) secara otomatis menghimpun guru piket hari itu, daftar guru yang sedang cuti/izin/dinas luar yang disetujui (`leave_requests`), slot jam pelajaran yang belum terisi, sesi kelas lewat 15 menit yang belum dibuka (potensi jam kosong), gate pass aktif, dan catatan keterlambatan gerbang pagi.
+  3. Koordinator/guru piket menyusun Buku Piket Harian (`daily_duty_logs`: ringkasan KBM, catatan insiden, jumlah tamu, jumlah jam kosong), lalu mengajukan (`draft → submitted`).
+  4. Kepala Sekolah / Waka Kurikulum / Waka Kesiswaan meninjau dan mengesahkan buku piket (`submitted → reviewed`) dengan prinsip *maker-checker* (penyusun tidak dapat meninjau laporannya sendiri).
+- **Status buku piket:** `draft → submitted → reviewed`.
+
+#### C7. Guru Pengganti (Inval) & Penanganan Jam Kosong · `[Tersedia]`
+- **Pemilik:** Guru Piket hari tersebut / Koordinator Piket / Waka Kurikulum.
+- **Langkah:**
+  1. Dari slot jadwal guru yang berhalangan pada papan piket, guru piket menetapkan penanganan pada `teacher_substitutions`: `inval_teacher` (guru pengganti tatap muka), `independent_task` (tugas mandiri terstruktur), atau `merged_class` (gabung kelas).
+  2. Untuk mode `inval_teacher`, sistem memeriksa otomatis agar guru pengganti tidak bentrok dengan jadwal mengajarnya sendiri maupun penugasan inval lain pada jam yang sama.
+  3. Sistem langsung mematerialisasi `ClassSession` untuk tanggal tersebut dengan `substitute_teacher_id` dan `substitution_mode`, sehingga sesi muncul di beranda mengajar guru pengganti, guru pengganti dapat membuka sesi & memutar QR presensi, draf Jurnal Mengajar (`C4`) tercatat atas nama guru pengganti, dan status `TeacherSubstitution` otomatis menjadi `completed` saat sesi berakhir.
+  4. Rekap bulanan jam inval (`GET /api/v1/piket/substitutions/recap`) siap disinkronkan ke HRD/Payroll (`G1`) bagi sesi berstatus `honor_eligible`.
+- **Status inval:** `pending / assigned → completed` atau `cancelled`.
+
+#### C8. Izin Keluar Gerbang (*Gate Pass* QR) & Keterlambatan Gerbang Pagi · `[Tersedia]`
+- **Pemilik:** Guru Piket / Waka Kesiswaan / Petugas UKS / Staf TU (gerbang).
+- **Langkah:**
+  1. Untuk **Izin Keluar** (`izin_keluar`), **Dispensasi Lomba/Kegiatan** (`dispensasi_lomba`), atau **Pulang Sakit UKS** (`pulang_sakit_uks` yang tertaut ke `uks_visits`), guru/UKS mengajukan atau guru piket langsung menerbitkan `StudentGatePass` lengkap dengan `qr_token` unik.
+  2. Saat disetujui (`approved`), presensi sesi kelas (`SessionAttendance`) yang beririsan waktu pada hari tersebut otomatis disinkronkan menjadi `izin` (atau `sakit` untuk UKS) sehingga siswa tidak tercatat `alpha`.
+  3. Di gerbang sekolah, petugas piket/TU memindai QR untuk mencatat waktu keluar (`approved → checked_out`) dan waktu kembali (`checked_out → returned`), sementara orang tua/wali otomatis menerima notifikasi in-app & WhatsApp. QR juga menyediakan verifikasi publik non-PII (`GET /verifikasi/gate-pass/{token}` dan `GET /api/v1/gate-pass/verify/{token}`).
+  4. Untuk **Keterlambatan Gerbang Pagi** (`keterlambatan_masuk`), petugas piket/gerbang mencatat menit keterlambatan dan alasan; saat akumulasi keterlambatan bulan berjalan mencapai ambang sekolah (`gate_tardy_monthly_threshold`, bawaan 3x/bulan), sistem otomatis membuat `StudentPointLog` pelanggaran yang langsung memicu rantai pembinaan BK & SP (`E1`/`E2`) serta memberi tahu orang tua dan wali kelas.
+- **Status gate pass:** `requested → approved → checked_out → returned / closed` (atau `rejected`).
+
 ### D. Penilaian & Rapor
 
 #### D1. Penilaian Harian & Remedial · `[Tersedia]`

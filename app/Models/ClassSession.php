@@ -43,6 +43,8 @@ class ClassSession extends Model
     protected $fillable = [
         'schedule_id',
         'teacher_id',
+        'substitute_teacher_id',
+        'substitution_mode',
         'classroom_id',
         'subject_id',
         'academic_year_id',
@@ -81,6 +83,11 @@ class ClassSession extends Model
     public function teacher(): BelongsTo
     {
         return $this->belongsTo(User::class, 'teacher_id');
+    }
+
+    public function substituteTeacher(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'substitute_teacher_id');
     }
 
     public function classroom(): BelongsTo
@@ -125,7 +132,21 @@ class ClassSession extends Model
 
     public function scopeForTeacher(Builder $query, int $teacherId): void
     {
-        $query->where('teacher_id', $teacherId);
+        $query->where(function (Builder $q) use ($teacherId) {
+            $q->where('teacher_id', $teacherId)
+                ->orWhere('substitute_teacher_id', $teacherId);
+        });
+    }
+
+    public function isAssignedTeacher(User $teacher): bool
+    {
+        return (int) $this->teacher_id === (int) $teacher->id
+            || ($this->substitute_teacher_id !== null && (int) $this->substitute_teacher_id === (int) $teacher->id);
+    }
+
+    public function effectiveTeacherId(): int
+    {
+        return (int) ($this->substitute_teacher_id ?: $this->teacher_id);
     }
 
     public function scheduledStartAt(): Carbon

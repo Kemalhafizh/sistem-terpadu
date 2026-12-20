@@ -48,6 +48,7 @@ return [
         // ── Presensi ─────────────────────────────────────────────────────
         'attendance.class_scan' => ['title' => 'Scan QR Kelas', 'group' => 'presensi', 'endpoint' => 'POST student/class-session/scan-qr', 'hardware' => ['camera']],
         'attendance.history' => ['title' => 'Riwayat Kehadiran', 'group' => 'presensi', 'endpoint' => 'GET student/attendance'],
+        'student.gate_passes' => ['title' => 'Izin Keluar & Gate Pass', 'group' => 'presensi', 'endpoint' => 'GET student/gate-passes'],
         'scanner.event' => ['title' => 'Pindai Tiket & Tamu', 'group' => 'presensi', 'endpoint' => 'POST mobile/scanner/event-ticket', 'hardware' => ['camera']],
 
         // ── Ibadah ───────────────────────────────────────────────────────
@@ -85,11 +86,14 @@ return [
         'counseling.staff' => ['title' => 'Layanan BK', 'group' => 'mengajar', 'endpoint' => 'GET counseling/dashboard'],
         'counseling.bullying_reports' => ['title' => 'Laporan Perundungan', 'group' => 'mengajar', 'endpoint' => 'GET counseling/bullying-reports'],
         'uks.record' => ['title' => 'Catat Kunjungan UKS', 'group' => 'mengajar', 'endpoint' => 'POST uks/visits'],
+        'piket.board' => ['title' => 'Papan Piket & Inval', 'group' => 'mengajar', 'endpoint' => 'GET piket/board'],
+        'piket.gate_pass' => ['title' => 'Gate Pass & Gerbang', 'group' => 'presensi', 'endpoint' => 'GET piket/gate-passes', 'hardware' => ['camera']],
 
         // ── Anak saya (orang tua) ────────────────────────────────────────
         'parent.children' => ['title' => 'Ringkasan Anak', 'group' => 'keluarga', 'endpoint' => 'GET parent/children'],
         'parent.progress' => ['title' => 'Perkembangan Anak', 'group' => 'keluarga', 'endpoint' => 'GET analytics/parent/child-progress'],
         'parent.leave_requests' => ['title' => 'Izin & Sakit Anak', 'group' => 'keluarga', 'endpoint' => 'GET parent/leave-requests', 'hardware' => ['camera']],
+        'parent.gate_passes' => ['title' => 'Izin Keluar & Gerbang Anak', 'group' => 'keluarga', 'endpoint' => 'GET parent/gate-passes'],
         'parent.elective_survey' => ['title' => 'Peminatan Anak', 'group' => 'keluarga', 'endpoint' => 'GET parent/child/{student}/elective-survey'],
         'activity.feed' => ['title' => 'Linimasa Aktivitas', 'group' => 'kesiswaan', 'endpoint' => 'GET parent/feed'],
         'parent.messages' => ['title' => 'Pesan Guru', 'group' => 'keluarga', 'endpoint' => 'GET parent/messages'],

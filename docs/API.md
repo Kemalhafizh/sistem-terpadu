@@ -138,3 +138,13 @@ Seluruh endpoint memvalidasi kepemilikan relasi orang tua-anak (`StudentDataAcce
 - `GET /api/v1/uks/visits/my` & `POST /api/v1/uks/visits`: Riwayat dan pencatatan kunjungan UKS.
 - `GET /api/v1/student/mutabaah`, `POST /api/v1/student/mutabaah`, & `GET/POST /api/v1/tahsin/submissions`: Pencatatan ibadah harian dan setoran Tahsin.
 - `GET /api/v1/sync/delta`, `POST /api/v1/sync/batch`, `GET /api/v1/sync/catch-up`, & `GET /api/v1/sync/check-version`: Mesin sinkronisasi delta terlingkup pengguna, unggah batch offline (termasuk `mutabaah_log`), serta catch-up notifikasi.
+
+### H. Operasional Piket Harian, Guru Pengganti (Inval) & Gate Pass QR (`C6`–`C8`)
+- `GET /api/v1/gate-pass/verify/{token}` (Publik, `throttle:60,1`, Non-PII): Verifikasi keabsahan QR gate pass keluar sekolah tanpa membocorkan NIK/NISN/kontak siswa.
+- `GET /api/v1/piket/board?date=YYYY-MM-DD`: Papan operasional harian piket (guru piket aktif, guru izin/cuti disetujui, slot pelajaran belum terisi, sesi kelas lewat 15 menit belum dimulai, penugasan inval, gate pass aktif, keterlambatan gerbang pagi, buku piket, serta matriks izin aktor).
+- `GET/POST /api/v1/piket/schedules` & `DELETE /api/v1/piket/schedules/{schedule}`: Pengaturan jadwal roster guru piket per hari (Senin–Sabtu) untuk otorisasi otomatis Lapis 3.
+- `GET/POST /api/v1/piket/substitutions`, `POST .../cancel`, & `GET /api/v1/piket/substitutions/recap?year=&month=`: Penugasan guru pengganti (`inval_teacher` anti-bentrok, `independent_task`, `merged_class`) yang langsung menyinkronkan `ClassSession` (`substitute_teacher_id` & `substitution_mode`), pembatalan, dan rekap honor inval bulanan.
+- `GET/POST /api/v1/piket/daily-logs`, `POST .../{log}/submit`, & `POST .../{log}/review`: Buku Piket Harian (`draft → submitted → reviewed`) dengan pengawasan *maker-checker* (penyusun tidak dapat meninjau laporannya sendiri).
+- `GET/POST /api/v1/piket/gate-passes`, `POST .../{pass}/approve|reject`, `POST .../verify-exit`, `POST .../verify-return`, & `POST /api/v1/piket/tardy`: Penerbitan & persetujuan *Gate Pass* QR (`izin_keluar`, `dispensasi_lomba`, `pulang_sakit_uks`) dengan sinkronisasi otomatis presensi `SessionAttendance`, verifikasi scan keluar/kembali di gerbang, dan pencatatan keterlambatan gerbang pagi dengan pemicu poin BK otomatis saat melewati ambang bulanan (`gate_tardy_monthly_threshold`).
+- `GET /api/v1/student/gate-passes`, `GET /api/v1/parent/gate-passes`, & `GET /api/v1/parent/child/{student}/gate-passes`: Riwayat gate pass & keterlambatan khusus siswa dan orang tua (terproteksi Anti-IDOR).
+

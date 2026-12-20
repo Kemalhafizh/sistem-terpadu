@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 
 class LeaveRequest extends Model
@@ -72,16 +73,20 @@ class LeaveRequest extends Model
 
     /**
      * Get the employee who submitted the leave request.
+     *
+     * @return BelongsTo<Employee, $this>
      */
-    public function employee()
+    public function employee(): BelongsTo
     {
         return $this->belongsTo(Employee::class);
     }
 
     /**
      * Get the user who approved the leave request.
+     *
+     * @return BelongsTo<User, $this>
      */
-    public function approver()
+    public function approver(): BelongsTo
     {
         return $this->belongsTo(User::class, 'approved_by');
     }

@@ -71,6 +71,8 @@ use App\Http\Controllers\MeetingNoteController;
 use App\Http\Controllers\MpkController;
 use App\Http\Controllers\MutabaahController;
 use App\Http\Controllers\MutationController;
+use App\Http\Controllers\Operations\DutyTeacherController;
+use App\Http\Controllers\Operations\StudentGatePassController;
 use App\Http\Controllers\OsisController;
 use App\Http\Controllers\ParentPortalController;
 use App\Http\Controllers\PointCategoryController;
@@ -157,6 +159,11 @@ Route::prefix('spmb')->middleware('throttle:spmb')->group(function () {
 
 // Verifikasi QR Surat Keluar Resmi (Publik, Non-PII)
 Route::get('letters/verify/{token}', [LetterController::class, 'verify'])->name('letters.verify');
+
+// Verifikasi QR Gate Pass Izin Keluar Siswa (Publik, Non-PII)
+Route::get('verifikasi/gate-pass/{token}', [StudentGatePassController::class, 'verifyPublic'])
+    ->middleware('throttle:60,1')
+    ->name('gate-pass.verify');
 
 // ============================================================
 // AUTHENTICATED ROUTES
@@ -1630,6 +1637,30 @@ Route::middleware(['auth'])->group(function () {
             Route::post('graduation-decisions/{graduationDecision}/review', [AcademicCycleController::class, 'reviewGraduationDecision'])->name('graduation-decisions.review');
         });
     });
+
+    // Operasional Piket Harian SMA, Guru Pengganti (Inval), Buku Piket & Gate Pass QR (C6-C8)
+    Route::prefix('piket')
+        ->name('piket.')
+        ->middleware(Roles::only(StudentDataAccess::TEACHER_ROLES, 'wali_kelas', 'bk', 'staf_tu', 'petugas_uks', Roles::LEADERSHIP, 'admin'))
+        ->group(function () {
+            Route::get('/', [DutyTeacherController::class, 'index'])->name('index');
+            Route::post('schedules', [DutyTeacherController::class, 'storeSchedule'])->name('schedules.store');
+            Route::delete('schedules/{schedule}', [DutyTeacherController::class, 'destroySchedule'])->name('schedules.destroy');
+            Route::post('substitutions', [DutyTeacherController::class, 'storeSubstitution'])->name('substitutions.store');
+            Route::post('substitutions/{substitution}/cancel', [DutyTeacherController::class, 'cancelSubstitution'])->name('substitutions.cancel');
+            Route::get('substitutions/recap', [DutyTeacherController::class, 'recap'])->name('substitutions.recap');
+            Route::post('daily-logs', [DutyTeacherController::class, 'saveDailyLog'])->name('daily-logs.store');
+            Route::post('daily-logs/{log}/submit', [DutyTeacherController::class, 'submitDailyLog'])->name('daily-logs.submit');
+            Route::post('daily-logs/{log}/review', [DutyTeacherController::class, 'reviewDailyLog'])->name('daily-logs.review');
+
+            Route::get('gate-passes', [StudentGatePassController::class, 'index'])->name('gate-passes.index');
+            Route::post('gate-passes', [StudentGatePassController::class, 'store'])->name('gate-passes.store');
+            Route::post('gate-passes/verify-exit', [StudentGatePassController::class, 'verifyExit'])->name('gate-passes.verify-exit');
+            Route::post('gate-passes/verify-return', [StudentGatePassController::class, 'verifyReturn'])->name('gate-passes.verify-return');
+            Route::post('gate-passes/{pass}/approve', [StudentGatePassController::class, 'approve'])->name('gate-passes.approve');
+            Route::post('gate-passes/{pass}/reject', [StudentGatePassController::class, 'reject'])->name('gate-passes.reject');
+            Route::post('tardy', [StudentGatePassController::class, 'storeTardy'])->name('tardy.store');
+        });
 });
 
 require __DIR__.'/treasury.php';
