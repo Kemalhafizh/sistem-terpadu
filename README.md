@@ -18,12 +18,12 @@ Sistem Terpadu SMA Islam Sultan Agung 1 (SISTA) adalah aplikasi manajemen operas
 
 ## Spesifikasi Teknis
 
-- **Backend:** Laravel 13, PHP 8.4
+- **Backend:** Laravel 13, PHP 8.5
 - **Database:** SQLite (pengembangan lokal dan pengujian), MySQL / PostgreSQL (produksi)
 - **Frontend Web:** Blade, Tailwind CSS v4, Alpine.js, ApexCharts, FullCalendar v6
 - **Real-Time & WebSocket:** Laravel Reverb
 - **Autentikasi API:** Laravel Sanctum
-- **Dokumen & Ekspor:** DomPDF (`barryvdh/laravel-dompdf`), Laravel Excel (`maatwebsite/excel`)
+- **Dokumen & Ekspor:** DomPDF (`barryvdh/laravel-dompdf`), Laravel Excel v4 (`maatwebsite/excel`)
 - **Pengujian & Analisis Statis:** Pest PHP / PHPUnit, PHPStan, Laravel Pint
 
 ---
@@ -31,9 +31,9 @@ Sistem Terpadu SMA Islam Sultan Agung 1 (SISTA) adalah aplikasi manajemen operas
 ## Instalasi Lokal
 
 ### Prasyarat
-- PHP >= 8.4 (ekstensi: `pdo_sqlite` atau `pdo_mysql`/`pdo_pgsql`, `openssl`, `gd`, `zip`, `xml`, `mbstring`, `curl`)
+- PHP >= 8.5 (ekstensi: `pdo_sqlite` atau `pdo_mysql`/`pdo_pgsql`, `openssl`, `gd`, `zip`, `xml`, `mbstring`, `curl`)
 - Composer >= 2.x
-- Node.js >= 20.x & NPM
+- Node.js >= 22.12 (direkomendasikan 26 LTS) & NPM
 
 ### Langkah Instalasi
 

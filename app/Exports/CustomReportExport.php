@@ -15,7 +15,7 @@ class CustomReportExport implements FromCollection, WithHeadings, WithMapping
         protected array $columns
     ) {}
 
-    public function collection()
+    public function collection(): Collection
     {
         return $this->data;
     }
@@ -25,7 +25,7 @@ class CustomReportExport implements FromCollection, WithHeadings, WithMapping
         return $this->headings;
     }
 
-    public function map($row): array
+    public function map(mixed $row): array
     {
         $mapped = [];
         foreach ($this->columns as $col) {

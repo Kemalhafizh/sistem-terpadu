@@ -3,6 +3,7 @@
 namespace App\Exports;
 
 use App\Models\Survey;
+use Illuminate\Support\Enumerable;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithTitle;
@@ -17,7 +18,7 @@ class SurveyResponsesExport implements FromCollection, WithHeadings, WithTitle
         $this->survey = $survey->load('questions', 'responses.user');
     }
 
-    public function collection()
+    public function collection(): Enumerable
     {
         $data = collect();
         $questions = $this->survey->questions;

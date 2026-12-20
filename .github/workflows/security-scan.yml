@@ -18,8 +18,8 @@ jobs:
     - name: Setup PHP
       uses: shivammathur/setup-php@v2
       with:
-        php-version: '8.4'
-        extensions: mbstring, xml, ctype, iconv, sqlite3
+        php-version: '8.5'
+        extensions: mbstring, xml, ctype, iconv, sqlite3, gd, zip
         coverage: none
 
     - name: Install Dependencies
@@ -76,14 +76,14 @@ jobs:
     - name: Setup PHP
       uses: shivammathur/setup-php@v2
       with:
-        php-version: '8.4'
-        extensions: mbstring, xml, ctype, iconv, sqlite3, pdo_sqlite
+        php-version: '8.5'
+        extensions: mbstring, xml, ctype, iconv, sqlite3, pdo_sqlite, gd, zip
         coverage: none
 
     - name: Setup Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: '22'
+        node-version: '26'
         cache: 'npm'
 
     - name: Install Dependencies

@@ -6,9 +6,9 @@ Dokumen ini menjelaskan langkah-langkah memasang dan menjalankan **SISTA (`siste
 
 ## Prasyarat Sistem
 
-- **PHP:** v8.4 atau lebih baru (ekstensi: `pdo_sqlite`, `mbstring`, `xml`, `openssl`, `zip`, `gd`, `curl`)
+- **PHP:** v8.5 atau lebih baru (ekstensi: `pdo_sqlite`, `mbstring`, `xml`, `openssl`, `zip`, `gd`, `curl`)
 - **Composer:** v2.6+
-- **Node.js:** v20.x+ & **NPM** v10.x+
+- **Node.js:** v26 LTS (minimal v22.12+) & **NPM** v10.x+
 - **Git**
 
 ---

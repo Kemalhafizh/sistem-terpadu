@@ -3,6 +3,7 @@
 namespace App\Exports;
 
 use App\Services\AnalyticsService;
+use Illuminate\Support\Enumerable;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithTitle;
@@ -16,7 +17,7 @@ class GradesSheet implements FromCollection, WithHeadings, WithTitle
         $this->analyticsService = $analyticsService;
     }
 
-    public function collection()
+    public function collection(): Enumerable
     {
         $grades = $this->analyticsService->getGradeDistribution();
 
