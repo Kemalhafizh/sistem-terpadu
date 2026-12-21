@@ -8,6 +8,7 @@ use App\Models\Announcement;
 use App\Models\Attendance;
 use App\Models\Billing;
 use App\Models\Classroom;
+use App\Models\ClassSession;
 use App\Models\ElearningAssignment;
 use App\Models\ElearningSubmission;
 use App\Models\Grade;
@@ -285,6 +286,13 @@ class DashboardController extends Controller
 
         // 1. Jadwal hari ini
         $schedules = $teacherSchedulesToday;
+        $invalSessionsToday = ClassSession::query()
+            ->where('substitute_teacher_id', $user->id)
+            ->where('session_date', now()->toDateString())
+            ->where('status', '!=', ClassSession::STATUS_CANCELLED)
+            ->with(['classroom:id,name', 'subject:id,name', 'teacher:id,name', 'schedule:id,session_start,session_end'])
+            ->orderBy('jam_ke')
+            ->get();
 
         // 2. Absensi belum diinput
         $pendingAttendanceAlerts = [];
@@ -352,6 +360,7 @@ class DashboardController extends Controller
 
             // NEW fields
             'schedules' => $schedules,
+            'invalSessionsToday' => $invalSessionsToday,
             'todayDayName' => $todayDayName,
             'isWeekend' => $isWeekend,
             'pendingAttendanceAlerts' => $pendingAttendanceAlerts,

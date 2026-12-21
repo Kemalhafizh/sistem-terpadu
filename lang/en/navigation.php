@@ -113,4 +113,6 @@ return [
     'academic_cycle' => 'Academic Cycle',
     'p5_projects' => 'P5 Projects',
     'p5_report' => 'P5 Project Report',
+    'piket_board' => 'Duty Board & Inval',
+    'gate_pass' => 'Gate Pass & Gate Control',
 ];
