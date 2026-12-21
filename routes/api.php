@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\v1\ApiStudentController;
 use App\Http\Controllers\Api\v1\ApiTeacherController;
 use App\Http\Controllers\Api\v1\AssetDamageReportApiController;
 use App\Http\Controllers\Api\v1\BullyingReportApiController;
+use App\Http\Controllers\Api\v1\BusiAndMentorApiController;
 use App\Http\Controllers\Api\v1\CapabilitiesController;
 use App\Http\Controllers\Api\v1\CbtAccessControlApiController;
 use App\Http\Controllers\Api\v1\CbtEnterpriseApiController;
@@ -93,6 +94,9 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
     Route::get('gate-pass/verify/{token}', [DutyAndGatePassApiController::class, 'verifyPublic'])
         ->middleware('throttle:60,1')
         ->name('api.v1.gate-pass.verify');
+    Route::get('syahadah/verify/{token}', [BusiAndMentorApiController::class, 'verifySyahadahPublic'])
+        ->middleware('throttle:60,1')
+        ->name('api.v1.syahadah.verify');
 
     // === SPMB / PPDB MOBILE (PUBLIC) ===
     Route::prefix('spmb')->group(function () {
@@ -205,6 +209,10 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
 
             // C8: Izin Keluar & Gate Pass QR Siswa
             Route::get('gate-passes', [DutyAndGatePassApiController::class, 'studentGatePasses']);
+
+            // F7 & E9: Syahadah Keislaman & Bimbingan Guru Wali Siswa
+            Route::get('islamic-certification', [BusiAndMentorApiController::class, 'studentCertification']);
+            Route::get('mentoring', [BusiAndMentorApiController::class, 'studentMentoring']);
         });
 
         // === NEW ORANG TUA SCOPED ===
@@ -219,6 +227,8 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
             Route::get('child/{student}/elective-survey', [ElectiveSurveyApiController::class, 'parentChildSurvey']);
             Route::get('child/{student}/enrollment-history', [ElectiveSurveyApiController::class, 'parentChildEnrollmentHistory']);
             Route::get('child/{student}/gate-passes', [DutyAndGatePassApiController::class, 'parentChildGatePasses']);
+            Route::get('child/{student}/mentoring', [BusiAndMentorApiController::class, 'parentChildMentoring']);
+            Route::get('child/{student}/islamic-certification', [BusiAndMentorApiController::class, 'parentChildCertification']);
             Route::get('messages', [ApiParentController::class, 'messages']);
             Route::post('messages', [ApiParentController::class, 'sendMessage']);
 
@@ -229,6 +239,9 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
 
             // C8: Riwayat Gate Pass & Keterlambatan Anak
             Route::get('gate-passes', [DutyAndGatePassApiController::class, 'parentGatePasses']);
+
+            // E9: Catatan Bimbingan Guru Wali & 7 KASIAT Anak
+            Route::get('mentoring', [BusiAndMentorApiController::class, 'parentMentoring']);
         });
 
         // C3: Persetujuan Izin / Sakit Siswa (Wali Kelas / Guru / Waka Kesiswaan / Admin)
@@ -266,6 +279,41 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
                 Route::post('gate-passes/{pass}/approve', [DutyAndGatePassApiController::class, 'approveGatePass']);
                 Route::post('gate-passes/{pass}/reject', [DutyAndGatePassApiController::class, 'rejectGatePass']);
                 Route::post('tardy', [DutyAndGatePassApiController::class, 'recordTardy']);
+            });
+
+        // F5-F7: Program Khas SULAONE — BUSI/BudAI Harian, Sedekah Pagi Kolektif & Syahadah Keislaman
+        Route::prefix('busi')
+            ->middleware('role:guru,teacher,wali_kelas,bk,waka_kurikulum,waka_kesiswaan,kepala_sekolah,kepsek,staf_tu,bendahara,admin,superadmin')
+            ->group(function () {
+                Route::get('daily', [BusiAndMentorApiController::class, 'busiDailyIndex']);
+                Route::get('daily/summary', [BusiAndMentorApiController::class, 'busiDailySummary']);
+                Route::post('daily', [BusiAndMentorApiController::class, 'busiDailyStore']);
+
+                Route::get('morning-charity', [BusiAndMentorApiController::class, 'morningCharityIndex']);
+                Route::post('morning-charity', [BusiAndMentorApiController::class, 'morningCharityStore']);
+                Route::get('morning-charity/recap', [BusiAndMentorApiController::class, 'morningCharityRecap']);
+                Route::post('morning-charity/{collection}/verify', [BusiAndMentorApiController::class, 'morningCharityVerify']);
+                Route::post('morning-charity/{collection}/reject', [BusiAndMentorApiController::class, 'morningCharityReject']);
+
+                Route::get('certifications', [BusiAndMentorApiController::class, 'certificationsIndex']);
+                Route::post('certifications', [BusiAndMentorApiController::class, 'certificationsStore']);
+                Route::post('certifications/{certification}/verify', [BusiAndMentorApiController::class, 'certificationsVerify']);
+            });
+
+        // E9: Guru Wali (Kepmendikdasmen 221/P/2025) & SIPENDIKAR 7 KASIAT
+        Route::prefix('mentor')
+            ->middleware('role:guru,teacher,wali_kelas,bk,waka_kurikulum,waka_kesiswaan,kepala_sekolah,kepsek,admin,superadmin')
+            ->group(function () {
+                Route::get('mentees', [BusiAndMentorApiController::class, 'mentorMentees']);
+                Route::get('mentees/{student}/summary', [BusiAndMentorApiController::class, 'mentorMenteeSummary']);
+
+                Route::get('assignments', [BusiAndMentorApiController::class, 'mentorAssignmentsIndex']);
+                Route::post('assignments', [BusiAndMentorApiController::class, 'mentorAssignmentsStore']);
+                Route::post('assignments/carry-over', [BusiAndMentorApiController::class, 'mentorAssignmentsCarryOver']);
+                Route::delete('assignments/{assignment}', [BusiAndMentorApiController::class, 'mentorAssignmentsEnd'])->whereNumber('assignment');
+
+                Route::get('logs', [BusiAndMentorApiController::class, 'mentorLogsIndex']);
+                Route::post('logs', [BusiAndMentorApiController::class, 'mentorLogsStore']);
             });
 
         // === NEW GURU & BK SCOPED ===
