@@ -8,11 +8,15 @@ use App\Models\Billing;
 use App\Models\CounselingSession;
 use App\Models\DailyAssessmentScore;
 use App\Models\Grade;
+use App\Models\IslamicGraduationCertification;
+use App\Models\MentorMentoringLog;
+use App\Models\MentorTeacherAssignment;
 use App\Models\ParentMessage;
 use App\Models\Payment;
 use App\Models\ReportCard;
 use App\Models\Schedule;
 use App\Models\SchedulePreset;
+use App\Models\SchoolYear;
 use App\Models\Student;
 use App\Models\UksVisit;
 use App\Models\User;
@@ -141,6 +145,37 @@ class ParentPortalController extends Controller
             ->take(5)
             ->get();
 
+        // Syahadah Kelulusan Keislaman & Guru Wali (strictly visible_to_parent = true, no confidential BK data)
+        $activeSchoolYearId = SchoolYear::active()?->id;
+
+        $islamicCertification = IslamicGraduationCertification::query()
+            ->with(['schoolYear:id,name', 'examiner:id,name', 'verifier:id,name'])
+            ->where('student_id', $student->id)
+            ->when($activeSchoolYearId !== null, fn ($q) => $q->orderByRaw('CASE WHEN school_year_id = ? THEN 0 ELSE 1 END', [$activeSchoolYearId]))
+            ->latest('id')
+            ->first();
+
+        $mentorAssignment = MentorTeacherAssignment::query()
+            ->with(['teacher:id,name,email', 'schoolYear:id,name'])
+            ->active()
+            ->where('student_id', $student->id)
+            ->when($activeSchoolYearId !== null, function ($q) use ($activeSchoolYearId) {
+                $q->where(fn ($sub) => $sub
+                    ->where('school_year_id', $activeSchoolYearId)
+                    ->orWhereNull('school_year_id'));
+            })
+            ->latest('id')
+            ->first();
+
+        $mentorLogs = MentorMentoringLog::query()
+            ->with('teacher:id,name')
+            ->where('student_id', $student->id)
+            ->where('visible_to_parent', true)
+            ->orderByDesc('session_date')
+            ->orderByDesc('id')
+            ->take(5)
+            ->get();
+
         // 7. Integrated Chronological Activity Timeline Feed
         $timeline = collect();
 
@@ -244,7 +279,7 @@ class ParentPortalController extends Controller
             'hadir', 'sakit', 'izin', 'alpa', 'hadirPercentage',
             'unpaidBillings', 'totalUnpaidAmount', 'nearestDueDate',
             'totalPoints', 'recentPointLogs', 'latestUksVisit',
-            'counselingSessions', 'sortedTimeline'
+            'counselingSessions', 'islamicCertification', 'mentorAssignment', 'mentorLogs', 'sortedTimeline'
         ));
     }
 

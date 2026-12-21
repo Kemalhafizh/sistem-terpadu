@@ -844,6 +844,90 @@
               </div>
             </div>
 
+            <!-- Syahadah Kelulusan Keislaman & Bimbingan Guru Wali (Siswa) -->
+            <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="text-base font-black text-gray-900 dark:text-white">{{ __('Syahadah Kelulusan Keislaman') }}</h4>
+                  @if (! empty($islamicCertification))
+                    @php
+                      $stCertBadge = match ($islamicCertification->status) {
+                        \App\Models\IslamicGraduationCertification::STATUS_PASSED => 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300',
+                        \App\Models\IslamicGraduationCertification::STATUS_REMEDIAL => 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300',
+                        default => 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300',
+                      };
+                      $stCertLabel = match ($islamicCertification->status) {
+                        \App\Models\IslamicGraduationCertification::STATUS_PASSED => __('Lulus & Disahkan'),
+                        \App\Models\IslamicGraduationCertification::STATUS_REMEDIAL => __('Pembinaan / Remedial'),
+                        default => __('Dalam Penilaian'),
+                      };
+                    @endphp
+                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold {{ $stCertBadge }}">{{ $stCertLabel }}</span>
+                  @endif
+                </div>
+
+                @if (! empty($islamicCertification))
+                  <dl class="space-y-2 text-xs">
+                    @if ($islamicCertification->certificate_number)
+                      <div class="flex justify-between gap-2">
+                        <dt class="text-gray-500 dark:text-gray-400">{{ __('Nomor Syahadah') }}</dt>
+                        <dd class="font-mono font-bold text-gray-900 dark:text-white">{{ $islamicCertification->certificate_number }}</dd>
+                      </div>
+                    @endif
+                    <div class="flex justify-between gap-2">
+                      <dt class="text-gray-500 dark:text-gray-400">{{ __('Capaian Tahfidz') }}</dt>
+                      <dd class="font-bold text-gray-900 dark:text-white tabular-nums">{{ number_format((float) $islamicCertification->tahfidz_juz_achieved, 2) }} {{ __('Juz') }}</dd>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                      <dt class="text-gray-500 dark:text-gray-400">{{ __('Predikat BTAQ') }}</dt>
+                      <dd class="font-bold text-gray-900 dark:text-white">{{ \App\Models\IslamicGraduationCertification::predicateLabel($islamicCertification->btaq_predicate) ?? '-' }}</dd>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                      <dt class="text-gray-500 dark:text-gray-400">{{ __('Predikat Praktik Ibadah') }}</dt>
+                      <dd class="font-bold text-gray-900 dark:text-white">{{ \App\Models\IslamicGraduationCertification::predicateLabel($islamicCertification->ibadah_practice_predicate) ?? '-' }}</dd>
+                    </div>
+                  </dl>
+                  @if ($islamicCertification->status === \App\Models\IslamicGraduationCertification::STATUS_PASSED && $islamicCertification->verification_token)
+                    <div class="pt-2">
+                      <a href="{{ route('syahadah.verify', $islamicCertification->verification_token) }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">
+                        {{ __('Buka Halaman Verifikasi QR') }}
+                      </a>
+                    </div>
+                  @endif
+                @else
+                  <p class="text-xs text-gray-400 dark:text-gray-500 italic">{{ __('Penilaian Syahadah Kelulusan Keislaman belum diterbitkan.') }}</p>
+                @endif
+              </div>
+
+              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm space-y-4">
+                <div>
+                  <h4 class="text-base font-black text-gray-900 dark:text-white">{{ __('Guru Wali & Catatan Bimbingan') }}</h4>
+                  @if (! empty($mentorAssignment))
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                      {{ __('Guru Wali:') }} <strong class="text-gray-800 dark:text-gray-200">{{ $mentorAssignment->teacher?->name ?? '-' }}</strong>
+                    </p>
+                  @endif
+                </div>
+
+                <div class="space-y-3">
+                  @forelse ($mentorLogs ?? [] as $mLog)
+                    <div class="p-3.5 rounded-2xl bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-700/60 space-y-1">
+                      <div class="flex items-center justify-between gap-2 text-[11px] text-gray-500 dark:text-gray-400">
+                        <span class="font-bold text-gray-800 dark:text-gray-200 tabular-nums">{{ $mLog->session_date }}</span>
+                        <span>{{ $mLog->teacher?->name ?? '-' }}</span>
+                      </div>
+                      <p class="text-xs text-gray-700 dark:text-gray-300">{{ $mLog->summary }}</p>
+                      @if ($mLog->follow_up_action)
+                        <p class="text-[11px] text-gray-500 dark:text-gray-400">{{ __('Tindak Lanjut:') }} {{ $mLog->follow_up_action }}</p>
+                      @endif
+                    </div>
+                  @empty
+                    <p class="text-xs text-gray-400 dark:text-gray-500 italic">{{ __('Belum ada catatan bimbingan Guru Wali.') }}</p>
+                  @endforelse
+                </div>
+              </div>
+            </div>
+
           @endif
 
 
