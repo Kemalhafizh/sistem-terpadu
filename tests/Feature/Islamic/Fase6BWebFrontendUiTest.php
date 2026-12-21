@@ -130,7 +130,7 @@ test('busi daily, collective morning charity maker-checker, and monthly recap re
         ->assertOk()
         ->assertSee('XII-MIPA-1')
         ->assertSee('Aisyah Putri')
-        ->assertSee("Uzur Syar'i (Dimaafkan)", false)
+        ->assertSee("Uzur Syar'i (Dimaafkan)")
         ->assertSee('Menunggu verifikasi petugas lain (aturan maker-checker).')
         ->assertDontSee(route('busi.morning-charity.verify', $collection));
 
