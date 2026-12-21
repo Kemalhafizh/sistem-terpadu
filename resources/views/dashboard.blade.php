@@ -506,6 +506,28 @@
                   @endif
                 </h4>
                 <div class="space-y-4">
+                  @foreach($invalSessionsToday ?? [] as $invalSession)
+                    <div class="flex items-center justify-between gap-3 p-4 bg-amber-50/70 dark:bg-amber-950/20 rounded-2xl border border-amber-200 dark:border-amber-800/50">
+                      <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 text-[11px] font-bold">
+                            {{ __('Menggantikan / Inval') }}
+                          </span>
+                          <p class="text-sm font-bold text-gray-900 dark:text-white">{{ $invalSession->subject?->name ?? __('Mapel') }}</p>
+                        </div>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 font-medium mt-1">
+                          {{ __('Kelas') }}: {{ $invalSession->classroom?->name ?? '-' }}
+                          &middot; {{ __('Pengampu Asal') }}: {{ $invalSession->teacher?->name ?? '-' }}
+                          @if($invalSession->schedule)
+                            &middot; {{ __('Jam ke') }} {{ $invalSession->schedule->session_start }}–{{ $invalSession->schedule->session_end }}
+                          @endif
+                        </p>
+                      </div>
+                      <span class="px-3 py-1 bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-xs font-bold rounded-lg shrink-0 tabular-nums">
+                        {{ __('Jam ke') }}-{{ $invalSession->jam_ke ?? ($invalSession->schedule?->session_start ?? '-') }}
+                      </span>
+                    </div>
+                  @endforeach
                   @forelse($schedules ?? [] as $sch)
                     <div class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900/50 rounded-2xl border border-gray-100/50 dark:border-gray-700/50">
                       <div>
@@ -517,7 +539,9 @@
                       </span>
                     </div>
                   @empty
-                    <div class="text-center py-6 text-gray-400 dark:text-gray-500 italic text-sm">Tidak ada jadwal mengajar hari ini.</div>
+                    @if(empty($invalSessionsToday) || count($invalSessionsToday) === 0)
+                      <div class="text-center py-6 text-gray-400 dark:text-gray-500 italic text-sm">Tidak ada jadwal mengajar hari ini.</div>
+                    @endif
                   @endforelse
                 </div>
               </div>
