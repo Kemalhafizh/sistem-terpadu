@@ -423,6 +423,13 @@ Format setiap alur: **Pemilik** · **Pemicu** · **Langkah** · **Status** · **
 #### E8. OSIS / MPK & Pemilihan Ketua · `[Tersedia]`
 - **Status pemilihan:** `upcoming → active → closed → announced`.
 
+#### E9. Guru Wali (Kepmendikdasmen 221/P/2025) & SIPENDIKAR 7 KASIAT · `[Tersedia]`
+- **Pemilik:** Waka Kurikulum / Waka Kesiswaan (penetapan penugasan & salin lintas tahun ajaran), Guru Wali yang ditetapkan (otomatis mendapat hak Lapis 3 atas siswa bimbingannya), serta Guru BK (eskalasi konseling).
+- **Langkah:**
+  1. Waka menetapkan 1 Guru Wali aktif per siswa per Tahun Ajaran (`mentor_teacher_assignments`) dan dapat menyalin penugasan ke tahun ajaran baru (`carry-over`) agar guru yang sama mendampingi siswa dari kelas X hingga XII.
+  2. Guru Wali melihat ringkasan 360° anak bimbingannya (presensi 30 hari, poin kedisiplinan, catatan BUSI/Tahfidz, dan rerata 7 kebiasaan) dan mencatat sesi bimbingan (`mentor_mentoring_logs`) lengkap skor **7 KASIAT** (`bangun_pagi`, `beribadah`, `berolahraga`, `makan_sehat`, `gemar_belajar`, `bermasyarakat`, `tidur_cepat`, skala 1–4).
+  3. Bila dibutuhkan pendampingan psikologis/khusus, Guru Wali mengaktifkan eskalasi 1-klik (`escalate_to_bk`) yang otomatis membuat `CounselingSession` BK rahasia dan menyembunyikan catatan rahasia dari portal orang tua (`visible_to_parent = false`).
+
 ### F. Keislaman (ciri khas sekolah)
 
 #### F1. Tahfidz · `[Tersedia]`
@@ -438,6 +445,26 @@ Format setiap alur: **Pemilik** · **Pemicu** · **Langkah** · **Status** · **
 #### F4. Jadwal Sholat (informasi) · `[Tersedia]`
 - **Sumber:** server menghitung jadwal harian untuk koordinat sekolah dengan parameter Kemenag RI. Satu sumber untuk web, beranda Android, dan widget.
 - Bila koordinat belum diatur, jadwal tampil "belum tersedia", tanpa jadwal contoh.
+
+#### F5. Budaya Sekolah Islami (BUSI / BudAI Kampus) · `[Tersedia]`
+- **Pemilik:** Koordinator Keislaman (`koordinator_keislaman` / `keislaman.kelola`), Wali Kelas, dan Guru.
+- **Langkah:**
+  1. Guru mencatat pelaksanaan harian per kelas pada `busi_daily_records` (`tadarus_pagi`, `sholat_dhuha`, `sholat_dzuhur`, `sholat_ashar`, `kultum_jumat`) termasuk surat & rentang ayat tadarus.
+  2. Pengecualian siswa dicatat di `busi_student_exceptions` dengan status `uzur_syari` (khusus siswi berhalangan), `izin`, atau `tidak_hadir`. Status `uzur_syari` & `izin` selalu dihitung pada `exempt_count` (bukan alpha atau pelanggaran kedisiplinan).
+
+#### F6. Sedekah Pagi Kolektif Kelas ("Menjemput Impian dengan Sedekah Pagi") · `[Tersedia]`
+- **Pemilik:** Wali Kelas / Guru (pencatat setoran sukarela kolektif kelas) dan Bendahara / Koordinator Keislaman (verifikator).
+- **Langkah:**
+  1. Pencatatan bersifat kolektif per kelas (`morning_charity_collections`, tanpa nominal wajib per siswa demi menjaga keikhlasan sedekah) dan otomatis menghasilkan nomor bukti `SPG-YYYYMMDD-XXXXXX`.
+  2. Verifikasi mematuhi *maker-checker* (pencatat ≠ verifikator). Saat diverifikasi dan ditautkan ke `CharityCampaign` (`G6`) yang aktif, sistem atomik membukukan `CharityDonation` tunai berstatus `verified`, menaikkan `collected_amount` kampanye, dan menandai setoran `deposited`.
+- **Status:** `submitted → verified / deposited / rejected`.
+
+#### F7. Syahadah Kelulusan Keislaman (BTAQ, Tahfidz & Praktik Ibadah) · `[Tersedia]`
+- **Pemilik:** Guru Penguji Keislaman (penilai) dan Koordinator Keislaman / Waka / Kepala Sekolah (pengesah).
+- **Langkah:**
+  1. Penguji mencatat predikat BTAQ, Praktik Ibadah (`mumtaz` / `jayyid_jiddan` / `jayyid` / `maqbul` / `remedial`), dan capaian juz Tahfidz (terhitung otomatis dari `TahfidzLog` asli bila tidak diisi manual) pada `islamic_graduation_certifications`.
+  2. Pengesahan mematuhi *maker-checker* (penguji ≠ pengesah) dan menolak siswa berstatus `remedial`. Saat disahkan (`passed`), sistem menerbitkan nomor seri `SYH-SULA1-YYYY-XXXX`, token verifikasi QR publik non-PII (`/verifikasi/syahadah/{token}` & `/api/v1/syahadah/verify/{token}`), serta notifikasi ke siswa & orang tua.
+- **Status:** `in_progress / remedial → passed`.
 
 ### G. Keuangan
 

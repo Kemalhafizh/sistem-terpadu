@@ -64,6 +64,7 @@ use App\Http\Controllers\HumanCapital\Evaluation360Controller;
 use App\Http\Controllers\ImpersonateController;
 use App\Http\Controllers\ImportExportController;
 use App\Http\Controllers\IncomingLetterController;
+use App\Http\Controllers\Islamic\BusiProgramController;
 use App\Http\Controllers\LetterController;
 use App\Http\Controllers\LibraryCirculationController;
 use App\Http\Controllers\LibraryController;
@@ -88,6 +89,7 @@ use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\SpmbController;
 use App\Http\Controllers\Student\CertificateController;
+use App\Http\Controllers\Student\MentorTeacherController;
 use App\Http\Controllers\Student\StudentPortalController;
 use App\Http\Controllers\StudentAcademicController;
 use App\Http\Controllers\StudentController;
@@ -164,6 +166,11 @@ Route::get('letters/verify/{token}', [LetterController::class, 'verify'])->name(
 Route::get('verifikasi/gate-pass/{token}', [StudentGatePassController::class, 'verifyPublic'])
     ->middleware('throttle:60,1')
     ->name('gate-pass.verify');
+
+// Verifikasi QR Syahadah Kelulusan Keislaman (Publik, Non-PII)
+Route::get('verifikasi/syahadah/{token}', [BusiProgramController::class, 'verifySyahadahPublic'])
+    ->middleware('throttle:60,1')
+    ->name('syahadah.verify');
 
 // ============================================================
 // AUTHENTICATED ROUTES
@@ -1660,6 +1667,34 @@ Route::middleware(['auth'])->group(function () {
             Route::post('gate-passes/{pass}/approve', [StudentGatePassController::class, 'approve'])->name('gate-passes.approve');
             Route::post('gate-passes/{pass}/reject', [StudentGatePassController::class, 'reject'])->name('gate-passes.reject');
             Route::post('tardy', [StudentGatePassController::class, 'storeTardy'])->name('tardy.store');
+        });
+
+    // Program Khas SULAONE: BUSI/BudAI Harian, Sedekah Pagi Kolektif & Syahadah Keislaman (F5-F7)
+    Route::prefix('keislaman/busi')
+        ->name('busi.')
+        ->middleware(Roles::only(StudentDataAccess::TEACHER_ROLES, 'wali_kelas', 'bk', 'staf_tu', 'bendahara', Roles::LEADERSHIP, 'admin'))
+        ->group(function () {
+            Route::get('/', [BusiProgramController::class, 'index'])->name('index');
+            Route::post('daily', [BusiProgramController::class, 'storeDaily'])->name('daily.store');
+            Route::post('morning-charity', [BusiProgramController::class, 'storeMorningCharity'])->name('morning-charity.store');
+            Route::get('morning-charity/recap', [BusiProgramController::class, 'morningCharityRecap'])->name('morning-charity.recap');
+            Route::post('morning-charity/{collection}/verify', [BusiProgramController::class, 'verifyMorningCharity'])->name('morning-charity.verify');
+            Route::post('morning-charity/{collection}/reject', [BusiProgramController::class, 'rejectMorningCharity'])->name('morning-charity.reject');
+            Route::post('certifications', [BusiProgramController::class, 'storeCertification'])->name('certifications.store');
+            Route::post('certifications/{certification}/verify', [BusiProgramController::class, 'verifyCertification'])->name('certifications.verify');
+        });
+
+    // Guru Wali (Kepmendikdasmen 221/P/2025) & SIPENDIKAR 7 KASIAT (E9)
+    Route::prefix('guru-wali')
+        ->name('mentor.')
+        ->middleware(Roles::only(StudentDataAccess::TEACHER_ROLES, 'wali_kelas', 'bk', Roles::LEADERSHIP, 'admin'))
+        ->group(function () {
+            Route::get('/', [MentorTeacherController::class, 'index'])->name('index');
+            Route::get('mentees/{student}/summary', [MentorTeacherController::class, 'menteeSummary'])->name('mentees.summary');
+            Route::post('assignments', [MentorTeacherController::class, 'storeAssignment'])->name('assignments.store');
+            Route::post('assignments/carry-over', [MentorTeacherController::class, 'carryOverAssignments'])->name('assignments.carry-over');
+            Route::delete('assignments/{assignment}', [MentorTeacherController::class, 'endAssignment'])->name('assignments.end');
+            Route::post('logs', [MentorTeacherController::class, 'storeLog'])->name('logs.store');
         });
 });
 

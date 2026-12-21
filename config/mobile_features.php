@@ -55,8 +55,11 @@ return [
         'prayer_times' => ['title' => 'Jadwal Sholat', 'group' => 'ibadah', 'endpoint' => 'GET prayer-times'],
         'student.mutabaah' => ['title' => "Mutaba'ah", 'group' => 'ibadah', 'endpoint' => 'GET student/mutabaah'],
         'student.tahfidz' => ['title' => 'Tahfidz', 'group' => 'ibadah', 'endpoint' => 'GET student/tahfidz'],
+        'student.islamic_certification' => ['title' => 'Syahadah Keislaman', 'group' => 'ibadah', 'endpoint' => 'GET student/islamic-certification'],
         'tahsin.record' => ['title' => 'Setor Tahsin', 'group' => 'ibadah', 'endpoint' => 'POST tahsin/submissions', 'hardware' => ['microphone']],
         'tahsin.review' => ['title' => 'Koreksi Tahsin', 'group' => 'ibadah', 'endpoint' => 'GET teacher/tahsin/submissions', 'hardware' => ['audio_output']],
+        'busi.daily' => ['title' => 'BUSI & BudAI Harian', 'group' => 'ibadah', 'endpoint' => 'GET busi/daily'],
+        'busi.morning_charity' => ['title' => 'Sedekah Pagi Kolektif', 'group' => 'ibadah', 'endpoint' => 'GET busi/morning-charity'],
 
         // ── Keuangan ─────────────────────────────────────────────────────
         'student.billing' => ['title' => 'Tagihan', 'group' => 'keuangan', 'endpoint' => 'GET student/billings'],
@@ -70,6 +73,7 @@ return [
         'extracurricular' => ['title' => 'Ekstrakurikuler', 'group' => 'kesiswaan', 'endpoint' => 'GET extracurricular/list'],
         'achievements' => ['title' => 'Prestasi', 'group' => 'kesiswaan', 'endpoint' => 'GET achievements/list', 'hardware' => ['camera']],
         'student.evaluations' => ['title' => 'Evaluasi & E-Voting', 'group' => 'kesiswaan', 'endpoint' => 'GET evaluations/teachers'],
+        'mentor.mentees' => ['title' => 'Guru Wali & 7 KASIAT', 'group' => 'kesiswaan', 'endpoint' => 'GET mentor/mentees'],
 
         // ── Mengajar (guru) ──────────────────────────────────────────────
         'teacher.sessions' => ['title' => 'Sesi Kelas Hari Ini', 'group' => 'mengajar', 'endpoint' => 'GET teacher/class-sessions/today', 'hardware' => ['camera']],
@@ -94,6 +98,7 @@ return [
         'parent.progress' => ['title' => 'Perkembangan Anak', 'group' => 'keluarga', 'endpoint' => 'GET analytics/parent/child-progress'],
         'parent.leave_requests' => ['title' => 'Izin & Sakit Anak', 'group' => 'keluarga', 'endpoint' => 'GET parent/leave-requests', 'hardware' => ['camera']],
         'parent.gate_passes' => ['title' => 'Izin Keluar & Gerbang Anak', 'group' => 'keluarga', 'endpoint' => 'GET parent/gate-passes'],
+        'parent.mentoring' => ['title' => 'Bimbingan Guru Wali Anak', 'group' => 'keluarga', 'endpoint' => 'GET parent/mentoring'],
         'parent.elective_survey' => ['title' => 'Peminatan Anak', 'group' => 'keluarga', 'endpoint' => 'GET parent/child/{student}/elective-survey'],
         'activity.feed' => ['title' => 'Linimasa Aktivitas', 'group' => 'kesiswaan', 'endpoint' => 'GET parent/feed'],
         'parent.messages' => ['title' => 'Pesan Guru', 'group' => 'keluarga', 'endpoint' => 'GET parent/messages'],

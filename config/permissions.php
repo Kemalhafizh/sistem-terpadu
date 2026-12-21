@@ -63,6 +63,12 @@ return [
             'sensitive' => false,
             'implies_roles' => [],
         ],
+        'keislaman.kelola' => [
+            'label' => 'Kelola Program BUSI/BudAI, Sedekah Pagi Kolektif, Tahfidz & Syahadah Keislaman',
+            'module' => 'kesiswaan',
+            'sensitive' => false,
+            'implies_roles' => [],
+        ],
         'kesiswaan.kelola' => [
             'label' => 'Kelola Kesiswaan, Ekstrakurikuler & Kedisiplinan',
             'module' => 'kesiswaan',
@@ -170,6 +176,7 @@ return [
                 'kurikulum.kelola',
                 'kurikulum.kelola_p5',
                 'piket.kelola',
+                'keislaman.kelola',
                 'kesiswaan.kelola',
                 'sarpras.kelola',
                 'humas.kelola',
@@ -191,6 +198,7 @@ return [
                 'kurikulum.kelola_p5',
                 'kurikulum.tetapkan_kenaikan',
                 'piket.kelola',
+                'keislaman.kelola',
             ],
         ],
         [
@@ -216,6 +224,17 @@ return [
             ],
         ],
         [
+            'code' => 'koordinator_keislaman',
+            'name' => 'Koordinator Keislaman & BUSI',
+            'description' => 'Mengelola program Budaya Sekolah Islami (BUSI/BudAI), Sedekah Pagi Kolektif, Tahfidz, dan pengesahan Syahadah Kelulusan Keislaman SULAONE.',
+            'allowed_account_types' => ['guru'],
+            'is_system' => false,
+            'is_active' => true,
+            'permissions' => [
+                'keislaman.kelola',
+            ],
+        ],
+        [
             'code' => 'waka_kesiswaan',
             'name' => 'Waka Kesiswaan',
             'description' => 'Wakil Kepala Sekolah bidang Kesiswaan, kedisiplinan, OSIS/MPK, dan ekstrakurikuler.',
@@ -225,6 +244,7 @@ return [
             'permissions' => [
                 'pimpinan.dasbor',
                 'piket.kelola',
+                'keislaman.kelola',
                 'kesiswaan.kelola',
                 'bk.catatan_rahasia',
             ],
