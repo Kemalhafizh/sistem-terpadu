@@ -115,4 +115,6 @@ return [
     'p5_report' => 'P5 Project Report',
     'piket_board' => 'Duty Board & Inval',
     'gate_pass' => 'Gate Pass & Gate Control',
+    'busi_program' => 'BUSI, Charity & Syahadah',
+    'mentor_teacher' => 'Mentor Teacher & 7 KASIAT',
 ];

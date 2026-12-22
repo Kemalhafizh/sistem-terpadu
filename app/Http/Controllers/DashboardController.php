@@ -12,13 +12,17 @@ use App\Models\ClassSession;
 use App\Models\ElearningAssignment;
 use App\Models\ElearningSubmission;
 use App\Models\Grade;
+use App\Models\IslamicGraduationCertification;
 use App\Models\LibraryLoan;
+use App\Models\MentorMentoringLog;
+use App\Models\MentorTeacherAssignment;
 use App\Models\MutabaahItem;
 use App\Models\MutabaahLog;
 use App\Models\ParentMessage;
 use App\Models\Payment;
 use App\Models\Registration;
 use App\Models\Schedule;
+use App\Models\SchoolYear;
 use App\Models\Student;
 use App\Models\Subject;
 use App\Models\TahfidzLog;
@@ -439,10 +443,43 @@ class DashboardController extends Controller
 
         // 6. Buku yang Dipinjam
         $borrowedBooks = [];
+        $islamicCertification = null;
+        $mentorAssignment = null;
+        $mentorLogs = collect();
         if ($studentProfile) {
             $borrowedBooks = LibraryLoan::where('student_id', $studentProfile->id)
                 ->whereNull('returned_at')
                 ->with('book')
+                ->get();
+
+            $activeSchoolYearId = SchoolYear::active()?->id;
+
+            $islamicCertification = IslamicGraduationCertification::query()
+                ->with(['schoolYear:id,name', 'examiner:id,name', 'verifier:id,name'])
+                ->where('student_id', $studentProfile->id)
+                ->when($activeSchoolYearId !== null, fn ($q) => $q->orderByRaw('CASE WHEN school_year_id = ? THEN 0 ELSE 1 END', [$activeSchoolYearId]))
+                ->latest('id')
+                ->first();
+
+            $mentorAssignment = MentorTeacherAssignment::query()
+                ->with(['teacher:id,name,email', 'schoolYear:id,name'])
+                ->active()
+                ->where('student_id', $studentProfile->id)
+                ->when($activeSchoolYearId !== null, function ($q) use ($activeSchoolYearId) {
+                    $q->where(fn ($sub) => $sub
+                        ->where('school_year_id', $activeSchoolYearId)
+                        ->orWhereNull('school_year_id'));
+                })
+                ->latest('id')
+                ->first();
+
+            $mentorLogs = MentorMentoringLog::query()
+                ->with('teacher:id,name')
+                ->where('student_id', $studentProfile->id)
+                ->where('visible_to_parent', true)
+                ->orderByDesc('session_date')
+                ->orderByDesc('id')
+                ->limit(5)
                 ->get();
         }
 
@@ -462,6 +499,9 @@ class DashboardController extends Controller
             'mutabaahItems' => $mutabaahItems,
             'mutabaahTodayLogs' => $mutabaahTodayLogs,
             'borrowedBooks' => $borrowedBooks,
+            'islamicCertification' => $islamicCertification,
+            'mentorAssignment' => $mentorAssignment,
+            'mentorLogs' => $mentorLogs,
         ];
     }
 
