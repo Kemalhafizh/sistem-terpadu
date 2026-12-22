@@ -118,4 +118,6 @@ return [
     'busi_program' => 'BUSI, Charity & Syahadah',
     'mentor_teacher' => 'Mentor Teacher & 7 KASIAT',
     'snbp_portal' => 'SNBP & University Plan',
+    'graduation_documents' => 'SKL, Diploma & Legalization',
+    'my_graduation_documents' => 'My Graduation Documents',
 ];

@@ -8,6 +8,7 @@ use App\Models\Billing;
 use App\Models\CounselingSession;
 use App\Models\DailyAssessmentScore;
 use App\Models\Grade;
+use App\Models\GraduationDocument;
 use App\Models\IslamicGraduationCertification;
 use App\Models\MentorMentoringLog;
 use App\Models\MentorTeacherAssignment;
@@ -193,6 +194,12 @@ class ParentPortalController extends Controller
             ->latest('id')
             ->first();
 
+        $graduationDocument = GraduationDocument::query()
+            ->with(['schoolYear:id,name', 'graduationDecision.batch:id,graduation_year,sk_number', 'legalizationRequests'])
+            ->where('student_id', $student->id)
+            ->latest('id')
+            ->first();
+
         // 7. Integrated Chronological Activity Timeline Feed
         $timeline = collect();
 
@@ -297,7 +304,7 @@ class ParentPortalController extends Controller
             'unpaidBillings', 'totalUnpaidAmount', 'nearestDueDate',
             'totalPoints', 'recentPointLogs', 'latestUksVisit',
             'counselingSessions', 'islamicCertification', 'mentorAssignment', 'mentorLogs',
-            'snbpPublishedRanking', 'universityPlan', 'sortedTimeline'
+            'snbpPublishedRanking', 'universityPlan', 'graduationDocument', 'sortedTimeline'
         ));
     }
 
