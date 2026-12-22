@@ -441,6 +441,125 @@
             </div>
           </div>
 
+          <!-- Status Eligibilitas SNBP (Privat) & Rencana Studi Lanjut Anak -->
+          @php
+            $parentSnbpLabels = [
+              \App\Models\SnbpEligibilityRanking::STATUS_ELIGIBLE => __('Eligible (Masuk Kuota SNBP)'),
+              \App\Models\SnbpEligibilityRanking::STATUS_RESERVE => __('Cadangan'),
+              \App\Models\SnbpEligibilityRanking::STATUS_OPTED_OUT => __('Mengundurkan Diri (Opt-Out)'),
+              \App\Models\SnbpEligibilityRanking::STATUS_NOT_ELIGIBLE => __('Belum Memenuhi Syarat'),
+            ];
+            $parentPathwayLabels = [
+              \App\Models\StudentUniversityPlan::PATHWAY_SNBP => __('SNBP (Prestasi)'),
+              \App\Models\StudentUniversityPlan::PATHWAY_SNBT => __('UTBK–SNBT'),
+              \App\Models\StudentUniversityPlan::PATHWAY_MANDIRI => __('Seleksi Mandiri PTN/PTS'),
+              \App\Models\StudentUniversityPlan::PATHWAY_YBWSA_UNISSULA => __('Jalur Khusus YBWSA / UNISSULA'),
+              \App\Models\StudentUniversityPlan::PATHWAY_KEDINASAN => __('Sekolah Kedinasan'),
+              \App\Models\StudentUniversityPlan::PATHWAY_KERJA_WIRAUSAHA => __('Bekerja / Wirausaha'),
+            ];
+            $parentAdmissionLabels = [
+              \App\Models\StudentUniversityPlan::ADMISSION_PLANNING => __('Perencanaan'),
+              \App\Models\StudentUniversityPlan::ADMISSION_REGISTERED => __('Sudah Mendaftar'),
+              \App\Models\StudentUniversityPlan::ADMISSION_ACCEPTED => __('Diterima'),
+              \App\Models\StudentUniversityPlan::ADMISSION_NOT_ACCEPTED => __('Belum Diterima'),
+            ];
+          @endphp
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-200/60 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm font-black text-gray-800 uppercase tracking-wider">{{ __('Status Eligibilitas SNBP Anak') }}</h4>
+                @if (! empty($snbpPublishedRanking))
+                  @php
+                    $parentSnbpBadge = match ($snbpPublishedRanking->eligibility_status) {
+                      \App\Models\SnbpEligibilityRanking::STATUS_ELIGIBLE => 'bg-emerald-50 text-emerald-700',
+                      \App\Models\SnbpEligibilityRanking::STATUS_RESERVE => 'bg-blue-50 text-blue-700',
+                      \App\Models\SnbpEligibilityRanking::STATUS_OPTED_OUT => 'bg-amber-50 text-amber-700',
+                      default => 'bg-gray-100 text-gray-700',
+                    };
+                  @endphp
+                  <span class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase {{ $parentSnbpBadge }}">
+                    {{ $parentSnbpLabels[$snbpPublishedRanking->eligibility_status] ?? $snbpPublishedRanking->eligibility_status }}
+                  </span>
+                @endif
+              </div>
+
+              @if (! empty($snbpPublishedRanking))
+                <dl class="space-y-2 text-xs">
+                  <div class="flex justify-between gap-2">
+                    <dt class="text-gray-500">{{ __('Tahun Ajaran') }}</dt>
+                    <dd class="font-bold text-gray-800">{{ $snbpPublishedRanking->batch?->schoolYear?->name ?? '-' }}</dd>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <dt class="text-gray-500">{{ __('Peringkat Paralel Anak') }}</dt>
+                    <dd class="font-bold text-gray-800 tabular-nums">#{{ $snbpPublishedRanking->rank_position }}</dd>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <dt class="text-gray-500">{{ __('Rata-rata Rapor Semester 1–5') }}</dt>
+                    <dd class="font-bold text-gray-800 tabular-nums">
+                      {{ $snbpPublishedRanking->overall_average !== null ? number_format((float) $snbpPublishedRanking->overall_average, 2) : '-' }}
+                    </dd>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <dt class="text-gray-500">{{ __('Kelengkapan Semester') }}</dt>
+                    <dd class="font-bold text-gray-800 tabular-nums">{{ $snbpPublishedRanking->semesters_count }} / 5 {{ __('Smt') }}</dd>
+                  </div>
+                </dl>
+              @else
+                <p class="text-xs text-gray-500 italic">{{ __('Status eligibilitas SNBP belum diumumkan oleh sekolah.') }}</p>
+              @endif
+            </div>
+
+            <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-200/60 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm font-black text-gray-800 uppercase tracking-wider">{{ __('Rencana Studi PTN & UNISSULA Anak') }}</h4>
+                @if (! empty($universityPlan))
+                  <span class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase bg-indigo-50 text-indigo-700">
+                    {{ $parentAdmissionLabels[$universityPlan->admission_status] ?? $universityPlan->admission_status }}
+                  </span>
+                @endif
+              </div>
+
+              @if (! empty($universityPlan))
+                <dl class="space-y-2 text-xs">
+                  <div class="flex justify-between gap-2">
+                    <dt class="text-gray-500">{{ __('Jalur Studi Lanjut') }}</dt>
+                    <dd class="font-bold text-gray-800">{{ $parentPathwayLabels[$universityPlan->pathway] ?? $universityPlan->pathway }}</dd>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <dt class="text-gray-500">{{ __('Pilihan 1') }}</dt>
+                    <dd class="font-bold text-gray-800 text-end">{{ $universityPlan->first_choice_university }} — {{ $universityPlan->first_choice_major }}</dd>
+                  </div>
+                  @if ($universityPlan->second_choice_university)
+                    <div class="flex justify-between gap-2">
+                      <dt class="text-gray-500">{{ __('Pilihan 2') }}</dt>
+                      <dd class="font-bold text-gray-800 text-end">{{ $universityPlan->second_choice_university }}{{ $universityPlan->second_choice_major ? ' — '.$universityPlan->second_choice_major : '' }}</dd>
+                    </div>
+                  @endif
+                  <div class="flex justify-between gap-2">
+                    <dt class="text-gray-500">{{ __('Skor Tryout UTBK Terakhir') }}</dt>
+                    <dd class="font-bold text-gray-800 tabular-nums">
+                      {{ $universityPlan->latest_tryout_score !== null ? number_format((float) $universityPlan->latest_tryout_score, 2) : '-' }}
+                    </dd>
+                  </div>
+                  @if ($universityPlan->accepted_university)
+                    <div class="flex justify-between gap-2">
+                      <dt class="text-gray-500">{{ __('Diterima di') }}</dt>
+                      <dd class="font-bold text-emerald-700 text-end">{{ $universityPlan->accepted_university }}{{ $universityPlan->accepted_major ? ' — '.$universityPlan->accepted_major : '' }}</dd>
+                    </div>
+                  @endif
+                </dl>
+                @if (! empty($universityPlan->counselor_notes))
+                  <div class="p-3 rounded-xl bg-gray-50 border border-gray-100 text-xs space-y-0.5">
+                    <p class="font-bold text-gray-700">{{ __('Catatan Konselor BK / Guru Wali') }}</p>
+                    <p class="text-gray-600">{{ $universityPlan->counselor_notes }}</p>
+                  </div>
+                @endif
+              @else
+                <p class="text-xs text-gray-400 italic">{{ __('Belum ada rencana studi lanjut yang dicatat.') }}</p>
+              @endif
+            </div>
+          </div>
+
         </div>
 
         <!-- Right 1 Column: Integrated Chronological Activity Timeline Feed -->

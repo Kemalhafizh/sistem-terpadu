@@ -17,7 +17,10 @@ use App\Models\ReportCard;
 use App\Models\Schedule;
 use App\Models\SchedulePreset;
 use App\Models\SchoolYear;
+use App\Models\SnbpEligibilityBatch;
+use App\Models\SnbpEligibilityRanking;
 use App\Models\Student;
+use App\Models\StudentUniversityPlan;
 use App\Models\UksVisit;
 use App\Models\User;
 use App\Models\WadiahAccount;
@@ -176,6 +179,20 @@ class ParentPortalController extends Controller
             ->take(5)
             ->get();
 
+        // Strict privacy: ONLY expose SNBP status after batch is officially published
+        $snbpPublishedRanking = SnbpEligibilityRanking::query()
+            ->with(['batch.schoolYear:id,name', 'classroom:id,name'])
+            ->where('student_id', $student->id)
+            ->whereHas('batch', fn ($q) => $q->where('status', SnbpEligibilityBatch::STATUS_PUBLISHED))
+            ->latest('id')
+            ->first();
+
+        $universityPlan = StudentUniversityPlan::query()
+            ->with(['schoolYear:id,name', 'updater:id,name'])
+            ->where('student_id', $student->id)
+            ->latest('id')
+            ->first();
+
         // 7. Integrated Chronological Activity Timeline Feed
         $timeline = collect();
 
@@ -279,7 +296,8 @@ class ParentPortalController extends Controller
             'hadir', 'sakit', 'izin', 'alpa', 'hadirPercentage',
             'unpaidBillings', 'totalUnpaidAmount', 'nearestDueDate',
             'totalPoints', 'recentPointLogs', 'latestUksVisit',
-            'counselingSessions', 'islamicCertification', 'mentorAssignment', 'mentorLogs', 'sortedTimeline'
+            'counselingSessions', 'islamicCertification', 'mentorAssignment', 'mentorLogs',
+            'snbpPublishedRanking', 'universityPlan', 'sortedTimeline'
         ));
     }
 

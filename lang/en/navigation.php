@@ -117,4 +117,5 @@ return [
     'gate_pass' => 'Gate Pass & Gate Control',
     'busi_program' => 'BUSI, Charity & Syahadah',
     'mentor_teacher' => 'Mentor Teacher & 7 KASIAT',
+    'snbp_portal' => 'SNBP & University Plan',
 ];
