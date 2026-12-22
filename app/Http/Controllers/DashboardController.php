@@ -12,6 +12,7 @@ use App\Models\ClassSession;
 use App\Models\ElearningAssignment;
 use App\Models\ElearningSubmission;
 use App\Models\Grade;
+use App\Models\GraduationDocument;
 use App\Models\IslamicGraduationCertification;
 use App\Models\LibraryLoan;
 use App\Models\MentorMentoringLog;
@@ -500,6 +501,12 @@ class DashboardController extends Controller
                 ->where('student_id', $studentProfile->id)
                 ->latest('id')
                 ->first();
+
+            $graduationDocument = GraduationDocument::query()
+                ->with(['schoolYear:id,name', 'graduationDecision.batch:id,graduation_year,sk_number'])
+                ->where('student_id', $studentProfile->id)
+                ->latest('id')
+                ->first();
         }
 
         return [
@@ -523,6 +530,7 @@ class DashboardController extends Controller
             'mentorLogs' => $mentorLogs,
             'snbpPublishedRanking' => $snbpPublishedRanking,
             'universityPlan' => $universityPlan,
+            'graduationDocument' => $graduationDocument ?? null,
         ];
     }
 

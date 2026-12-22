@@ -118,4 +118,6 @@ return [
     'busi_program' => 'BUSI, Sedekah & Syahadah',
     'mentor_teacher' => 'Guru Wali & 7 KASIAT',
     'snbp_portal' => 'SNBP & Pemetaan PTN',
+    'graduation_documents' => 'SKL, Ijazah & Legalisir',
+    'my_graduation_documents' => 'Dokumen Kelulusan Saya',
 ];

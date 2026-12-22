@@ -118,4 +118,6 @@ return [
     'busi_program' => 'برنامج بوسي والصدقة والشهادة',
     'mentor_teacher' => 'المعلم المرشد وعادات 7 كاسيات',
     'snbp_portal' => 'أهلية SNBP وخطة الجامعة',
+    'graduation_documents' => 'شهادة التخرج والدبلوم والتصديق',
+    'my_graduation_documents' => 'وثائق تخرجي',
 ];

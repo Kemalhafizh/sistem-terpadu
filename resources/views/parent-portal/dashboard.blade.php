@@ -560,6 +560,40 @@
             </div>
           </div>
 
+          @if (! empty($graduationDocument))
+            <!-- Kartu Ringkas Dokumen Kelulusan Anak (SKL, Kliring & Ijazah) -->
+            <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-200/60 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="text-sm font-black text-gray-800 uppercase tracking-wider">{{ __('Dokumen Kelulusan Anak (SKL & Ijazah)') }}</h4>
+                <span class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase bg-emerald-50 text-emerald-700">
+                  {{ \App\Models\GraduationDocument::handoverLabel($graduationDocument->handover_status) }}
+                </span>
+              </div>
+              <dl class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                <div>
+                  <dt class="text-gray-500">{{ __('Nomor SKL') }}</dt>
+                  <dd class="font-mono font-bold text-gray-800 mt-0.5">{{ $graduationDocument->skl_number ?? __('Belum diterbitkan') }}</dd>
+                </div>
+                <div>
+                  <dt class="text-gray-500">{{ __('Seri Blanko Ijazah') }}</dt>
+                  <dd class="font-mono font-bold text-gray-800 mt-0.5">{{ $graduationDocument->ijazah_serial_number ?? __('Belum dicatat TU') }}</dd>
+                </div>
+                <div>
+                  <dt class="text-gray-500">{{ __('Status Cap 3 Jari') }}</dt>
+                  <dd class="font-bold text-gray-800 mt-0.5">{{ \App\Models\GraduationDocument::thumbprintLabel($graduationDocument->thumbprint_status) }}</dd>
+                </div>
+              </dl>
+              @if ($graduationDocument->skl_verification_token)
+                <div>
+                  <a href="{{ route('skl.verify', $graduationDocument->skl_verification_token) }}" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">
+                    {{ __('Buka Verifikasi QR SKL') }}
+                  </a>
+                </div>
+              @endif
+            </div>
+          @endif
+
         </div>
 
         <!-- Right 1 Column: Integrated Chronological Activity Timeline Feed -->

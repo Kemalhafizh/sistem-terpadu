@@ -1108,6 +1108,31 @@
               </div>
             </div>
 
+            @if (! empty($graduationDocument))
+              <!-- Kartu Ringkas Dokumen Kelulusan (SKL, Ijazah & Legalisir) -->
+              <div class="w-full bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h4 class="text-base font-black text-gray-900 dark:text-white">{{ __('Dokumen Kelulusan (SKL, Ijazah & Legalisir)') }}</h4>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                      {{ __('SKL:') }} <strong class="font-mono text-gray-800 dark:text-gray-200">{{ $graduationDocument->skl_number ?? __('Belum diterbitkan') }}</strong>
+                      | {{ __('Ijazah:') }} <strong class="text-gray-800 dark:text-gray-200">{{ \App\Models\GraduationDocument::handoverLabel($graduationDocument->handover_status) }}</strong>
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    @if ($graduationDocument->skl_issued_at)
+                      <a href="{{ route('student.graduation-documents.skl-pdf') }}" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">
+                        {{ __('Unduh PDF SKL') }}
+                      </a>
+                    @endif
+                    <a href="{{ route('student.graduation-documents.show') }}" class="px-3.5 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold transition-colors">
+                      {{ __('Buka Portal Kelulusan & Legalisir') }}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            @endif
+
           @endif
 
 
