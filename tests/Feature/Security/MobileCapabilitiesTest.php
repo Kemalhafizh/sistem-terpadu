@@ -72,11 +72,16 @@ test('a hidden feature is refused when called directly', function () {
         $user = capabilityUser($role);
         $granted = capabilityKeys($user);
         Sanctum::actingAs($user);
+        $calls = 0;
 
         foreach (MobileCapabilities::registry() as $key => $feature) {
             if (in_array($key, $granted, true)) {
                 continue;
             }
+            if ($calls > 0 && $calls % 40 === 0) {
+                $this->travel(2)->minutes();
+            }
+            $calls++;
             $status = callFeature($this, $feature['endpoint'])->status();
             expect($status)->toBe(403, "$role reached hidden feature $key ({$feature['endpoint']})");
         }
@@ -87,8 +92,13 @@ test('a shown feature is never stopped at the role gate', function () {
     foreach (CAPABILITY_ROLES as $role) {
         $user = capabilityUser($role);
         Sanctum::actingAs($user);
+        $calls = 0;
 
         foreach (MobileCapabilities::for($user) as $feature) {
+            if ($calls > 0 && $calls % 40 === 0) {
+                $this->travel(2)->minutes();
+            }
+            $calls++;
             $endpoint = MobileCapabilities::registry()[$feature['key']]['endpoint'];
             $response = callFeature($this, $endpoint);
             $roleGate = $response->status() === 403 && in_array($response->json('message'), ROLE_GATE_MESSAGES, true);

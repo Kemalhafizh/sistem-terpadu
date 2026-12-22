@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Academic\AcademicCycleController;
 use App\Http\Controllers\Academic\P5ProjectController;
+use App\Http\Controllers\Academic\SnbpController;
 use App\Http\Controllers\AcademicEventController;
 use App\Http\Controllers\AcademicYearController;
 use App\Http\Controllers\AccountProvisioningController;
@@ -1695,6 +1696,22 @@ Route::middleware(['auth'])->group(function () {
             Route::post('assignments/carry-over', [MentorTeacherController::class, 'carryOverAssignments'])->name('assignments.carry-over');
             Route::delete('assignments/{assignment}', [MentorTeacherController::class, 'endAssignment'])->name('assignments.end');
             Route::post('logs', [MentorTeacherController::class, 'storeLog'])->name('logs.store');
+        });
+
+    // Pemeringkatan Eligible SNBP (40% Akreditasi A) / PDSS & Pemetaan PTN Kelas XII (A7)
+    Route::prefix('akademik/snbp')
+        ->name('snbp.')
+        ->middleware(Roles::only(StudentDataAccess::TEACHER_ROLES, 'wali_kelas', 'bk', 'staf_tu', Roles::LEADERSHIP, 'admin'))
+        ->group(function () {
+            Route::get('/', [SnbpController::class, 'index'])->name('index');
+            Route::post('generate', [SnbpController::class, 'generate'])->name('generate');
+            Route::post('batches/{batch}/submit', [SnbpController::class, 'submit'])->name('batches.submit');
+            Route::post('batches/{batch}/approve', [SnbpController::class, 'approve'])->name('batches.approve');
+            Route::post('batches/{batch}/publish', [SnbpController::class, 'publish'])->name('batches.publish');
+            Route::get('batches/{batch}/export-pdss', [SnbpController::class, 'exportPdss'])->name('batches.export-pdss');
+            Route::post('rankings/{ranking}/opt-out', [SnbpController::class, 'optOut'])->name('rankings.opt-out');
+            Route::post('rankings/{ranking}/pdss-sync', [SnbpController::class, 'markPdssSynced'])->name('rankings.pdss-sync');
+            Route::post('university-plans', [SnbpController::class, 'storeUniversityPlan'])->name('university-plans.store');
         });
 });
 

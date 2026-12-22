@@ -6,12 +6,14 @@ use App\Events\NewNotificationEvent;
 use App\Models\GraduationBatch;
 use App\Models\Letter;
 use App\Models\PositionAssignment;
+use App\Models\SnbpEligibilityBatch;
 use App\Models\StudentMutation;
 use App\Models\User;
 use App\Models\WorkflowApproval;
 use App\Models\WorkflowDefinition;
 use App\Models\WorkflowRequest;
 use App\Services\Academic\GraduationService;
+use App\Services\Academic\SnbpEligibilityService;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
@@ -151,6 +153,8 @@ class WorkflowService
 
                 if ($request->requestable instanceof GraduationBatch) {
                     app(GraduationService::class)->onWorkflowApproved($request->requestable, $approver);
+                } elseif ($request->requestable instanceof SnbpEligibilityBatch) {
+                    app(SnbpEligibilityService::class)->onWorkflowApproved($request->requestable, $approver);
                 } elseif ($request->requestable instanceof StudentMutation) {
                     app(StudentMutationService::class)->applyApprovedMutation($request->requestable, $approver);
                 } else {

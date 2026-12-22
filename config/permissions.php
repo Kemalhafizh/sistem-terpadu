@@ -69,6 +69,12 @@ return [
             'sensitive' => false,
             'implies_roles' => [],
         ],
+        'snbp.kelola' => [
+            'label' => 'Kelola Pemeringkatan Siswa Eligible SNBP (40%), Ekspor PDSS & Pemetaan PTN Kelas XII',
+            'module' => 'kurikulum',
+            'sensitive' => false,
+            'implies_roles' => [],
+        ],
         'kesiswaan.kelola' => [
             'label' => 'Kelola Kesiswaan, Ekstrakurikuler & Kedisiplinan',
             'module' => 'kesiswaan',
@@ -177,6 +183,7 @@ return [
                 'kurikulum.kelola_p5',
                 'piket.kelola',
                 'keislaman.kelola',
+                'snbp.kelola',
                 'kesiswaan.kelola',
                 'sarpras.kelola',
                 'humas.kelola',
@@ -199,6 +206,7 @@ return [
                 'kurikulum.tetapkan_kenaikan',
                 'piket.kelola',
                 'keislaman.kelola',
+                'snbp.kelola',
             ],
         ],
         [

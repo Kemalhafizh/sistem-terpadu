@@ -219,6 +219,17 @@ Format setiap alur: **Pemilik** · **Pemicu** · **Langkah** · **Status** · **
   4. Untuk **mutasi masuk**: profil `Student` serta akun siswa dan orang tua dibuat otomatis (`AccountProvisioningService`) apabila belum terdaftar, siswa ditempatkan ke rombel tujuan melalui `EnrollmentService::enroll` (`ClassEnrollment` berstatus `aktif`), dan item sinkronisasi Dapodik (`K1`) dicatat.
 - **Status mutasi:** `pending → approved / rejected` (hanya mutasi berstatus `approved` yang tercetak pada Buku Induk `K2`).
 
+#### A7. Pemeringkatan Siswa Eligible SNBP (Kuota 40% Akreditasi A) / PDSS & Pemetaan PTN Kelas XII · `[Tersedia]`
+- **Pemilik:** Waka Kurikulum (pemeringkatan & PDSS) dan Guru BK / Guru Wali (pemetaan studi lanjut). **Mengesahkan:** Kepala Sekolah.
+- **Langkah:**
+  1. Waka Kurikulum menjalankan agregasi deterministik nilai rapor semester 1–5 (`ReportCard` / `Grade`), rata-rata mata pelajaran pilihan (`Subject::CATEGORY_PILIHAN`), dan prestasi tervalidasi (`Achievement::validated()`) untuk seluruh siswa Kelas XII aktif. Siswa dengan rapor `< 5` semester ditandai eksplisit `is_complete_semesters = false` (tidak pernah mengisi angka palsu).
+  2. Kuota dihitung sesuai aturan SNPMB (`ceil(total_kelas_XII × quota_percent / 100)`, bawaan Akreditasi A = `40%` dapat diatur di `settings`). Peringkat `1..kuota` berstatus `eligible`, sisanya `reserve`.
+  3. Bila siswa `eligible` mengundurkan diri (*opt-out*), Waka Kurikulum / Guru BK mencatat alasan resmi dan sistem **secara atomik mempromosikan siswa `reserve` peringkat teratas** menjadi `eligible` beserta jejak audit & notifikasi.
+  4. Waka Kurikulum mengajukan pengesahan batch ke Kepala Sekolah via `WorkflowService` (`snbp_eligibility_approval`, tampil pada Kotak Masuk Terpadu `ApprovalInboxService` dengan *maker-checker* penyusun ≠ penyetuju). Setelah disahkan (`approved`), batch diumumkan (`published`) sehingga tiap siswa XII & orang tua hanya melihat status pribadinya tanpa membuka nilai siswa lain, serta dapat diekspor siap unggah PDSS (`SnbpPdssExport` XLSX).
+  5. Pemetaan rencana studi lanjut (`student_university_plans`: jalur `snbp`, `snbt`, `mandiri`, `ybwsa_unissula`, `kedinasan`, `kerja_wirausaha`) dicatat oleh siswa atau Guru BK/Guru Wali. Saat kelulusan dieksekusi (`A5`), siswa berstatus `accepted` otomatis mengalirkan `accepted_university` & `accepted_major` ke `AlumniData` (`K3`).
+- **Status batch SNBP:** `draft → pending → approved / revision / rejected → published`.
+- **Kanal:** Web (`/akademik/snbp`), API v1 (`/api/v1/snbp/*`, `/api/v1/student/snbp`, `/api/v1/student/university-plan`, `/api/v1/parent/snbp`), Android (`snbp.board`, `student.snbp`, `student.university_plan`, `parent.snbp`).
+
 ### B. Penerimaan Siswa Baru
 
 #### B1. SPMB · `[Tersedia]`
