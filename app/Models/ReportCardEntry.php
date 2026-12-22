@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ReportCardEntry extends Model
 {
@@ -11,17 +12,20 @@ class ReportCardEntry extends Model
 
     protected $guarded = [];
 
-    public function template()
+    /** @return BelongsTo<ReportCardTemplate, $this> */
+    public function template(): BelongsTo
     {
         return $this->belongsTo(ReportCardTemplate::class, 'report_card_id');
     }
 
-    public function student()
+    /** @return BelongsTo<User, $this> */
+    public function student(): BelongsTo
     {
         return $this->belongsTo(User::class, 'student_id');
     }
 
-    public function subject()
+    /** @return BelongsTo<Subject, $this> */
+    public function subject(): BelongsTo
     {
         return $this->belongsTo(Subject::class);
     }

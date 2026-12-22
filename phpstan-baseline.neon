@@ -769,12 +769,6 @@ parameters:
 			path: app/Services/ERaporPdfService.php
 
 		-
-			message: '#^Relation ''subject'' is not found in App\\Models\\ReportCardEntry model\.$#'
-			identifier: larastan.relationExistence
-			count: 1
-			path: app/Services/ERaporPdfService.php
-
-		-
 			message: '#^Relation ''template'' is not found in App\\Models\\ReportCardPdf model\.$#'
 			identifier: larastan.relationExistence
 			count: 1

@@ -164,5 +164,14 @@ Seluruh endpoint memvalidasi kepemilikan relasi orang tua-anak (`StudentDataAcce
 - `GET/POST /api/v1/snbp/university-plans`: Pemetaan & analitik studi lanjut Kelas XII (`snbp`, `snbt`, `mandiri`, `ybwsa_unissula`, `kedinasan`, `kerja_wirausaha`) beserta pelacakan peminat/diterima jalur khusus YBWSA–UNISSULA yang mengalir otomatis ke `AlumniData` saat kelulusan (`A5`).
 - `GET /api/v1/student/snbp`, `GET/POST /api/v1/student/university-plan`, `GET /api/v1/parent/snbp`, & `GET /api/v1/parent/child/{student}/snbp`: Portal siswa & orang tua dengan privasi ketat (hanya tampil setelah batch `published`, tanpa membuka nilai siswa lain, dan terproteksi Anti-IDOR `403`).
 
+### K. Pasca-Kelulusan TU SMA: SKL ber-QR, Register & Serah Terima Ijazah, & Legalisir Alumni (`A8`)
+- `GET /api/v1/skl/verify/{token}` (Publik, `throttle:60,1`, Non-PII): Verifikasi keaslian QR SKL dengan nama siswa tersamarkan dan tanpa membocorkan NIK/NISN/kontak/nilai.
+- `GET /api/v1/graduation-documents`, `POST /api/v1/graduation-documents/sync`, `GET /api/v1/graduation-documents/export-register`, & `GET /api/v1/graduation-documents/{document}`: Register pasca-kelulusan TU, sinkronisasi dari `GraduationBatch` disahkan (`A5`), ekspor XLSX (`GraduationRegisterExport`), dan detail dokumen beserta snapshot kliring & transkrip.
+- `POST /api/v1/graduation-documents/{document}/issue-skl` & `GET /api/v1/graduation-documents/{document}/skl-pdf`: Penerbitan nomor urut SKL atomik + token QR 64 karakter dan unduhan PDF SKL & Transkrip Nilai Akhir resmi ber-QR offline.
+- `POST /api/v1/graduation-documents/{document}/refresh-clearance`, `POST .../ijazah`, `POST .../thumbprint`, & `POST .../handover`: Pembaruan kliring live (`LibraryLoan`, `AssetLoan`, dan pengingat non-blokir `Billing`), pencatatan nomor seri blanko Ijazah, status Cap 3 Jari, dan berita acara serah terima Ijazah (wajib *override* beraudit Kepala TU / Kepala Sekolah bila masih ada pinjaman buku/aset aktif; tunggakan tagihan tidak pernah memblokir serah terima).
+- `GET /api/v1/graduation-documents/legalizations` & `POST /api/v1/graduation-documents/legalizations/{legalization}/status`: Antrean layanan legalisir alumni (`submitted → verified → ready_for_pickup → completed / rejected`).
+- `GET /api/v1/graduation-documents/my`, `GET .../my/skl-pdf`, `POST .../my/legalizations`, `GET /api/v1/parent/graduation-documents`, `GET /api/v1/parent/child/{student}/graduation-documents`, & `GET /api/v1/parent/child/{student}/skl-pdf`: Portal mandiri siswa/alumni dan orang tua (terproteksi Anti-IDOR `403`).
+
+
 
 

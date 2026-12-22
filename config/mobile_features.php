@@ -103,6 +103,7 @@ return [
         'parent.gate_passes' => ['title' => 'Izin Keluar & Gerbang Anak', 'group' => 'keluarga', 'endpoint' => 'GET parent/gate-passes'],
         'parent.mentoring' => ['title' => 'Bimbingan Guru Wali Anak', 'group' => 'keluarga', 'endpoint' => 'GET parent/mentoring'],
         'parent.snbp' => ['title' => 'SNBP & Rencana PTN Anak', 'group' => 'keluarga', 'endpoint' => 'GET parent/snbp'],
+        'parent.graduation_documents' => ['title' => 'SKL & Ijazah Anak', 'group' => 'keluarga', 'endpoint' => 'GET parent/graduation-documents'],
         'parent.elective_survey' => ['title' => 'Peminatan Anak', 'group' => 'keluarga', 'endpoint' => 'GET parent/child/{student}/elective-survey'],
         'activity.feed' => ['title' => 'Linimasa Aktivitas', 'group' => 'kesiswaan', 'endpoint' => 'GET parent/feed'],
         'parent.messages' => ['title' => 'Pesan Guru', 'group' => 'keluarga', 'endpoint' => 'GET parent/messages'],
@@ -113,10 +114,12 @@ return [
         'approvals.inbox' => ['title' => 'Kotak Persetujuan', 'group' => 'manajemen', 'endpoint' => 'GET approvals/pending'],
         'admin.broadcast' => ['title' => 'Siaran Darurat', 'group' => 'manajemen', 'endpoint' => 'POST mobile/admin/emergency-broadcast'],
         'admin.class_sessions' => ['title' => 'Monitor Sesi Kelas', 'group' => 'manajemen', 'endpoint' => 'GET admin/class-sessions'],
+        'graduation_documents.board' => ['title' => 'SKL, Ijazah & Legalisir TU', 'group' => 'manajemen', 'endpoint' => 'GET graduation-documents'],
 
         // ── Layanan (semua pengguna) ─────────────────────────────────────
         'announcements' => ['title' => 'Pengumuman', 'group' => 'layanan', 'endpoint' => 'GET announcements'],
         'notifications' => ['title' => 'Notifikasi', 'group' => 'layanan', 'endpoint' => 'GET notifications'],
+        'graduation_documents.my' => ['title' => 'SKL, Ijazah & Legalisir Saya', 'group' => 'layanan', 'endpoint' => 'GET graduation-documents/my'],
         'profile.change_requests' => ['title' => 'Perubahan Data Diri', 'group' => 'layanan', 'endpoint' => 'GET profile-change-requests', 'hardware' => ['camera']],
         'sarpras.damage_reports' => ['title' => 'Lapor Kerusakan Sarpras', 'group' => 'layanan', 'endpoint' => 'GET assets/damage-reports/my', 'hardware' => ['camera']],
     ],
