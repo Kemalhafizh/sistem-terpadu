@@ -77,7 +77,7 @@ beforeEach(function () {
         'nisn' => '0081234902',
         'nik' => '3374011001089902',
         'gender' => 'L',
-        'status' => 'graduated',
+        'status' => 'alumni',
     ]);
 
     $math = Subject::create(['code' => 'MTK-FE', 'name' => 'Matematika', 'category' => 'Nasional', 'kkm' => 75]);
