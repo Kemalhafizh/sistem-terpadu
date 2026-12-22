@@ -14,6 +14,8 @@ use App\Models\LetterDisposition;
 use App\Models\PettyCashTransaction;
 use App\Models\ProfileChangeRequest;
 use App\Models\ResourceBooking;
+use App\Models\SnbpEligibilityBatch;
+use App\Models\SnbpEligibilityRanking;
 use App\Models\StudentLeaveRequest;
 use App\Models\StudentMutation;
 use App\Models\Syllabus;
@@ -122,6 +124,8 @@ class ApprovalInboxService
                 $requestable->loadMissing(['template', 'student.user', 'employee.user']);
             } elseif ($requestable instanceof GraduationBatch) {
                 $requestable->loadMissing(['schoolYear', 'decisions']);
+            } elseif ($requestable instanceof SnbpEligibilityBatch) {
+                $requestable->loadMissing(['schoolYear', 'rankings']);
             } elseif ($requestable instanceof StudentMutation) {
                 $requestable->loadMissing(['student.user', 'classroom']);
             }
@@ -141,6 +145,11 @@ class ApprovalInboxService
                 $taLabel = $requestable->schoolYear?->name ?? (string) $requestable->graduation_year;
                 $skPart = $requestable->sk_number ? ' • SK: '.$requestable->sk_number : '';
                 $subtitle = "TA {$taLabel} • {$lulusCount} lulus, {$tidakLulusCount} belum lulus{$skPart}";
+                $isHighPriority = true;
+            } elseif ($requestable instanceof SnbpEligibilityBatch) {
+                $eligibleCount = $requestable->rankings->where('eligibility_status', SnbpEligibilityRanking::STATUS_ELIGIBLE)->count();
+                $taLabel = $requestable->schoolYear?->name ?? '-';
+                $subtitle = "TA {$taLabel} • Akreditasi {$requestable->accreditation_grade} ({$requestable->quota_percent}%) • {$eligibleCount} eligible dari {$requestable->total_grade12_students} siswa XII";
                 $isHighPriority = true;
             } elseif ($requestable instanceof StudentMutation) {
                 $typeLabel = $requestable->type === StudentMutation::TYPE_IN ? 'Mutasi Masuk' : 'Mutasi Keluar';

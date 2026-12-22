@@ -16,6 +16,7 @@ use App\Models\ReportCard;
 use App\Models\SchoolYear;
 use App\Models\Setting;
 use App\Models\Student;
+use App\Models\StudentUniversityPlan;
 use App\Models\User;
 use App\Models\WorkflowDefinition;
 use App\Models\WorkflowRequest;
@@ -433,6 +434,13 @@ class GraduationService
 
             $decisions = $locked->decisions()->with(['student.user', 'student.parent', 'student.alumniData', 'classroom'])->get();
 
+            $acceptedPlansByStudent = StudentUniversityPlan::query()
+                ->where('school_year_id', $locked->school_year_id)
+                ->where('admission_status', StudentUniversityPlan::ADMISSION_ACCEPTED)
+                ->whereNotNull('accepted_university')
+                ->get()
+                ->keyBy('student_id');
+
             foreach ($decisions as $decision) {
                 $student = $decision->student;
                 if (! $student) {
@@ -454,6 +462,17 @@ class GraduationService
 
                     $student->update(['status' => 'alumni']);
 
+                    /** @var StudentUniversityPlan|null $acceptedPlan */
+                    $acceptedPlan = $acceptedPlansByStudent->get($student->id);
+                    $existingAlumni = $student->alumniData;
+                    $inferredActivity = $acceptedPlan
+                        ? ($acceptedPlan->pathway === StudentUniversityPlan::PATHWAY_KERJA_WIRAUSAHA ? 'work' : 'study')
+                        : 'other';
+
+                    $resolvedActivity = ($existingAlumni?->current_activity && $existingAlumni->current_activity !== 'other')
+                        ? $existingAlumni->current_activity
+                        : $inferredActivity;
+
                     AlumniData::updateOrCreate(
                         ['student_id' => $student->id],
                         [
@@ -461,9 +480,15 @@ class GraduationService
                             'graduation_year' => $locked->graduation_year,
                             'sk_number' => $skNumber,
                             'graduation_date' => $effectiveDate,
-                            'current_activity' => $student->alumniData?->current_activity ?? 'other',
-                            'email' => $student->alumniData?->email ?? $student->user?->email,
-                            'phone_number' => $student->alumniData?->phone_number ?? $student->user?->phone_number,
+                            'current_activity' => $resolvedActivity,
+                            'institution_name' => filled($existingAlumni?->institution_name)
+                                ? $existingAlumni->institution_name
+                                : $acceptedPlan?->accepted_university,
+                            'current_position' => filled($existingAlumni?->current_position)
+                                ? $existingAlumni->current_position
+                                : $acceptedPlan?->accepted_major,
+                            'email' => $existingAlumni?->email ?? $student->user?->email,
+                            'phone_number' => $existingAlumni?->phone_number ?? $student->user?->phone_number,
                         ]
                     );
 

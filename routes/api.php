@@ -45,6 +45,7 @@ use App\Http\Controllers\Api\v1\ProfileChangeRequestApiController;
 use App\Http\Controllers\Api\v1\QuestionBankApiController;
 use App\Http\Controllers\Api\v1\SchoolOperationsApiController;
 use App\Http\Controllers\Api\v1\SmartNotificationController;
+use App\Http\Controllers\Api\v1\SnbpAndUniversityApiController;
 use App\Http\Controllers\Api\v1\StudentApiController;
 use App\Http\Controllers\Api\v1\StudentLeaveApiController;
 use App\Http\Controllers\Api\v1\StudentProfileApiController;
@@ -213,6 +214,9 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
             // F7 & E9: Syahadah Keislaman & Bimbingan Guru Wali Siswa
             Route::get('islamic-certification', [BusiAndMentorApiController::class, 'studentCertification']);
             Route::get('mentoring', [BusiAndMentorApiController::class, 'studentMentoring']);
+            Route::get('snbp', [SnbpAndUniversityApiController::class, 'studentSnbp']);
+            Route::get('university-plan', [SnbpAndUniversityApiController::class, 'studentUniversityPlanShow']);
+            Route::post('university-plan', [SnbpAndUniversityApiController::class, 'studentUniversityPlanStore']);
         });
 
         // === NEW ORANG TUA SCOPED ===
@@ -229,6 +233,7 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
             Route::get('child/{student}/gate-passes', [DutyAndGatePassApiController::class, 'parentChildGatePasses']);
             Route::get('child/{student}/mentoring', [BusiAndMentorApiController::class, 'parentChildMentoring']);
             Route::get('child/{student}/islamic-certification', [BusiAndMentorApiController::class, 'parentChildCertification']);
+            Route::get('child/{student}/snbp', [SnbpAndUniversityApiController::class, 'parentChildSnbp']);
             Route::get('messages', [ApiParentController::class, 'messages']);
             Route::post('messages', [ApiParentController::class, 'sendMessage']);
 
@@ -242,6 +247,9 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
 
             // E9: Catatan Bimbingan Guru Wali & 7 KASIAT Anak
             Route::get('mentoring', [BusiAndMentorApiController::class, 'parentMentoring']);
+
+            // A7: Status Eligibilitas SNBP & Pemetaan PTN Anak
+            Route::get('snbp', [SnbpAndUniversityApiController::class, 'parentSnbp']);
         });
 
         // C3: Persetujuan Izin / Sakit Siswa (Wali Kelas / Guru / Waka Kesiswaan / Admin)
@@ -314,6 +322,24 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
 
                 Route::get('logs', [BusiAndMentorApiController::class, 'mentorLogsIndex']);
                 Route::post('logs', [BusiAndMentorApiController::class, 'mentorLogsStore']);
+            });
+
+        // A7: Pemeringkatan Eligible SNBP (40% Akreditasi A) / PDSS & Pemetaan PTN Kelas XII
+        Route::prefix('snbp')
+            ->middleware('role:guru,teacher,wali_kelas,bk,waka_kurikulum,waka_kesiswaan,kepala_sekolah,kepsek,staf_tu,admin,superadmin')
+            ->group(function () {
+                Route::get('batch', [SnbpAndUniversityApiController::class, 'batchShow']);
+                Route::post('batch/generate', [SnbpAndUniversityApiController::class, 'batchGenerate']);
+                Route::post('batch/{batch}/submit', [SnbpAndUniversityApiController::class, 'batchSubmit']);
+                Route::post('batch/{batch}/approve', [SnbpAndUniversityApiController::class, 'batchApprove']);
+                Route::post('batch/{batch}/publish', [SnbpAndUniversityApiController::class, 'batchPublish']);
+                Route::get('batch/{batch}/export-pdss', [SnbpAndUniversityApiController::class, 'batchExportPdss']);
+
+                Route::post('rankings/{ranking}/opt-out', [SnbpAndUniversityApiController::class, 'rankingOptOut']);
+                Route::post('rankings/{ranking}/pdss-sync', [SnbpAndUniversityApiController::class, 'rankingPdssSync']);
+
+                Route::get('university-plans', [SnbpAndUniversityApiController::class, 'universityPlansIndex']);
+                Route::post('university-plans', [SnbpAndUniversityApiController::class, 'universityPlansStore']);
             });
 
         // === NEW GURU & BK SCOPED ===

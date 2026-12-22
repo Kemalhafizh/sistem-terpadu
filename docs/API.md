@@ -156,4 +156,13 @@ Seluruh endpoint memvalidasi kepemilikan relasi orang tua-anak (`StudentDataAcce
 - `GET /api/v1/mentor/mentees`, `GET /api/v1/mentor/mentees/{student}/summary`, `GET/POST /api/v1/mentor/assignments`, `POST .../carry-over`, `DELETE .../assignments/{assignment}`, & `GET/POST /api/v1/mentor/logs`: Penugasan Guru Wali (Kepmendikdasmen 221/P/2025) beserta salin penugasan lintas tahun ajaran, ringkasan 360° anak bimbingan, log bimbingan berdimensi **SIPENDIKAR 7 KASIAT**, dan eskalasi satu klik ke `CounselingSession` BK.
 - `GET /api/v1/student/islamic-certification`, `GET /api/v1/student/mentoring`, `GET /api/v1/parent/mentoring`, `GET /api/v1/parent/child/{student}/mentoring`, & `GET /api/v1/parent/child/{student}/islamic-certification`: Portal siswa & orang tua terproteksi Anti-IDOR dengan penyaringan catatan `visible_to_parent`.
 
+### J. Pemeringkatan Eligible SNBP (Kuota 40% Akreditasi A) / PDSS & Pemetaan PTN Kelas XII (`A7`)
+- `GET /api/v1/snbp/batch?school_year_id=&eligibility_status=&classroom_id=`: Papan pemeringkatan SNBP Kelas XII lengkap matriks izin, ringkasan kuota, peringatan `incomplete_semesters_count`, dan daftar peringkat paralel.
+- `POST /api/v1/snbp/batch/generate`: Menghitung atau menghitung ulang peringkat deterministik semester 1–5 (tanpa mengarang semester yang kosong) dan kuota `ceil(total × quota_percent / 100)`.
+- `POST /api/v1/snbp/batch/{batch}/submit`, `POST .../{batch}/approve`, `POST .../{batch}/publish`, & `GET .../{batch}/export-pdss`: Pengajuan pengesahan ke Kepala Sekolah via `WorkflowService` (`snbp_eligibility_approval`, tampil di Kotak Masuk Terpadu), pengesahan *maker-checker*, pengumuman privat ke siswa/orang tua, dan unduhan XLSX siap unggah PDSS (`SnbpPdssExport`).
+- `POST /api/v1/snbp/rankings/{ranking}/opt-out` & `POST .../pdss-sync`: Pencatatan pengunduran diri resmi (*opt-out*) yang secara atomik mempromosikan siswa `reserve` peringkat teratas menjadi `eligible`, serta penandaan sinkronisasi PDSS.
+- `GET/POST /api/v1/snbp/university-plans`: Pemetaan & analitik studi lanjut Kelas XII (`snbp`, `snbt`, `mandiri`, `ybwsa_unissula`, `kedinasan`, `kerja_wirausaha`) beserta pelacakan peminat/diterima jalur khusus YBWSA–UNISSULA yang mengalir otomatis ke `AlumniData` saat kelulusan (`A5`).
+- `GET /api/v1/student/snbp`, `GET/POST /api/v1/student/university-plan`, `GET /api/v1/parent/snbp`, & `GET /api/v1/parent/child/{student}/snbp`: Portal siswa & orang tua dengan privasi ketat (hanya tampil setelah batch `published`, tanpa membuka nilai siswa lain, dan terproteksi Anti-IDOR `403`).
+
+
 
