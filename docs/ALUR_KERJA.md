@@ -230,6 +230,17 @@ Format setiap alur: **Pemilik** · **Pemicu** · **Langkah** · **Status** · **
 - **Status batch SNBP:** `draft → pending → approved / revision / rejected → published`.
 - **Kanal:** Web (`/akademik/snbp`), API v1 (`/api/v1/snbp/*`, `/api/v1/student/snbp`, `/api/v1/student/university-plan`, `/api/v1/parent/snbp`), Android (`snbp.board`, `student.snbp`, `student.university_plan`, `parent.snbp`).
 
+#### A8. Pasca-Kelulusan TU SMA: SKL ber-QR, Register & Serah Terima Ijazah, & Legalisir Alumni · `[Tersedia]`
+- **Pemilik:** Staf TU / Kepala TU & Waka Kurikulum. **Override Kliring Aset/Perpus:** Kepala TU / Kepala Sekolah.
+- **Pemicu:** Batch kelulusan Kelas XII (`A5`) berstatus `approved` atau `dieksekusi` (otomatis membentuk entri `GraduationDocument` bagi setiap siswa berkeputusan `lulus`, juga dapat disinkronkan ulang manual oleh TU).
+- **Langkah:**
+  1. TU menerbitkan **Surat Keterangan Lulus (SKL) & Transkrip Nilai Akhir PDF** resmi ber-kop sekolah (`App\Support\School`) dengan penomoran urut atomik (`SKL-SULA1-YYYY-NNNN`), token QR verifikasi 64 karakter offline, dan rangkuman nilai nyata dari basis data (tanpa mengarang nilai atau nama/NIP Kepala Sekolah bila belum diisi di Profil Sekolah).
+  2. Pihak eksternal (perguruan tinggi/perusahaan) dapat memverifikasi keaslian SKL secara publik tanpa membuka data sensitif (`GET /verifikasi/skl/{token}` & `GET /api/v1/skl/verify/{token}` — *Non-PII*, nama disamarkan).
+  3. TU mencatat nomor seri blanko Ijazah (`ijazah_serial_number` unik), tanggal penerimaan blanko, status **Cap Tiga Jari** (`pending → completed`), serta menandai Ijazah siap diambil (`stored → ready`) yang langsung memberi tahu alumni & orang tua.
+  4. **Kliring Transparan & Serah Terima Ijazah:** Sebelum serah terima dicatat, sistem mengecek langsung pinjaman buku perpustakaan (`LibraryLoan`) & pinjaman inventaris sarpras (`AssetLoan`) yang belum dikembalikan, serta menampilkan pengingat tagihan administrasi secara informasional (**tagihan keuangan tidak pernah memblokir serah terima Ijazah**). Bila masih terdapat buku/aset sekolah yang belum kembali, petugas TU reguler diminta menyelesaikan pengembalian atau meminta pelepasan *override* beraudit dari **Kepala TU / Kepala Sekolah** dengan alasan tertulis minimal 10 karakter (`ActivityLog`).
+  5. **Layanan Legalisir Alumni:** Siswa/alumni mengajukan legalisir (`ijazah`, `skl`, atau `transkrip`; 1–20 lembar) lewat portal/Android; TU memproses antrean (`submitted → verified → ready_for_pickup → completed` atau `rejected` beralasan) dengan notifikasi otomatis serta ekspor XLSX Register SKL & Ijazah (`GraduationRegisterExport`).
+- **Kanal:** Web (`/akademik/dokumen-kelulusan`, `/siswa/dokumen-kelulusan`, `/verifikasi/skl/{token}`), API v1 (`/api/v1/graduation-documents/*`, `/api/v1/graduation-documents/my*`, `/api/v1/parent/graduation-documents`, `/api/v1/skl/verify/{token}`), Android (`graduation_documents.board`, `graduation_documents.my`, `parent.graduation_documents`).
+
 ### B. Penerimaan Siswa Baru
 
 #### B1. SPMB · `[Tersedia]`

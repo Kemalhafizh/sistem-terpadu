@@ -111,6 +111,12 @@ return [
             'sensitive' => false,
             'implies_roles' => ['staf_tu'],
         ],
+        'ijazah.kelola' => [
+            'label' => 'Kelola SKL ber-QR, Register & Serah Terima Ijazah, serta Layanan Legalisir Alumni',
+            'module' => 'administrasi',
+            'sensitive' => false,
+            'implies_roles' => ['staf_tu'],
+        ],
         'uks.kelola' => [
             'label' => 'Kelola Layanan & Rekam Medis UKS',
             'module' => 'kesiswaan',
@@ -188,6 +194,7 @@ return [
                 'sarpras.kelola',
                 'humas.kelola',
                 'tu.kelola',
+                'ijazah.kelola',
                 'keuangan.setujui',
             ],
         ],
@@ -207,6 +214,7 @@ return [
                 'piket.kelola',
                 'keislaman.kelola',
                 'snbp.kelola',
+                'ijazah.kelola',
             ],
         ],
         [
@@ -301,6 +309,7 @@ return [
             'is_active' => true,
             'permissions' => [
                 'tu.kelola',
+                'ijazah.kelola',
                 'keuangan.kelola',
                 'kepegawaian.gaji',
                 'sistem.kelola_jabatan',

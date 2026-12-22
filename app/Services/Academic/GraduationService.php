@@ -506,6 +506,9 @@ class GraduationService
                             'notes' => 'Lulus Tahun '.$locked->graduation_year.' berdasarkan SK '.$skNumber,
                         ]
                     );
+
+                    // A8: Ensure post-graduation TU document row (SKL, Ijazah register & clearance) exists automatically.
+                    app(GraduationDocumentService::class)->syncForDecision($decision);
                 }
 
                 $notification = new GraduationAnnouncedNotification($locked, $student, (string) $decision->decision);

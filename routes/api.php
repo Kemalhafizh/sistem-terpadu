@@ -33,6 +33,7 @@ use App\Http\Controllers\Api\v1\ERaporApiController;
 use App\Http\Controllers\Api\v1\EvaluationMobileApiController;
 use App\Http\Controllers\Api\v1\ExternalIntegrationApiController;
 use App\Http\Controllers\Api\v1\ExtracurricularMobileApiController;
+use App\Http\Controllers\Api\v1\GraduationDocumentApiController;
 use App\Http\Controllers\Api\v1\LibraryMobileApiController;
 use App\Http\Controllers\Api\v1\Mobile\MobileAuthController;
 use App\Http\Controllers\Api\v1\Mobile\MobileConfigController;
@@ -98,6 +99,9 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
     Route::get('syahadah/verify/{token}', [BusiAndMentorApiController::class, 'verifySyahadahPublic'])
         ->middleware('throttle:60,1')
         ->name('api.v1.syahadah.verify');
+    Route::get('skl/verify/{token}', [GraduationDocumentApiController::class, 'verifySklPublic'])
+        ->middleware('throttle:60,1')
+        ->name('api.v1.skl.verify');
 
     // === SPMB / PPDB MOBILE (PUBLIC) ===
     Route::prefix('spmb')->group(function () {
@@ -234,6 +238,9 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
             Route::get('child/{student}/mentoring', [BusiAndMentorApiController::class, 'parentChildMentoring']);
             Route::get('child/{student}/islamic-certification', [BusiAndMentorApiController::class, 'parentChildCertification']);
             Route::get('child/{student}/snbp', [SnbpAndUniversityApiController::class, 'parentChildSnbp']);
+            Route::get('child/{student}/graduation-documents', [GraduationDocumentApiController::class, 'parentChildDocument']);
+            Route::get('child/{student}/skl-pdf', [GraduationDocumentApiController::class, 'parentChildSklPdf'])
+                ->name('api.v1.parent.child.skl-pdf');
             Route::get('messages', [ApiParentController::class, 'messages']);
             Route::post('messages', [ApiParentController::class, 'sendMessage']);
 
@@ -250,6 +257,9 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
 
             // A7: Status Eligibilitas SNBP & Pemetaan PTN Anak
             Route::get('snbp', [SnbpAndUniversityApiController::class, 'parentSnbp']);
+
+            // A8: Status SKL, Ijazah, Kliring & Legalisir Anak
+            Route::get('graduation-documents', [GraduationDocumentApiController::class, 'parentDocuments']);
         });
 
         // C3: Persetujuan Izin / Sakit Siswa (Wali Kelas / Guru / Waka Kesiswaan / Admin)
@@ -340,6 +350,36 @@ Route::prefix('v1')->middleware([ApiVersion::class, 'throttle:global'])->group(f
 
                 Route::get('university-plans', [SnbpAndUniversityApiController::class, 'universityPlansIndex']);
                 Route::post('university-plans', [SnbpAndUniversityApiController::class, 'universityPlansStore']);
+            });
+
+        // A8: Pasca-Kelulusan TU SMA — Portal Mandiri Siswa/Alumni (SKL PDF, Status Ijazah & Legalisir)
+        Route::prefix('graduation-documents/my')
+            ->middleware('role:student,siswa,alumni')
+            ->group(function () {
+                Route::get('/', [GraduationDocumentApiController::class, 'myDocument']);
+                Route::get('skl-pdf', [GraduationDocumentApiController::class, 'mySklPdf'])
+                    ->name('api.v1.graduation-documents.my.skl-pdf');
+                Route::post('legalizations', [GraduationDocumentApiController::class, 'submitMyLegalization']);
+            });
+
+        // A8: Pasca-Kelulusan TU SMA — Register SKL ber-QR, Ijazah, Cap 3 Jari, Kliring & Antrean Legalisir
+        Route::prefix('graduation-documents')
+            ->middleware('role:staf_tu,kepala_tu,waka_kurikulum,waka_humas,kepala_sekolah,kepsek,admin,superadmin')
+            ->group(function () {
+                Route::get('/', [GraduationDocumentApiController::class, 'index']);
+                Route::post('sync', [GraduationDocumentApiController::class, 'sync']);
+                Route::get('export-register', [GraduationDocumentApiController::class, 'exportRegister']);
+                Route::get('legalizations', [GraduationDocumentApiController::class, 'legalizationsIndex']);
+                Route::post('legalizations/{legalization}/status', [GraduationDocumentApiController::class, 'updateLegalizationStatus']);
+
+                Route::get('{document}', [GraduationDocumentApiController::class, 'show']);
+                Route::post('{document}/issue-skl', [GraduationDocumentApiController::class, 'issueSkl']);
+                Route::get('{document}/skl-pdf', [GraduationDocumentApiController::class, 'downloadSklPdf'])
+                    ->name('api.v1.graduation-documents.skl-pdf');
+                Route::post('{document}/refresh-clearance', [GraduationDocumentApiController::class, 'refreshClearance']);
+                Route::post('{document}/ijazah', [GraduationDocumentApiController::class, 'recordIjazah']);
+                Route::post('{document}/thumbprint', [GraduationDocumentApiController::class, 'recordThumbprint']);
+                Route::post('{document}/handover', [GraduationDocumentApiController::class, 'recordHandover']);
             });
 
         // === NEW GURU & BK SCOPED ===

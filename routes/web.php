@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Academic\AcademicCycleController;
+use App\Http\Controllers\Academic\GraduationDocumentController;
 use App\Http\Controllers\Academic\P5ProjectController;
 use App\Http\Controllers\Academic\SnbpController;
 use App\Http\Controllers\AcademicEventController;
@@ -172,6 +173,11 @@ Route::get('verifikasi/gate-pass/{token}', [StudentGatePassController::class, 'v
 Route::get('verifikasi/syahadah/{token}', [BusiProgramController::class, 'verifySyahadahPublic'])
     ->middleware('throttle:60,1')
     ->name('syahadah.verify');
+
+// Verifikasi QR Surat Keterangan Lulus (SKL) (Publik, Non-PII)
+Route::get('verifikasi/skl/{token}', [GraduationDocumentController::class, 'verifySklPublic'])
+    ->middleware('throttle:60,1')
+    ->name('skl.verify');
 
 // ============================================================
 // AUTHENTICATED ROUTES
@@ -1717,6 +1723,34 @@ Route::middleware(['auth'])->group(function () {
     Route::post('siswa/rencana-ptn', [SnbpController::class, 'storeOwnUniversityPlan'])
         ->middleware(Roles::only(StudentDataAccess::STUDENT_ROLES))
         ->name('student.university-plan.store');
+
+    // Pasca-Kelulusan TU SMA: SKL ber-QR, Register & Serah Terima Ijazah, Kliring & Legalisir Alumni (A8)
+    Route::prefix('akademik/dokumen-kelulusan')
+        ->name('graduation-documents.')
+        ->middleware(Roles::only('staf_tu', 'kepala_tu', 'waka_kurikulum', 'waka_humas', Roles::LEADERSHIP, 'admin'))
+        ->group(function () {
+            Route::get('/', [GraduationDocumentController::class, 'index'])->name('index');
+            Route::post('sync', [GraduationDocumentController::class, 'sync'])->name('sync');
+            Route::get('export-register', [GraduationDocumentController::class, 'exportRegister'])->name('export-register');
+            Route::get('legalizations', [GraduationDocumentController::class, 'legalizationsIndex'])->name('legalizations.index');
+            Route::post('legalizations/{legalization}/status', [GraduationDocumentController::class, 'updateLegalizationStatus'])->name('legalizations.status');
+            Route::get('{document}', [GraduationDocumentController::class, 'show'])->name('show');
+            Route::post('{document}/issue-skl', [GraduationDocumentController::class, 'issueSkl'])->name('issue-skl');
+            Route::get('{document}/skl-pdf', [GraduationDocumentController::class, 'downloadSklPdf'])->name('skl-pdf');
+            Route::post('{document}/refresh-clearance', [GraduationDocumentController::class, 'refreshClearance'])->name('refresh-clearance');
+            Route::post('{document}/ijazah', [GraduationDocumentController::class, 'recordIjazah'])->name('ijazah');
+            Route::post('{document}/thumbprint', [GraduationDocumentController::class, 'recordThumbprint'])->name('thumbprint');
+            Route::post('{document}/handover', [GraduationDocumentController::class, 'recordHandover'])->name('handover');
+        });
+
+    Route::prefix('siswa/dokumen-kelulusan')
+        ->name('student.graduation-documents.')
+        ->middleware(Roles::only(StudentDataAccess::STUDENT_ROLES, 'alumni'))
+        ->group(function () {
+            Route::get('/', [GraduationDocumentController::class, 'myDocument'])->name('show');
+            Route::get('skl-pdf', [GraduationDocumentController::class, 'mySklPdf'])->name('skl-pdf');
+            Route::post('legalisir', [GraduationDocumentController::class, 'submitOwnLegalization'])->name('legalizations.store');
+        });
 });
 
 require __DIR__.'/treasury.php';
