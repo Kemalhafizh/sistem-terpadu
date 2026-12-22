@@ -117,4 +117,5 @@ return [
     'gate_pass' => 'Gate Pass & Gerbang',
     'busi_program' => 'BUSI, Sedekah & Syahadah',
     'mentor_teacher' => 'Guru Wali & 7 KASIAT',
+    'snbp_portal' => 'SNBP & Pemetaan PTN',
 ];

@@ -928,6 +928,186 @@
               </div>
             </div>
 
+            <!-- Status Eligibilitas SNBP (Privat) & Rencana Studi PTN / YBWSA-UNISSULA (Siswa) -->
+            @php
+              $studentPathwayLabels = [
+                \App\Models\StudentUniversityPlan::PATHWAY_SNBP => __('SNBP (Prestasi)'),
+                \App\Models\StudentUniversityPlan::PATHWAY_SNBT => __('UTBK–SNBT'),
+                \App\Models\StudentUniversityPlan::PATHWAY_MANDIRI => __('Seleksi Mandiri PTN/PTS'),
+                \App\Models\StudentUniversityPlan::PATHWAY_YBWSA_UNISSULA => __('Jalur Khusus YBWSA / UNISSULA'),
+                \App\Models\StudentUniversityPlan::PATHWAY_KEDINASAN => __('Sekolah Kedinasan'),
+                \App\Models\StudentUniversityPlan::PATHWAY_KERJA_WIRAUSAHA => __('Bekerja / Wirausaha'),
+              ];
+              $studentAdmissionLabels = [
+                \App\Models\StudentUniversityPlan::ADMISSION_PLANNING => __('Perencanaan'),
+                \App\Models\StudentUniversityPlan::ADMISSION_REGISTERED => __('Sudah Mendaftar'),
+                \App\Models\StudentUniversityPlan::ADMISSION_ACCEPTED => __('Diterima'),
+                \App\Models\StudentUniversityPlan::ADMISSION_NOT_ACCEPTED => __('Belum Diterima'),
+              ];
+              $studentSnbpStatusLabels = [
+                \App\Models\SnbpEligibilityRanking::STATUS_ELIGIBLE => __('Eligible (Masuk Kuota SNBP)'),
+                \App\Models\SnbpEligibilityRanking::STATUS_RESERVE => __('Cadangan'),
+                \App\Models\SnbpEligibilityRanking::STATUS_OPTED_OUT => __('Mengundurkan Diri (Opt-Out)'),
+                \App\Models\SnbpEligibilityRanking::STATUS_NOT_ELIGIBLE => __('Belum Memenuhi Syarat'),
+              ];
+            @endphp
+            <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="text-base font-black text-gray-900 dark:text-white">{{ __('Status Eligibilitas SNBP (Privat)') }}</h4>
+                  @if (! empty($snbpPublishedRanking))
+                    @php
+                      $stSnbpBadge = match ($snbpPublishedRanking->eligibility_status) {
+                        \App\Models\SnbpEligibilityRanking::STATUS_ELIGIBLE => 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300',
+                        \App\Models\SnbpEligibilityRanking::STATUS_RESERVE => 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300',
+                        \App\Models\SnbpEligibilityRanking::STATUS_OPTED_OUT => 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300',
+                        default => 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300',
+                      };
+                    @endphp
+                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold {{ $stSnbpBadge }}">
+                      {{ $studentSnbpStatusLabels[$snbpPublishedRanking->eligibility_status] ?? $snbpPublishedRanking->eligibility_status }}
+                    </span>
+                  @endif
+                </div>
+
+                @if (! empty($snbpPublishedRanking))
+                  <dl class="space-y-2 text-xs">
+                    <div class="flex justify-between gap-2">
+                      <dt class="text-gray-500 dark:text-gray-400">{{ __('Tahun Ajaran') }}</dt>
+                      <dd class="font-bold text-gray-900 dark:text-white">{{ $snbpPublishedRanking->batch?->schoolYear?->name ?? '-' }}</dd>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                      <dt class="text-gray-500 dark:text-gray-400">{{ __('Peringkat Paralel Pribadi') }}</dt>
+                      <dd class="font-bold text-gray-900 dark:text-white tabular-nums">#{{ $snbpPublishedRanking->rank_position }}</dd>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                      <dt class="text-gray-500 dark:text-gray-400">{{ __('Rata-rata Rapor Semester 1–5') }}</dt>
+                      <dd class="font-bold text-gray-900 dark:text-white tabular-nums">
+                        {{ $snbpPublishedRanking->overall_average !== null ? number_format((float) $snbpPublishedRanking->overall_average, 2) : '-' }}
+                      </dd>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                      <dt class="text-gray-500 dark:text-gray-400">{{ __('Rata-rata Mapel Pendukung') }}</dt>
+                      <dd class="font-bold text-gray-900 dark:text-white tabular-nums">
+                        {{ $snbpPublishedRanking->supporting_average !== null ? number_format((float) $snbpPublishedRanking->supporting_average, 2) : '-' }}
+                      </dd>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                      <dt class="text-gray-500 dark:text-gray-400">{{ __('Kelengkapan Semester') }}</dt>
+                      <dd class="font-bold text-gray-900 dark:text-white tabular-nums">{{ $snbpPublishedRanking->semesters_count }} / 5 {{ __('Smt') }}</dd>
+                    </div>
+                  </dl>
+
+                  @if (! empty($snbpPublishedRanking->semester_averages))
+                    <div class="pt-2 border-t border-gray-100 dark:border-gray-700 space-y-1.5">
+                      <p class="text-[11px] font-semibold text-gray-500 dark:text-gray-400">{{ __('Rincian Rata-rata Per Semester') }}</p>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        @foreach ($snbpPublishedRanking->semester_averages as $semRow)
+                          <div class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-gray-50 dark:bg-gray-900/50 text-xs">
+                            <span class="text-gray-600 dark:text-gray-300">{{ $semRow['label'] ?? '-' }}</span>
+                            <span class="font-bold text-gray-900 dark:text-white tabular-nums">{{ isset($semRow['average']) ? number_format((float) $semRow['average'], 2) : '-' }}</span>
+                          </div>
+                        @endforeach
+                      </div>
+                    </div>
+                  @endif
+                @else
+                  <p class="text-xs text-gray-500 dark:text-gray-400">
+                    {{ __('Status eligibilitas SNBP belum diumumkan oleh sekolah.') }}
+                  </p>
+                @endif
+              </div>
+
+              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm space-y-4"
+                   x-data="{ studentAdmissionStatus: '{{ old('admission_status', $universityPlan?->admission_status ?? \App\Models\StudentUniversityPlan::ADMISSION_PLANNING) }}' }">
+                <div>
+                  <h4 class="text-base font-black text-gray-900 dark:text-white">{{ __('Rencana Studi Lanjut (PTN / UTBK–SNBT / UNISSULA)') }}</h4>
+                  <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                    {{ __('Perbarui target perguruan tinggi dan program studi untuk pendampingan BK serta jalur khusus YBWSA–UNISSULA.') }}
+                  </p>
+                </div>
+
+                @if (! empty($universityPlan?->counselor_notes))
+                  <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-xs space-y-0.5">
+                    <p class="font-semibold text-indigo-800 dark:text-indigo-300">{{ __('Catatan Konselor BK / Guru Wali') }}</p>
+                    <p class="text-indigo-700 dark:text-indigo-200">{{ $universityPlan->counselor_notes }}</p>
+                  </div>
+                @endif
+
+                <form method="POST" action="{{ route('student.university-plan.store') }}" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  @csrf
+                  <div>
+                    <label for="st-plan-pathway" class="block font-semibold text-gray-600 dark:text-gray-400 mb-1">{{ __('Jalur Studi Lanjut') }}</label>
+                    <select id="st-plan-pathway" name="pathway" required class="w-full rounded-xl border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 text-xs">
+                      @foreach (\App\Models\StudentUniversityPlan::PATHWAYS as $pw)
+                        <option value="{{ $pw }}" @selected(old('pathway', $universityPlan?->pathway ?? \App\Models\StudentUniversityPlan::PATHWAY_SNBP) === $pw)>
+                          {{ $studentPathwayLabels[$pw] ?? $pw }}
+                        </option>
+                      @endforeach
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="st-plan-admission" class="block font-semibold text-gray-600 dark:text-gray-400 mb-1">{{ __('Status Penerimaan') }}</label>
+                    <select id="st-plan-admission" name="admission_status" x-model="studentAdmissionStatus" class="w-full rounded-xl border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 text-xs">
+                      @foreach (\App\Models\StudentUniversityPlan::ADMISSION_STATUSES as $ast)
+                        <option value="{{ $ast }}">{{ $studentAdmissionLabels[$ast] ?? $ast }}</option>
+                      @endforeach
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="st-plan-uni1" class="block font-semibold text-gray-600 dark:text-gray-400 mb-1">{{ __('PTN / Kampus Pilihan 1') }}</label>
+                    <input id="st-plan-uni1" type="text" name="first_choice_university" required maxlength="180" value="{{ old('first_choice_university', $universityPlan?->first_choice_university) }}"
+                           class="w-full rounded-xl border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 text-xs">
+                  </div>
+
+                  <div>
+                    <label for="st-plan-major1" class="block font-semibold text-gray-600 dark:text-gray-400 mb-1">{{ __('Program Studi Pilihan 1') }}</label>
+                    <input id="st-plan-major1" type="text" name="first_choice_major" required maxlength="180" value="{{ old('first_choice_major', $universityPlan?->first_choice_major) }}"
+                           class="w-full rounded-xl border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 text-xs">
+                  </div>
+
+                  <div>
+                    <label for="st-plan-uni2" class="block font-semibold text-gray-600 dark:text-gray-400 mb-1">{{ __('PTN / Kampus Pilihan 2 (Opsional)') }}</label>
+                    <input id="st-plan-uni2" type="text" name="second_choice_university" maxlength="180" value="{{ old('second_choice_university', $universityPlan?->second_choice_university) }}"
+                           class="w-full rounded-xl border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 text-xs">
+                  </div>
+
+                  <div>
+                    <label for="st-plan-major2" class="block font-semibold text-gray-600 dark:text-gray-400 mb-1">{{ __('Program Studi Pilihan 2 (Opsional)') }}</label>
+                    <input id="st-plan-major2" type="text" name="second_choice_major" maxlength="180" value="{{ old('second_choice_major', $universityPlan?->second_choice_major) }}"
+                           class="w-full rounded-xl border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 text-xs">
+                  </div>
+
+                  <div>
+                    <label for="st-plan-tryout" class="block font-semibold text-gray-600 dark:text-gray-400 mb-1">{{ __('Skor Tryout UTBK Terakhir (0–1000)') }}</label>
+                    <input id="st-plan-tryout" type="number" step="0.01" min="0" max="1000" name="latest_tryout_score" value="{{ old('latest_tryout_score', $universityPlan?->latest_tryout_score) }}"
+                           class="w-full rounded-xl border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 text-xs">
+                  </div>
+
+                  <div x-show="studentAdmissionStatus === 'accepted'">
+                    <label for="st-plan-acc-uni" class="block font-semibold text-gray-600 dark:text-gray-400 mb-1">{{ __('PTN / Instansi Diterima') }} *</label>
+                    <input id="st-plan-acc-uni" type="text" name="accepted_university" maxlength="180" value="{{ old('accepted_university', $universityPlan?->accepted_university) }}"
+                           :required="studentAdmissionStatus === 'accepted'"
+                           class="w-full rounded-xl border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 text-xs">
+                  </div>
+
+                  <div x-show="studentAdmissionStatus === 'accepted'" class="sm:col-span-2">
+                    <label for="st-plan-acc-major" class="block font-semibold text-gray-600 dark:text-gray-400 mb-1">{{ __('Program Studi Diterima') }}</label>
+                    <input id="st-plan-acc-major" type="text" name="accepted_major" maxlength="180" value="{{ old('accepted_major', $universityPlan?->accepted_major) }}"
+                           class="w-full rounded-xl border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 text-xs">
+                  </div>
+
+                  <div class="sm:col-span-2 flex justify-end pt-1">
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold transition-colors">
+                      {{ __('Simpan Rencana Studi') }}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
           @endif
 
 

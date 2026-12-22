@@ -23,7 +23,10 @@ use App\Models\Payment;
 use App\Models\Registration;
 use App\Models\Schedule;
 use App\Models\SchoolYear;
+use App\Models\SnbpEligibilityBatch;
+use App\Models\SnbpEligibilityRanking;
 use App\Models\Student;
+use App\Models\StudentUniversityPlan;
 use App\Models\Subject;
 use App\Models\TahfidzLog;
 use App\Models\TeachingJournal;
@@ -446,6 +449,8 @@ class DashboardController extends Controller
         $islamicCertification = null;
         $mentorAssignment = null;
         $mentorLogs = collect();
+        $snbpPublishedRanking = null;
+        $universityPlan = null;
         if ($studentProfile) {
             $borrowedBooks = LibraryLoan::where('student_id', $studentProfile->id)
                 ->whereNull('returned_at')
@@ -481,6 +486,20 @@ class DashboardController extends Controller
                 ->orderByDesc('id')
                 ->limit(5)
                 ->get();
+
+            // Strict privacy: ONLY expose SNBP ranking after batch is officially published
+            $snbpPublishedRanking = SnbpEligibilityRanking::query()
+                ->with(['batch.schoolYear:id,name', 'classroom:id,name'])
+                ->where('student_id', $studentProfile->id)
+                ->whereHas('batch', fn ($q) => $q->where('status', SnbpEligibilityBatch::STATUS_PUBLISHED))
+                ->latest('id')
+                ->first();
+
+            $universityPlan = StudentUniversityPlan::query()
+                ->with(['schoolYear:id,name', 'updater:id,name'])
+                ->where('student_id', $studentProfile->id)
+                ->latest('id')
+                ->first();
         }
 
         return [
@@ -502,6 +521,8 @@ class DashboardController extends Controller
             'islamicCertification' => $islamicCertification,
             'mentorAssignment' => $mentorAssignment,
             'mentorLogs' => $mentorLogs,
+            'snbpPublishedRanking' => $snbpPublishedRanking,
+            'universityPlan' => $universityPlan,
         ];
     }
 

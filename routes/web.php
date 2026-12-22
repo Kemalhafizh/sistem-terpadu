@@ -1713,6 +1713,10 @@ Route::middleware(['auth'])->group(function () {
             Route::post('rankings/{ranking}/pdss-sync', [SnbpController::class, 'markPdssSynced'])->name('rankings.pdss-sync');
             Route::post('university-plans', [SnbpController::class, 'storeUniversityPlan'])->name('university-plans.store');
         });
+
+    Route::post('siswa/rencana-ptn', [SnbpController::class, 'storeOwnUniversityPlan'])
+        ->middleware(Roles::only(StudentDataAccess::STUDENT_ROLES))
+        ->name('student.university-plan.store');
 });
 
 require __DIR__.'/treasury.php';
