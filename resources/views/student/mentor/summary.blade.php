@@ -207,7 +207,7 @@
                     >
                         @csrf
                         <input type="hidden" name="student_id" value="{{ $student->id }}">
-                        <input type="hidden" name="visible_to_parent" :value="(visibleToParent && !escalateToBk) ? '1' : '0'">
+                        <input type="hidden" name="visible_to_parent" value="1" :value="(visibleToParent && !escalateToBk) ? '1' : '0'">
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>

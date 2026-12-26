@@ -51,14 +51,32 @@ class SnbpEligibilityNotification extends Notification
             ],
         };
 
+        $role = strtolower((string) ($notifiable->role ?? ''));
+        $isParent = in_array($role, ['parent', 'orang_tua', 'orangtua', 'wali_murid'], true);
+        $isStudent = in_array($role, ['student', 'siswa'], true);
+
+        $actionUrl = match (true) {
+            $isParent => '/parent-portal',
+            $isStudent => '/dashboard',
+            default => '/akademik/snbp',
+        };
+
+        $mobileRoute = match (true) {
+            $isParent => 'parent/snbp/'.$this->ranking->student_id,
+            $isStudent => 'student/snbp',
+            default => 'snbp/board',
+        };
+
         return [
             'title' => $title,
             'message' => $message,
             'event' => $this->event,
             'batch_id' => $this->ranking->batch_id,
             'ranking_id' => $this->ranking->id,
+            'student_id' => $this->ranking->student_id,
             'eligibility_status' => $this->ranking->eligibility_status,
-            'action_url' => '/akademik/snbp',
+            'action_url' => $actionUrl,
+            'route' => $mobileRoute,
         ];
     }
 

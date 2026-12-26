@@ -374,9 +374,9 @@ class MentorTeacherService
         $domain = (string) $data['domain'];
         $habitScores = $this->normalizeHabitScores($data['habit_scores'] ?? null);
         $escalateToBk = (bool) ($data['escalate_to_bk'] ?? false);
-        $visibleToParent = array_key_exists('visible_to_parent', $data)
-            ? (bool) $data['visible_to_parent']
-            : ! $escalateToBk;
+        $visibleToParent = $escalateToBk
+            ? false
+            : (array_key_exists('visible_to_parent', $data) ? (bool) $data['visible_to_parent'] : true);
 
         $log = DB::transaction(function () use ($actor, $assignment, $student, $sessionDate, $domain, $habitScores, $data, $escalateToBk, $visibleToParent) {
             $counselingSessionId = null;

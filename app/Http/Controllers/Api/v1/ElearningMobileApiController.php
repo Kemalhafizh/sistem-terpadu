@@ -9,6 +9,7 @@ use App\Models\ElearningMaterial;
 use App\Models\ElearningSubmission;
 use App\Services\ElearningMobileService;
 use App\Support\Access\StudentDataAccess;
+use App\Support\SafeFileStorage;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -101,7 +102,12 @@ class ElearningMobileApiController extends Controller
 
         $filePath = null;
         if ($request->hasFile('file')) {
-            $filePath = $request->file('file')->store('uploads/elearning/materials', 'public');
+            $filePath = SafeFileStorage::storePrivate(
+                $request->file('file'),
+                'private/elearning/materials',
+                ['pdf', 'doc', 'docx', 'ppt', 'pptx', 'xls', 'xlsx', 'txt', 'jpg', 'jpeg', 'png', 'webp', 'zip'],
+                (string) $request->title
+            );
         }
 
         $material = ElearningMaterial::create([

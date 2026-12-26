@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Storage;
 
 beforeEach(function () {
     $this->seed(WorkflowDefinitionSeeder::class);
+    Storage::fake('local');
     Storage::fake('public');
 
     $this->teacher = User::factory()->create(['role' => 'guru']);
@@ -48,7 +49,7 @@ test('pengajuan cuti masuk alur persetujuan Waka lalu Kepala Sekolah', function 
     expect($leave->status)->toBe('pending')
         ->and($workflow->requestable->is($leave))->toBeTrue()
         ->and($workflow->approvals->pluck('role')->all())->toBe(['waka_kurikulum', 'kepala_sekolah']);
-    Storage::disk('public')->assertExists($leave->attachment);
+    Storage::disk('local')->assertExists($leave->attachment);
 
     // The employee sees who it is waiting on.
     $this->actingAs($this->teacher)->get(route('my-hrd.portal'))->assertOk()->assertSee('Menunggu Waka Kurikulum');
@@ -56,6 +57,7 @@ test('pengajuan cuti masuk alur persetujuan Waka lalu Kepala Sekolah', function 
     // The approver sees the real type and the attachment, not a made-up "Cuti Umum".
     $this->actingAs($this->waka)->get(route('workflows.show', $workflow))
         ->assertOk()->assertSee('Sakit')->assertDontSee('Cuti Umum')->assertSee('Lihat lampiran');
+    $this->actingAs($this->waka)->get(route('workflows.attachment', $workflow))->assertOk();
 
     // The principal cannot skip the first step.
     $this->actingAs($this->principal)->post(route('workflows.approve', $workflow))->assertForbidden();

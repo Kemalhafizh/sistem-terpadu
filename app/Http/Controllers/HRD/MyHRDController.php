@@ -9,6 +9,7 @@ use App\Models\LeaveRequest;
 use App\Models\Payroll;
 use App\Models\WorkflowDefinition;
 use App\Services\WorkflowService;
+use App\Support\SafeFileStorage;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -124,7 +125,11 @@ class MyHRDController extends Controller
         }
 
         if ($request->hasFile('attachment')) {
-            $validated['attachment'] = $request->file('attachment')->store('hrd/leaves', 'public');
+            $validated['attachment'] = SafeFileStorage::storePrivate(
+                $request->file('attachment'),
+                'private/hrd/leaves',
+                ['pdf', 'jpg', 'jpeg', 'png']
+            );
         }
 
         try {
@@ -134,7 +139,7 @@ class MyHRDController extends Controller
             });
         } catch (\Throwable $e) {
             if (isset($validated['attachment'])) {
-                Storage::disk('public')->delete($validated['attachment']);
+                Storage::disk('local')->delete($validated['attachment']);
             }
 
             throw $e;

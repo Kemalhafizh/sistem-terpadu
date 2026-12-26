@@ -398,6 +398,19 @@ test('Ijazah handover never blocks on unpaid billings, but requires audited Kepa
         ->and($clearanceRes->json('data.clearance.active_asset_loans'))->toBe(1)
         ->and($clearanceRes->json('data.clearance.requires_leadership_override'))->toBeTrue();
 
+    // Cannot hand over before mandatory Cap Tiga Jari (thumbprint_status = completed), even with leadership override
+    Sanctum::actingAs($fx['kepsek']);
+    $this->postJson("/api/v1/graduation-documents/{$docB->uuid}/handover", [
+        'handed_over_to' => 'Budi Santoso',
+        'handed_over_relation' => 'siswa_sendiri',
+        'handover_override_reason' => 'Surat pernyataan pengembalian buku & alat lab dalam 7 hari disetujui Kepala Sekolah.',
+    ])->assertUnprocessable();
+
+    Sanctum::actingAs($fx['stafTu']);
+    $this->postJson("/api/v1/graduation-documents/{$docB->uuid}/thumbprint", [
+        'thumbprint_status' => GraduationDocument::THUMBPRINT_COMPLETED,
+    ])->assertOk();
+
     // Regular Staf TU cannot override active library/asset loans (403)
     $this->postJson("/api/v1/graduation-documents/{$docB->uuid}/handover", [
         'handed_over_to' => 'Budi Santoso',

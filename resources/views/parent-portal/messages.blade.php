@@ -95,11 +95,12 @@
                     <div x-data="{
                         studentId: {{ $student->id }},
                         authId: {{ auth()->id() }},
+                        teacherId: {{ $teacher?->id ?? 'null' }},
                         newMessage: '',
                         isTyping: false,
                         typingUser: '',
                         typingTimeout: null,
-                        messages: {{ json_encode($messages->map(function($msg) {
+                        messages: @js($messages->map(function($msg) {
                             return [
                                 'id' => $msg->id,
                                 'sender_id' => (int) $msg->sender_id,
@@ -107,29 +108,44 @@
                                 'created_at_human' => $msg->created_at->diffForHumans(),
                                 'is_read' => (bool) $msg->is_read
                             ];
-                        })) }},
+                        })),
+                        pairChannelName() {
+                            if (!this.teacherId) return null;
+                            const uMin = Math.min(this.authId, this.teacherId);
+                            const uMax = Math.max(this.authId, this.teacherId);
+                            return 'chat.' + this.studentId + '.pair.' + uMin + '.' + uMax;
+                        },
+                        handleIncomingEvent(e) {
+                            if (!e || !e.message) return;
+                            if (e.message.student_id && parseInt(e.message.student_id) !== this.studentId) return;
+                            if (this.messages.some((m) => String(m.id) === String(e.message.id))) return;
+                            this.messages.push({
+                                id: e.message.id,
+                                sender_id: parseInt(e.message.sender_id),
+                                message: e.message.message,
+                                created_at_human: 'Baru saja',
+                                is_read: e.message.is_read
+                            });
+                            this.scrollToBottom();
+                        },
                         init() {
                             this.scrollToBottom();
                             if (window.Echo) {
-                                window.Echo.private('chat.' + this.studentId)
-                                    .listen('.message-sent', (e) => {
-                                        this.messages.push({
-                                            id: e.message.id,
-                                            sender_id: parseInt(e.message.sender_id),
-                                            message: e.message.message,
-                                            created_at_human: 'Baru saja',
-                                            is_read: e.message.is_read
+                                const pairChannel = this.pairChannelName();
+                                if (pairChannel) {
+                                    window.Echo.private(pairChannel)
+                                        .listen('.message-sent', (e) => this.handleIncomingEvent(e))
+                                        .listenForWhisper('typing', (e) => {
+                                            this.isTyping = true;
+                                            this.typingUser = e.name;
+                                            clearTimeout(this.typingTimeout);
+                                            this.typingTimeout = setTimeout(() => {
+                                                this.isTyping = false;
+                                            }, 3000);
                                         });
-                                        this.scrollToBottom();
-                                    })
-                                    .listenForWhisper('typing', (e) => {
-                                        this.isTyping = true;
-                                        this.typingUser = e.name;
-                                        clearTimeout(this.typingTimeout);
-                                        this.typingTimeout = setTimeout(() => {
-                                            this.isTyping = false;
-                                        }, 3000);
-                                    });
+                                }
+                                window.Echo.private('user.' + this.authId)
+                                    .listen('.message-sent', (e) => this.handleIncomingEvent(e));
                             }
                         },
                         scrollToBottom() {
@@ -141,10 +157,11 @@
                             });
                         },
                         sendTyping() {
-                            if (window.Echo) {
-                                window.Echo.private('chat.' + this.studentId)
+                            const pairChannel = this.pairChannelName();
+                            if (window.Echo && pairChannel) {
+                                window.Echo.private(pairChannel)
                                     .whisper('typing', {
-                                        name: '{{ auth()->user()->name }}'
+                                        name: @js(auth()->user()->name)
                                     });
                             }
                         },

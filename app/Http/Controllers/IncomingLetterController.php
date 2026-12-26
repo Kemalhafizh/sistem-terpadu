@@ -8,6 +8,7 @@ use App\Models\LetterDisposition;
 use App\Models\User;
 use App\Services\IncomingLetterService;
 use App\Support\Access\Roles;
+use App\Support\SafeFileStorage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -190,6 +191,9 @@ class IncomingLetterController extends Controller
             abort(404, 'Lampiran pindaian surat tidak ditemukan.');
         }
 
-        return Storage::disk('local')->response($incomingLetter->attachment_path);
+        return SafeFileStorage::downloadResponse(
+            $incomingLetter->attachment_path,
+            'surat_masuk_'.$incomingLetter->id
+        );
     }
 }

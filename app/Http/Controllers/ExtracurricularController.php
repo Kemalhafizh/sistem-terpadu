@@ -11,6 +11,7 @@ use App\Models\ExtracurricularGrade;
 use App\Models\ExtracurricularMember;
 use App\Models\Student;
 use App\Models\User;
+use App\Support\SafeFileStorage;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -291,7 +292,12 @@ class ExtracurricularController extends Controller
 
         $certPath = null;
         if ($request->hasFile('certificate')) {
-            $certPath = $request->file('certificate')->store('extracurricular/certificates', 'public');
+            $certPath = SafeFileStorage::storePrivate(
+                $request->file('certificate'),
+                'private/extracurricular/certificates',
+                ['pdf', 'jpg', 'jpeg', 'png'],
+                $validated['title']
+            );
         }
 
         $photoPath = null;
@@ -413,6 +419,18 @@ class ExtracurricularController extends Controller
         $extracurriculars = Extracurricular::with('advisor')->where('is_active', true)->get();
 
         return view('extracurricular.schedule', compact('extracurriculars'));
+    }
+
+    public function downloadCertificate(Extracurricular $extracurricular, ExtracurricularAchievement $achievement)
+    {
+        if ((int) $achievement->extracurricular_id !== (int) $extracurricular->id) {
+            abort(404);
+        }
+
+        return SafeFileStorage::downloadResponse(
+            $achievement->certificate_path,
+            'sertifikat_'.$achievement->title
+        );
     }
 
     private function authorizeAdvisor(Extracurricular $ekskul)

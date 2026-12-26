@@ -347,8 +347,8 @@
                 @if(in_array($question->type, ['radio', 'select', 'checkbox']))
                     // Draw Donut chart for choice-based questions
                     (function() {
-                        const labels = {!! json_encode(array_column($analytics[$question->id]['data'], 'label')) !!};
-                        const series = {!! json_encode(array_column($analytics[$question->id]['data'], 'count')) !!};
+                        const labels = @js(array_column($analytics[$question->id]['data'], 'label'));
+                        const series = @js(array_column($analytics[$question->id]['data'], 'count'));
 
                         const options = {
                             chart: {

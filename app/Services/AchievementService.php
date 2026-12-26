@@ -8,7 +8,9 @@ use App\Models\Grade;
 use App\Models\IssuedCertificate;
 use App\Models\Student;
 use App\Models\User;
+use App\Support\SafeFileStorage;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 
 class AchievementService
 {
@@ -42,16 +44,19 @@ class AchievementService
 
         // 1. Tangani berkas multipart upload (simpan di disk privat 'local' agar PII siswa tidak bocor ke publik)
         if ($uploadedFile && $uploadedFile->isValid()) {
-            $extension = strtolower($uploadedFile->getClientOriginalExtension());
-            if (! in_array($extension, ['jpg', 'jpeg', 'png', 'pdf'], true)) {
-                throw new \Exception('Format berkas tidak didukung. Hanya JPG, PNG, dan PDF yang diperbolehkan.');
-            }
-
             if ($uploadedFile->getSize() > 5 * 1024 * 1024) { // 5MB
                 throw new \Exception('Ukuran berkas melebihi batas maksimal 5MB.');
             }
 
-            $certificatePath = $uploadedFile->store('achievements', 'local');
+            try {
+                $certificatePath = SafeFileStorage::storePrivate(
+                    $uploadedFile,
+                    'achievements',
+                    ['jpg', 'jpeg', 'png', 'pdf']
+                );
+            } catch (ValidationException) {
+                throw new \Exception('Format berkas tidak didukung. Hanya JPG, PNG, dan PDF yang diperbolehkan.');
+            }
         }
         // 2. Tangani payload Base64 (wajib validasi magic-bytes MIME agar tidak disalahgunakan mengunggah berkas sembarang)
         elseif (! empty($data['image_base64'])) {

@@ -90,8 +90,8 @@
             @if($scoreTrend->count() > 0)
                 const ctx = document.getElementById('trendChart').getContext('2d');
                 
-                const dates = {!! json_encode($scoreTrend->map(fn($t) => $t->date->translatedFormat('d M'))->toArray()) !!};
-                const scores = {!! json_encode($scoreTrend->pluck('score')->toArray()) !!};
+                const dates = @js($scoreTrend->map(fn($t) => $t->date->translatedFormat('d M'))->toArray());
+                const scores = @js($scoreTrend->pluck('score')->toArray());
                 
                 new Chart(ctx, {
                     type: 'line',

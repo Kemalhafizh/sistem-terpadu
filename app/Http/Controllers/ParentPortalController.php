@@ -25,6 +25,7 @@ use App\Models\StudentUniversityPlan;
 use App\Models\UksVisit;
 use App\Models\User;
 use App\Models\WadiahAccount;
+use App\Services\Academic\GraduationDocumentService;
 use App\Services\PaymentGatewayService;
 use App\Services\WadiahService;
 use Carbon\Carbon;
@@ -646,5 +647,28 @@ class ParentPortalController extends Controller
         }
 
         return back()->with('success', 'Batasan limit jajan harian anak berhasil diperbarui.');
+    }
+
+    /**
+     * Download child's official SKL PDF securely (Anti-IDOR checked via validateChild).
+     */
+    public function downloadChildSklPdf(Student $student, GraduationDocumentService $documentService)
+    {
+        $this->validateChild($student);
+
+        $document = GraduationDocument::query()
+            ->where('student_id', $student->id)
+            ->whereNotNull('skl_number')
+            ->latest('id')
+            ->first();
+
+        if (! $document) {
+            abort(404, __('SKL resmi untuk ananda belum diterbitkan.'));
+        }
+
+        $pdf = $documentService->renderSklPdf($document);
+        $safeCode = preg_replace('/[^A-Za-z0-9\-_]/', '_', (string) ($document->skl_number ?? $document->uuid));
+
+        return $pdf->download("SKL_{$safeCode}.pdf");
     }
 }

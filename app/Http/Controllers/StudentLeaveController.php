@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Student;
 use App\Models\StudentLeaveRequest;
 use App\Services\Academic\StudentLeaveService;
+use App\Support\SafeFileStorage;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -203,7 +204,10 @@ class StudentLeaveController extends Controller
             abort(404, __('Lampiran tidak ditemukan.'));
         }
 
-        return Storage::disk('local')->response($leave->attachment_path);
+        return SafeFileStorage::downloadResponse(
+            $leave->attachment_path,
+            'lampiran_izin_'.$leave->id
+        );
     }
 
     private function resolveLeave(string $param): StudentLeaveRequest

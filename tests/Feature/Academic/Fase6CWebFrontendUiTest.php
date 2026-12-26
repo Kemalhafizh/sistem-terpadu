@@ -323,22 +323,33 @@ test('tab pemetaan PTN dan privasi dasbor siswa serta portal orang tua bekerja k
         ->assertSee('Universitas Islam Sultan Agung (UNISSULA)')
         ->assertSee('Rekomendasi khusus jalur beasiswa YBWSA.');
 
-    // Student B updates own university plan from dashboard -> preserves counselor_notes!
+    // Student B attempts to tamper with BK-verified accepted_university -> blocked by POF-W2-03
     $this->actingAs($this->userB)
         ->post(route('student.university-plan.store'), [
             'pathway' => StudentUniversityPlan::PATHWAY_YBWSA_UNISSULA,
             'first_choice_university' => 'Universitas Islam Sultan Agung (UNISSULA)',
             'first_choice_major' => 'Pendidikan Dokter',
+            'accepted_university' => 'Universitas Gadjah Mada',
+        ])
+        ->assertSessionHasErrors('admission_status');
+
+    // Student B updates own university plan choices & tryout score from dashboard -> preserves BK-verified acceptance & counselor_notes!
+    $this->actingAs($this->userB)
+        ->post(route('student.university-plan.store'), [
+            'pathway' => StudentUniversityPlan::PATHWAY_YBWSA_UNISSULA,
+            'first_choice_university' => 'Universitas Islam Sultan Agung (UNISSULA)',
+            'first_choice_major' => 'Pendidikan Dokter',
+            'second_choice_university' => 'Universitas Diponegoro',
+            'second_choice_major' => 'Kedokteran',
             'latest_tryout_score' => 672.0,
-            'admission_status' => StudentUniversityPlan::ADMISSION_ACCEPTED,
-            'accepted_university' => 'Universitas Islam Sultan Agung (UNISSULA)',
-            'accepted_major' => 'Pendidikan Dokter',
         ])
         ->assertRedirect(route('dashboard'))
         ->assertSessionHas('success');
 
     $savedPlan = StudentUniversityPlan::query()->where('student_id', $this->studentB->id)->firstOrFail();
-    expect($savedPlan->latest_tryout_score)->toBe(672.0)
+    expect($savedPlan->second_choice_university)->toBe('Universitas Diponegoro')
+        ->and($savedPlan->latest_tryout_score)->toBe(672.0)
+        ->and($savedPlan->accepted_university)->toBe('Universitas Islam Sultan Agung (UNISSULA)')
         ->and($savedPlan->counselor_notes)->toBe('Rekomendasi khusus jalur beasiswa YBWSA.');
 
     // Submit -> Approve -> Publish batch

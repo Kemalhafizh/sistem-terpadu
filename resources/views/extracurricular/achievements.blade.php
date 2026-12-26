@@ -121,7 +121,7 @@
                                 </td>
                                 <td class="px-6 py-4 text-right flex justify-end gap-1.5 text-xs">
                                     @if($ach->certificate_path)
-                                        <a href="{{ asset('storage/' . $ach->certificate_path) }}" target="_blank" class="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-white rounded-xl py-1 px-3.5 text-xs font-bold transition-all">
+                                        <a href="{{ route('ekskul.achievements.certificate', [$extracurricular->id, $ach->id]) }}" class="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-white rounded-xl py-1 px-3.5 text-xs font-bold transition-all">
                                              Sertifikat
                                         </a>
                                     @endif

@@ -51,10 +51,10 @@
                         <h4 class="text-xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest">Media Pembelajaran</h4>
                         <div class="flex flex-col sm:flex-row gap-3">
                             @if($material->file_path)
-                                <a href="{{ asset($material->file_path) }}" download class="flex-1 p-4 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 rounded-2xl text-xs font-bold border border-emerald-500/20 transition-all flex items-center justify-between">
+                                <a href="{{ route('elearning.material.download', [$elearningClass->uuid, $material->uuid]) }}" class="flex-1 p-4 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 rounded-2xl text-xs font-bold border border-emerald-500/20 transition-all flex items-center justify-between">
                                     <div class="flex items-center space-x-2">
                                         <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                                        <span>Unduh PDF Lampiran Materi</span>
+                                        <span>Unduh Lampiran Materi</span>
                                     </div>
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                                 </a>

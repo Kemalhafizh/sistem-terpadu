@@ -9,6 +9,7 @@ use App\Models\ActivityLog;
 use App\Models\ClassEnrollment;
 use App\Models\Classroom;
 use App\Models\Grade;
+use App\Models\MentorTeacherAssignment;
 use App\Models\ReportCard;
 use App\Models\SchoolYear;
 use App\Models\Setting;
@@ -51,12 +52,79 @@ class SnbpEligibilityService
             || RoleMiddleware::allowsUser($user, ['kepala_sekolah', 'kepsek', 'superadmin']);
     }
 
-    public function canCounselUniversityPlan(User $user): bool
+    public function canViewUnpublishedBatch(User $user): bool
     {
         return $this->canManageSnbp($user)
             || $this->canApproveSnbp($user)
+            || $this->canRecordOptOut($user)
+            || RoleMiddleware::allowsUser($user, ['bk', 'waka_kesiswaan']);
+    }
+
+    public function canViewSchoolWideSnbp(User $user): bool
+    {
+        return $this->canViewUnpublishedBatch($user)
+            || RoleMiddleware::allowsUser($user, ['kepala_tu']);
+    }
+
+    public function canCounselUniversityPlan(User $user, ?Student $student = null): bool
+    {
+        $isSchoolWideCounselor = $this->canManageSnbp($user)
+            || $this->canApproveSnbp($user)
             || $user->hasPermission('bk.catatan_rahasia')
-            || RoleMiddleware::allowsUser($user, ['bk', 'wali_kelas', 'waka_kesiswaan']);
+            || RoleMiddleware::allowsUser($user, ['bk', 'waka_kesiswaan']);
+
+        if ($isSchoolWideCounselor) {
+            return true;
+        }
+
+        if ($student !== null) {
+            $student->loadMissing('classroom');
+
+            return ((int) ($student->classroom?->teacher_id ?? 0) === (int) $user->id)
+                || $this->mentorTeacherService->canViewMentee($user, $student);
+        }
+
+        return RoleMiddleware::allowsUser($user, ['wali_kelas'])
+            || Classroom::query()->where('teacher_id', $user->id)->exists()
+            || MentorTeacherAssignment::query()
+                ->where('teacher_id', $user->id)
+                ->where('status', 'active')
+                ->exists();
+    }
+
+    /**
+     * Resolve allowed student IDs for non-school-wide teachers/homeroom/mentor staff.
+     * Returns `null` when actor has full school-wide SNBP/PTN counseling visibility.
+     *
+     * @return list<int>|null
+     */
+    public function accessibleStudentIdsForAdvisor(User $user): ?array
+    {
+        if ($this->canViewSchoolWideSnbp($user)) {
+            return null;
+        }
+
+        $homeroomClassroomIds = Classroom::query()
+            ->where('teacher_id', $user->id)
+            ->pluck('id')
+            ->all();
+
+        $homeroomStudentIds = $homeroomClassroomIds === []
+            ? []
+            : Student::query()
+                ->whereIn('classroom_id', $homeroomClassroomIds)
+                ->pluck('id')
+                ->map(static fn ($id): int => (int) $id)
+                ->all();
+
+        $menteeStudentIds = MentorTeacherAssignment::query()
+            ->where('teacher_id', $user->id)
+            ->where('status', 'active')
+            ->pluck('student_id')
+            ->map(static fn ($id): int => (int) $id)
+            ->all();
+
+        return array_values(array_unique([...$homeroomStudentIds, ...$menteeStudentIds]));
     }
 
     public function canRecordOptOut(User $user): bool
@@ -330,6 +398,10 @@ class SnbpEligibilityService
         }
 
         return DB::transaction(function () use ($ranking, $actor, $cleanReason) {
+            SnbpEligibilityBatch::query()
+                ->lockForUpdate()
+                ->findOrFail($ranking->batch_id);
+
             /** @var SnbpEligibilityRanking $locked */
             $locked = SnbpEligibilityRanking::query()
                 ->lockForUpdate()
@@ -339,6 +411,12 @@ class SnbpEligibilityService
             if ($locked->eligibility_status === SnbpEligibilityRanking::STATUS_OPTED_OUT) {
                 throw ValidationException::withMessages([
                     'eligibility_status' => __('Siswa ini sudah tercatat mengundurkan diri (opt-out) dari jalur SNBP.'),
+                ]);
+            }
+
+            if ($locked->pdss_synced_at !== null) {
+                throw ValidationException::withMessages([
+                    'pdss_synced_at' => __('Siswa yang datanya sudah difinalisasi pada PDSS tidak dapat mengajukan opt-out otomatis tanpa pencabutan sinkronisasi PDSS oleh Waka Kurikulum.'),
                 ]);
             }
 
@@ -583,9 +661,9 @@ class SnbpEligibilityService
      */
     public function upsertUniversityPlan(User $actor, Student $student, array $data): StudentUniversityPlan
     {
+        $student->loadMissing('classroom');
         $isOwnStudent = (int) $student->user_id === (int) $actor->id;
-        $isCounselor = $this->canCounselUniversityPlan($actor)
-            || $this->mentorTeacherService->canViewMentee($actor, $student);
+        $isCounselor = $this->canCounselUniversityPlan($actor, $student);
 
         if (! $isOwnStudent && ! $isCounselor) {
             throw new AuthorizationException(__('Anda tidak berwenang memperbarui pemetaan studi lanjut untuk siswa ini.'));
@@ -601,7 +679,12 @@ class SnbpEligibilityService
             ]);
         }
 
-        $admissionStatus = (string) ($data['admission_status'] ?? StudentUniversityPlan::ADMISSION_PLANNING);
+        $existing = StudentUniversityPlan::query()
+            ->where('school_year_id', $schoolYearId)
+            ->where('student_id', $student->id)
+            ->first();
+
+        $admissionStatus = (string) ($data['admission_status'] ?? ($existing?->admission_status ?? StudentUniversityPlan::ADMISSION_PLANNING));
         $acceptedUniversity = isset($data['accepted_university']) && trim((string) $data['accepted_university']) !== ''
             ? trim((string) $data['accepted_university'])
             : null;
@@ -609,16 +692,35 @@ class SnbpEligibilityService
             ? trim((string) $data['accepted_major'])
             : null;
 
+        if (! $isCounselor) {
+            $alreadyVerifiedAccepted = $existing && $existing->admission_status === StudentUniversityPlan::ADMISSION_ACCEPTED;
+
+            if ($alreadyVerifiedAccepted) {
+                $attemptedDifferentStatus = isset($data['admission_status']) && $admissionStatus !== StudentUniversityPlan::ADMISSION_ACCEPTED;
+                $attemptedDifferentUni = $acceptedUniversity !== null && $acceptedUniversity !== (string) $existing->accepted_university;
+                $attemptedDifferentMajor = $acceptedMajor !== null && $acceptedMajor !== (string) ($existing->accepted_major ?? '');
+
+                if ($attemptedDifferentStatus || $attemptedDifferentUni || $attemptedDifferentMajor) {
+                    throw ValidationException::withMessages([
+                        'admission_status' => __('Data kelulusan PTN yang telah diverifikasi Guru BK hanya dapat diubah oleh Guru BK atau Waka Kurikulum.'),
+                    ]);
+                }
+
+                $admissionStatus = $existing->admission_status;
+                $acceptedUniversity = $existing->accepted_university;
+                $acceptedMajor = $existing->accepted_major;
+            } elseif ($admissionStatus === StudentUniversityPlan::ADMISSION_ACCEPTED || $acceptedUniversity !== null || $acceptedMajor !== null) {
+                throw ValidationException::withMessages([
+                    'admission_status' => __('Status kelulusan diterima di perguruan tinggi hanya dapat ditetapkan setelah verifikasi Guru BK atau Waka Kurikulum.'),
+                ]);
+            }
+        }
+
         if ($admissionStatus === StudentUniversityPlan::ADMISSION_ACCEPTED && $acceptedUniversity === null) {
             throw ValidationException::withMessages([
                 'accepted_university' => __('Nama perguruan tinggi / instansi tujuan wajib diisi ketika status penerimaan adalah diterima.'),
             ]);
         }
-
-        $existing = StudentUniversityPlan::query()
-            ->where('school_year_id', $schoolYearId)
-            ->where('student_id', $student->id)
-            ->first();
 
         $payload = [
             'pathway' => (string) $data['pathway'],

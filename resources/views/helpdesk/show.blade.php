@@ -77,11 +77,11 @@
           @if($ticket->attachment_path)
             <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800/80">
               <span class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-wider block mb-2">Lampiran Berkas Laporan</span>
-              <a href="{{ Storage::url($ticket->attachment_path) }}" target="_blank" class="inline-flex items-center gap-2 px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+              <a href="{{ route('helpdesk.tickets.attachment', $ticket->uuid) }}" class="inline-flex items-center gap-2 px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
                 <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                 </svg>
-                Lihat / Unduh Berkas
+                Unduh Berkas Lampiran
               </a>
             </div>
           @endif
@@ -148,7 +148,7 @@
                   <!-- Attachment -->
                   @if($comment->attachment_path)
                     <div class="mt-3 pt-3 border-t border-slate-200/40 dark:border-slate-800/40 flex items-center justify-between gap-4">
-                      <a href="{{ Storage::url($comment->attachment_path) }}" target="_blank" class="inline-flex items-center gap-1.5 text-[10px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                      <a href="{{ route('helpdesk.tickets.comments.attachment', [$ticket->uuid, $comment->id]) }}" class="inline-flex items-center gap-1.5 text-[10px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path>
                         </svg>

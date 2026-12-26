@@ -109,7 +109,7 @@
               </div>
               @if($request->requestable?->attachment)
                 <div class="sm:col-span-2">
-                  <a href="{{ Storage::disk('public')->url($request->requestable->attachment) }}" target="_blank" rel="noopener" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">{{ __('Lihat lampiran (surat dokter, undangan, dll.)') }}</a>
+                  <a href="{{ route('workflows.attachment', $request) }}" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">{{ __('Lihat lampiran (surat dokter, undangan, dll.)') }}</a>
                 </div>
               @endif
             </div>

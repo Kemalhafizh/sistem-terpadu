@@ -7,6 +7,7 @@ use App\Models\ElearningClass;
 use App\Models\ElearningMaterial;
 use App\Models\ElearningSubmission;
 use App\Models\Student;
+use App\Support\SafeFileStorage;
 use Illuminate\Http\UploadedFile;
 
 class ElearningMobileService
@@ -73,7 +74,11 @@ class ElearningMobileService
 
         $filePath = null;
         if ($file) {
-            $filePath = $file->store('uploads/elearning/submissions', 'public');
+            $filePath = SafeFileStorage::storePrivate(
+                $file,
+                'private/elearning/submissions',
+                ['pdf', 'doc', 'docx', 'ppt', 'pptx', 'zip', 'jpg', 'jpeg', 'png']
+            );
         }
 
         return ElearningSubmission::updateOrCreate(
