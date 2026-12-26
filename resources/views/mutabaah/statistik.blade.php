@@ -208,10 +208,10 @@
                 new Chart(scoresCtx, {
                     type: 'bar',
                     data: {
-                        labels: {!! json_encode($summaries->map(fn($s) => substr($s->student->user->name, 0, 12) . '...')->toArray()) !!},
+                        labels: @js($summaries->map(fn($s) => mb_substr((string) ($s->student?->user?->name ?? ''), 0, 12) . '...')->toArray()),
                         datasets: [{
                             label: 'Rata-rata Skor',
-                            data: {!! json_encode($summaries->pluck('total_score')->toArray()) !!},
+                            data: @js($summaries->pluck('total_score')->toArray()),
                             backgroundColor: '#3b82f6',
                             borderRadius: 8,
                             barThickness: 16

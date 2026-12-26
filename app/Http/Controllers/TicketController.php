@@ -7,6 +7,7 @@ use App\Models\TicketComment;
 use App\Models\User;
 use App\Notifications\TicketCreatedNotification;
 use App\Notifications\TicketStatusUpdatedNotification;
+use App\Support\SafeFileStorage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -91,7 +92,12 @@ class TicketController extends Controller
 
         $attachmentPath = null;
         if ($request->hasFile('attachment')) {
-            $attachmentPath = $request->file('attachment')->store('helpdesk/attachments', 'public');
+            $attachmentPath = SafeFileStorage::storePrivate(
+                $request->file('attachment'),
+                'private/helpdesk/attachments',
+                ['jpg', 'jpeg', 'png', 'pdf', 'docx', 'zip'],
+                $request->title
+            );
         }
 
         $ticket = Ticket::create([
@@ -165,7 +171,11 @@ class TicketController extends Controller
 
         $attachmentPath = null;
         if ($request->hasFile('attachment')) {
-            $attachmentPath = $request->file('attachment')->store('helpdesk/attachments', 'public');
+            $attachmentPath = SafeFileStorage::storePrivate(
+                $request->file('attachment'),
+                'private/helpdesk/attachments',
+                ['jpg', 'jpeg', 'png', 'pdf', 'docx', 'zip']
+            );
         }
 
         $comment = TicketComment::create([
@@ -323,5 +333,38 @@ class TicketController extends Controller
             'total', 'open', 'inProgress', 'resolved', 'closed', 'overdue',
             'avgResolutionHours', 'categories', 'criticalTickets'
         ));
+    }
+
+    /**
+     * Download main ticket attachment securely (TicketPolicy::view).
+     */
+    public function downloadAttachment(Ticket $ticket)
+    {
+        $this->authorize('view', $ticket);
+
+        return SafeFileStorage::downloadResponse(
+            $ticket->attachment_path,
+            'tiket_'.$ticket->ticket_number
+        );
+    }
+
+    /**
+     * Download comment attachment securely (enforcing TicketPolicy::viewInternalComments for internal staff notes).
+     */
+    public function downloadCommentAttachment(Ticket $ticket, TicketComment $comment)
+    {
+        if ((int) $comment->ticket_id !== (int) $ticket->id) {
+            abort(404);
+        }
+
+        $this->authorize('view', $ticket);
+        if ($comment->is_internal) {
+            $this->authorize('viewInternalComments', $ticket);
+        }
+
+        return SafeFileStorage::downloadResponse(
+            $comment->attachment_path,
+            'lampiran_komentar_'.$comment->id
+        );
     }
 }

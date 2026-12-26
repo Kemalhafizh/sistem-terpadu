@@ -172,10 +172,10 @@
             new Chart(ctx, {
                 type: 'line',
                 data: {
-                    labels: {!! json_encode($monthlyRevenue->pluck('month')) !!},
+                    labels: @js($monthlyRevenue->pluck('month')),
                     datasets: [{
                         label: 'Pendapatan (Cash In)',
-                        data: {!! json_encode($monthlyRevenue->pluck('total')) !!},
+                        data: @js($monthlyRevenue->pluck('total')),
                         borderColor: '#059669',
                         backgroundColor: 'rgba(16, 185, 129, 0.05)',
                         fill: true,

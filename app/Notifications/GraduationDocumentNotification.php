@@ -75,16 +75,34 @@ class GraduationDocumentNotification extends Notification
             ],
         };
 
+        $role = strtolower((string) ($notifiable->role ?? ''));
+        $isParent = in_array($role, ['parent', 'orang_tua', 'orangtua', 'wali_murid'], true);
+        $isStudentOrAlumni = in_array($role, ['student', 'siswa', 'alumni'], true);
+
+        $actionUrl = match (true) {
+            $isParent => '/parent-portal',
+            $isStudentOrAlumni => '/siswa/dokumen-kelulusan',
+            default => '/akademik/dokumen-kelulusan',
+        };
+
+        $mobileRoute = match (true) {
+            $isParent => 'parent/graduation_documents/'.$this->document->student_id,
+            $isStudentOrAlumni => 'graduation/my',
+            default => 'graduation/board',
+        };
+
         return [
             'title' => $title,
             'message' => $message,
             'event' => $this->event,
             'graduation_document_id' => $this->document->id,
+            'student_id' => $this->document->student_id,
             'legalization_request_id' => $this->legalization?->id,
             'skl_number' => $this->document->skl_number,
             'ijazah_serial_number' => $this->document->ijazah_serial_number,
             'handover_status' => $this->document->handover_status,
-            'action_url' => '/siswa/dokumen-kelulusan',
+            'action_url' => $actionUrl,
+            'route' => $mobileRoute,
         ];
     }
 

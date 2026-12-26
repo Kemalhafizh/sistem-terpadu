@@ -1048,12 +1048,23 @@
                   </div>
 
                   <div>
-                    <label for="st-plan-admission" class="block font-semibold text-gray-600 dark:text-gray-400 mb-1">{{ __('Status Penerimaan') }}</label>
-                    <select id="st-plan-admission" name="admission_status" x-model="studentAdmissionStatus" class="w-full rounded-xl border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 text-xs">
-                      @foreach (\App\Models\StudentUniversityPlan::ADMISSION_STATUSES as $ast)
-                        <option value="{{ $ast }}">{{ $studentAdmissionLabels[$ast] ?? $ast }}</option>
-                      @endforeach
-                    </select>
+                    <label for="st-plan-admission" class="block font-semibold text-gray-600 dark:text-gray-400 mb-1">{{ __('Status Pendaftaran') }}</label>
+                    @if ($universityPlan?->admission_status === \App\Models\StudentUniversityPlan::ADMISSION_ACCEPTED)
+                      <input type="hidden" name="admission_status" value="{{ \App\Models\StudentUniversityPlan::ADMISSION_ACCEPTED }}">
+                      <input type="hidden" name="accepted_university" value="{{ $universityPlan->accepted_university }}">
+                      <input type="hidden" name="accepted_major" value="{{ $universityPlan->accepted_major }}">
+                      <div class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-semibold">
+                        {{ __('Diterima (Terverifikasi BK):') }} {{ $universityPlan->accepted_university }}{{ $universityPlan->accepted_major ? ' — '.$universityPlan->accepted_major : '' }}
+                      </div>
+                    @else
+                      <select id="st-plan-admission" name="admission_status" class="w-full rounded-xl border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 text-xs">
+                        @foreach (\App\Models\StudentUniversityPlan::ADMISSION_STATUSES as $ast)
+                          @continue($ast === \App\Models\StudentUniversityPlan::ADMISSION_ACCEPTED)
+                          <option value="{{ $ast }}" @selected(old('admission_status', $universityPlan?->admission_status ?? \App\Models\StudentUniversityPlan::ADMISSION_PLANNING) === $ast)>{{ $studentAdmissionLabels[$ast] ?? $ast }}</option>
+                        @endforeach
+                      </select>
+                      <p class="text-[11px] text-gray-400 mt-1">{{ __('Status kelulusan Diterima PTN diverifikasi oleh Guru BK / Waka Kurikulum.') }}</p>
+                    @endif
                   </div>
 
                   <div>
@@ -1083,19 +1094,6 @@
                   <div>
                     <label for="st-plan-tryout" class="block font-semibold text-gray-600 dark:text-gray-400 mb-1">{{ __('Skor Tryout UTBK Terakhir (0–1000)') }}</label>
                     <input id="st-plan-tryout" type="number" step="0.01" min="0" max="1000" name="latest_tryout_score" value="{{ old('latest_tryout_score', $universityPlan?->latest_tryout_score) }}"
-                           class="w-full rounded-xl border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 text-xs">
-                  </div>
-
-                  <div x-show="studentAdmissionStatus === 'accepted'">
-                    <label for="st-plan-acc-uni" class="block font-semibold text-gray-600 dark:text-gray-400 mb-1">{{ __('PTN / Instansi Diterima') }} *</label>
-                    <input id="st-plan-acc-uni" type="text" name="accepted_university" maxlength="180" value="{{ old('accepted_university', $universityPlan?->accepted_university) }}"
-                           :required="studentAdmissionStatus === 'accepted'"
-                           class="w-full rounded-xl border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 text-xs">
-                  </div>
-
-                  <div x-show="studentAdmissionStatus === 'accepted'" class="sm:col-span-2">
-                    <label for="st-plan-acc-major" class="block font-semibold text-gray-600 dark:text-gray-400 mb-1">{{ __('Program Studi Diterima') }}</label>
-                    <input id="st-plan-acc-major" type="text" name="accepted_major" maxlength="180" value="{{ old('accepted_major', $universityPlan?->accepted_major) }}"
                            class="w-full rounded-xl border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 text-xs">
                   </div>
 

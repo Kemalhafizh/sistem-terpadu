@@ -54,7 +54,22 @@ class SnbpController extends Controller
                 ->first()
             : null;
 
-        $analytics = $schoolYear ? $this->snbpService->getUniversityPlanAnalytics($schoolYear) : null;
+        $canSeeBatchRankings = $batch !== null
+            && ($batch->status === SnbpEligibilityBatch::STATUS_PUBLISHED || $this->snbpService->canViewUnpublishedBatch($actor));
+        $allowedStudentIds = $this->snbpService->accessibleStudentIdsForAdvisor($actor);
+
+        if ($batch !== null && ! $canSeeBatchRankings) {
+            $batch->setRelation('rankings', collect());
+        } elseif ($batch !== null && $allowedStudentIds !== null) {
+            $batch->setRelation(
+                'rankings',
+                $batch->rankings->whereIn('student_id', $allowedStudentIds)->values()
+            );
+        }
+
+        $analytics = ($schoolYear && ($allowedStudentIds === null || $allowedStudentIds !== []))
+            ? $this->snbpService->getUniversityPlanAnalytics($schoolYear)
+            : null;
 
         $selectedStatus = $request->filled('eligibility_status') && in_array($request->query('eligibility_status'), SnbpEligibilityRanking::STATUSES, true)
             ? (string) $request->query('eligibility_status')
@@ -67,16 +82,22 @@ class SnbpController extends Controller
             ? (string) $request->query('admission_status')
             : null;
 
-        $plansQuery = $schoolYear
+        $plansQuery = ($schoolYear && ($allowedStudentIds === null || $allowedStudentIds !== []))
             ? StudentUniversityPlan::query()
-                ->with(['student.user:id,name', 'student.classroom:id,name', 'schoolYear:id,name', 'updater:id,name'])
+                ->with(['student.user:id,name', 'student.classroom:id,name,teacher_id', 'schoolYear:id,name', 'updater:id,name'])
                 ->where('school_year_id', $schoolYear->id)
+                ->when($allowedStudentIds !== null, fn ($q) => $q->whereIn('student_id', $allowedStudentIds))
                 ->when($selectedPathway !== null, fn ($q) => $q->where('pathway', $selectedPathway))
                 ->when($selectedAdmissionStatus !== null, fn ($q) => $q->where('admission_status', $selectedAdmissionStatus))
                 ->when($selectedClassroomId !== null, fn ($q) => $q->whereHas('student', fn ($sq) => $sq->where('classroom_id', $selectedClassroomId)))
                 ->latest('updated_at')
                 ->limit(200)
                 ->get()
+                ->each(function (StudentUniversityPlan $plan) use ($actor) {
+                    if ($plan->student && ! $this->snbpService->canCounselUniversityPlan($actor, $plan->student)) {
+                        $plan->counselor_notes = null;
+                    }
+                })
             : collect();
 
         if ($request->expectsJson()) {
@@ -89,8 +110,8 @@ class SnbpController extends Controller
             ], __('Papan Pemeringkatan SNBP & Pemetaan PTN Kelas XII berhasil dimuat.'));
         }
 
-        $allRankings = $batch ? $batch->rankings : collect();
-        $summary = $batch ? [
+        $allRankings = ($batch && $canSeeBatchRankings) ? $batch->rankings : collect();
+        $summary = ($batch && $canSeeBatchRankings) ? [
             'total_students' => $allRankings->count(),
             'eligible_count' => $allRankings->where('eligibility_status', SnbpEligibilityRanking::STATUS_ELIGIBLE)->count(),
             'reserve_count' => $allRankings->where('eligibility_status', SnbpEligibilityRanking::STATUS_RESERVE)->count(),

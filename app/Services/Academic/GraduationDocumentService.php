@@ -879,6 +879,12 @@ class GraduationDocumentService
                 $usedOverride = true;
             }
 
+            if ($locked->thumbprint_status !== GraduationDocument::THUMBPRINT_COMPLETED) {
+                throw ValidationException::withMessages([
+                    'thumbprint_status' => __('Ijazah fisik belum dapat diserahkan sebelum proses cap tiga jari berstatus selesai.'),
+                ]);
+            }
+
             $locked->update([
                 'clearance_snapshot' => $clearance,
                 'handover_status' => GraduationDocument::HANDOVER_HANDED_OVER,

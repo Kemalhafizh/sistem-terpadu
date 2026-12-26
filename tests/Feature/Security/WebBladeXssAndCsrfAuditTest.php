@@ -39,7 +39,6 @@ test('all non-vendor Blade views sanitize raw {!! ... !!} output with SafeHtmlSa
             $expr = trim($rawExpr);
             $isApproved = str_contains($expr, 'SafeHtmlSanitizer::clean(')
                 || preg_match('/^nl2br\(\s*e\(/', $expr) === 1
-                || str_starts_with($expr, 'json_encode(')
                 || $expr === "app()->getLocale() === 'ar' ? 'dir=\"rtl\"' : 'dir=\"ltr\"'"
                 || ($relative === 'layouts/app.blade.php' && $expr === '$__custom_css')
                 || ($relative === 'layouts/guest.blade.php' && in_array($expr, ['$__custom_css', "'<' . 'style>' . \$brandingStyles . '</' . 'style>'"], true))

@@ -470,6 +470,7 @@ Route::middleware('auth')->group(function () {
         // Achievements / Lomba
         Route::get('{extracurricular}/achievements', [ExtracurricularController::class, 'achievements'])->name('achievements');
         Route::post('{extracurricular}/achievements', [ExtracurricularController::class, 'storeAchievement'])->name('achievements.store');
+        Route::get('{extracurricular}/achievements/{achievement}/certificate', [ExtracurricularController::class, 'downloadCertificate'])->name('achievements.certificate');
 
         // Rapor Grading
         Route::get('{extracurricular}/grading', [ExtracurricularController::class, 'grading'])->name('grading');
@@ -585,6 +586,7 @@ Route::middleware('auth')->group(function () {
         Route::get('child/{student}/daily-assessments', [ParentPortalController::class, 'viewDailyAssessments'])->name('daily-assessments');
         Route::get('child/{student}/wallet', [ParentPortalController::class, 'viewWadiahWallet'])->name('wallet');
         Route::post('child/{student}/wallet/limit', [ParentPortalController::class, 'setWadiahLimit'])->name('wallet.limit');
+        Route::get('child/{student}/skl-pdf', [ParentPortalController::class, 'downloadChildSklPdf'])->name('graduation-documents.skl-pdf');
 
         // Fitur Pembayaran / Billings
         Route::get('billing/{billing}/checkout', [ParentPortalController::class, 'checkout'])->name('billings.checkout');
@@ -1240,11 +1242,12 @@ Route::middleware('auth')->group(function () {
     // =========================================================
     // E-LEARNING PORTAL & PWA
     // =========================================================
-    Route::middleware(Roles::only(StudentDataAccess::STUDENT_ROLES, StudentDataAccess::TEACHER_ROLES, 'bk', 'staf_tu', 'admin', Roles::LEADERSHIP))->group(function () {
+    Route::middleware(Roles::only(StudentDataAccess::STUDENT_ROLES, StudentDataAccess::PARENT_ROLES, StudentDataAccess::TEACHER_ROLES, 'bk', 'staf_tu', 'admin', Roles::LEADERSHIP))->group(function () {
         Route::get('elearning/install', [ElearningController::class, 'install'])->name('elearning.install');
         Route::get('elearning', [ElearningController::class, 'index'])->name('elearning.index');
         Route::get('elearning/class/{elearningClass}', [ElearningController::class, 'showClass'])->name('elearning.class.show');
         Route::get('elearning/class/{elearningClass}/material/{material}', [ElearningController::class, 'showMaterial'])->name('elearning.material.show');
+        Route::get('elearning/class/{elearningClass}/material/{material}/download', [ElearningController::class, 'downloadMaterial'])->name('elearning.material.download');
         Route::post('elearning/material/{material}/comment', [ElearningController::class, 'storeComment'])->name('elearning.comment.store');
         Route::delete('elearning/material/{material}/comment/{comment}', [ElearningController::class, 'deleteComment'])->name('elearning.comment.destroy');
         Route::get('elearning/submission/{elearningSubmission}/download', [ElearningController::class, 'downloadSubmission'])->name('elearning.submission.download');
@@ -1341,6 +1344,8 @@ Route::middleware('auth')->group(function () {
         // Universal support ticket routes
         Route::middleware(Roles::only(Roles::MEMBERS, 'bendahara', 'pustakawan', 'petugas_uks'))->group(function () {
             Route::resource('tickets', TicketController::class)->only(['index', 'create', 'store', 'show']);
+            Route::get('tickets/{ticket}/attachment', [TicketController::class, 'downloadAttachment'])->name('tickets.attachment');
+            Route::get('tickets/{ticket}/comments/{comment}/attachment', [TicketController::class, 'downloadCommentAttachment'])->name('tickets.comments.attachment');
             Route::post('tickets/{ticket}/comment', [TicketController::class, 'comment'])->name('tickets.comment');
         });
 
@@ -1416,6 +1421,7 @@ Route::middleware('auth')->group(function () {
             Route::get('/my-requests', [WorkflowController::class, 'myRequests'])->name('my-requests');
 
             Route::get('/{workflowRequest}', [WorkflowController::class, 'show'])->name('show');
+            Route::get('/{workflowRequest}/attachment', [WorkflowController::class, 'downloadAttachment'])->name('attachment');
             Route::post('/{workflowRequest}/approve', [WorkflowController::class, 'approve'])->name('approve');
             Route::post('/{workflowRequest}/reject', [WorkflowController::class, 'reject'])->name('reject');
             Route::post('/{workflowRequest}/revise', [WorkflowController::class, 'revise'])->name('revise');

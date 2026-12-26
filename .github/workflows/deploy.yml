@@ -43,6 +43,7 @@ jobs:
           passphrase: ${{ secrets.SSH_PASSPHRASE }}
           port: ${{ secrets.SERVER_PORT || '22' }}
           script: |
+            set -euo pipefail
             echo "=================================================="
             echo "    Starting SISTA Automated Deployment Sequence   "
             echo "=================================================="
@@ -68,8 +69,8 @@ jobs:
             php artisan view:cache
             php artisan event:cache
             
-            # Build front-end assets in production mode
-            npm ci
+            # Build front-end assets in production mode (supply-chain hardened)
+            npm ci --ignore-scripts
             npm run build
             
             # Restart asynchronous workers

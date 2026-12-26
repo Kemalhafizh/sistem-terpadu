@@ -15,8 +15,8 @@ use App\Models\User;
 use App\Services\ElearningService;
 use App\Support\Access\Roles;
 use App\Support\Access\StudentDataAccess;
+use App\Support\SafeFileStorage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ElearningController extends Controller
@@ -105,7 +105,7 @@ class ElearningController extends Controller
             'classroom_id' => $validated['classroom_id'],
             'teacher_id' => auth()->id(),
             'name' => $validated['name'],
-            'description' => $validated['description'],
+            'description' => $validated['description'] ?? null,
             'is_archived' => false,
         ]);
 
@@ -173,19 +173,21 @@ class ElearningController extends Controller
 
         $filePath = null;
         if ($request->hasFile('file')) {
-            $file = $request->file('file');
-            $fileName = time().'_'.Str::slug($validated['title']).'.'.$file->getClientOriginalExtension();
-            $file->move(public_path('uploads/materials'), $fileName);
-            $filePath = 'uploads/materials/'.$fileName;
+            $filePath = SafeFileStorage::storePrivate(
+                $request->file('file'),
+                'private/elearning/materials',
+                ['pdf', 'zip', 'doc', 'docx', 'ppt', 'pptx'],
+                $validated['title']
+            );
         }
 
         ElearningMaterial::create([
             'uuid' => (string) Str::uuid(),
             'elearning_class_id' => $elearningClass->id,
             'title' => $validated['title'],
-            'description' => $validated['description'],
+            'description' => $validated['description'] ?? null,
             'file_path' => $filePath,
-            'video_url' => $validated['video_url'],
+            'video_url' => $validated['video_url'] ?? null,
         ]);
 
         return back()->with('success', 'Materi belajar berhasil dibagikan.');
@@ -280,10 +282,11 @@ class ElearningController extends Controller
 
         $filePath = null;
         if ($request->hasFile('file')) {
-            $file = $request->file('file');
-            $extension = strtolower($file->getClientOriginalExtension() ?: ($file->extension() ?: 'bin'));
-            $fileName = time().'_'.Str::uuid().'.'.$extension;
-            $filePath = $file->storeAs('private/elearning/submissions', $fileName, 'local');
+            $filePath = SafeFileStorage::storePrivate(
+                $request->file('file'),
+                'private/elearning/submissions',
+                ['pdf', 'jpg', 'jpeg', 'png']
+            );
         }
 
         ElearningSubmission::updateOrCreate(
@@ -302,7 +305,7 @@ class ElearningController extends Controller
     }
 
     /**
-     * Download or preview a student submission securely (owner student, class teacher, or admin).
+     * Download a student submission securely as attachment (owner student, class teacher, or admin).
      */
     public function downloadSubmission(ElearningSubmission $elearningSubmission)
     {
@@ -318,30 +321,50 @@ class ElearningController extends Controller
             abort(403, 'Anda tidak memiliki hak akses untuk mengunduh berkas pengerjaan ini.');
         }
 
-        $relativePath = (string) ($elearningSubmission->file_path ?? '');
-        if ($relativePath === '' || str_contains($relativePath, '..')) {
-            abort(404, 'Berkas pengerjaan tidak ditemukan.');
+        return SafeFileStorage::downloadResponse(
+            $elearningSubmission->file_path,
+            'tugas_'.$elearningSubmission->id,
+            ['uploads/submissions']
+        );
+    }
+
+    /**
+     * Download a learning material attachment securely (class members, assigned teacher, parent of class student, or leadership/admin).
+     */
+    public function downloadMaterial(ElearningClass $elearningClass, ElearningMaterial $material)
+    {
+        $user = auth()->user();
+
+        if ($material->elearning_class_id !== $elearningClass->id) {
+            abort(404);
         }
 
-        $localDisk = Storage::disk('local');
-        if ($localDisk->exists($relativePath)) {
-            return $localDisk->response($relativePath);
+        $isAuthorized = false;
+        if ($this->userHasAnyRole($user, ['admin', 'superadmin', ...Roles::PRINCIPAL])) {
+            $isAuthorized = true;
+        } elseif ($this->userHasAnyRole($user, StudentDataAccess::STUDENT_ROLES) && $user->student) {
+            if ($user->student->classroom_id === $elearningClass->classroom_id) {
+                $isAuthorized = true;
+            }
+        } elseif ($this->userHasAnyRole($user, StudentDataAccess::PARENT_ROLES)) {
+            $isAuthorized = Student::where('parent_id', $user->id)
+                ->where('classroom_id', $elearningClass->classroom_id)
+                ->exists();
+        } elseif ($this->userHasAnyRole($user, [...StudentDataAccess::TEACHER_ROLES, 'staf_tu'])) {
+            if ($elearningClass->teacher_id === $user->id) {
+                $isAuthorized = true;
+            }
         }
 
-        // Legacy fallback for submissions stored before private disk migration
-        $publicDisk = Storage::disk('public');
-        if ($publicDisk->exists($relativePath)) {
-            return $publicDisk->response($relativePath);
+        if (! $isAuthorized) {
+            abort(403, 'Anda tidak memiliki akses ke materi ini.');
         }
 
-        $legacyPublicFile = public_path(ltrim($relativePath, '/'));
-        $publicRoot = realpath(public_path('uploads/submissions'));
-        $resolvedLegacy = realpath($legacyPublicFile);
-        if ($resolvedLegacy && $publicRoot && str_starts_with($resolvedLegacy, $publicRoot) && is_file($resolvedLegacy)) {
-            return response()->file($resolvedLegacy);
-        }
-
-        abort(404, 'Berkas pengerjaan tidak ditemukan.');
+        return SafeFileStorage::downloadResponse(
+            $material->file_path,
+            $material->title,
+            ['uploads/materials']
+        );
     }
 
     /**

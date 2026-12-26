@@ -42,19 +42,20 @@ jobs:
         files = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
         hits = []
         for f in files:
-            if f.startswith("tests/"):
-                continue
             try:
                 content = open(f, "r", encoding="utf-8", errors="ignore").read()
             except OSError:
                 continue
             for name, pat in patterns:
-                if pat.search(content):
+                for m in pat.finditer(content):
+                    token = m.group(0)
+                    if "DUMMY" in token.upper() or "TEST_FAKE" in token.upper() or "EXAMPLE" in token.upper():
+                        continue
                     hits.append(f"{f}: {name}")
         if hits:
             print("CRITICAL: Hardcoded secret detected in tracked files:\n" + "\n".join(hits))
             sys.exit(1)
-        print("Secret Leak Gate passed: 0 leaked secrets in tracked non-test files.")
+        print(f"Secret Leak Gate passed: 0 leaked secrets across all {len(files)} tracked files (including tests/).")
         PY
 
     - name: Dependency Vulnerability Audit

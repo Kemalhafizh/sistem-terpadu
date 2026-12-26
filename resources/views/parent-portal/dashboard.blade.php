@@ -584,9 +584,15 @@
                 </div>
               </dl>
               @if ($graduationDocument->skl_verification_token)
-                <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  @if ($graduationDocument->skl_number)
+                    <a href="{{ route('parent-portal.graduation-documents.skl-pdf', $student) }}"
+                       class="inline-flex items-center px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">
+                      {{ __('Unduh PDF SKL Resmi') }}
+                    </a>
+                  @endif
                   <a href="{{ route('skl.verify', $graduationDocument->skl_verification_token) }}" target="_blank" rel="noopener noreferrer"
-                     class="inline-flex items-center px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">
+                     class="inline-flex items-center px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors">
                     {{ __('Buka Verifikasi QR SKL') }}
                   </a>
                 </div>

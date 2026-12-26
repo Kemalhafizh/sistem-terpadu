@@ -9,6 +9,7 @@ use App\Models\EmployeeTraining;
 use App\Models\PerformanceEvaluation;
 use App\Models\User;
 use App\Services\HRD\EmployeeAttendanceRecap;
+use App\Support\SafeFileStorage;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -211,20 +212,10 @@ class EmployeeController extends Controller
             abort(404);
         }
 
-        $path = $document->file_path;
-        if (! $path) {
-            abort(404);
-        }
-
-        if (Storage::disk('local')->exists($path)) {
-            return Storage::disk('local')->response($path);
-        }
-
-        if (Storage::disk('public')->exists($path)) {
-            return Storage::disk('public')->response($path);
-        }
-
-        abort(404);
+        return SafeFileStorage::downloadResponse(
+            $document->file_path,
+            $document->title ?? ('dokumen_pegawai_'.$document->id)
+        );
     }
 
     /**

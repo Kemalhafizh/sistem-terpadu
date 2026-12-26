@@ -60,6 +60,22 @@ class StudentGatePassNotification extends Notification
             ],
         };
 
+        $role = strtolower((string) ($notifiable->role ?? ''));
+        $isParent = in_array($role, ['parent', 'orang_tua', 'orangtua', 'wali_murid'], true);
+        $isStudent = in_array($role, ['student', 'siswa'], true);
+
+        $actionUrl = match (true) {
+            $isParent => '/parent-portal',
+            $isStudent => '/dashboard',
+            default => '/piket/gate-passes',
+        };
+
+        $mobileRoute = match (true) {
+            $isParent => 'parent/gate_passes/'.$this->gatePass->student_id,
+            $isStudent => 'student/gate_passes',
+            default => 'piket/gate_passes',
+        };
+
         return [
             'title' => $title,
             'message' => $message,
@@ -72,7 +88,8 @@ class StudentGatePassNotification extends Notification
             'pass_date' => $this->gatePass->pass_date,
             'monthly_tardy_count' => $this->monthlyTardyCount,
             'monthly_threshold' => $this->monthlyThreshold,
-            'action_url' => '/piket/gate-passes',
+            'action_url' => $actionUrl,
+            'route' => $mobileRoute,
         ];
     }
 

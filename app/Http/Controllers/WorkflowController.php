@@ -11,6 +11,7 @@ use App\Models\WorkflowDefinition;
 use App\Models\WorkflowRequest;
 use App\Services\ApprovalInboxService;
 use App\Services\WorkflowService;
+use App\Support\SafeFileStorage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -455,5 +456,20 @@ class WorkflowController extends Controller
             ->get();
 
         return view('workflows.analytics', compact('pendingOverdue', 'pendingOnTime', 'avgTimes', 'roleTimes'));
+    }
+
+    /**
+     * Unduh lampiran pengajuan workflow secara aman (terproteksi Gate::authorize('view')).
+     */
+    public function downloadAttachment(WorkflowRequest $workflowRequest)
+    {
+        Gate::authorize('view', $workflowRequest);
+
+        $attachmentPath = $workflowRequest->requestable?->attachment ?? null;
+
+        return SafeFileStorage::downloadResponse(
+            is_string($attachmentPath) ? $attachmentPath : null,
+            'lampiran_pengajuan_'.$workflowRequest->id
+        );
     }
 }

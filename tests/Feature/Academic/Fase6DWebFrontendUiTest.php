@@ -272,6 +272,10 @@ test('papan TU pasca-kelulusan mendukung HTML & JSON, SKL PDF + QR publik non-PI
         'ijazah_serial_number' => 'M-SMA/FE/2026/002',
     ])->assertRedirect();
 
+    $this->actingAs($this->stafTu)->post(route('graduation-documents.thumbprint', $docB), [
+        'thumbprint_status' => GraduationDocument::THUMBPRINT_COMPLETED,
+    ])->assertRedirect();
+
     $this->actingAs($this->stafTu)->post(route('graduation-documents.handover', $docB), [
         'handed_over_to' => 'Budi Santoso',
         'handover_override_reason' => 'Staf biasa tidak berwenang override',

@@ -76,9 +76,37 @@ class SnbpAndUniversityApiController extends Controller
             ], __('Batch pemeringkatan SNBP untuk tahun ajaran ini belum dibuat.'));
         }
 
+        if ($batch->status !== SnbpEligibilityBatch::STATUS_PUBLISHED && ! $this->snbpService->canViewUnpublishedBatch($actor)) {
+            return $this->successResponse([
+                'school_year' => [
+                    'id' => $schoolYear->id,
+                    'name' => $schoolYear->name,
+                ],
+                'permissions' => $permissions,
+                'batch' => $this->formatBatch($batch),
+                'summary' => null,
+                'rankings' => [],
+            ], __('Pemeringkatan SNBP masih dalam proses verifikasi internal dan belum diumumkan.'));
+        }
+
+        $allowedStudentIds = $this->snbpService->accessibleStudentIdsForAdvisor($actor);
+        if ($allowedStudentIds === []) {
+            return $this->successResponse([
+                'school_year' => [
+                    'id' => $schoolYear->id,
+                    'name' => $schoolYear->name,
+                ],
+                'permissions' => $permissions,
+                'batch' => $this->formatBatch($batch),
+                'summary' => null,
+                'rankings' => [],
+            ], __('Data pemeringkatan SNBP terbatas untuk siswa kelas perwalian atau bimbingan Anda.'));
+        }
+
         $allRankings = SnbpEligibilityRanking::query()
             ->with(['student.user:id,name', 'classroom:id,name', 'optOutRecorder:id,name'])
             ->where('batch_id', $batch->id)
+            ->when($allowedStudentIds !== null, fn ($q) => $q->whereIn('student_id', $allowedStudentIds))
             ->orderBy('rank_position')
             ->get();
 
@@ -253,20 +281,36 @@ class SnbpAndUniversityApiController extends Controller
             ], __('Tahun ajaran aktif belum tersedia.'));
         }
 
+        $actor = $request->user();
+        $allowedStudentIds = $this->snbpService->accessibleStudentIdsForAdvisor($actor);
+        if ($allowedStudentIds === []) {
+            return $this->successResponse([
+                'analytics' => null,
+                'plans' => [],
+            ], __('Data pemetaan studi lanjut terbatas untuk siswa kelas perwalian atau bimbingan Anda.'));
+        }
+
         $plans = StudentUniversityPlan::query()
-            ->with(['student.user:id,name', 'student.classroom:id,name', 'schoolYear:id,name', 'updater:id,name'])
+            ->with(['student.user:id,name', 'student.classroom:id,name,teacher_id', 'schoolYear:id,name', 'updater:id,name'])
             ->where('school_year_id', $schoolYear->id)
+            ->when($allowedStudentIds !== null, fn ($q) => $q->whereIn('student_id', $allowedStudentIds))
             ->when(isset($validated['pathway']), fn ($q) => $q->where('pathway', $validated['pathway']))
             ->when(isset($validated['admission_status']), fn ($q) => $q->where('admission_status', $validated['admission_status']))
             ->when(isset($validated['classroom_id']), fn ($q) => $q->whereHas('student', fn ($sq) => $sq->where('classroom_id', (int) $validated['classroom_id'])))
             ->latest('updated_at')
             ->limit(250)
             ->get()
-            ->map(fn (StudentUniversityPlan $p) => $this->formatUniversityPlan($p))
+            ->map(function (StudentUniversityPlan $p) use ($actor) {
+                if ($p->student && ! $this->snbpService->canCounselUniversityPlan($actor, $p->student)) {
+                    $p->counselor_notes = null;
+                }
+
+                return $this->formatUniversityPlan($p);
+            })
             ->values();
 
         return $this->successResponse([
-            'analytics' => $this->snbpService->getUniversityPlanAnalytics($schoolYear),
+            'analytics' => $allowedStudentIds === null ? $this->snbpService->getUniversityPlanAnalytics($schoolYear) : null,
             'plans' => $plans,
         ], __('Data pemetaan studi lanjut kelas XII berhasil diambil.'));
     }
