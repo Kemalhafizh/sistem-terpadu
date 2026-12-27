@@ -15,7 +15,7 @@
       @if(isset($announcements) && $announcements->count() > 0)
         <div class="space-y-3">
           @foreach($announcements ?? [] as $announcement)
-            <div class="rounded-2xl p-5 flex flex-col md:flex-row gap-5 relative overflow-hidden transition-colors border {{ $announcement->is_pinned ? 'bg-[#F8EFE0]/45 dark:bg-[#3A2B0A]/25 border-[#8C5D08]/30 dark:border-[#E4B95E]/30 border-t-2 border-t-[#C89328]' : ($announcement->priority == 'urgent' ? 'bg-[#FCEDEC] dark:bg-[#491518]/30 border-[#B81D24]/30 border-t-2 border-t-[#B81D24]' : 'bg-white dark:bg-[#151917] border-[#DAD7CC] dark:border-[#2D3531]') }}">
+            <div class="rounded-2xl p-5 flex flex-col md:flex-row gap-5 relative overflow-hidden transition-colors border {{ $announcement->is_pinned ? 'bg-[#F8EFE0]/45 dark:bg-[#3A2B0A]/25 border-[#8C5D08]/30 dark:border-[#E4B95E]/30 ' : ($announcement->priority == 'urgent' ? 'bg-[#FCEDEC] dark:bg-[#491518]/30 border-[#B81D24]/30 ' : 'bg-white dark:bg-[#161817] border-[#E5E5DF] dark:border-[#272B29]') }}">
               @if($announcement->is_pinned)
                 <div class="absolute top-0 end-0 px-3 py-1 bg-[#8C5D08] text-white text-[11px] font-medium rounded-es-lg flex items-center z-10">
                    {{ __('dashboard.pinned_fallback') }}
@@ -29,19 +29,14 @@
 
               @if($announcement->image_path)
                 <div class="shrink-0">
-                  <img src="{{ Storage::url($announcement->image_path) }}" alt="Poster" class="w-full md:w-44 h-32 object-cover rounded-xl border {{ $announcement->priority == 'urgent' ? 'border-[#B81D24]/25' : 'border-[#DAD7CC] dark:border-[#2D3531]' }}">
+                  <img src="{{ Storage::url($announcement->image_path) }}" alt="Poster" class="w-full md:w-44 h-32 object-cover rounded-xl border {{ $announcement->priority == 'urgent' ? 'border-[#B81D24]/25' : 'border-[#E5E5DF] dark:border-[#272B29]' }}">
                 </div>
               @endif
 
               <div class="grow flex flex-col justify-between">
                 <div>
                   <div class="flex flex-wrap items-center gap-2 mb-2">
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-medium {{
-                      $announcement->category === 'akademik' ? 'bg-[#E5F0FB] text-[#1458A6] dark:bg-[#102B4A] dark:text-[#C5DDF9]' : (
-                      $announcement->category === 'keuangan' ? 'bg-[#E3F4EC] text-[#0F6B43] dark:bg-[#0E3A28] dark:text-[#C2F0D8]' : (
-                      $announcement->category === 'kegiatan' ? 'bg-[#DCF2E9] text-[#044432] dark:bg-[#0A3D2C] dark:text-[#C2F0D8]' : (
-                      $announcement->category === 'keislaman' ? 'bg-[#F8EFE0] text-[#8C5D08] dark:bg-[#3A2B0A] dark:text-[#F4DC9F]' : 'bg-[#EEECE5] text-[#4B524D] dark:bg-[#1F2522] dark:text-[#A7B0AA]')))
-                    }}">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-medium {{ $announcement->category === 'akademik' ? 'bg-[#E5F0FB] text-[#1458A6] dark:bg-[#102B4A] dark:text-[#C5DDF9]' : ( $announcement->category === 'keuangan' ? 'bg-[#E3F4EC] text-[#0F6B43] dark:bg-[#0E3A28] dark:text-[#C2F0D8]' : ( $announcement->category === 'kegiatan' ? 'bg-[#DCF2E9] text-[#044432] dark:bg-[#0A3D2C] dark:text-[#C2F0D8]' : ( $announcement->category === 'keislaman' ? 'bg-[#F8EFE0] text-[#8C5D08] dark:bg-[#3A2B0A] dark:text-[#F4DC9F]' : 'bg-[#EEECE5] text-[#4B524D] dark:bg-[#1F2522] dark:text-[#A7B0AA]'))) }}">
                        {{ __('dashboard.category_' . ($announcement->category ?? 'umum')) }}
                     </span>
                     @if($announcement->require_acknowledgement)
@@ -74,7 +69,7 @@
                   </div>
                   <div class="flex items-center gap-2">
                     @if(in_array(auth()->user()->role, ['admin', 'superadmin', 'kepala_sekolah', 'waka_humas']) || $announcement->created_by === auth()->id())
-                      <a href="{{ route('announcements.receipts', $announcement) }}" class="inline-flex items-center justify-center px-3.5 py-2 border border-[#DAD7CC] dark:border-[#2D3531] text-[#141815] dark:text-[#ECEEEB] bg-white dark:bg-[#1A1F1D] rounded-xl text-xs font-medium hover:bg-[#F6F5F0] dark:hover:bg-[#1F2522] transition-colors">
+                      <a href="{{ route('announcements.receipts', $announcement) }}" class="inline-flex items-center justify-center px-3.5 py-2 border border-[#E5E5DF] dark:border-[#272B29] text-[#141815] dark:text-[#ECEEEB] bg-white dark:bg-[#1A1F1D] rounded-xl text-xs font-medium hover:bg-[#F6F5F0] dark:hover:bg-[#1F2522] transition-colors">
                          {{ __('dashboard.read_receipts') ?? 'Penerima' }}
                       </a>
                     @endif
@@ -165,7 +160,7 @@
             </span>
             <span>{{ __('dashboard.school_overview_dashboard') }}</span>
           </h3>
-          <button type="button" @click="showDrawer = true" class="inline-flex items-center gap-2 px-3.5 py-2 bg-white dark:bg-[#151917] border border-[#DAD7CC] dark:border-[#2D3531] text-[#141815] dark:text-[#ECEEEB] rounded-xl text-xs font-medium hover:bg-[#EEECE5] dark:hover:bg-[#1F2522] transition-colors cursor-pointer">
+          <button type="button" @click="showDrawer = true" class="inline-flex items-center gap-2 px-3.5 py-2 bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] text-[#141815] dark:text-[#ECEEEB] rounded-xl text-xs font-medium hover:bg-[#EEECE5] dark:hover:bg-[#1F2522] transition-colors cursor-pointer">
             <svg class="w-4 h-4 text-[#06684C] dark:text-[#56CF9E]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
             <span>{{ __('dashboard.customize_dashboard') }}</span>
           </button>
@@ -181,59 +176,61 @@
           @if(auth()->user()->dashboardRole() === 'leadership')
 
             <!-- Widget: General Stats -->
-            <div x-show="isWidgetVisible('general_stats')" :style="'order: ' + getWidgetOrder('general_stats')" class="w-full transition-all duration-200" style="display: none;">
+            <div x-show="isWidgetVisible('general_stats')" :style="'order: ' + getWidgetOrder('general_stats')" class="w-full transition-colors duration-150" style="display: none;">
               @include('dashboard.partials.stats-admin')
             </div>
 
             <!-- Widget: Quick Access Menu -->
-            <div x-show="isWidgetVisible('quick_access')" :style="'order: ' + getWidgetOrder('quick_access')" class="w-full transition-all duration-200" style="display: none;">
-              <div class="bg-[#0F1D18] dark:bg-[#12201B] border border-[#243D33] border-t-2 border-t-[#C89328] rounded-2xl p-6 text-white relative overflow-hidden">
-                <div class="relative z-10">
-                  <h4 class="text-sm font-semibold mb-4 flex items-center text-[#E4B95E]">
-                     {{ __('dashboard.quick_access') }}
-                  </h4>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
-                    @canVisit('mutabaah.index')
-                    <a href="{{ route('mutabaah.index') }}" class="bg-[#172B23] hover:bg-[#1F372D] p-4 rounded-xl transition-colors border border-[#243D33] hover:border-[#56CF9E]">
-                      <p class="text-sm font-medium text-white">{{ __('dashboard.islamic_tahfidz_module') }}</p>
-                    </a>
-                    @endcanVisit
-                    @canVisit('points.index')
-                    <a href="{{ route('points.index') }}" class="bg-[#172B23] hover:bg-[#1F372D] p-4 rounded-xl transition-colors border border-[#243D33] hover:border-[#E4B95E]">
-                      <p class="text-sm font-medium text-white">{{ __('dashboard.bk_discipline_module') }}</p>
-                    </a>
-                    @endcanVisit
-                    @canVisit('finance.billings.index')
-                    <a href="{{ route('finance.billings.index') }}" class="bg-[#172B23] hover:bg-[#1F372D] p-4 rounded-xl transition-colors border border-[#243D33] hover:border-[#56CF9E]">
-                      <p class="text-sm font-medium text-white">{{ __('dashboard.finance_spp_module') }}</p>
-                    </a>
-                    @endcanVisit
-                    @canVisit('users.index')
-                    <a href="{{ route('users.index') }}" class="bg-[#172B23] hover:bg-[#1F372D] p-4 rounded-xl transition-colors border border-[#243D33] hover:border-[#E4B95E]">
-                      <p class="text-sm font-medium text-white">{{ __('dashboard.user_teacher_management') }}</p>
-                    </a>
-                    @endcanVisit
-                  </div>
+            <div x-show="isWidgetVisible('quick_access')" :style="'order: ' + getWidgetOrder('quick_access')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-5">
+                <h4 class="text-sm font-medium mb-4 text-[#141715] dark:text-[#EDEDEB]">
+                   {{ __('dashboard.quick_access') }}
+                </h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+                  @canVisit('mutabaah.index')
+                  <a href="{{ route('mutabaah.index') }}" class="bg-[#F9F9F7] dark:bg-[#1C1F1D] hover:bg-[#F2F2EE] dark:hover:bg-[#222624] p-4 rounded-lg transition-colors border border-[#E5E5DF] dark:border-[#272B29] flex items-center justify-between gap-2">
+                    <p class="text-sm font-medium text-[#141715] dark:text-[#EDEDEB]">{{ __('dashboard.islamic_tahfidz_module') }}</p>
+                    <svg class="w-4 h-4 text-[#6D7470] dark:text-[#787E7A] rtl:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                  </a>
+                  @endcanVisit
+                  @canVisit('points.index')
+                  <a href="{{ route('points.index') }}" class="bg-[#F9F9F7] dark:bg-[#1C1F1D] hover:bg-[#F2F2EE] dark:hover:bg-[#222624] p-4 rounded-lg transition-colors border border-[#E5E5DF] dark:border-[#272B29] flex items-center justify-between gap-2">
+                    <p class="text-sm font-medium text-[#141715] dark:text-[#EDEDEB]">{{ __('dashboard.bk_discipline_module') }}</p>
+                    <svg class="w-4 h-4 text-[#6D7470] dark:text-[#787E7A] rtl:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                  </a>
+                  @endcanVisit
+                  @canVisit('finance.billings.index')
+                  <a href="{{ route('finance.billings.index') }}" class="bg-[#F9F9F7] dark:bg-[#1C1F1D] hover:bg-[#F2F2EE] dark:hover:bg-[#222624] p-4 rounded-lg transition-colors border border-[#E5E5DF] dark:border-[#272B29] flex items-center justify-between gap-2">
+                    <p class="text-sm font-medium text-[#141715] dark:text-[#EDEDEB]">{{ __('dashboard.finance_spp_module') }}</p>
+                    <svg class="w-4 h-4 text-[#6D7470] dark:text-[#787E7A] rtl:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                  </a>
+                  @endcanVisit
+                  @canVisit('users.index')
+                  <a href="{{ route('users.index') }}" class="bg-[#F9F9F7] dark:bg-[#1C1F1D] hover:bg-[#F2F2EE] dark:hover:bg-[#222624] p-4 rounded-lg transition-colors border border-[#E5E5DF] dark:border-[#272B29] flex items-center justify-between gap-2">
+                    <p class="text-sm font-medium text-[#141715] dark:text-[#EDEDEB]">{{ __('dashboard.user_teacher_management') }}</p>
+                    <svg class="w-4 h-4 text-[#6D7470] dark:text-[#787E7A] rtl:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                  </a>
+                  @endcanVisit
                 </div>
               </div>
             </div>
 
             <!-- Widget: Attendance Today (Gauge) -->
-            <div x-show="isWidgetVisible('attendance_today')" :style="'order: ' + getWidgetOrder('attendance_today')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+            <div x-show="isWidgetVisible('attendance_today')" :style="'order: ' + getWidgetOrder('attendance_today')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="flex items-center gap-4">
                   <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 {{ $todayAttendanceRate === null ? 'bg-gray-50 dark:bg-gray-900/50 text-gray-400' : ($todayAttendanceRate >= 85 ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600' : 'bg-red-50 dark:bg-red-950/30 text-red-600') }}">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                   </div>
                   <div>
-                    <h4 class="text-lg font-black text-gray-900 dark:text-white">{{ __('dashboard.widget_attendance_today') }}</h4>
+                    <h4 class="text-lg font-medium text-gray-900 dark:text-white">{{ __('dashboard.widget_attendance_today') }}</h4>
                     <p class="text-xs text-gray-400 dark:text-gray-500 font-bold mt-0.5">{{ school_short_name() }} • {{ $todayAttendanceDateFormatted }}</p>
                   </div>
                 </div>
                 <div class="flex items-center gap-6">
                   <div class="text-end">
-                    <span class="text-3xl font-black {{ $todayAttendanceRate === null ? 'text-gray-400' : ($todayAttendanceRate >= 85 ? 'text-emerald-500' : 'text-red-500') }}">{{ $todayAttendanceRate === null ? '–' : $todayAttendanceRate.'%' }}</span>
-                    <p class="text-[10px] text-gray-400 dark:text-gray-500 font-black uppercase tracking-wider">Kehadiran Siswa</p>
+                    <span class="text-3xl font-medium {{ $todayAttendanceRate === null ? 'text-gray-400' : ($todayAttendanceRate >= 85 ? 'text-emerald-500' : 'text-red-500') }}">{{ $todayAttendanceRate === null ? '–' : $todayAttendanceRate.'%' }}</span>
+                    <p class="text-[10px] text-gray-400 dark:text-gray-500 font-medium">Kehadiran Siswa</p>
                   </div>
                   <div class="w-24 bg-gray-100 dark:bg-gray-700 rounded-full h-3 overflow-hidden">
                     <div class="h-full rounded-full {{ $todayAttendanceRate >= 85 ? 'bg-emerald-500' : 'bg-red-500' }}" style="width: {{ $todayAttendanceRate ?? 0 }}%"></div>
@@ -243,26 +240,26 @@
             </div>
 
             <!-- Widget: Status Keuangan Bulan Ini -->
-            <div x-show="isWidgetVisible('financial_status_month')" :style="'order: ' + getWidgetOrder('financial_status_month')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div x-show="isWidgetVisible('financial_status_month')" :style="'order: ' + getWidgetOrder('financial_status_month')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm grid grid-cols-1 md:grid-cols-4 gap-6">
                 <div class="md:col-span-1 flex flex-col justify-center">
-                  <h4 class="text-xs text-gray-400 dark:text-gray-500 font-black uppercase tracking-widest">{{ __('dashboard.widget_financial_status_month') }}</h4>
-                  <p class="text-xl font-black text-indigo-600 dark:text-indigo-400 mt-1">{{ $currentMonthName ?? __('Belum ada tagihan') }}</p>
+                  <h4 class="text-xs text-gray-400 dark:text-gray-500 font-medium">{{ __('dashboard.widget_financial_status_month') }}</h4>
+                  <p class="text-xl font-medium text-[#06684C] dark:text-[#3FB984] mt-1">{{ $currentMonthName ?? __('Belum ada tagihan') }}</p>
                 </div>
                 <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-2xl border border-gray-100/50 dark:border-gray-700/50">
                   <span class="text-[10px] text-gray-400 dark:text-gray-500 font-bold uppercase">Total Tagihan</span>
-                  <p class="text-lg font-black text-gray-900 dark:text-white mt-1">{{ $totalBillings === null ? '–' : 'Rp '.number_format($totalBillings, 0, ',', '.') }}</p>
+                  <p class="text-lg font-medium text-gray-900 dark:text-white mt-1">{{ $totalBillings === null ? '–' : 'Rp '.number_format($totalBillings, 0, ',', '.') }}</p>
                 </div>
                 <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-2xl border border-gray-100/50 dark:border-gray-700/50">
                   <span class="text-[10px] text-gray-400 dark:text-gray-500 font-bold uppercase">Sudah Dibayar</span>
-                  <p class="text-lg font-black text-emerald-600 mt-1">{{ $totalPaid === null ? '–' : 'Rp '.number_format($totalPaid, 0, ',', '.') }}</p>
+                  <p class="text-lg font-medium text-emerald-600 mt-1">{{ $totalPaid === null ? '–' : 'Rp '.number_format($totalPaid, 0, ',', '.') }}</p>
                 </div>
                 <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-2xl border border-gray-100/50 dark:border-gray-700/50 flex items-center justify-between">
                   <div>
                     <span class="text-[10px] text-gray-400 dark:text-gray-500 font-bold uppercase">Collection Rate</span>
-                    <p class="text-lg font-black text-indigo-600 dark:text-indigo-400 mt-1">{{ $collectionRate === null ? '–' : $collectionRate.'%' }}</p>
+                    <p class="text-lg font-medium text-[#06684C] dark:text-[#3FB984] mt-1">{{ $collectionRate === null ? '–' : $collectionRate.'%' }}</p>
                   </div>
-                  <div class="w-12 h-12 rounded-full border-4 border-indigo-100 dark:border-indigo-950 flex items-center justify-center text-xs font-black text-indigo-600 dark:text-indigo-400">
+                  <div class="w-12 h-12 rounded-full border-4 border-[#E5E5DF] dark:border-[#272B29] flex items-center justify-center text-xs font-medium text-[#06684C] dark:text-[#3FB984]">
                     {{ $collectionRate === null ? '–' : round($collectionRate).'%' }}
                   </div>
                 </div>
@@ -275,54 +272,54 @@
                 $rupiah = fn ($value) => $value === null ? '–' : 'Rp '.number_format((float) $value, 0, ',', '.');
                 $runway = $financialHealth->details['runway_months'] ?? null;
             @endphp
-            <div class="w-full bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm">
+            <div class="w-full bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm">
               <div class="flex justify-between items-center mb-4">
-                <h4 class="text-lg font-black text-gray-900 dark:text-white">{{ __('Kesehatan Keuangan') }}</h4>
+                <h4 class="text-lg font-medium text-gray-900 dark:text-white">{{ __('Kesehatan Keuangan') }}</h4>
                 @canVisit('treasury.position.dashboard')
-                <a href="{{ route('treasury.position.dashboard') }}" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">{{ __('Posisi kas') }}</a>
+                <a href="{{ route('treasury.position.dashboard') }}" class="text-xs font-bold text-[#06684C] dark:text-[#3FB984] hover:underline">{{ __('Posisi kas') }}</a>
                 @endcanVisit
               </div>
               <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-2xl">
                   <span class="text-[10px] text-gray-400 dark:text-gray-500 font-bold uppercase">{{ __('Saldo rekening') }}</span>
-                  <p class="text-lg font-black text-gray-900 dark:text-white mt-1">{{ $rupiah($financialHealth->cash_reserve) }}</p>
+                  <p class="text-lg font-medium text-gray-900 dark:text-white mt-1">{{ $rupiah($financialHealth->cash_reserve) }}</p>
                 </div>
                 <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-2xl">
                   <span class="text-[10px] text-gray-400 dark:text-gray-500 font-bold uppercase">{{ __('Pengeluaran per bulan') }}</span>
-                  <p class="text-lg font-black text-gray-900 dark:text-white mt-1">{{ $rupiah($financialHealth->monthly_burn_rate) }}</p>
+                  <p class="text-lg font-medium text-gray-900 dark:text-white mt-1">{{ $rupiah($financialHealth->monthly_burn_rate) }}</p>
                 </div>
                 <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-2xl">
                   <span class="text-[10px] text-gray-400 dark:text-gray-500 font-bold uppercase">{{ __('Saldo cukup untuk') }}</span>
-                  <p class="text-lg font-black text-gray-900 dark:text-white mt-1">{{ $runway === null ? '–' : __(':count bulan', ['count' => $runway]) }}</p>
+                  <p class="text-lg font-medium text-gray-900 dark:text-white mt-1">{{ $runway === null ? '–' : __(':count bulan', ['count' => $runway]) }}</p>
                 </div>
                 <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-2xl">
                   <span class="text-[10px] text-gray-400 dark:text-gray-500 font-bold uppercase">{{ __('Proyeksi pendapatan') }}</span>
-                  <p class="text-lg font-black text-gray-900 dark:text-white mt-1">{{ $rupiah($financialHealth->projected_revenue) }}</p>
+                  <p class="text-lg font-medium text-gray-900 dark:text-white mt-1">{{ $rupiah($financialHealth->projected_revenue) }}</p>
                 </div>
               </div>
             </div>
             @endisset
 
             <!-- Widget: Jurnal Mengajar Hari Ini -->
-            <div x-show="isWidgetVisible('teaching_journal_today')" :style="'order: ' + getWidgetOrder('teaching_journal_today')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm">
+            <div x-show="isWidgetVisible('teaching_journal_today')" :style="'order: ' + getWidgetOrder('teaching_journal_today')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm">
                 <div class="flex justify-between items-center mb-6">
                   <div>
-                    <h4 class="text-lg font-black text-gray-900 dark:text-white">{{ __('dashboard.widget_teaching_journal_today') }}</h4>
+                    <h4 class="text-lg font-medium text-gray-900 dark:text-white">{{ __('dashboard.widget_teaching_journal_today') }}</h4>
                     <p class="text-xs text-gray-400 dark:text-gray-500 font-bold mt-0.5">Tanggal: {{ $journalDateFormatted }}</p>
                   </div>
-                  <span class="px-3 py-1 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 rounded-xl text-xs font-black">
+                  <span class="px-3 py-1 bg-[#E6F4EE] dark:bg-[#0C2E22] text-[#06684C] dark:text-[#3FB984] rounded-xl text-xs font-medium">
                     {{ $journalFilledCount }} / {{ $totalTeachers }} Guru Isi
                   </span>
                 </div>
                 <div class="w-full bg-gray-100 dark:bg-gray-700 h-3 rounded-full overflow-hidden mb-6">
-                  <div class="bg-indigo-600 h-full rounded-full" style="width: {{ $journalFilledRate ?? 0 }}%"></div>
+                  <div class="bg-[#06684C] h-full rounded-full" style="width: {{ $journalFilledRate ?? 0 }}%"></div>
                 </div>
                 @if($totalTeachers === 0)
                   <p class="text-xs text-gray-400 font-bold">{{ __('Belum ada data guru.') }}</p>
                 @elseif(count($unfilledTeachers) > 0)
                   <div>
-                    <p class="text-[10px] text-gray-400 dark:text-gray-500 font-black uppercase tracking-wider mb-3">Guru Belum Mengisi Jurnal:</p>
+                    <p class="text-[10px] text-gray-400 dark:text-gray-500 font-medium mb-3">Guru Belum Mengisi Jurnal:</p>
                     <div class="flex flex-wrap gap-2">
                       @foreach($unfilledTeachers as $ut)
                         <span class="px-3 py-1.5 bg-red-50 dark:bg-red-950/20 text-red-600 dark:text-red-400 rounded-xl text-xs font-bold border border-red-100/50 dark:border-red-900/30">
@@ -338,11 +335,11 @@
             </div>
 
             <!-- Widget: Rata-rata Nilai Semester (ApexCharts) -->
-            <div x-show="isWidgetVisible('average_grades_semester')" :style="'order: ' + getWidgetOrder('average_grades_semester')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm">
+            <div x-show="isWidgetVisible('average_grades_semester')" :style="'order: ' + getWidgetOrder('average_grades_semester')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm">
                 <div class="flex justify-between items-center mb-6">
                   <div>
-                    <h4 class="text-lg font-black text-gray-900 dark:text-white">{{ __('dashboard.widget_average_grades_semester') }}</h4>
+                    <h4 class="text-lg font-medium text-gray-900 dark:text-white">{{ __('dashboard.widget_average_grades_semester') }}</h4>
                     <p class="text-xs text-gray-400 dark:text-gray-500 font-bold mt-0.5">Rata-rata Penilaian per Mapel & Angkatan</p>
                   </div>
                   <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/30 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
@@ -354,19 +351,19 @@
             </div>
 
             <!-- Widget: Approval Pending -->
-            <div x-show="isWidgetVisible('approval_pending')" :style="'order: ' + getWidgetOrder('approval_pending')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm flex items-center justify-between">
+            <div x-show="isWidgetVisible('approval_pending')" :style="'order: ' + getWidgetOrder('approval_pending')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm flex items-center justify-between">
                 <div class="flex items-center gap-4">
                   <div class="w-12 h-12 bg-amber-50 dark:bg-amber-950/30 text-amber-600 dark:text-amber-400 rounded-2xl flex items-center justify-center shrink-0">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
                   </div>
                   <div>
-                    <h4 class="text-base font-black text-gray-900 dark:text-white">{{ __('dashboard.widget_approval_pending') }}</h4>
+                    <h4 class="text-base font-medium text-gray-900 dark:text-white">{{ __('dashboard.widget_approval_pending') }}</h4>
                     <p class="text-xs text-gray-400 dark:text-gray-500 font-bold mt-0.5">Membutuhkan Tinjauan & Approval Peran Anda</p>
                   </div>
                 </div>
                 <div class="flex items-center gap-4">
-                  <span class="w-10 h-10 rounded-full {{ $pendingApprovalsCount > 0 ? 'bg-amber-500 text-white animate-pulse' : 'bg-gray-100 dark:bg-gray-700 text-gray-500' }} flex items-center justify-center font-black text-sm">
+                  <span class="w-10 h-10 rounded-full {{ $pendingApprovalsCount > 0 ? 'bg-amber-500 text-white animate-pulse' : 'bg-gray-100 dark:bg-gray-700 text-gray-500' }} flex items-center justify-center font-medium text-sm">
                     {{ $pendingApprovalsCount }}
                   </span>
                 </div>
@@ -374,25 +371,25 @@
             </div>
 
             <!-- Widget: Rekap Mutaba'ah Minggu Ini -->
-            <div x-show="isWidgetVisible('weekly_mutabaah_recap')" :style="'order: ' + getWidgetOrder('weekly_mutabaah_recap')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+            <div x-show="isWidgetVisible('weekly_mutabaah_recap')" :style="'order: ' + getWidgetOrder('weekly_mutabaah_recap')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="flex items-center gap-4">
                   <div class="w-12 h-12 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 rounded-2xl flex items-center justify-center shrink-0">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                   </div>
                   <div>
-                    <h4 class="text-base font-black text-gray-900 dark:text-white">{{ __('dashboard.widget_weekly_mutabaah_recap') }}</h4>
+                    <h4 class="text-base font-medium text-gray-900 dark:text-white">{{ __('dashboard.widget_weekly_mutabaah_recap') }}</h4>
                     <p class="text-xs text-gray-400 dark:text-gray-500 font-bold mt-0.5">Rata-rata Amalan Ibadah Mingguan Siswa</p>
                   </div>
                 </div>
                 <div class="flex items-center gap-8">
                   <div class="text-center">
-                    <span class="text-2xl font-black text-emerald-600">{{ $mutabaahAverageScore === null ? '–' : $mutabaahAverageScore.'%' }}</span>
-                    <p class="text-[9px] text-gray-400 dark:text-gray-500 font-bold uppercase tracking-wider">Skor Amalan</p>
+                    <span class="text-2xl font-medium text-emerald-600">{{ $mutabaahAverageScore === null ? '–' : $mutabaahAverageScore.'%' }}</span>
+                    <p class="text-[9px] text-gray-400 dark:text-gray-500 font-bold">Skor Amalan</p>
                   </div>
                   <div class="text-center">
-                    <span class="text-2xl font-black text-indigo-600 dark:text-indigo-400">{{ $mutabaahGradeAPercent === null ? '–' : $mutabaahGradeAPercent.'%' }}</span>
-                    <p class="text-[9px] text-gray-400 dark:text-gray-500 font-bold uppercase tracking-wider">Grade A</p>
+                    <span class="text-2xl font-medium text-[#06684C] dark:text-[#3FB984]">{{ $mutabaahGradeAPercent === null ? '–' : $mutabaahGradeAPercent.'%' }}</span>
+                    <p class="text-[9px] text-gray-400 dark:text-gray-500 font-bold">Grade A</p>
                   </div>
                 </div>
               </div>
@@ -401,19 +398,19 @@
             <!-- Widget: Tren Keuangan & Aktivitas (Existing) -->
             <div x-show="isWidgetVisible('financial_trend') || isWidgetVisible('live_feed')"
                :style="'order: ' + Math.min(getWidgetOrder('financial_trend'), getWidgetOrder('live_feed'))"
-               class="grid grid-cols-1 xl:grid-cols-3 gap-8 transition-all duration-300"
+               class="grid grid-cols-1 xl:grid-cols-3 gap-8 transition-colors duration-150"
                style="display: none;">
               
               <!-- Sub-Widget: Financial Income Chart -->
               <div x-show="isWidgetVisible('financial_trend')"
                  :style="'order: ' + getWidgetOrder('financial_trend')"
                  :class="isWidgetVisible('live_feed') ? 'xl:col-span-2' : 'xl:col-span-3'"
-                 class="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700 relative overflow-hidden group transition-all duration-300"
+                 class="bg-white dark:bg-gray-800 rounded-xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700 relative overflow-hidden group transition-colors duration-150"
                  style="display: none;">
                 <div class="flex justify-between items-center mb-8">
                   <div>
-                    <h4 class="text-xl font-black text-gray-900 dark:text-white tracking-tight">{{ __('dashboard.financial_income_trend') }}</h4>
-                    <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">{{ __('dashboard.last_7_days') }}</p>
+                    <h4 class="text-xl font-medium text-gray-900 dark:text-white tracking-tight">{{ __('dashboard.financial_income_trend') }}</h4>
+                    <p class="text-xs font-bold text-gray-400 mt-1">{{ __('dashboard.last_7_days') }}</p>
                   </div>
                   <div class="w-12 h-12 bg-emerald-50 dark:bg-emerald-950/30 rounded-2xl flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
@@ -435,17 +432,17 @@
               <div x-show="isWidgetVisible('live_feed')"
                  :style="'order: ' + getWidgetOrder('live_feed')"
                  :class="isWidgetVisible('financial_trend') ? 'xl:col-span-1' : 'xl:col-span-3'"
-                 class="bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col transition-all duration-300"
+                 class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col transition-colors duration-150"
                  style="display: none;">
                 <div class="flex justify-between items-center mb-8">
                   <div>
-                    <h4 class="text-lg font-black text-gray-900 dark:text-white">{{ __('dashboard.live_feed') }}</h4>
-                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">{{ __('dashboard.recent_payments') }}</p>
+                    <h4 class="text-lg font-medium text-gray-900 dark:text-white">{{ __('dashboard.live_feed') }}</h4>
+                    <p class="text-[10px] font-bold text-gray-400 mt-1">{{ __('dashboard.recent_payments') }}</p>
                   </div>
                   <div class="flex gap-1">
-                    <div class="w-2 h-2 bg-indigo-500 rounded-full animate-bounce" style="animation-delay: 0ms"></div>
-                    <div class="w-2 h-2 bg-indigo-500 rounded-full animate-bounce" style="animation-delay: 150ms"></div>
-                    <div class="w-2 h-2 bg-indigo-500 rounded-full animate-bounce" style="animation-delay: 300ms"></div>
+                    <div class="w-2 h-2 bg-[#06684C] rounded-full animate-bounce" style="animation-delay: 0ms"></div>
+                    <div class="w-2 h-2 bg-[#06684C] rounded-full animate-bounce" style="animation-delay: 150ms"></div>
+                    <div class="w-2 h-2 bg-[#06684C] rounded-full animate-bounce" style="animation-delay: 300ms"></div>
                   </div>
                 </div>
 
@@ -454,7 +451,7 @@
                     @if(!is_object($recentPayment)) @continue @endif
                     <div class="flex items-start group">
                       <div class="relative">
-                        <div class="w-10 h-10 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 flex items-center justify-center text-primary-600 dark:text-primary-400 font-bold z-10 relative group-hover:scale-110 transition-transform">
+                        <div class="w-10 h-10 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 flex items-center justify-center text-primary-600 dark:text-primary-400 font-bold z-10 relative transition-transform">
                           {{ substr($recentPayment->billing?->student?->user?->name ?? 'A', 0, 1) }}
                         </div>
                         @if(!$loop->last)
@@ -467,7 +464,7 @@
                           <span class="text-[10px] font-bold text-gray-400 whitespace-nowrap ms-2">{{ $recentPayment->created_at?->diffForHumans() ?? '-' }}</span>
                         </div>
                         <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{ $recentPayment->billing?->category?->name ?? __('dashboard.billing_details') }}</p>
-                        <div class="mt-2 inline-flex items-center px-2 py-1 bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 rounded text-[10px] font-black uppercase tracking-widest">
+                        <div class="mt-2 inline-flex items-center px-2 py-1 bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 rounded text-[10px] font-medium">
                           + Rp {{ number_format($recentPayment->amount_paid ?? 0, 0, ',', '.') }}
                         </div>
                       </div>
@@ -483,7 +480,7 @@
 
             <!-- Widget: SPMB Terpadu (Existing) -->
             @if(isset($spmb_stats))
-              <div x-show="isWidgetVisible('spmb_analytics')" :style="'order: ' + getWidgetOrder('spmb_analytics')" class="w-full transition-all duration-300" style="display: none;">
+              <div x-show="isWidgetVisible('spmb_analytics')" :style="'order: ' + getWidgetOrder('spmb_analytics')" class="w-full transition-colors duration-150" style="display: none;">
                 @include('dashboard.partials.spmb-analytics')
               </div>
             @endif
@@ -498,9 +495,9 @@
           @if(auth()->user()->dashboardRole() === 'teacher')
 
             <!-- Widget: teacher_schedule_today -->
-            <div x-show="isWidgetVisible('teacher_schedule_today')" :style="'order: ' + getWidgetOrder('teacher_schedule_today')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm">
-                <h4 class="text-lg font-black text-gray-900 dark:text-white mb-6 flex items-center justify-between">
+            <div x-show="isWidgetVisible('teacher_schedule_today')" :style="'order: ' + getWidgetOrder('teacher_schedule_today')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm">
+                <h4 class="text-lg font-medium text-gray-900 dark:text-white mb-6 flex items-center justify-between">
                   <span> {{ __('dashboard.widget_teacher_schedule_today') }} ({{ $todayDayName }})</span>
                   @if($isWeekend)
                     <span class="text-[10px] bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 px-3 py-1 rounded-xl font-bold">Jadwal Hari Kerja Berikutnya</span>
@@ -535,13 +532,13 @@
                         <p class="text-sm font-bold text-gray-900 dark:text-white">{{ $sch->subject?->name ?? 'Mapel' }}</p>
                         <p class="text-xs text-gray-400 dark:text-gray-500 font-bold mt-1">Kelas: {{ $sch->classroom?->name ?? 'N/A' }} • Sesi: {{ $sch->session_start }} - {{ $sch->session_end }}</p>
                       </div>
-                      <span class="px-3 py-1 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 text-xs font-black rounded-lg">
+                      <span class="px-3 py-1 bg-[#E6F4EE] dark:bg-[#0C2E22] text-[#06684C] dark:text-[#3FB984] text-xs font-medium rounded-lg">
                         Jam ke-{{ $sch->session_start }}
                       </span>
                     </div>
                   @empty
                     @if(empty($invalSessionsToday) || count($invalSessionsToday) === 0)
-                      <div class="text-center py-6 text-gray-400 dark:text-gray-500 italic text-sm">Tidak ada jadwal mengajar hari ini.</div>
+                      <div class="text-center py-6 text-[#6D7470] dark:text-[#787E7A] text-sm">Tidak ada jadwal mengajar hari ini.</div>
                     @endif
                   @endforelse
                 </div>
@@ -549,17 +546,17 @@
             </div>
 
             <!-- Widget: teacher_pending_attendance -->
-            <div x-show="isWidgetVisible('teacher_pending_attendance')" :style="'order: ' + getWidgetOrder('teacher_pending_attendance')" class="w-full transition-all duration-300" style="display: none;">
+            <div x-show="isWidgetVisible('teacher_pending_attendance')" :style="'order: ' + getWidgetOrder('teacher_pending_attendance')" class="w-full transition-colors duration-150" style="display: none;">
               @if(count($pendingAttendanceAlerts) > 0)
-                <div class="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/30 text-amber-900 dark:text-amber-300 rounded-3xl p-6 shadow-sm">
-                  <h4 class="text-base font-black flex items-center">
+                <div class="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/30 text-amber-900 dark:text-amber-300 rounded-xl p-6 shadow-sm">
+                  <h4 class="text-base font-medium flex items-center">
                      {{ __('dashboard.widget_teacher_pending_attendance') }}
                   </h4>
                   <div class="mt-4 space-y-2">
                     @foreach($pendingAttendanceAlerts as $paa)
                       <div class="flex items-center justify-between text-sm">
                         <span>Kelas <strong>{{ $paa['classroom_name'] }}</strong> hari ini belum diabsensi.</span>
-                        <a href="{{ route('attendances.index', ['classroom_id' => $paa['classroom_id']]) }}" class="text-xs font-black underline uppercase text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1"><span>Isi Absen</span><span class="rtl:rotate-180 inline-block">&rarr;</span></a>
+                        <a href="{{ route('attendances.index', ['classroom_id' => $paa['classroom_id']]) }}" class="text-xs font-medium underline uppercase text-[#06684C] dark:text-[#3FB984] inline-flex items-center gap-1"><span>Isi Absen</span><span class="rtl:rotate-180 inline-block">&rarr;</span></a>
                       </div>
                     @endforeach
                   </div>
@@ -568,8 +565,8 @@
             </div>
 
             <!-- Widget: teacher_journal_today -->
-            <div x-show="isWidgetVisible('teacher_journal_today')" :style="'order: ' + getWidgetOrder('teacher_journal_today')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm flex items-center justify-between">
+            <div x-show="isWidgetVisible('teacher_journal_today')" :style="'order: ' + getWidgetOrder('teacher_journal_today')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm flex items-center justify-between">
                 <div class="flex items-center gap-4">
                   <div class="w-12 h-12 rounded-2xl flex items-center justify-center {{ $journalTodayFilled ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600' : 'bg-red-50 dark:bg-red-950/30 text-red-600' }}">
                     @if($journalTodayFilled)
@@ -579,12 +576,12 @@
                     @endif
                   </div>
                   <div>
-                    <h4 class="text-base font-black text-gray-900 dark:text-white">{{ __('dashboard.widget_teacher_journal_today') }}</h4>
+                    <h4 class="text-base font-medium text-gray-900 dark:text-white">{{ __('dashboard.widget_teacher_journal_today') }}</h4>
                     <p class="text-xs text-gray-400 dark:text-gray-500 font-bold mt-0.5">{{ $journalTodayFilled ? 'Sudah Diisi Hari Ini' : 'Belum Diisi Hari Ini' }}</p>
                   </div>
                 </div>
                 @can('create', \App\Models\TeachingJournal::class)
-                <a href="{{ route('teaching-journals.create') }}" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black uppercase tracking-wider">
+                <a href="{{ route('teaching-journals.create') }}" class="px-4 py-2 bg-[#06684C] hover:bg-[#044C37] text-white rounded-xl text-xs font-medium">
                   {{ $journalTodayFilled ? 'Input Baru' : 'Isi Jurnal' }}
                 </a>
                 @endcan
@@ -592,29 +589,29 @@
             </div>
 
             <!-- Widget: teacher_ungraded_assignments -->
-            <div x-show="isWidgetVisible('teacher_ungraded_assignments')" :style="'order: ' + getWidgetOrder('teacher_ungraded_assignments')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm flex items-center justify-between">
+            <div x-show="isWidgetVisible('teacher_ungraded_assignments')" :style="'order: ' + getWidgetOrder('teacher_ungraded_assignments')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm flex items-center justify-between">
                 <div class="flex items-center gap-4">
                   <div class="w-12 h-12 bg-purple-50 dark:bg-purple-950/30 text-purple-600 rounded-2xl flex items-center justify-center">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
                   </div>
                   <div>
-                    <h4 class="text-base font-black text-gray-900 dark:text-white">{{ __('dashboard.widget_teacher_ungraded_assignments') }}</h4>
+                    <h4 class="text-base font-medium text-gray-900 dark:text-white">{{ __('dashboard.widget_teacher_ungraded_assignments') }}</h4>
                     <p class="text-xs text-gray-400 dark:text-gray-500 font-bold mt-0.5">Pengumpulan tugas e-learning menunggu penilaian</p>
                   </div>
                 </div>
-                <span class="px-4 py-2 bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 text-sm font-black rounded-xl">
+                <span class="px-4 py-2 bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 text-sm font-medium rounded-xl">
                   {{ $ungradedSubmissionsCount }} Tugas
                 </span>
               </div>
             </div>
 
             <!-- Widget: teacher_tahfidz_progress -->
-            <div x-show="isWidgetVisible('teacher_tahfidz_progress')" :style="'order: ' + getWidgetOrder('teacher_tahfidz_progress')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm">
+            <div x-show="isWidgetVisible('teacher_tahfidz_progress')" :style="'order: ' + getWidgetOrder('teacher_tahfidz_progress')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm">
                 <div class="flex justify-between items-center mb-6">
                   <div>
-                    <h4 class="text-lg font-black text-gray-900 dark:text-white">{{ __('dashboard.widget_teacher_tahfidz_progress') }}</h4>
+                    <h4 class="text-lg font-medium text-gray-900 dark:text-white">{{ __('dashboard.widget_teacher_tahfidz_progress') }}</h4>
                     <p class="text-xs text-gray-400 dark:text-gray-500 font-bold mt-0.5">Jumlah Setoran Ziyadah/Murajaah 7 Hari Terakhir: <strong class="text-emerald-600">{{ $tahfidzLogsCount }}</strong></p>
                   </div>
                   <div class="w-10 h-10 bg-emerald-50 dark:bg-emerald-950/30 rounded-xl text-emerald-600 flex items-center justify-center">
@@ -626,10 +623,9 @@
             </div>
 
             <!-- Widget: teacher_recent_notifications -->
-            <div x-show="isWidgetVisible('teacher_recent_notifications')" :style="'order: ' + getWidgetOrder('teacher_recent_notifications')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm">
-                <h4 class="text-lg font-black text-gray-900 dark:text-white mb-6 flex items-center">
-                  <span class="w-2.5 h-6 bg-indigo-600 rounded-full me-3"></span>
+            <div x-show="isWidgetVisible('teacher_recent_notifications')" :style="'order: ' + getWidgetOrder('teacher_recent_notifications')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm">
+                <h4 class="text-lg font-medium text-gray-900 dark:text-white mb-6 flex items-center">
                   {{ __('dashboard.widget_teacher_recent_notifications') }}
                 </h4>
                 <div class="space-y-4">
@@ -650,16 +646,15 @@
 
             <!-- Advisory list if wali kelas (Existing component retained) -->
             @if($isWaliKelas)
-              <div class="bg-white dark:bg-gray-800 rounded-4xl p-6 border border-gray-100 dark:border-gray-700 shadow-sm">
-                <h4 class="text-lg font-black text-gray-800 dark:text-white mb-4 flex items-center">
-                  <span class="w-2.5 h-6 bg-blue-600 rounded-full me-3"></span>
+              <div class="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-100 dark:border-gray-700 shadow-sm">
+                <h4 class="text-lg font-medium text-gray-800 dark:text-white mb-4 flex items-center">
                   {{ __('dashboard.classroom_advisory') }}
                 </h4>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                   @foreach($my_classrooms as $kelas)
                     <div class="px-4 py-3 bg-gray-50 dark:bg-gray-900/50 rounded-2xl border border-gray-100/50 dark:border-gray-700/50 flex justify-between items-center">
                       <span class="font-bold text-gray-800 dark:text-gray-200">{{ $kelas->name }}</span>
-                      <span class="text-sm font-black text-indigo-600 dark:text-indigo-400">{{ __('dashboard.student_count', ['count' => $kelas->students_count]) }}</span>
+                      <span class="text-sm font-medium text-[#06684C] dark:text-[#3FB984]">{{ __('dashboard.student_count', ['count' => $kelas->students_count]) }}</span>
                     </div>
                   @endforeach
                 </div>
@@ -676,9 +671,9 @@
           @if(auth()->user()->dashboardRole() === 'student')
 
             <!-- Widget: student_schedule_today -->
-            <div x-show="isWidgetVisible('student_schedule_today')" :style="'order: ' + getWidgetOrder('student_schedule_today')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm">
-                <h4 class="text-lg font-black text-gray-900 dark:text-white mb-6 flex items-center justify-between">
+            <div x-show="isWidgetVisible('student_schedule_today')" :style="'order: ' + getWidgetOrder('student_schedule_today')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm">
+                <h4 class="text-lg font-medium text-gray-900 dark:text-white mb-6 flex items-center justify-between">
                   <span> {{ __('dashboard.widget_student_schedule_today') }} ({{ $todayDayName }})</span>
                   @if($isWeekend)
                     <span class="text-[10px] bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 px-3 py-1 rounded-xl font-bold">Jadwal Hari Kerja Berikutnya</span>
@@ -691,22 +686,21 @@
                         <p class="text-sm font-bold text-gray-900 dark:text-white">{{ $ssch->subject?->name ?? 'Mapel' }}</p>
                         <p class="text-xs text-gray-400 dark:text-gray-500 font-bold mt-1">Guru: {{ $ssch->teacher?->name ?? 'N/A' }} • Sesi: {{ $ssch->session_start }} - {{ $ssch->session_end }}</p>
                       </div>
-                      <span class="px-3 py-1 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 text-xs font-black rounded-lg">
+                      <span class="px-3 py-1 bg-[#E6F4EE] dark:bg-[#0C2E22] text-[#06684C] dark:text-[#3FB984] text-xs font-medium rounded-lg">
                         Jam ke-{{ $ssch->session_start }}
                       </span>
                     </div>
                   @empty
-                    <div class="text-center py-6 text-gray-400 dark:text-gray-500 italic text-sm">Tidak ada pelajaran hari ini.</div>
+                    <div class="text-center py-6 text-[#6D7470] dark:text-[#787E7A] text-sm">Tidak ada pelajaran hari ini.</div>
                   @endforelse
                 </div>
               </div>
             </div>
 
             <!-- Widget: student_pending_assignments -->
-            <div x-show="isWidgetVisible('student_pending_assignments')" :style="'order: ' + getWidgetOrder('student_pending_assignments')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm">
-                <h4 class="text-lg font-black text-gray-900 dark:text-white mb-6 flex items-center">
-                  <span class="w-2.5 h-6 bg-rose-500 rounded-full me-3"></span>
+            <div x-show="isWidgetVisible('student_pending_assignments')" :style="'order: ' + getWidgetOrder('student_pending_assignments')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm">
+                <h4 class="text-lg font-medium text-gray-900 dark:text-white mb-6 flex items-center">
                   {{ __('dashboard.widget_student_pending_assignments') }}
                 </h4>
                 <div class="space-y-4">
@@ -716,22 +710,21 @@
                         <p class="text-sm font-bold text-rose-950 dark:text-rose-300">{{ $ua->title }}</p>
                         <p class="text-xs text-rose-700 dark:text-rose-400 mt-1">Batas Waktu: {{ $ua->due_at->translatedFormat('d M Y, H:i') }}</p>
                       </div>
-                      <a href="{{ route('elearning.assignment.show', $ua->uuid) }}" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-black uppercase rounded-xl tracking-wider shrink-0 ms-4">
+                      <a href="{{ route('elearning.assignment.show', $ua->uuid) }}" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium uppercase rounded-xl tracking-wider shrink-0 ms-4">
                         Kirim
                       </a>
                     </div>
                   @empty
-                    <p class="text-xs text-gray-400 dark:text-gray-500 italic text-center py-4">Tidak ada tugas yang menunggu dikumpulkan.</p>
+                    <p class="text-xs text-[#6D7470] dark:text-[#787E7A] text-center py-4">Tidak ada tugas yang menunggu dikumpulkan.</p>
                   @endforelse
                 </div>
               </div>
             </div>
 
             <!-- Widget: student_recent_scores -->
-            <div x-show="isWidgetVisible('student_recent_scores')" :style="'order: ' + getWidgetOrder('student_recent_scores')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm">
-                <h4 class="text-lg font-black text-gray-900 dark:text-white mb-6 flex items-center">
-                  <span class="w-2.5 h-6 bg-indigo-500 rounded-full me-3"></span>
+            <div x-show="isWidgetVisible('student_recent_scores')" :style="'order: ' + getWidgetOrder('student_recent_scores')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm">
+                <h4 class="text-lg font-medium text-gray-900 dark:text-white mb-6 flex items-center">
                   {{ __('dashboard.widget_student_recent_scores') }}
                 </h4>
                 <div class="space-y-4">
@@ -741,20 +734,20 @@
                         <p class="text-sm font-bold text-gray-900 dark:text-white">{{ $rs->subject?->name ?? 'Mapel' }}</p>
                         <p class="text-[10px] text-gray-400 dark:text-gray-500 font-bold uppercase mt-1">{{ $rs->type }} • Predikat: {{ $rs->predikat }}</p>
                       </div>
-                      <span class="w-12 h-12 flex items-center justify-center rounded-xl font-black text-base {{ $rs->is_passed ? 'bg-emerald-50 dark:bg-emerald-950 text-emerald-600' : 'bg-red-50 dark:bg-red-950 text-red-600' }}">
+                      <span class="w-12 h-12 flex items-center justify-center rounded-xl font-medium text-base {{ $rs->is_passed ? 'bg-emerald-50 dark:bg-emerald-950 text-emerald-600' : 'bg-red-50 dark:bg-red-950 text-red-600' }}">
                         {{ round($rs->score) }}
                       </span>
                     </div>
                   @empty
-                    <p class="text-xs text-gray-400 dark:text-gray-500 italic text-center py-4">Belum ada nilai terbit di semester ini.</p>
+                    <p class="text-xs text-[#6D7470] dark:text-[#787E7A] text-center py-4">Belum ada nilai terbit di semester ini.</p>
                   @endforelse
                 </div>
               </div>
             </div>
 
             <!-- Widget: student_mutabaah_today (AJAX quick toggle toggles mutaba'ah) -->
-            <div x-show="isWidgetVisible('student_mutabaah_today')" :style="'order: ' + getWidgetOrder('student_mutabaah_today')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm" x-data="{
+            <div x-show="isWidgetVisible('student_mutabaah_today')" :style="'order: ' + getWidgetOrder('student_mutabaah_today')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm" x-data="{
                 loading: {},
                 async toggleAmalan(itemId, currentStatus) {
                   this.loading[itemId] = true;
@@ -785,7 +778,7 @@
                   }
                 }
               }">
-                <h4 class="text-lg font-black text-gray-900 dark:text-white mb-6 flex items-center justify-between">
+                <h4 class="text-lg font-medium text-gray-900 dark:text-white mb-6 flex items-center justify-between">
                   <span> {{ __('dashboard.widget_student_mutabaah_today') }}</span>
                   <span class="text-[10px] text-gray-400 dark:text-gray-500 font-bold">Hari Ini: {{ today()->translatedFormat('d F Y') }}</span>
                 </h4>
@@ -801,7 +794,7 @@
                       </div>
                       <button @click="toggleAmalan({{ $item->id }}, {{ $isCompleted ? 'true' : 'false' }})" 
                           :disabled="loading[{{ $item->id }}]"
-                          class="px-4 py-2 text-xs font-black rounded-xl uppercase tracking-wider transition-all {{ $isCompleted ? 'bg-emerald-600 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300' }}">
+                          class="px-4 py-2 text-xs font-medium rounded-xl transition-colors {{ $isCompleted ? 'bg-emerald-600 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300' }}">
                         <span x-show="loading[{{ $item->id }}]">...</span>
                         <span x-show="!loading[{{ $item->id }}]">{{ $isCompleted ? 'Sudah ' : 'Belum ' }}</span>
                       </button>
@@ -812,10 +805,9 @@
             </div>
 
             <!-- Widget: student_library_loans -->
-            <div x-show="isWidgetVisible('student_library_loans')" :style="'order: ' + getWidgetOrder('student_library_loans')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm">
-                <h4 class="text-lg font-black text-gray-900 dark:text-white mb-6 flex items-center">
-                  <span class="w-2.5 h-6 bg-indigo-500 rounded-full me-3"></span>
+            <div x-show="isWidgetVisible('student_library_loans')" :style="'order: ' + getWidgetOrder('student_library_loans')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm">
+                <h4 class="text-lg font-medium text-gray-900 dark:text-white mb-6 flex items-center">
                    {{ __('dashboard.widget_student_library_loans') }}
                 </h4>
                 <div class="space-y-4">
@@ -829,17 +821,17 @@
                         <p class="text-xs text-gray-400 dark:text-gray-500 font-bold mt-1">Harus kembali: {{ $loan->due_at->translatedFormat('d M Y') }}</p>
                       </div>
                       @if($isOverdue)
-                        <span class="px-2.5 py-1 bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300 text-[10px] font-black uppercase rounded-lg">
+                        <span class="px-2.5 py-1 bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300 text-[11px] font-medium rounded-md">
                           Terlambat 
                         </span>
                       @else
-                        <span class="px-2.5 py-1 bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[10px] font-black uppercase rounded-lg">
+                        <span class="px-2.5 py-1 bg-[#E6F4EE] dark:bg-[#0C2E22] text-[#044432] dark:text-[#3FB984] text-[11px] font-medium rounded-md">
                           Aktif
                         </span>
                       @endif
                     </div>
                   @empty
-                    <p class="text-xs text-gray-400 dark:text-gray-500 italic text-center py-4">Tidak ada peminjaman buku perpustakaan aktif.</p>
+                    <p class="text-xs text-[#6D7470] dark:text-[#787E7A] text-center py-4">Tidak ada peminjaman buku perpustakaan aktif.</p>
                   @endforelse
                 </div>
               </div>
@@ -847,9 +839,9 @@
 
             <!-- Syahadah Kelulusan Keislaman & Bimbingan Guru Wali (Siswa) -->
             <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm space-y-4">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm space-y-4">
                 <div class="flex items-center justify-between gap-2">
-                  <h4 class="text-base font-black text-gray-900 dark:text-white">{{ __('Syahadah Kelulusan Keislaman') }}</h4>
+                  <h4 class="text-base font-medium text-gray-900 dark:text-white">{{ __('Syahadah Kelulusan Keislaman') }}</h4>
                   @if (! empty($islamicCertification))
                     @php
                       $stCertBadge = match ($islamicCertification->status) {
@@ -896,13 +888,13 @@
                     </div>
                   @endif
                 @else
-                  <p class="text-xs text-gray-400 dark:text-gray-500 italic">{{ __('Penilaian Syahadah Kelulusan Keislaman belum diterbitkan.') }}</p>
+                  <p class="text-xs text-[#6D7470] dark:text-[#787E7A]">{{ __('Penilaian Syahadah Kelulusan Keislaman belum diterbitkan.') }}</p>
                 @endif
               </div>
 
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm space-y-4">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm space-y-4">
                 <div>
-                  <h4 class="text-base font-black text-gray-900 dark:text-white">{{ __('Guru Wali & Catatan Bimbingan') }}</h4>
+                  <h4 class="text-base font-medium text-gray-900 dark:text-white">{{ __('Guru Wali & Catatan Bimbingan') }}</h4>
                   @if (! empty($mentorAssignment))
                     <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                       {{ __('Guru Wali:') }} <strong class="text-gray-800 dark:text-gray-200">{{ $mentorAssignment->teacher?->name ?? '-' }}</strong>
@@ -923,7 +915,7 @@
                       @endif
                     </div>
                   @empty
-                    <p class="text-xs text-gray-400 dark:text-gray-500 italic">{{ __('Belum ada catatan bimbingan Guru Wali.') }}</p>
+                    <p class="text-xs text-[#6D7470] dark:text-[#787E7A]">{{ __('Belum ada catatan bimbingan Guru Wali.') }}</p>
                   @endforelse
                 </div>
               </div>
@@ -953,9 +945,9 @@
               ];
             @endphp
             <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm space-y-4">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm space-y-4">
                 <div class="flex items-center justify-between gap-2">
-                  <h4 class="text-base font-black text-gray-900 dark:text-white">{{ __('Status Eligibilitas SNBP (Privat)') }}</h4>
+                  <h4 class="text-base font-medium text-gray-900 dark:text-white">{{ __('Status Eligibilitas SNBP (Privat)') }}</h4>
                   @if (! empty($snbpPublishedRanking))
                     @php
                       $stSnbpBadge = match ($snbpPublishedRanking->eligibility_status) {
@@ -1019,19 +1011,19 @@
                 @endif
               </div>
 
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm space-y-4"
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm space-y-4"
                    x-data="{ studentAdmissionStatus: '{{ old('admission_status', $universityPlan?->admission_status ?? \App\Models\StudentUniversityPlan::ADMISSION_PLANNING) }}' }">
                 <div>
-                  <h4 class="text-base font-black text-gray-900 dark:text-white">{{ __('Rencana Studi Lanjut (PTN / UTBK–SNBT / UNISSULA)') }}</h4>
+                  <h4 class="text-base font-medium text-gray-900 dark:text-white">{{ __('Rencana Studi Lanjut (PTN / UTBK–SNBT / UNISSULA)') }}</h4>
                   <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                     {{ __('Perbarui target perguruan tinggi dan program studi untuk pendampingan BK serta jalur khusus YBWSA–UNISSULA.') }}
                   </p>
                 </div>
 
                 @if (! empty($universityPlan?->counselor_notes))
-                  <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-xs space-y-0.5">
-                    <p class="font-semibold text-indigo-800 dark:text-indigo-300">{{ __('Catatan Konselor BK / Guru Wali') }}</p>
-                    <p class="text-indigo-700 dark:text-indigo-200">{{ $universityPlan->counselor_notes }}</p>
+                  <div class="p-3 rounded-xl bg-[#E6F4EE] dark:bg-[#0C2E22] border border-[#06684C]/25 dark:border-[#3FB984]/25 text-xs space-y-0.5">
+                    <p class="font-semibold text-[#044432] dark:text-[#3FB984]">{{ __('Catatan Konselor BK / Guru Wali') }}</p>
+                    <p class="text-[#141715] dark:text-[#EDEDEB]">{{ $universityPlan->counselor_notes }}</p>
                   </div>
                 @endif
 
@@ -1109,10 +1101,10 @@
 
             @if (! empty($graduationDocument))
               <!-- Kartu Ringkas Dokumen Kelulusan (SKL, Ijazah & Legalisir) -->
-              <div class="w-full bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm space-y-4">
+              <div class="w-full bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h4 class="text-base font-black text-gray-900 dark:text-white">{{ __('Dokumen Kelulusan (SKL, Ijazah & Legalisir)') }}</h4>
+                    <h4 class="text-base font-medium text-gray-900 dark:text-white">{{ __('Dokumen Kelulusan (SKL, Ijazah & Legalisir)') }}</h4>
                     <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                       {{ __('SKL:') }} <strong class="font-mono text-gray-800 dark:text-gray-200">{{ $graduationDocument->skl_number ?? __('Belum diterbitkan') }}</strong>
                       | {{ __('Ijazah:') }} <strong class="text-gray-800 dark:text-gray-200">{{ \App\Models\GraduationDocument::handoverLabel($graduationDocument->handover_status) }}</strong>
@@ -1142,10 +1134,9 @@
           @if(auth()->user()->dashboardRole() === 'parent')
 
             <!-- Widget: parent_child_attendance -->
-            <div x-show="isWidgetVisible('parent_child_attendance')" :style="'order: ' + getWidgetOrder('parent_child_attendance')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm">
-                <h4 class="text-lg font-black text-gray-900 dark:text-white mb-6 flex items-center">
-                  <span class="w-2.5 h-6 bg-indigo-500 rounded-full me-3"></span>
+            <div x-show="isWidgetVisible('parent_child_attendance')" :style="'order: ' + getWidgetOrder('parent_child_attendance')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm">
+                <h4 class="text-lg font-medium text-gray-900 dark:text-white mb-6 flex items-center">
                    {{ __('dashboard.widget_parent_child_attendance') }}
                 </h4>
                 <div class="space-y-4">
@@ -1155,8 +1146,7 @@
                         <p class="text-sm font-bold text-gray-900 dark:text-white">{{ $ch['profile']->user->name }}</p>
                         <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">Update terakhir: {{ $ch['latestAttendanceDate'] ?? 'Belum ada catatan' }}</p>
                       </div>
-                      <span class="px-4 py-2 text-xs font-black rounded-xl uppercase tracking-wider
-                        {{ $ch['childAttendanceToday']?->status === 'H' ? 'bg-emerald-50 dark:bg-emerald-950 text-emerald-600' : 'bg-red-50 dark:bg-red-950 text-red-600' }}">
+                      <span class="px-4 py-2 text-xs font-medium rounded-xl {{ $ch['childAttendanceToday']?->status === 'H' ? 'bg-emerald-50 dark:bg-emerald-950 text-emerald-600' : 'bg-red-50 dark:bg-red-950 text-red-600' }}">
                         {{ $ch['childAttendanceToday']?->status === 'H' ? 'Hadir ' : ($ch['childAttendanceToday']?->status ?? 'Alpa ') }}
                       </span>
                     </div>
@@ -1166,21 +1156,20 @@
             </div>
 
             <!-- Widget: parent_child_scores -->
-            <div x-show="isWidgetVisible('parent_child_scores')" :style="'order: ' + getWidgetOrder('parent_child_scores')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm">
-                <h4 class="text-lg font-black text-gray-900 dark:text-white mb-6 flex items-center">
-                  <span class="w-2.5 h-6 bg-indigo-500 rounded-full me-3"></span>
+            <div x-show="isWidgetVisible('parent_child_scores')" :style="'order: ' + getWidgetOrder('parent_child_scores')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm">
+                <h4 class="text-lg font-medium text-gray-900 dark:text-white mb-6 flex items-center">
                   {{ __('dashboard.widget_parent_child_scores') }}
                 </h4>
                 <div class="space-y-6">
                   @foreach($children as $ch)
                     <div>
-                      <p class="text-[10px] text-gray-400 dark:text-gray-500 font-black uppercase tracking-wider mb-3">Nilai untuk: {{ $ch['profile']->user->name }}</p>
+                      <p class="text-[10px] text-gray-400 dark:text-gray-500 font-medium mb-3">Nilai untuk: {{ $ch['profile']->user->name }}</p>
                       <div class="space-y-3">
                         @forelse($ch['childRecentScores'] as $rcs)
                           <div class="p-3 bg-gray-50 dark:bg-gray-900/50 rounded-2xl border border-gray-100/50 dark:border-gray-700/50 flex justify-between items-center text-sm">
                             <span>{{ $rcs->subject?->name }} ({{ $rcs->type }})</span>
-                            <span class="font-black text-indigo-600 dark:text-indigo-400">{{ round($rcs->score) }}</span>
+                            <span class="font-medium text-[#06684C] dark:text-[#3FB984]">{{ round($rcs->score) }}</span>
                           </div>
                         @empty
                           <p class="text-xs text-gray-400 italic">Belum ada nilai terekam.</p>
@@ -1193,10 +1182,9 @@
             </div>
 
             <!-- Widget: parent_child_mutabaah (Includes Acknowledge action) -->
-            <div x-show="isWidgetVisible('parent_child_mutabaah')" :style="'order: ' + getWidgetOrder('parent_child_mutabaah')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm">
-                <h4 class="text-lg font-black text-gray-900 dark:text-white mb-6 flex items-center">
-                  <span class="w-2.5 h-6 bg-indigo-500 rounded-full me-3"></span>
+            <div x-show="isWidgetVisible('parent_child_mutabaah')" :style="'order: ' + getWidgetOrder('parent_child_mutabaah')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm">
+                <h4 class="text-lg font-medium text-gray-900 dark:text-white mb-6 flex items-center">
                    {{ __('dashboard.widget_parent_child_mutabaah') }}
                 </h4>
                 <div class="space-y-6">
@@ -1210,12 +1198,12 @@
                         <form action="{{ route('mutabaah.verify', $ch['profile']) }}" method="POST" class="shrink-0">
                           @csrf
                           <input type="hidden" name="date" value="{{ $ch['latestUnverifiedDate'] }}">
-                          <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-md shadow-emerald-900/15">
+                          <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-medium shadow-md">
                             Konfirmasi ({{ Carbon\Carbon::parse($ch['latestUnverifiedDate'])->translatedFormat('d M') }})
                           </button>
                         </form>
                       @else
-                        <span class="px-3 py-1 bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-black rounded-lg">
+                        <span class="px-3 py-1 bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-medium rounded-lg">
                           Terverifikasi 
                         </span>
                       @endif
@@ -1226,10 +1214,9 @@
             </div>
 
             <!-- Widget: parent_upcoming_events -->
-            <div x-show="isWidgetVisible('parent_upcoming_events')" :style="'order: ' + getWidgetOrder('parent_upcoming_events')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm">
-                <h4 class="text-lg font-black text-gray-900 dark:text-white mb-6 flex items-center">
-                  <span class="w-2.5 h-6 bg-indigo-500 rounded-full me-3"></span>
+            <div x-show="isWidgetVisible('parent_upcoming_events')" :style="'order: ' + getWidgetOrder('parent_upcoming_events')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm">
+                <h4 class="text-lg font-medium text-gray-900 dark:text-white mb-6 flex items-center">
                    {{ __('dashboard.widget_parent_upcoming_events') }}
                 </h4>
                 <div class="space-y-4">
@@ -1239,27 +1226,26 @@
                         <p class="text-sm font-bold text-gray-900 dark:text-white">{{ $event->title }}</p>
                         <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">{{ $event->description }}</p>
                       </div>
-                      <span class="px-3 py-1 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 text-xs font-black rounded-lg">
+                      <span class="px-3 py-1 bg-[#E6F4EE] dark:bg-[#0C2E22] text-[#06684C] dark:text-[#3FB984] text-xs font-medium rounded-lg">
                         {{ $event->start_date->translatedFormat('d M Y') }}
                       </span>
                     </div>
                   @empty
-                    <p class="text-xs text-gray-400 dark:text-gray-500 italic text-center py-4">Belum ada agenda sekolah terdekat.</p>
+                    <p class="text-xs text-[#6D7470] dark:text-[#787E7A] text-center py-4">Belum ada agenda sekolah terdekat.</p>
                   @endforelse
                 </div>
               </div>
             </div>
 
             <!-- Widget: parent_report_progress (Chart) -->
-            <div x-show="isWidgetVisible('parent_report_progress')" :style="'order: ' + getWidgetOrder('parent_report_progress')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm">
-                <h4 class="text-lg font-black text-gray-900 dark:text-white mb-6 flex items-center">
-                  <span class="w-2.5 h-6 bg-indigo-500 rounded-full me-3"></span>
+            <div x-show="isWidgetVisible('parent_report_progress')" :style="'order: ' + getWidgetOrder('parent_report_progress')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm">
+                <h4 class="text-lg font-medium text-gray-900 dark:text-white mb-6 flex items-center">
                    {{ __('dashboard.widget_parent_report_progress') }}
                 </h4>
                 @foreach($children as $ch)
                   <div class="mb-8 last:mb-0">
-                    <p class="text-xs text-gray-400 dark:text-gray-500 font-black uppercase tracking-wider mb-4">Rapor Progress: {{ $ch['profile']->user->name }}</p>
+                    <p class="text-xs text-gray-400 dark:text-gray-500 font-medium mb-4">Rapor Progress: {{ $ch['profile']->user->name }}</p>
                     <div id="childProgressChart-{{ $ch['profile']->id }}" class="w-full h-60 child-progress-chart" data-grades="{{ json_encode($ch['childGradesBySubject']) }}"></div>
                   </div>
                 @endforeach
@@ -1267,15 +1253,14 @@
             </div>
 
             <!-- Widget: parent_homeroom_messages -->
-            <div x-show="isWidgetVisible('parent_homeroom_messages')" :style="'order: ' + getWidgetOrder('parent_homeroom_messages')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-4xl p-6 shadow-sm">
+            <div x-show="isWidgetVisible('parent_homeroom_messages')" :style="'order: ' + getWidgetOrder('parent_homeroom_messages')" class="w-full transition-colors duration-150" style="display: none;">
+              <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6 shadow-sm">
                 <div class="flex justify-between items-center mb-6">
-                  <h4 class="text-lg font-black text-gray-900 dark:text-white flex items-center">
-                    <span class="w-2.5 h-6 bg-indigo-500 rounded-full me-3"></span>
+                  <h4 class="text-lg font-medium text-gray-900 dark:text-white flex items-center">
                      {{ __('dashboard.widget_parent_homeroom_messages') }}
                   </h4>
                   @if($unreadHomeroomMessagesCount > 0)
-                    <span class="px-2.5 py-1 bg-red-500 text-white rounded-full text-[10px] font-black uppercase tracking-widest">
+                    <span class="px-2.5 py-1 bg-red-500 text-white rounded-full text-[10px] font-medium">
                       {{ $unreadHomeroomMessagesCount }} Pesan Baru
                     </span>
                   @endif
@@ -1295,7 +1280,7 @@
                       <span class="text-[9px] text-gray-400 font-bold ms-4 shrink-0">{{ $msg->created_at->diffForHumans() }}</span>
                     </div>
                   @empty
-                    <p class="text-xs text-gray-400 dark:text-gray-500 italic text-center py-4">Belum ada pesan dari wali kelas.</p>
+                    <p class="text-xs text-[#6D7470] dark:text-[#787E7A] text-center py-4">Belum ada pesan dari wali kelas.</p>
                   @endforelse
                 </div>
               </div>
@@ -1313,15 +1298,15 @@
 
             <div class="pointer-events-none fixed inset-y-0 end-0 flex max-w-full ps-10">
               <div x-show="showDrawer" x-transition:enter="transform transition ease-in-out duration-500 sm:duration-700" x-transition:enter-start="translate-x-full rtl:-translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transform transition ease-in-out duration-500 sm:duration-700" x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full rtl:-translate-x-full" class="pointer-events-auto w-screen max-w-md">
-                <div class="flex h-full flex-col bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl border-s border-gray-200 dark:border-gray-800 shadow-2xl">
+                <div class="flex h-full flex-col bg-white dark:bg-[#161817] border-s border-gray-200 dark:border-gray-800 shadow-sm">
                   
                   <!-- Drawer Header -->
                   <div class="px-6 py-6 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center bg-gray-50/50 dark:bg-gray-800/50">
                     <div>
-                      <h3 class="text-lg font-black text-gray-900 dark:text-white tracking-tight">{{ __('dashboard.drawer_title') }}</h3>
+                      <h3 class="text-lg font-medium text-gray-900 dark:text-white tracking-tight">{{ __('dashboard.drawer_title') }}</h3>
                       <p class="text-xs font-semibold text-gray-400 mt-0.5">{{ __('dashboard.drawer_subtitle') }}</p>
                     </div>
-                    <button aria-label="{{ __('dashboard.close') ?? 'Tutup' }}" @click="showDrawer = false" class="p-2 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-300 transition-all">
+                    <button aria-label="{{ __('dashboard.close') ?? 'Tutup' }}" @click="showDrawer = false" class="p-2 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-300 transition-colors">
                       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                     </button>
                   </div>
@@ -1329,7 +1314,7 @@
                   <!-- Drawer Body (List of Widgets with Drag & Drop) -->
                   <div class="flex-1 overflow-y-auto px-6 py-6 space-y-6">
                     <div class="space-y-4">
-                      <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">{{ __('dashboard.drag_to_sort') }}</p>
+                      <p class="text-[10px] font-medium text-gray-400">{{ __('dashboard.drag_to_sort') }}</p>
                       
                       <div class="space-y-3">
                         <template x-for="(widget, idx) in layout" :key="widget.id">
@@ -1337,17 +1322,17 @@
                              @dragstart="dragStart($event, idx)"
                              @dragover="dragOver($event)"
                              @drop="drop($event, idx)"
-                             class="flex items-center justify-between p-4 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-2xl shadow-sm hover:border-indigo-500/50 dark:hover:border-indigo-500/50 cursor-grab active:cursor-grabbing transition-all group">
+                             class="flex items-center justify-between p-4 bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-2xl shadow-sm hover:border-[#06684C]/50 dark:hover:border-[#3FB984]/50 cursor-grab active:cursor-grabbing transition-colors group">
                             <div class="flex items-center gap-3">
                               <!-- Drag Handle -->
-                              <div class="text-gray-400 group-hover:text-indigo-500 transition-colors">
+                              <div class="text-gray-400 group-hover:text-[#06684C] transition-colors">
                                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path></svg>
                               </div>
-                              <span class="text-sm font-black text-gray-800 dark:text-gray-200" x-text="widget.name"></span>
+                              <span class="text-sm font-medium text-gray-800 dark:text-gray-200" x-text="widget.name"></span>
                             </div>
                             
                             <!-- Visibility Switch Toggle -->
-                            <button @click="widget.visible = !widget.visible" :class="widget.visible ? 'bg-indigo-600' : 'bg-gray-200 dark:bg-gray-700'" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none">
+                            <button @click="widget.visible = !widget.visible" :class="widget.visible ? 'bg-[#06684C]' : 'bg-gray-200 dark:bg-gray-700'" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none">
                               <span :class="widget.visible ? 'translate-x-5 rtl:-translate-x-5' : 'translate-x-0'" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
                             </button>
                           </div>
@@ -1358,10 +1343,10 @@
 
                   <!-- Drawer Footer -->
                   <div class="px-6 py-6 border-t border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/50 flex gap-3">
-                    <button @click="resetLayout()" class="flex-1 py-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-black uppercase tracking-wider transition-all">
+                    <button @click="resetLayout()" class="flex-1 py-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-medium transition-colors">
                       {{ __('dashboard.reset') }}
                     </button>
-                    <button @click="saveLayout()" :disabled="isSaving" class="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-lg shadow-indigo-900/10 flex items-center justify-center gap-2">
+                    <button @click="saveLayout()" :disabled="isSaving" class="flex-1 py-3 bg-[#06684C] hover:bg-[#044C37] disabled:opacity-50 text-white rounded-xl text-xs font-medium transition-colors shadow-xs flex items-center justify-center gap-2">
                       <svg x-show="isSaving" class="animate-spin -ms-1 me-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
                       <span x-text="isSaving ? '{{ __('dashboard.saving') }}' : '{{ __('dashboard.save_layout') }}'"></span>
                     </button>
@@ -1381,14 +1366,14 @@
            x-transition:leave="transition ease-in duration-200 transform"
            x-transition:leave-start="translate-y-0 opacity-100 scale-100"
            x-transition:leave-end="translate-y-10 opacity-0 scale-95"
-           class="fixed bottom-6 start-6 z-50 rounded-2xl p-4 shadow-2xl flex items-center gap-3 text-white max-w-sm"
+           class="fixed bottom-6 start-6 z-50 rounded-2xl p-4 shadow-sm flex items-center gap-3 text-white max-w-sm"
            :class="toastType === 'success' ? 'bg-emerald-950/90 border border-emerald-800' : 'bg-red-950/90 border border-red-800'"
            style="display: none;">
           <div class="shrink-0">
             <svg x-show="toastType === 'success'" class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
             <svg x-show="toastType !== 'success'" class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
           </div>
-          <span class="text-xs font-black" x-text="toastMessage"></span>
+          <span class="text-xs font-medium" x-text="toastMessage"></span>
         </div>
 
       </div>

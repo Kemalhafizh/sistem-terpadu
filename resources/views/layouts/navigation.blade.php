@@ -1,20 +1,20 @@
-<nav x-data="{ open: false }" class="bg-white dark:bg-[#151917] border-b border-[#DAD7CC] dark:border-[#2D3531] shrink-0">
-  <!-- Primary Top Bar (60px height) -->
+<nav x-data="{ open: false }" class="bg-white dark:bg-[#161817] border-b border-[#E5E5DF] dark:border-[#272B29] shrink-0">
+  <!-- Primary Top Bar (56px height) -->
   <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between items-center h-[60px]">
+    <div class="flex justify-between items-center h-14">
       <div class="flex items-center gap-2">
         <!-- Mobile Sidebar Trigger -->
-        <button @click="sidebarOpen = !sidebarOpen" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-[#4B524D] dark:text-[#A7B0AA] hover:bg-[#EEECE5] dark:hover:bg-[#1F2522] focus:outline-none focus:ring-2 focus:ring-[#06684C] transition-colors" aria-label="Buka Sidebar Mobile">
-          <svg class="w-5 h-5" stroke="currentColor" stroke-width="1.75" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+        <button @click="sidebarOpen = !sidebarOpen" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-[#4C524E] dark:text-[#A1A6A3] hover:bg-[#F2F2EE] dark:hover:bg-[#1C1F1D] focus:outline-none focus:ring-2 focus:ring-[#06684C] transition-colors" aria-label="Buka Sidebar Mobile">
+          <svg class="w-5 h-5" stroke="currentColor" stroke-width="1.5" fill="none" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
 
         <!-- Desktop & Tablet Sidebar Collapse Toggle -->
-        <button @click="toggleSidebarCollapse()" class="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-lg text-[#4B524D] dark:text-[#A7B0AA] hover:text-[#141815] dark:hover:text-[#ECEEEB] hover:bg-[#EEECE5] dark:hover:bg-[#1F2522] focus:outline-none focus:ring-2 focus:ring-[#06684C] transition-colors" aria-label="Toggle Lebar Sidebar">
-          <svg class="w-5 h-5 icon-directional" stroke="currentColor" stroke-width="1.75" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+        <button @click="toggleSidebarCollapse()" class="hidden md:inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#6D7470] dark:text-[#787E7A] hover:text-[#141715] dark:hover:text-[#EDEDEB] hover:bg-[#F2F2EE] dark:hover:bg-[#1C1F1D] focus:outline-none focus:ring-2 focus:ring-[#06684C] transition-colors cursor-pointer" aria-label="Toggle Lebar Sidebar">
+          <svg class="w-[18px] h-[18px] icon-directional" stroke="currentColor" stroke-width="1.5" fill="none" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 6h9M11 12h9M11 18h9" />
-            <path class="transition-transform duration-200" :class="sidebarCollapsed ? 'rotate-180' : ''" style="transform-box: fill-box; transform-origin: center;" stroke-linecap="round" stroke-linejoin="round" d="M7 7l-5 5 5 5" />
+            <path class="transition-transform duration-150" :class="sidebarCollapsed ? 'rotate-180' : ''" style="transform-box: fill-box; transform-origin: center;" stroke-linecap="round" stroke-linejoin="round" d="M7 7l-5 5 5 5" />
           </svg>
         </button>
 
@@ -23,7 +23,7 @@
           @canVisit('dashboard')
           <a href="{{ route('dashboard') }}" class="flex items-center gap-2">
             <x-application-logo class="block h-8 w-auto" />
-            <span class="text-sm font-semibold text-[#141815] dark:text-[#ECEEEB]">Sulaone</span>
+            <span class="text-sm font-medium text-[#141715] dark:text-[#EDEDEB]">Sulaone</span>
           </a>
           @endcanVisit
         </div>
@@ -31,7 +31,7 @@
         <!-- Primary Context Link (Desktop/Tablet) -->
         <div class="hidden sm:flex items-center gap-1 ms-1">
           @canVisit('dashboard')
-          <a href="{{ route('dashboard') }}" class="px-3 py-1.5 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('dashboard') ? 'bg-[#EEECE5] dark:bg-[#1F2522] text-[#141815] dark:text-[#ECEEEB]' : 'text-[#4B524D] dark:text-[#A7B0AA] hover:text-[#141815] dark:hover:text-[#ECEEEB] hover:bg-[#EEECE5]/60 dark:hover:bg-[#1F2522]/60' }}">
+          <a href="{{ route('dashboard') }}" class="px-2.5 py-1.5 rounded-md text-sm transition-colors {{ request()->routeIs('dashboard') ? 'text-[#141715] dark:text-[#EDEDEB] font-medium' : 'text-[#6D7470] dark:text-[#787E7A] hover:text-[#141715] dark:hover:text-[#EDEDEB]' }}">
             {{ __('navigation.dashboard') }}
           </a>
           @endcanVisit
@@ -39,7 +39,7 @@
       </div>
 
       <!-- Right Controls: Notifications, Language, Theme, Account -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
+      <div class="flex items-center gap-1 sm:gap-1.5">
         <!-- Notification Bell -->
         <div class="relative" x-data="{
           open: false,
@@ -66,35 +66,35 @@
             }
           }
         }">
-          <button @click="open = !open" class="w-9 h-9 rounded-lg text-[#4B524D] dark:text-[#A7B0AA] hover:bg-[#EEECE5] dark:hover:bg-[#1F2522] focus:outline-none focus:ring-2 focus:ring-[#06684C] transition-colors relative inline-flex items-center justify-center" aria-label="Buka Notifikasi">
-            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+          <button @click="open = !open" class="w-8 h-8 rounded-lg text-[#6D7470] dark:text-[#787E7A] hover:text-[#141715] dark:hover:text-[#EDEDEB] hover:bg-[#F2F2EE] dark:hover:bg-[#1C1F1D] focus:outline-none focus:ring-2 focus:ring-[#06684C] transition-colors relative inline-flex items-center justify-center cursor-pointer" aria-label="Buka Notifikasi">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
             </svg>
-            <span x-show="unreadCount > 0" class="absolute top-2 end-2 block h-2 w-2 rounded-full bg-[#B81D24] ring-2 ring-white dark:ring-[#151917]" style="display: none;"></span>
+            <span x-show="unreadCount > 0" class="absolute top-1.5 end-1.5 block h-2 w-2 rounded-full bg-[#B81D24] ring-2 ring-white dark:ring-[#161817]" style="display: none;"></span>
           </button>
 
           <!-- Notification Dropdown -->
-          <div x-show="open" @click.away="open = false" class="absolute end-0 mt-2 w-80 bg-white dark:bg-[#151917] rounded-xl shadow-lg border border-[#DAD7CC] dark:border-[#2D3531] z-50 overflow-hidden" style="display:none">
-            <div class="px-4 py-3 border-b border-[#DAD7CC] dark:border-[#2D3531] flex justify-between items-center">
-              <h3 class="font-semibold text-[#141815] dark:text-[#ECEEEB] text-sm">{{ __('navigation.notifications') }}</h3>
-              <a href="#" x-show="unreadCount > 0" onclick="event.preventDefault(); document.getElementById('mark-all-read-form').submit();" class="text-xs font-medium text-[#06684C] dark:text-[#56CF9E] hover:underline" style="display: none;">{{ __('navigation.mark_all_read') }}</a>
+          <div x-show="open" @click.away="open = false" class="absolute end-0 mt-2 w-80 bg-white dark:bg-[#161817] rounded-lg shadow-sm border border-[#E5E5DF] dark:border-[#272B29] z-50 overflow-hidden" style="display:none">
+            <div class="px-4 py-3 border-b border-[#E5E5DF] dark:border-[#272B29] flex justify-between items-center">
+              <h3 class="font-medium text-[#141715] dark:text-[#EDEDEB] text-sm">{{ __('navigation.notifications') }}</h3>
+              <a href="#" x-show="unreadCount > 0" onclick="event.preventDefault(); document.getElementById('mark-all-read-form').submit();" class="text-xs font-medium text-[#06684C] dark:text-[#3FB984] hover:underline" style="display: none;">{{ __('navigation.mark_all_read') }}</a>
               <form id="mark-all-read-form" action="{{ route('notifications.markAllRead') }}" method="POST" style="display: none;">
                 @csrf
               </form>
             </div>
-            <div class="max-h-96 overflow-y-auto divide-y divide-[#DAD7CC]/70 dark:divide-[#2D3531]">
+            <div class="max-h-96 overflow-y-auto divide-y divide-[#EEEDE7] dark:divide-[#1F2321]">
               <template x-for="notification in notifications" :key="notification.id">
-                <a :href="'/notifications/read/' + notification.id" class="block px-4 py-3 hover:bg-[#F6F5F0] dark:hover:bg-[#1F2522] transition-colors">
-                  <p class="text-xs text-[#141815] dark:text-[#ECEEEB] font-medium leading-relaxed" x-text="notification.message"></p>
-                  <p class="text-[11px] text-[#646D67] dark:text-[#88928B] mt-1" x-text="notification.time"></p>
+                <a :href="'/notifications/read/' + notification.id" class="block px-4 py-3 hover:bg-[#F9F9F7] dark:hover:bg-[#1C1F1D] transition-colors">
+                  <p class="text-xs text-[#141715] dark:text-[#EDEDEB] font-medium leading-relaxed" x-text="notification.message"></p>
+                  <p class="text-[11px] text-[#6D7470] dark:text-[#787E7A] mt-1" x-text="notification.time"></p>
                 </a>
               </template>
               <div x-show="notifications.length === 0" class="px-4 py-8 text-center">
-                <p class="text-xs text-[#646D67] dark:text-[#88928B]">{{ __('navigation.no_notifications') }}</p>
+                <p class="text-xs text-[#6D7470] dark:text-[#787E7A]">{{ __('navigation.no_notifications') }}</p>
               </div>
             </div>
             @canVisit('notifications.index')
-            <a href="{{ route('notifications.index') }}" class="block py-2.5 text-center text-xs font-medium text-[#06684C] dark:text-[#56CF9E] border-t border-[#DAD7CC] dark:border-[#2D3531] hover:bg-[#F6F5F0] dark:hover:bg-[#1F2522] transition-colors">{{ __('navigation.view_all') }}</a>
+            <a href="{{ route('notifications.index') }}" class="block py-2.5 text-center text-xs font-medium text-[#06684C] dark:text-[#3FB984] border-t border-[#E5E5DF] dark:border-[#272B29] hover:bg-[#F9F9F7] dark:hover:bg-[#1C1F1D] transition-colors">{{ __('navigation.view_all') }}</a>
             @endcanVisit
           </div>
         </div>
@@ -102,10 +102,10 @@
         <!-- Language Switcher Dropdown -->
         <div class="relative" x-data="{ open: false }">
           <button @click="open = !open"
-              class="h-9 px-2.5 rounded-lg text-[#4B524D] dark:text-[#A7B0AA] hover:bg-[#EEECE5] dark:hover:bg-[#1F2522] focus:outline-none focus:ring-2 focus:ring-[#06684C] transition-colors inline-flex items-center gap-1.5 text-xs font-medium"
+              class="h-8 px-2 rounded-lg text-[#6D7470] dark:text-[#787E7A] hover:text-[#141715] dark:hover:text-[#EDEDEB] hover:bg-[#F2F2EE] dark:hover:bg-[#1C1F1D] focus:outline-none focus:ring-2 focus:ring-[#06684C] transition-colors inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer"
               title="{{ __('navigation.language') }}"
               aria-label="{{ __('navigation.language') }}">
-            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5c-.006 2.16-.452 4.28-1.313 6.25L9.302 6.83a17.965 17.965 0 002.39-2.203H12.75z"></path>
             </svg>
             <span class="hidden md:inline-block">{{ strtoupper(app()->getLocale()) }}</span>
@@ -117,32 +117,32 @@
              x-transition:leave="transition ease-in duration-100"
              x-transition:leave-start="opacity-100"
              x-transition:leave-end="opacity-0"
-             class="absolute end-0 mt-2 w-44 bg-white dark:bg-[#151917] rounded-xl shadow-lg border border-[#DAD7CC] dark:border-[#2D3531] z-50 overflow-hidden p-1.5 space-y-0.5"
+             class="absolute end-0 mt-2 w-40 bg-white dark:bg-[#161817] rounded-lg shadow-sm border border-[#E5E5DF] dark:border-[#272B29] z-50 overflow-hidden p-1 space-y-0.5"
              style="display:none">
             <form action="{{ route('preferences.locale', 'id') }}" method="POST" class="block">
               @csrf
-              <button type="submit" class="w-full text-start px-3 py-2 rounded-lg text-xs font-medium flex items-center justify-between {{ app()->getLocale() === 'id' ? 'bg-[#DCF2E9] dark:bg-[#0A3D2C] text-[#044432] dark:text-[#56CF9E] font-semibold' : 'text-[#4B524D] dark:text-[#A7B0AA] hover:bg-[#F6F5F0] dark:hover:bg-[#1F2522]' }}">
+              <button type="submit" class="w-full text-start px-3 py-1.5 rounded-md text-xs font-medium flex items-center justify-between {{ app()->getLocale() === 'id' ? 'bg-[#E6F4EE] dark:bg-[#0C2E22] text-[#044432] dark:text-[#3FB984]' : 'text-[#4C524E] dark:text-[#A1A6A3] hover:bg-[#F2F2EE] dark:hover:bg-[#1C1F1D]' }}">
                 <span>Indonesia</span>
                 @if(app()->getLocale() === 'id')
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
                 @endif
               </button>
             </form>
             <form action="{{ route('preferences.locale', 'en') }}" method="POST" class="block">
               @csrf
-              <button type="submit" class="w-full text-start px-3 py-2 rounded-lg text-xs font-medium flex items-center justify-between {{ app()->getLocale() === 'en' ? 'bg-[#DCF2E9] dark:bg-[#0A3D2C] text-[#044432] dark:text-[#56CF9E] font-semibold' : 'text-[#4B524D] dark:text-[#A7B0AA] hover:bg-[#F6F5F0] dark:hover:bg-[#1F2522]' }}">
+              <button type="submit" class="w-full text-start px-3 py-1.5 rounded-md text-xs font-medium flex items-center justify-between {{ app()->getLocale() === 'en' ? 'bg-[#E6F4EE] dark:bg-[#0C2E22] text-[#044432] dark:text-[#3FB984]' : 'text-[#4C524E] dark:text-[#A1A6A3] hover:bg-[#F2F2EE] dark:hover:bg-[#1C1F1D]' }}">
                 <span>English</span>
                 @if(app()->getLocale() === 'en')
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
                 @endif
               </button>
             </form>
             <form action="{{ route('preferences.locale', 'ar') }}" method="POST" class="block">
               @csrf
-              <button type="submit" class="w-full text-start px-3 py-2 rounded-lg text-xs font-medium flex items-center justify-between {{ app()->getLocale() === 'ar' ? 'bg-[#DCF2E9] dark:bg-[#0A3D2C] text-[#044432] dark:text-[#56CF9E] font-semibold' : 'text-[#4B524D] dark:text-[#A7B0AA] hover:bg-[#F6F5F0] dark:hover:bg-[#1F2522]' }}">
+              <button type="submit" class="w-full text-start px-3 py-1.5 rounded-md text-xs font-medium flex items-center justify-between {{ app()->getLocale() === 'ar' ? 'bg-[#E6F4EE] dark:bg-[#0C2E22] text-[#044432] dark:text-[#3FB984]' : 'text-[#4C524E] dark:text-[#A1A6A3] hover:bg-[#F2F2EE] dark:hover:bg-[#1C1F1D]' }}">
                 <span>العربية</span>
                 @if(app()->getLocale() === 'ar')
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
                 @endif
               </button>
             </form>
@@ -154,7 +154,7 @@
           onclick="toggleTheme()"
           x-data="{ isDark: document.documentElement.classList.contains('dark') }"
           @theme-changed.window="isDark = $event.detail"
-          class="w-9 h-9 rounded-lg text-[#4B524D] dark:text-[#A7B0AA] hover:bg-[#EEECE5] dark:hover:bg-[#1F2522] focus:outline-none focus:ring-2 focus:ring-[#06684C] transition-colors inline-flex items-center justify-center"
+          class="w-8 h-8 rounded-lg text-[#6D7470] dark:text-[#787E7A] hover:text-[#141715] dark:hover:text-[#EDEDEB] hover:bg-[#F2F2EE] dark:hover:bg-[#1C1F1D] focus:outline-none focus:ring-2 focus:ring-[#06684C] transition-colors inline-flex items-center justify-center cursor-pointer"
           title="{{ __('navigation.theme') }}"
           aria-label="{{ __('navigation.theme') }}"
         >

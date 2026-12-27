@@ -1,4 +1,4 @@
-{{-- Dashboard Stat Card Component --}}
+{{-- Dashboard Stat Card Component: Quiet Numbers-First Utility --}}
 @props([
     'title',
     'value',
@@ -10,42 +10,18 @@
 ])
 
 @php
-    $colorMap = [
-        'primary' => [
-            'accent' => 'border-t-2 border-t-[#06684C] dark:border-t-[#56CF9E]',
-            'iconBg' => 'bg-[#DCF2E9] dark:bg-[#0A3D2C]',
-            'iconText' => 'text-[#06684C] dark:text-[#56CF9E]'
-        ],
-        'success' => [
-            'accent' => 'border-t-2 border-t-[#0F6B43] dark:border-t-[#4DD096]',
-            'iconBg' => 'bg-[#E3F4EC] dark:bg-[#0E3A28]',
-            'iconText' => 'text-[#0F6B43] dark:text-[#4DD096]'
-        ],
-        'danger' => [
-            'accent' => 'border-t-2 border-t-[#B81D24] dark:border-t-[#F46B6A]',
-            'iconBg' => 'bg-[#FCEDEC] dark:bg-[#491518]',
-            'iconText' => 'text-[#B81D24] dark:text-[#F46B6A]'
-        ],
-        'warning' => [
-            'accent' => 'border-t-2 border-t-[#8C5D08] dark:border-t-[#E4B95E]',
-            'iconBg' => 'bg-[#F8EFE0] dark:bg-[#3A2B0A]',
-            'iconText' => 'text-[#8C5D08] dark:text-[#E4B95E]'
-        ],
-        'info' => [
-            'accent' => 'border-t-2 border-t-[#1458A6] dark:border-t-[#7FB2F0]',
-            'iconBg' => 'bg-[#E5F0FB] dark:bg-[#102B4A]',
-            'iconText' => 'text-[#1458A6] dark:text-[#7FB2F0]'
-        ],
-        'secondary' => [
-            'accent' => 'border-t-2 border-t-[#8E8C82] dark:border-t-[#5A635E]',
-            'iconBg' => 'bg-[#EEECE5] dark:bg-[#1F2522]',
-            'iconText' => 'text-[#4B524D] dark:text-[#A7B0AA]'
-        ]
+    $dotMap = [
+        'primary' => 'bg-[#06684C] dark:bg-[#3FB984]',
+        'success' => 'bg-[#16804A] dark:bg-[#4CC38A]',
+        'danger' => 'bg-[#C62828] dark:bg-[#E5484D]',
+        'warning' => 'bg-[#8C5D08] dark:bg-[#D9AE57]',
+        'info' => 'bg-[#1458A6] dark:bg-[#7FB2F0]',
+        'secondary' => 'bg-[#6D7470] dark:bg-[#787E7A]',
     ];
 
-    $style = $colorMap[$color] ?? $colorMap['primary'];
+    $dotClass = $dotMap[$color] ?? $dotMap['primary'];
 
-    // Clean and parse strictly numeric/currency/percent values for Alpine.js count-up animation
+    // Clean and parse strictly numeric/currency/percent values for subtle count-up animation
     $numericValue = 0;
     $isNumericOnly = false;
     $rawValue = trim((string) $value);
@@ -68,52 +44,17 @@
     }
 @endphp
 
-<div class="bg-white dark:bg-[#151917] border border-[#DAD7CC] dark:border-[#2D3531] {{ $style['accent'] }} rounded-2xl p-5 card-hover">
-    <div class="flex items-start justify-between gap-3">
-        <div class="min-w-0">
-            <h3 class="text-xs font-medium text-[#4B524D] dark:text-[#A7B0AA] truncate">
+<div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-5 transition-colors hover:border-[#D4D4CC] dark:hover:border-[#343A37]">
+    <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+            <span class="w-1.5 h-1.5 rounded-full shrink-0 {{ $dotClass }}" aria-hidden="true"></span>
+            <h3 class="text-xs font-normal text-[#4C524E] dark:text-[#A1A6A3] truncate">
                 {{ $title }}
             </h3>
-            <div class="flex items-baseline flex-wrap mt-2 gap-x-2 gap-y-1">
-                <span class="text-2xl md:text-[28px] font-semibold text-[#141815] dark:text-[#ECEEEB] tracking-tight tabular-nums leading-none"
-                      @if($isNumericOnly)
-                      x-data="{ count: 0, target: {{ $numericValue }} }"
-                      x-init="
-                        let duration = 650;
-                        let startTimestamp = null;
-                        const step = (timestamp) => {
-                            if (!startTimestamp) startTimestamp = timestamp;
-                            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                            count = progress * target;
-                            if (progress < 1) {
-                                window.requestAnimationFrame(step);
-                            } else {
-                                count = target;
-                            }
-                        };
-                        window.requestAnimationFrame(step);
-                      "
-                      x-text="
-                        let display = count;
-                        @if($hasPrefix)
-                            display = 'Rp ' + Math.floor(display).toLocaleString('id-ID');
-                        @elseif($hasPercent)
-                            display = (Number.isInteger(display) ? display : display.toFixed(1)) + '%';
-                        @else
-                            display = Math.floor(display).toLocaleString('id-ID');
-                        @endif
-                        return display;
-                      "
-                      @endif
-                >
-                    {{ $value }}
-                </span>
-            </div>
         </div>
 
-        {{-- Icon --}}
         @if(isset($icon) || $slot->isNotEmpty())
-            <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 {{ $style['iconBg'] }} {{ $style['iconText'] }}">
+            <div class="w-4 h-4 flex items-center justify-center shrink-0 text-[#6D7470] dark:text-[#787E7A]">
                 @if(isset($icon))
                     {!! $icon !!}
                 @else
@@ -123,25 +64,51 @@
         @endif
     </div>
 
-    {{-- Trend / Subtext --}}
+    <div class="mt-3 flex items-baseline flex-wrap gap-x-2 gap-y-1">
+        <span class="text-[28px] font-medium text-[#141715] dark:text-[#EDEDEB] tracking-tight tabular-nums leading-none"
+              @if($isNumericOnly)
+              x-data="{ count: 0, target: {{ $numericValue }} }"
+              x-init="
+                let duration = 450;
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    count = progress * target;
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    } else {
+                        count = target;
+                    }
+                };
+                window.requestAnimationFrame(step);
+              "
+              x-text="
+                let display = count;
+                @if($hasPrefix)
+                    display = 'Rp ' + Math.floor(display).toLocaleString('id-ID');
+                @elseif($hasPercent)
+                    display = (Number.isInteger(display) ? display : display.toFixed(1)) + '%';
+                @else
+                    display = Math.floor(display).toLocaleString('id-ID');
+                @endif
+                return display;
+              "
+              @endif
+        >
+            {{ $value }}
+        </span>
+    </div>
+
     @if($trendValue || $trendText)
-        <div class="mt-3.5 pt-3 border-t border-[#E6E3D8] dark:border-[#242B27] flex items-center justify-between gap-2">
+        <div class="mt-3 flex items-center gap-2 text-xs">
             @if($trendValue)
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium tabular-nums {{ $trendDirection === 'up' ? 'bg-[#E3F4EC] dark:bg-[#0E3A28] text-[#0F6B43] dark:text-[#4DD096]' : 'bg-[#FCEDEC] dark:bg-[#491518] text-[#B81D24] dark:text-[#F46B6A]' }}">
-                    @if($trendDirection === 'up')
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
-                        </svg>
-                    @else
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                        </svg>
-                    @endif
-                    <span>{{ $trendValue }}</span>
+                <span class="font-mono-tabular font-medium {{ $trendDirection === 'up' ? 'text-[#0F6B43] dark:text-[#4CC38A]' : 'text-[#B81D24] dark:text-[#E5484D]' }}">
+                    <bdi dir="ltr">{{ $trendValue }}</bdi>
                 </span>
             @endif
             @if($trendText)
-                <span class="text-xs text-[#646D67] dark:text-[#88928B] truncate">
+                <span class="text-[#6D7470] dark:text-[#787E7A] truncate">
                     {{ $trendText }}
                 </span>
             @endif

@@ -24,67 +24,69 @@
   --color-gold-600: #8c5d08;
   --color-gold-700: #6b4605;
 
-  /* Warm Manuscript Paper & Obsidian Forest Neutrals */
-  --color-paper-50: #fbfbf8;
-  --color-paper-100: #f6f5f0;
-  --color-paper-200: #eeece5;
-  --color-paper-300: #dad7cc;
-  --color-ink-900: #141815;
-  --color-ink-600: #4b524d;
-  --color-ink-500: #646d67;
+  /* Quiet Architectural Neutrals (App & Editorial Paper) */
+  --color-paper-50: #fcfcfb;
+  --color-paper-100: #f9f9f7;
+  --color-paper-200: #f2f2ee;
+  --color-paper-300: #e5e5df;
+  --color-ink-900: #141715;
+  --color-ink-600: #4c524e;
+  --color-ink-500: #6d7470;
 
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Newsreader', 'Amiri', Georgia, Cambria, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-arabic: 'IBM Plex Sans Arabic', 'Amiri', ui-sans-serif, system-ui, sans-serif;
   --font-quran: 'Amiri', Georgia, serif;
 }
 
 :root {
-  --sula-bg: #f6f5f0;
+  --sula-bg: #f9f9f7;
   --sula-surface: #ffffff;
-  --sula-surface-subtle: #eeece5;
-  --sula-surface-raised: #e9e7df;
-  --sula-border: #dad7cc;
-  --sula-border-subtle: #e6e3da;
-  --sula-ink: #141815;
-  --sula-ink-secondary: #4b524d;
-  --sula-ink-muted: #646d67;
+  --sula-surface-subtle: #f2f2ee;
+  --sula-surface-raised: #ecece6;
+  --sula-border: #e5e5df;
+  --sula-border-subtle: #eeede7;
+  --sula-ink: #141715;
+  --sula-ink-secondary: #4c524e;
+  --sula-ink-muted: #6d7470;
   --sula-primary: #06684c;
-  --sula-primary-hover: #044432;
-  --sula-primary-soft: #dcf2e9;
+  --sula-primary-hover: #044c37;
+  --sula-primary-soft: #e6f4ee;
   --sula-primary-on-soft: #044432;
   --sula-gold: #8c5d08;
-  --sula-gold-bright: #c89328;
-  --sula-gold-soft: #faf0da;
-  --sula-rail-bg: #0f1d18;
-  --sula-rail-surface: #172b23;
-  --sula-rail-border: #243d33;
-  --sula-rail-text: #e6efea;
-  --sula-rail-muted: #9bb3a8;
+  --sula-gold-bright: #b68422;
+  --sula-gold-soft: #faf3e3;
+  --sula-rail-bg: #111312;
+  --sula-rail-surface: #1c211f;
+  --sula-rail-border: #1e2321;
+  --sula-rail-text: #e6e8e7;
+  --sula-rail-muted: #8a918d;
   --sula-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark {
-  --sula-bg: #0e1110;
-  --sula-surface: #151917;
-  --sula-surface-subtle: #1a1f1d;
-  --sula-surface-raised: #1f2522;
-  --sula-border: #2d3531;
-  --sula-border-subtle: #232a27;
-  --sula-ink: #eceeeb;
-  --sula-ink-secondary: #a7b0aa;
-  --sula-ink-muted: #88928b;
-  --sula-primary: #56cf9e;
-  --sula-primary-hover: #72dab0;
-  --sula-primary-soft: #0a3d2c;
-  --sula-primary-on-soft: #b4f1d5;
-  --sula-gold: #e4b95e;
-  --sula-gold-bright: #e4b95e;
-  --sula-gold-soft: #43310d;
-  --sula-rail-bg: #0a0f0d;
-  --sula-rail-surface: #141c19;
-  --sula-rail-border: #222d28;
-  --sula-rail-text: #dce6e0;
-  --sula-rail-muted: #85968d;
+  --sula-bg: #111211;
+  --sula-surface: #161817;
+  --sula-surface-subtle: #1c1f1d;
+  --sula-surface-raised: #222624;
+  --sula-border: #272b29;
+  --sula-border-subtle: #1f2321;
+  --sula-ink: #ededeb;
+  --sula-ink-secondary: #a1a6a3;
+  --sula-ink-muted: #787e7a;
+  --sula-primary: #3fb984;
+  --sula-primary-hover: #56cf9e;
+  --sula-primary-soft: #0c2e22;
+  --sula-primary-on-soft: #a7e8cb;
+  --sula-gold: #d9ae57;
+  --sula-gold-bright: #d9ae57;
+  --sula-gold-soft: #2e230d;
+  --sula-rail-bg: #0c0d0c;
+  --sula-rail-surface: #181b19;
+  --sula-rail-border: #1e2220;
+  --sula-rail-text: #e0e3e1;
+  --sula-rail-muted: #7c837f;
 }
 
 @layer base {
@@ -109,6 +111,15 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
   /* Strict Arabic RTL typography: zero letter spacing, comfortable diacritic line-height, no faux italic */
   [dir="rtl"] body,
   [dir="rtl"] * {
@@ -118,6 +129,11 @@
   [dir="rtl"] body {
     font-family: var(--font-arabic);
     line-height: 1.65;
+  }
+
+  [dir="rtl"] .font-display {
+    font-family: var(--font-quran);
+    line-height: 1.35;
   }
 
   [dir="rtl"] em,
@@ -131,30 +147,18 @@
   }
 }
 
-/* SULAONE Signature Surface Primitives */
+/* SULAONE Quiet Hairline Surface Primitives */
 .sula-card {
   background-color: var(--sula-surface);
   border: 1px solid var(--sula-border);
-  border-radius: 14px;
-  transition: border-color 160ms var(--sula-ease), background-color 160ms var(--sula-ease);
+  border-radius: 12px;
+  transition: border-color 150ms var(--sula-ease), background-color 150ms var(--sula-ease);
 }
 
 .sula-card-accent {
-  position: relative;
-  overflow: hidden;
-}
-
-.sula-card-accent::before {
-  content: "";
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: 0;
-  height: 2px;
-  background-color: var(--sula-primary);
-}
-
-.sula-card-accent-gold::before {
-  background-color: var(--sula-gold-bright);
+  background-color: var(--sula-surface);
+  border: 1px solid var(--sula-border);
+  border-radius: 12px;
 }
 
 /* Unified surface harmonization for legacy light & dark pages */

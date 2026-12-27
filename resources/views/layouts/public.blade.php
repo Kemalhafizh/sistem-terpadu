@@ -46,13 +46,13 @@
   }
   </script>
 
-  <!-- Fonts: Plus Jakarta Sans (Latin) & IBM Plex Sans Arabic + Amiri (Arabic RTL) -->
+  <!-- Fonts: Newsreader (Editorial Display), Plus Jakarta Sans (UI), IBM Plex Mono, IBM Plex Sans Arabic + Amiri -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   @if(app()->getLocale() === 'ar')
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
   @else
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   @endif
 
   <!-- Vite -->
@@ -72,17 +72,17 @@
   <style>
     body {
       font-family: {{ app()->getLocale() === 'ar' ? "'IBM Plex Sans Arabic', 'Amiri', ui-sans-serif, sans-serif" : "'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" }};
-      background-color: #F6F5F0;
+      background-color: #F9F9F7;
     }
 
     @@keyframes fade-in-up {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-in-up { animation: fade-in-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-fade-in-up { animation: fade-in-up 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
   </style>
 </head>
-<body class="text-[#141815] antialiased overflow-x-hidden selection:bg-[#06684C] selection:text-white"
+<body class="text-[#141715] antialiased overflow-x-hidden selection:bg-[#06684C] selection:text-white"
   x-data="{
     scrolled: false,
     mobileMenuOpen: false,
@@ -121,18 +121,17 @@
 >
 
   <!-- Navigation -->
-  <nav :class="{'bg-white/95 border-b border-[#DAD7CC]': scrolled || mobileMenuOpen, 'bg-[#F6F5F0]/90 border-b border-[#E6E3D8]': !scrolled && !mobileMenuOpen}"
-     class="fixed top-0 w-full z-50 backdrop-blur-sm transition-colors duration-200">
-    <div class="h-0.5 w-full bg-[#06684C]"></div>
-    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center gap-4">
+  <nav :class="{'bg-white/95 border-b border-[#E5E5DF]': scrolled || mobileMenuOpen, 'bg-[#F9F9F7]/90 border-b border-[#E5E5DF]/70': !scrolled && !mobileMenuOpen}"
+     class="fixed top-0 w-full z-50 backdrop-blur-xs transition-colors duration-150">
+    <div class="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center gap-4">
       <a href="{{ route('home') }}" class="flex items-center gap-3 min-w-0">
-        <div class="h-10 w-auto flex items-center justify-center p-1.5 rounded-xl bg-white border border-[#DAD7CC] shrink-0">
+        <div class="h-9 w-auto flex items-center justify-center shrink-0">
           <img src="{{ asset('images/logo-lonjong.png') }}" alt="{{ school_short_name() }}" class="h-full object-contain"
-             onerror="this.parentElement.innerHTML = '<span class=\'text-[#06684C] font-semibold text-sm px-2\'>Sulaone</span>'">
+             onerror="this.parentElement.innerHTML = '<span class=\'text-[#06684C] font-medium text-sm\'>Sulaone</span>'">
         </div>
-        <div class="hidden sm:block min-w-0">
-          <p class="text-sm font-semibold text-[#141815] leading-tight truncate">Sulaone</p>
-          <p class="text-[11px] font-medium text-[#4B524D] truncate">SISTA &bull; {{ school_short_name() }}</p>
+        <div class="hidden sm:block min-w-0 border-s border-[#E5E5DF] ps-3">
+          <p class="text-[14px] font-medium text-[#141715] leading-tight truncate">Sulaone</p>
+          <p class="text-[11px] text-[#6D7470] truncate">{{ school_short_name() }}</p>
         </div>
       </a>
 
@@ -256,80 +255,60 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-[#0F1D18] border-t-2 border-t-[#C89328] text-[#CFE0D7] pt-16 pb-10">
-    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mb-14">
+  <footer class="bg-[#111312] border-t border-[#1E2321] text-[#A7AEA9] pt-14 pb-10">
+    <div class="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mb-12">
         <!-- Branding -->
-        <div class="space-y-5">
-          <div class="h-12 w-auto inline-flex items-center justify-center p-1.5 rounded-xl bg-white">
+        <div class="space-y-4">
+          <div class="h-11 w-auto inline-flex items-center px-2.5 py-1.5 rounded-lg bg-white">
             <img src="{{ asset('images/logo-lonjong.png') }}" alt="{{ school_short_name() }}" class="h-full object-contain" onerror="this.style.display='none'">
-            <span class="ms-2.5 font-semibold text-[#141815] text-sm">{{ school_short_name() }}</span>
           </div>
-          <p class="text-[#9BB3A8] text-sm leading-relaxed">
+          <p class="text-[#8A918D] text-sm leading-relaxed">
             {{ __('public.footer_tagline') }}
           </p>
         </div>
 
         <!-- Links 1 -->
-        <div class="lg:ps-6">
-          <h5 class="text-white font-semibold mb-4 text-sm flex items-center gap-2.5">
-            <span class="w-4 h-0.5 bg-[#C89328]"></span>
-            <span>{{ __('public.footer_header_portal') }}</span>
-          </h5>
-          <ul class="space-y-2.5">
-            <li><a href="{{ route('login') }}" class="text-[#9BB3A8] hover:text-white transition-colors text-sm">{{ __('public.nav_portal') }}</a></li>
-            <li><a href="{{ route('public.posts') }}" class="text-[#9BB3A8] hover:text-white transition-colors text-sm">{{ __('public.nav_news') }}</a></li>
-            <li><a href="{{ route('public.gallery') }}" class="text-[#9BB3A8] hover:text-white transition-colors text-sm">{{ __('public.nav_gallery') }}</a></li>
-            <li><a href="{{ route('spmb.welcome') }}" class="text-[#9BB3A8] hover:text-white transition-colors text-sm">{{ __('spmb.spmb_title') }}</a></li>
+        <div>
+          <h5 class="text-white font-medium mb-4 text-sm">{{ __('public.footer_header_portal') }}</h5>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="{{ route('login') }}" class="text-[#8A918D] hover:text-white transition-colors">{{ __('public.nav_portal') }}</a></li>
+            <li><a href="{{ route('public.posts') }}" class="text-[#8A918D] hover:text-white transition-colors">{{ __('public.nav_news') }}</a></li>
+            <li><a href="{{ route('public.gallery') }}" class="text-[#8A918D] hover:text-white transition-colors">{{ __('public.nav_gallery') }}</a></li>
+            <li><a href="{{ route('spmb.welcome') }}" class="text-[#8A918D] hover:text-white transition-colors">{{ __('spmb.spmb_title') }}</a></li>
           </ul>
         </div>
 
         <!-- Links 2 -->
-        <div class="lg:ps-6">
-          <h5 class="text-white font-semibold mb-4 text-sm flex items-center gap-2.5">
-            <span class="w-4 h-0.5 bg-[#C89328]"></span>
-            <span>{{ __('public.footer_header_pages') }}</span>
-          </h5>
-          <ul class="space-y-2.5">
-            <li><a href="{{ route('public.about') }}" class="text-[#9BB3A8] hover:text-white transition-colors text-sm">{{ __('public.nav_about') }}</a></li>
-            <li><a href="{{ route('public.facilities') }}" class="text-[#9BB3A8] hover:text-white transition-colors text-sm">{{ __('public.nav_facilities') }}</a></li>
-            <li><a href="{{ route('public.achievements') }}" class="text-[#9BB3A8] hover:text-white transition-colors text-sm">{{ __('public.nav_achievements') }}</a></li>
-            <li><a href="{{ route('public.staff-directory') }}" class="text-[#9BB3A8] hover:text-white transition-colors text-sm">{{ __('public.nav_staff') }}</a></li>
-            <li><a href="{{ route('public.virtual-tour') }}" class="text-[#9BB3A8] hover:text-white transition-colors text-sm">{{ __('public.nav_virtual_tour') }}</a></li>
+        <div>
+          <h5 class="text-white font-medium mb-4 text-sm">{{ __('public.footer_header_pages') }}</h5>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="{{ route('public.about') }}" class="text-[#8A918D] hover:text-white transition-colors">{{ __('public.nav_about') }}</a></li>
+            <li><a href="{{ route('public.facilities') }}" class="text-[#8A918D] hover:text-white transition-colors">{{ __('public.nav_facilities') }}</a></li>
+            <li><a href="{{ route('public.achievements') }}" class="text-[#8A918D] hover:text-white transition-colors">{{ __('public.nav_achievements') }}</a></li>
+            <li><a href="{{ route('public.staff-directory') }}" class="text-[#8A918D] hover:text-white transition-colors">{{ __('public.nav_staff') }}</a></li>
+            <li><a href="{{ route('public.virtual-tour') }}" class="text-[#8A918D] hover:text-white transition-colors">{{ __('public.nav_virtual_tour') }}</a></li>
             @if(isset($navPages))
               @foreach($navPages as $navPage)
-                <li><a href="{{ route('public.page', $navPage->slug) }}" class="text-[#9BB3A8] hover:text-white transition-colors text-sm">{{ $navPage->title }}</a></li>
+                <li><a href="{{ route('public.page', $navPage->slug) }}" class="text-[#8A918D] hover:text-white transition-colors">{{ $navPage->title }}</a></li>
               @endforeach
             @endif
           </ul>
         </div>
 
         <!-- Contact -->
-        <div class="lg:ps-6">
-          <h5 class="text-white font-semibold mb-4 text-sm flex items-center gap-2.5">
-            <span class="w-4 h-0.5 bg-[#C89328]"></span>
-            <span>{{ __('public.footer_header_contact') }}</span>
-          </h5>
-          <ul class="space-y-4">
-            <li class="flex items-start gap-3">
-              <div class="w-9 h-9 rounded-lg bg-[#172B23] flex items-center justify-center shrink-0 border border-[#243D33]">
-                <svg class="w-4 h-4 text-[#56CF9E]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path></svg>
-              </div>
-              <span class="text-[#9BB3A8] text-sm leading-relaxed">{{ __('public.footer_address') }}</span>
-            </li>
-            <li class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-lg bg-[#172B23] flex items-center justify-center shrink-0 border border-[#243D33]">
-                <svg class="w-4 h-4 text-[#56CF9E]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8"></path></svg>
-              </div>
-              <span class="text-[#9BB3A8] text-sm">{{ school_email() }}</span>
-            </li>
+        <div>
+          <h5 class="text-white font-medium mb-4 text-sm">{{ __('public.footer_header_contact') }}</h5>
+          <ul class="space-y-3 text-sm text-[#8A918D]">
+            <li class="leading-relaxed">{{ __('public.footer_address') }}</li>
+            <li class="font-mono-tabular text-xs text-[#D5DAD7]">{{ school_email() }}</li>
           </ul>
         </div>
       </div>
 
-      <div class="border-t border-[#1E332A] pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-[#9BB3A8]">
+      <div class="border-t border-[#1E2321] pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-[#7C837F]">
         <p>&copy; {{ date('Y') }} {{ __('public.footer_copyright', school_placeholders()) }}</p>
-        <p class="font-medium text-[#DCE6E0]">Sulaone &bull; SISTA {{ school_short_name() }}</p>
+        <p class="text-[#A7AEA9]">Sulaone &middot; {{ school_short_name() }}</p>
       </div>
     </div>
   </footer>

@@ -11,17 +11,19 @@ beforeEach(function () {
     Notification::fake();
 });
 
-test('unified SULAONE design tokens and FigCraft Code Connect manifest are present and valid', function () {
+test('unified SULAONE Ghost-Mode design tokens and FigCraft Code Connect manifest are present and valid', function () {
     $css = file_get_contents(resource_path('css/app.css')) ?: '';
 
     expect($css)
         ->toContain('--sula-primary: #06684c')
-        ->toContain('--sula-bg: #f6f5f0')
-        ->toContain('--sula-gold: #8c5d08')
-        ->toContain('--sula-bg: #0e1110')
+        ->toContain('--sula-bg: #f9f9f7')
+        ->toContain('--sula-bg: #111211')
+        ->toContain('--font-display:')
+        ->toContain('Newsreader')
         ->toContain('Plus Jakarta Sans')
+        ->toContain('IBM Plex Mono')
         ->toContain('IBM Plex Sans Arabic')
-        ->toContain('.sula-card-accent')
+        ->toContain('.sula-card')
         ->toContain('letter-spacing: 0 !important');
 
     $figcraftFile = base_path('design/sulaone-design-system.figcraft');
@@ -35,34 +37,39 @@ test('unified SULAONE design tokens and FigCraft Code Connect manifest are prese
         ->and($decoded['links'] ?? [])->toHaveCount(7);
 });
 
-test('public welcome landing page and login portal render with SULAONE Manuscript Paper and Heritage Emerald system', function () {
+test('public welcome landing page and login portal use calm editorial design with official school logos and zero AI-slop pills', function () {
     $welcomeHtml = $this->get(route('home'))
         ->assertOk()
         ->getContent();
 
     expect($welcomeHtml)
+        ->toContain('Newsreader')
         ->toContain('Plus Jakarta Sans')
         ->toContain('#06684C')
-        ->toContain('#F6F5F0')
+        ->toContain('#F9F9F7')
         ->toContain('Sulaone')
         ->toContain('images/logo-lonjong.png')
-        ->toContain('images/logo-kotak.png');
+        ->toContain('images/logo-kotak.png')
+        ->toContain('images/login-hero.jpg')
+        ->not->toContain('bg-indigo-')
+        ->not->toContain('font-black');
 
     $loginHtml = $this->get(route('login'))
         ->assertOk()
         ->getContent();
 
     expect($loginHtml)
-        ->toContain('sula-card-accent')
-        ->toContain('#0F1D18')
+        ->toContain('sula-card')
+        ->toContain('Newsreader')
         ->toContain('#06684C')
         ->toContain('images/logo-kotak.png')
         ->toContain('name="_token"')
         ->toContain('name="email"')
-        ->toContain('name="password"');
+        ->toContain('name="password"')
+        ->not->toContain('font-black');
 });
 
-test('authenticated dashboard renders Obsidian Emerald sidebar, official school logo, responsive mobile bottom navigation, and Arabic RTL mode', function () {
+test('authenticated dashboard renders quiet graphite sidebar, official school logo, responsive mobile bottom navigation, and Arabic RTL mode without AI slop', function () {
     expect(is_file(public_path('images/logo-kotak.png')))->toBeTrue()
         ->and(is_file(public_path('images/logo-lonjong.png')))->toBeTrue();
 
@@ -77,11 +84,13 @@ test('authenticated dashboard renders Obsidian Emerald sidebar, official school 
         ->getContent();
 
     expect($html)
-        ->toContain('bg-[#0F1D18]')
+        ->toContain('bg-[#111312]')
         ->toContain('images/logo-kotak.png')
         ->toContain('pb-mobile-nav')
         ->toContain('md:hidden fixed bottom-0')
-        ->toContain('border-t-[#C89328]');
+        ->not->toContain('bg-indigo-')
+        ->not->toContain('font-black')
+        ->not->toContain('uppercase tracking-widest');
 
     $admin->update(['preferred_locale' => 'ar']);
 

@@ -9,7 +9,7 @@
       </div>
 
       <!-- Child Switcher Tab -->
-      <div class="bg-[#F6F5F0] dark:bg-[#1A1F1D] p-1 rounded-xl border border-[#DAD7CC] dark:border-[#2D3531] flex flex-wrap gap-1">
+      <div class="bg-[#F9F9F7] dark:bg-[#1C1F1D] p-1 rounded-xl border border-[#E5E5DF] dark:border-[#272B29] flex flex-wrap gap-1">
         @foreach($children as $child)
           <a href="{{ route('parent-portal.dashboard', ['child_id' => $child->id]) }}"
             class="px-3.5 py-2 rounded-lg text-xs font-medium transition-colors flex items-center gap-2 {{ $student->id === $child->id ? 'bg-[#06684C] dark:bg-[#56CF9E] text-white dark:text-[#023424] font-semibold' : 'text-[#4B524D] dark:text-[#A7B0AA] hover:bg-white dark:hover:bg-[#151917]' }}">
@@ -34,28 +34,27 @@
       @endif
 
       <!-- 1. Profile & Quick Links Header Section -->
-      <div class="bg-[#0F1D18] dark:bg-[#12201B] border border-[#243D33] border-t-2 border-t-[#C89328] rounded-2xl p-6 md:p-7 text-white relative overflow-hidden">
+      <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6">
 
-        <div class="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
           <!-- Profile Widget -->
-          <div class="flex items-center gap-4 sm:gap-5">
-            <div class="w-16 h-16 bg-[#172B23] border border-[#243D33] rounded-2xl flex items-center justify-center font-semibold text-2xl text-[#E4B95E] shrink-0">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 bg-[#F2F2EE] dark:bg-[#1C1F1D] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl flex items-center justify-center font-medium text-xl text-[#141715] dark:text-[#EDEDEB] shrink-0">
               {{ strtoupper(substr($student->user->name, 0, 1)) }}
             </div>
             <div>
-              <span class="px-2.5 py-0.5 bg-[#172B23] border border-[#243D33] text-xs font-medium rounded-full text-[#E4B95E]">
+              <p class="text-xs font-medium text-[#06684C] dark:text-[#3FB984]">
                 {{ $classroom->name ?? 'Belum Ada Kelas' }}
-              </span>
-              <h3 class="text-xl sm:text-2xl font-semibold mt-2 tracking-tight text-white">{{ $student->user->name }}</h3>
-              <p class="text-xs text-[#CFE0D7] mt-1 flex items-center flex-wrap gap-3 tabular-nums">
-                <span>NIS: <strong class="text-white font-semibold">{{ $student->nis }}</strong></span>
-                <span class="opacity-40">|</span>
-                <span>NISN: <strong class="text-white font-semibold">{{ $student->nisn }}</strong></span>
+              </p>
+              <h3 class="text-xl font-medium mt-0.5 tracking-tight text-[#141715] dark:text-[#EDEDEB]">{{ $student->user->name }}</h3>
+              <p class="text-xs text-[#4C524E] dark:text-[#A1A6A3] mt-1 flex items-center flex-wrap gap-2.5 font-mono-tabular">
+                <span>NIS {{ $student->nis }}</span>
+                <span class="text-[#D4D4CC] dark:text-[#272B29]">&middot;</span>
+                <span>NISN {{ $student->nisn }}</span>
               </p>
               @if($teacher)
-                <p class="text-xs text-[#9BB3A8] mt-1.5 flex items-center gap-1.5">
-                  <svg class="w-4 h-4 text-[#56CF9E]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-                  <span>Wali Kelas: <strong class="text-white font-medium">{{ $teacher->name }}</strong></span>
+                <p class="text-xs text-[#6D7470] dark:text-[#787E7A] mt-1">
+                  Wali Kelas: <span class="text-[#141715] dark:text-[#EDEDEB] font-medium">{{ $teacher->name }}</span>
                 </p>
               @endif
             </div>
@@ -63,35 +62,35 @@
 
           <!-- Quick Menu Buttons -->
           <div class="flex flex-wrap gap-2 w-full lg:w-auto lg:max-w-xl lg:justify-end">
-            <a href="{{ route('parent-portal.report-card', $student) }}" class="px-3.5 py-2 bg-[#172B23] hover:bg-[#1F372D] border border-[#243D33] text-[#E6EEE9] rounded-xl text-xs font-medium transition-colors">
+            <a href="{{ route('parent-portal.report-card', $student) }}" class="px-3 py-1.5 bg-[#F9F9F7] dark:bg-[#1C1F1D] hover:bg-[#F2F2EE] dark:hover:bg-[#222624] border border-[#E5E5DF] dark:border-[#272B29] text-[#141715] dark:text-[#EDEDEB] rounded-lg text-xs font-medium transition-colors">
                {{ __('Rapor Akademik') }}
             </a>
-            <a href="{{ route('p5.reports.show', $student) }}" class="px-3.5 py-2 bg-[#172B23] hover:bg-[#1F372D] border border-[#243D33] text-[#E6EEE9] rounded-xl text-xs font-medium transition-colors">
+            <a href="{{ route('p5.reports.show', $student) }}" class="px-3 py-1.5 bg-[#F9F9F7] dark:bg-[#1C1F1D] hover:bg-[#F2F2EE] dark:hover:bg-[#222624] border border-[#E5E5DF] dark:border-[#272B29] text-[#141715] dark:text-[#EDEDEB] rounded-lg text-xs font-medium transition-colors">
                {{ __('Rapor Projek P5') }}
             </a>
-            <a href="{{ route('parent-portal.daily-assessments', $student) }}" class="px-3.5 py-2 bg-[#172B23] hover:bg-[#1F372D] border border-[#243D33] text-[#E6EEE9] rounded-xl text-xs font-medium transition-colors">
+            <a href="{{ route('parent-portal.daily-assessments', $student) }}" class="px-3 py-1.5 bg-[#F9F9F7] dark:bg-[#1C1F1D] hover:bg-[#F2F2EE] dark:hover:bg-[#222624] border border-[#E5E5DF] dark:border-[#272B29] text-[#141715] dark:text-[#EDEDEB] rounded-lg text-xs font-medium transition-colors">
                Nilai Harian
             </a>
-            <a href="{{ route('parent-portal.schedule', $student) }}" class="px-3.5 py-2 bg-[#172B23] hover:bg-[#1F372D] border border-[#243D33] text-[#E6EEE9] rounded-xl text-xs font-medium transition-colors">
+            <a href="{{ route('parent-portal.schedule', $student) }}" class="px-3 py-1.5 bg-[#F9F9F7] dark:bg-[#1C1F1D] hover:bg-[#F2F2EE] dark:hover:bg-[#222624] border border-[#E5E5DF] dark:border-[#272B29] text-[#141715] dark:text-[#EDEDEB] rounded-lg text-xs font-medium transition-colors">
                Jadwal Mingguan
             </a>
-            <a href="{{ route('parent-portal.attendance', $student) }}" class="px-3.5 py-2 bg-[#172B23] hover:bg-[#1F372D] border border-[#243D33] text-[#E6EEE9] rounded-xl text-xs font-medium transition-colors">
+            <a href="{{ route('parent-portal.attendance', $student) }}" class="px-3 py-1.5 bg-[#F9F9F7] dark:bg-[#1C1F1D] hover:bg-[#F2F2EE] dark:hover:bg-[#222624] border border-[#E5E5DF] dark:border-[#272B29] text-[#141715] dark:text-[#EDEDEB] rounded-lg text-xs font-medium transition-colors">
                Log Presensi
             </a>
-            <a href="{{ route('parent-portal.billings', $student) }}" class="px-3.5 py-2 bg-[#172B23] hover:bg-[#1F372D] border border-[#243D33] text-[#E6EEE9] rounded-xl text-xs font-medium transition-colors">
+            <a href="{{ route('parent-portal.billings', $student) }}" class="px-3 py-1.5 bg-[#F9F9F7] dark:bg-[#1C1F1D] hover:bg-[#F2F2EE] dark:hover:bg-[#222624] border border-[#E5E5DF] dark:border-[#272B29] text-[#141715] dark:text-[#EDEDEB] rounded-lg text-xs font-medium transition-colors">
                Tagihan SPP
             </a>
             @if(Route::has('parent-portal.leave-requests.index'))
-              <a href="{{ route('parent-portal.leave-requests.index') }}" class="px-3.5 py-2 bg-[#172B23] hover:bg-[#1F372D] border border-[#243D33] text-[#E6EEE9] rounded-xl text-xs font-medium transition-colors">
+              <a href="{{ route('parent-portal.leave-requests.index') }}" class="px-3 py-1.5 bg-[#F9F9F7] dark:bg-[#1C1F1D] hover:bg-[#F2F2EE] dark:hover:bg-[#222624] border border-[#E5E5DF] dark:border-[#272B29] text-[#141715] dark:text-[#EDEDEB] rounded-lg text-xs font-medium transition-colors">
                  Ajukan Izin/Sakit
               </a>
             @endif
             @if(Route::has('students.ledger'))
-              <a href="{{ route('students.ledger', $student) }}" class="px-3.5 py-2 bg-[#172B23] hover:bg-[#1F372D] border border-[#243D33] text-[#E6EEE9] rounded-xl text-xs font-medium transition-colors">
+              <a href="{{ route('students.ledger', $student) }}" class="px-3 py-1.5 bg-[#F9F9F7] dark:bg-[#1C1F1D] hover:bg-[#F2F2EE] dark:hover:bg-[#222624] border border-[#E5E5DF] dark:border-[#272B29] text-[#141715] dark:text-[#EDEDEB] rounded-lg text-xs font-medium transition-colors">
                  Buku Induk
               </a>
             @endif
-            <a href="{{ route('parent-portal.messages', ['child_id' => $student->id]) }}" class="px-4 py-2 bg-[#06684C] hover:bg-[#087D5B] text-white rounded-xl text-xs font-semibold transition-colors inline-flex items-center justify-center gap-1.5">
+            <a href="{{ route('parent-portal.messages', ['child_id' => $student->id]) }}" class="px-3.5 py-1.5 bg-[#06684C] hover:bg-[#044C37] text-white rounded-lg text-xs font-medium transition-colors inline-flex items-center justify-center">
                Chat Wali Kelas
             </a>
           </div>
@@ -108,7 +107,7 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
             <!-- Academic Widget -->
-            <div class="bg-white dark:bg-[#151917] rounded-2xl p-5 border border-[#DAD7CC] dark:border-[#2D3531] border-t-2 border-t-[#06684C] dark:border-t-[#56CF9E] flex flex-col justify-between">
+            <div class="bg-white dark:bg-[#161817] rounded-2xl p-5 border border-[#E5E5DF] dark:border-[#272B29] flex flex-col justify-between">
               <div>
                 <div class="flex justify-between items-center mb-4">
                   <h4 class="text-xs font-medium text-[#4B524D] dark:text-[#A7B0AA]">Akademik & Perkembangan</h4>
@@ -143,7 +142,7 @@
             </div>
 
             <!-- Attendance Widget -->
-            <div class="bg-white dark:bg-[#151917] rounded-2xl p-5 border border-[#DAD7CC] dark:border-[#2D3531] border-t-2 border-t-[#8C5D08] dark:border-t-[#E4B95E] flex flex-col justify-between">
+            <div class="bg-white dark:bg-[#161817] rounded-2xl p-5 border border-[#E5E5DF] dark:border-[#272B29] flex flex-col justify-between">
               <div>
                 <div class="flex justify-between items-center mb-4">
                   <h4 class="text-xs font-medium text-[#4B524D] dark:text-[#A7B0AA]">Persentase Kehadiran</h4>
@@ -158,7 +157,7 @@
                       <path class="text-[#EEECE5] dark:text-[#242B27]" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                       <path class="text-[#06684C] dark:text-[#56CF9E]" stroke-dasharray="{{ $hadirPercentage }}, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                     </svg>
-                    <span class="absolute text-lg font-black text-slate-800 dark:text-white">{{ $hadirPercentage }}%</span>
+                    <span class="absolute text-lg font-medium text-slate-800 dark:text-white">{{ $hadirPercentage }}%</span>
                   </div>
                   <div class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
                     <div class="flex items-center gap-2">
@@ -171,13 +170,13 @@
                     </div>
                     <div class="flex items-center gap-2">
                       <span class="w-2.5 h-2.5 bg-red-500 rounded-full"></span>
-                      <span>Alpa: <strong class="{{ $alpa > 0 ? 'text-red-600 dark:text-red-400 font-black' : '' }}">{{ $alpa }} Hari</strong></span>
+                      <span>Alpa: <strong class="{{ $alpa > 0 ? 'text-red-600 dark:text-red-400 font-medium' : '' }}">{{ $alpa }} Hari</strong></span>
                     </div>
                   </div>
                 </div>
               </div>
               <div class="mt-6">
-                <a href="{{ route('parent-portal.attendance', $student) }}" class="text-xs font-black uppercase text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 tracking-wider flex items-center gap-1">
+                <a href="{{ route('parent-portal.attendance', $student) }}" class="text-xs font-medium uppercase text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 tracking-wider flex items-center gap-1">
                   Detail Kalender Kehadiran
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                 </a>
@@ -188,8 +187,8 @@
 
           <!-- ApexCharts running grades trend -->
           @if(count($chartData) > 0)
-            <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 shadow-sm border border-slate-200/70 dark:border-slate-700">
-              <h4 class="text-sm font-black text-slate-800 dark:text-white mb-6 uppercase tracking-wider">Grafik Tren Nilai Mata Pelajaran</h4>
+            <div class="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm border border-slate-200/70 dark:border-slate-700">
+              <h4 class="text-sm font-medium text-slate-800 dark:text-white mb-6">Grafik Tren Nilai Mata Pelajaran</h4>
               <div id="gradesTrendChart" class="w-full h-72"></div>
             </div>
           @endif
@@ -198,12 +197,12 @@
           <div class="bg-white rounded-[2.5rem] p-6 shadow-sm border border-gray-200/60">
             <div class="flex justify-between items-center mb-6">
               <div>
-                <h4 class="text-sm font-black text-gray-800 uppercase tracking-wider">Keuangan & SPP Siswa</h4>
+                <h4 class="text-sm font-medium text-gray-800">Keuangan & SPP Siswa</h4>
                 <p class="text-xs text-gray-400 font-semibold mt-1">Daftar tagihan yang harus diselesaikan</p>
               </div>
               <div class="text-right">
-                <p class="text-xs font-black text-gray-400 uppercase tracking-widest">Total Tunggakan</p>
-                <p class="text-2xl font-black {{ $totalUnpaidAmount > 0 ? 'text-red-500' : 'text-emerald-500' }} mt-0.5">
+                <p class="text-xs font-medium text-gray-400">Total Tunggakan</p>
+                <p class="text-2xl font-medium {{ $totalUnpaidAmount > 0 ? 'text-red-500' : 'text-emerald-500' }} mt-0.5">
                   Rp {{ number_format($totalUnpaidAmount, 0, ',', '.') }}
                 </p>
               </div>
@@ -217,13 +216,13 @@
                       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
                     <div>
-                      <h5 class="font-extrabold text-sm text-gray-800">{{ $bill->category->name }}</h5>
+                      <h5 class="font-semibold text-sm text-gray-800">{{ $bill->category->name }}</h5>
                       <p class="text-xs text-gray-400 mt-1">Jatuh Tempo: <strong>{{ \Carbon\Carbon::parse($bill->due_date)->isoFormat('D MMMM YYYY') }}</strong></p>
                     </div>
                   </div>
                   <div class="flex items-center gap-4">
-                    <span class="text-sm font-black text-gray-800">Rp {{ number_format($bill->remaining_balance, 0, ',', '.') }}</span>
-                    <a href="{{ route('parent-portal.billings.checkout', $bill->id) }}" class="px-4 py-2 bg-primary-600 hover:bg-primary-500 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-md shadow-primary-900/10 transition-all duration-300">
+                    <span class="text-sm font-medium text-gray-800">Rp {{ number_format($bill->remaining_balance, 0, ',', '.') }}</span>
+                    <a href="{{ route('parent-portal.billings.checkout', $bill->id) }}" class="px-4 py-2 bg-primary-600 hover:bg-primary-500 text-white rounded-xl text-xs font-medium shadow-md shadow-primary-900/10 transition-colors duration-150">
                       Bayar
                     </a>
                   </div>
@@ -240,25 +239,25 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             
             <!-- BK Points Behavior Widget -->
-            <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-200/60 flex flex-col justify-between group hover:shadow-md transition-all duration-300">
+            <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-200/60 flex flex-col justify-between group hover:shadow-md transition-colors duration-150">
               <div>
                 <div class="flex justify-between items-center mb-6">
-                  <h4 class="text-xs font-black text-gray-400 uppercase tracking-widest">Catatan Perilaku & BK</h4>
+                  <h4 class="text-xs font-medium text-gray-400">Catatan Perilaku & BK</h4>
                   <span class="w-8 h-8 rounded-xl bg-orange-50 flex items-center justify-center text-orange-600">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                   </span>
                 </div>
                 <div class="flex items-baseline gap-2 mb-4">
-                  <span class="text-5xl font-black tracking-tight {{ $totalPoints > 50 ? 'text-red-500' : 'text-primary-600' }}">{{ $totalPoints }}</span>
+                  <span class="text-5xl font-medium tracking-tight {{ $totalPoints > 50 ? 'text-red-500' : 'text-primary-600' }}">{{ $totalPoints }}</span>
                   <span class="text-sm font-bold text-gray-400">Poin Pelanggaran</span>
                 </div>
                 
                 <div class="space-y-3">
-                  <p class="text-[10px] font-black uppercase text-gray-400 tracking-wider">Log Perilaku Terakhir</p>
+                  <p class="text-[10px] font-medium uppercase text-gray-400 tracking-wider">Log Perilaku Terakhir</p>
                   @forelse($recentPointLogs as $log)
                     <div class="flex justify-between items-start gap-3 text-xs border-b border-gray-50 pb-2">
                       <span class="text-gray-600 font-semibold truncate">{{ $log->description }}</span>
-                      <span class="font-black whitespace-nowrap {{ $log->points > 0 ? 'text-red-500' : 'text-emerald-500' }}">{{ $log->points > 0 ? "+{$log->points}" : $log->points }} Poin</span>
+                      <span class="font-medium whitespace-nowrap {{ $log->points > 0 ? 'text-red-500' : 'text-emerald-500' }}">{{ $log->points > 0 ? "+{$log->points}" : $log->points }} Poin</span>
                     </div>
                   @empty
                     <p class="text-xs text-gray-400 italic">Belum ada catatan pelanggaran.</p>
@@ -268,10 +267,10 @@
             </div>
 
             <!-- UKS Health logs Widget -->
-            <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-200/60 flex flex-col justify-between group hover:shadow-md transition-all duration-300">
+            <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-200/60 flex flex-col justify-between group hover:shadow-md transition-colors duration-150">
               <div>
                 <div class="flex justify-between items-center mb-6">
-                  <h4 class="text-xs font-black text-gray-400 uppercase tracking-widest">Catatan Kesehatan UKS</h4>
+                  <h4 class="text-xs font-medium text-gray-400">Catatan Kesehatan UKS</h4>
                   <span class="w-8 h-8 rounded-xl bg-teal-50 flex items-center justify-center text-teal-600">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
                   </span>
@@ -280,22 +279,22 @@
                 @if($latestUksVisit)
                   <div class="space-y-4">
                     <div>
-                      <p class="text-[10px] font-black text-teal-600 uppercase tracking-widest">Kunjungan Terakhir</p>
-                      <p class="text-sm font-extrabold text-gray-800 mt-1">{{ \Carbon\Carbon::parse($latestUksVisit->visit_time)->isoFormat('D MMMM YYYY HH:mm') }}</p>
+                      <p class="text-[10px] font-medium text-teal-600">Kunjungan Terakhir</p>
+                      <p class="text-sm font-semibold text-gray-800 mt-1">{{ \Carbon\Carbon::parse($latestUksVisit->visit_time)->isoFormat('D MMMM YYYY HH:mm') }}</p>
                     </div>
                     <div class="grid grid-cols-2 gap-4 text-xs">
                       <div class="bg-teal-50/50 p-2.5 rounded-xl border border-teal-100/50">
                         <span class="text-gray-400 font-semibold block uppercase text-[9px]">Keluhan</span>
-                        <strong class="text-teal-800 font-black block mt-0.5">{{ $latestUksVisit->complaint }}</strong>
+                        <strong class="text-teal-800 font-medium block mt-0.5">{{ $latestUksVisit->complaint }}</strong>
                       </div>
                       <div class="bg-teal-50/50 p-2.5 rounded-xl border border-teal-100/50">
                         <span class="text-gray-400 font-semibold block uppercase text-[9px]">Tindakan</span>
-                        <strong class="text-teal-800 font-black block mt-0.5">{{ $latestUksVisit->treatment }}</strong>
+                        <strong class="text-teal-800 font-medium block mt-0.5">{{ $latestUksVisit->treatment }}</strong>
                       </div>
                     </div>
                     @if(count($latestUksVisit->medicines) > 0)
                       <div>
-                        <span class="text-[10px] font-black uppercase text-gray-400 tracking-wider">Obat Diberikan:</span>
+                        <span class="text-[10px] font-medium uppercase text-gray-400 tracking-wider">Obat Diberikan:</span>
                         <div class="flex flex-wrap gap-1.5 mt-1.5">
                           @foreach($latestUksVisit->medicines as $med)
                             <span class="px-2.5 py-1 bg-gray-100 text-gray-700 text-[10px] font-bold rounded-lg border border-gray-200">
@@ -320,10 +319,10 @@
           <div class="bg-white rounded-[2.5rem] p-6 shadow-sm border border-gray-200/60">
             <div class="flex justify-between items-center mb-6">
               <div>
-                <h4 class="text-sm font-black text-gray-800 uppercase tracking-wider">Jadwal Bimbingan Konseling</h4>
+                <h4 class="text-sm font-medium text-gray-800">Jadwal Bimbingan Konseling</h4>
                 <p class="text-xs text-gray-400 font-semibold mt-1">Sesi bimbingan terjadwal & non-konfidensial</p>
               </div>
-              <span class="px-2.5 py-1 bg-primary-50 text-primary-600 rounded-lg text-xs font-black uppercase tracking-wider">
+              <span class="px-2.5 py-1 bg-primary-50 text-primary-600 rounded-lg text-xs font-medium">
                 General
               </span>
             </div>
@@ -332,9 +331,9 @@
               @forelse($counselingSessions as $session)
                 <div class="p-4 bg-gray-50 rounded-2xl border border-gray-100 flex justify-between items-center">
                   <div>
-                    <h5 class="text-sm font-extrabold text-gray-800 flex items-center gap-2">
+                    <h5 class="text-sm font-semibold text-gray-800 flex items-center gap-2">
                       <span>Sesi {{ $session->category }}</span>
-                      <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-widest {{ $session->status === 'completed' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700' }}">
+                      <span class="px-2 py-0.5 rounded text-[10px] font-medium {{ $session->status === 'completed' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700' }}">
                         {{ $session->status === 'completed' ? 'Selesai' : 'Terjadwal' }}
                       </span>
                     </h5>
@@ -361,7 +360,7 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-200/60 space-y-4">
               <div class="flex items-center justify-between gap-2">
-                <h4 class="text-sm font-black text-gray-800 uppercase tracking-wider">{{ __('Syahadah Kelulusan Keislaman') }}</h4>
+                <h4 class="text-sm font-medium text-gray-800">{{ __('Syahadah Kelulusan Keislaman') }}</h4>
                 @if (! empty($islamicCertification))
                   @php
                     $parentCertBadge = match ($islamicCertification->status) {
@@ -375,7 +374,7 @@
                       default => __('Dalam Penilaian'),
                     };
                   @endphp
-                  <span class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase {{ $parentCertBadge }}">{{ $parentCertLabel }}</span>
+                  <span class="px-2.5 py-1 rounded-lg text-[10px] font-medium uppercase {{ $parentCertBadge }}">{{ $parentCertLabel }}</span>
                 @endif
               </div>
 
@@ -414,7 +413,7 @@
 
             <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-200/60 space-y-4">
               <div>
-                <h4 class="text-sm font-black text-gray-800 uppercase tracking-wider">{{ __('Guru Wali & Catatan Bimbingan') }}</h4>
+                <h4 class="text-sm font-medium text-gray-800">{{ __('Guru Wali & Catatan Bimbingan') }}</h4>
                 @if (! empty($mentorAssignment))
                   <p class="text-xs text-gray-500 mt-1">
                     {{ __('Guru Wali:') }} <strong class="text-gray-800">{{ $mentorAssignment->teacher?->name ?? '-' }}</strong>
@@ -467,7 +466,7 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-200/60 space-y-4">
               <div class="flex items-center justify-between gap-2">
-                <h4 class="text-sm font-black text-gray-800 uppercase tracking-wider">{{ __('Status Eligibilitas SNBP Anak') }}</h4>
+                <h4 class="text-sm font-medium text-gray-800">{{ __('Status Eligibilitas SNBP Anak') }}</h4>
                 @if (! empty($snbpPublishedRanking))
                   @php
                     $parentSnbpBadge = match ($snbpPublishedRanking->eligibility_status) {
@@ -477,7 +476,7 @@
                       default => 'bg-gray-100 text-gray-700',
                     };
                   @endphp
-                  <span class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase {{ $parentSnbpBadge }}">
+                  <span class="px-2.5 py-1 rounded-lg text-[10px] font-medium uppercase {{ $parentSnbpBadge }}">
                     {{ $parentSnbpLabels[$snbpPublishedRanking->eligibility_status] ?? $snbpPublishedRanking->eligibility_status }}
                   </span>
                 @endif
@@ -505,15 +504,15 @@
                   </div>
                 </dl>
               @else
-                <p class="text-xs text-gray-500 italic">{{ __('Status eligibilitas SNBP belum diumumkan oleh sekolah.') }}</p>
+                <p class="text-xs text-[#6D7470]">{{ __('Status eligibilitas SNBP belum diumumkan oleh sekolah.') }}</p>
               @endif
             </div>
 
             <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-200/60 space-y-4">
               <div class="flex items-center justify-between gap-2">
-                <h4 class="text-sm font-black text-gray-800 uppercase tracking-wider">{{ __('Rencana Studi PTN & UNISSULA Anak') }}</h4>
+                <h4 class="text-sm font-medium text-gray-800">{{ __('Rencana Studi PTN & UNISSULA Anak') }}</h4>
                 @if (! empty($universityPlan))
-                  <span class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase bg-indigo-50 text-indigo-700">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#E6F4EE] dark:bg-[#0C2E22] text-[#044432] dark:text-[#3FB984]">
                     {{ $parentAdmissionLabels[$universityPlan->admission_status] ?? $universityPlan->admission_status }}
                   </span>
                 @endif
@@ -564,8 +563,8 @@
             <!-- Kartu Ringkas Dokumen Kelulusan Anak (SKL, Kliring & Ijazah) -->
             <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-200/60 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="text-sm font-black text-gray-800 uppercase tracking-wider">{{ __('Dokumen Kelulusan Anak (SKL & Ijazah)') }}</h4>
-                <span class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase bg-emerald-50 text-emerald-700">
+                <h4 class="text-sm font-medium text-gray-800">{{ __('Dokumen Kelulusan Anak (SKL & Ijazah)') }}</h4>
+                <span class="px-2.5 py-1 rounded-lg text-[10px] font-medium uppercase bg-emerald-50 text-emerald-700">
                   {{ \App\Models\GraduationDocument::handoverLabel($graduationDocument->handover_status) }}
                 </span>
               </div>
@@ -605,7 +604,7 @@
         <!-- Right 1 Column: Integrated Chronological Activity Timeline Feed -->
         <div class="xl:col-span-1">
           <div class="bg-white rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-200/60 sticky top-6">
-            <h4 class="text-lg font-black text-gray-800 tracking-tight flex items-center gap-2.5">
+            <h4 class="text-lg font-medium text-gray-800 tracking-tight flex items-center gap-2.5">
               <span class="w-2.5 h-6 bg-primary-600 rounded-full"></span>
               Feed Aktivitas Siswa
             </h4>
@@ -628,13 +627,13 @@
                         </div>
                         <div class="flex-1 min-w-0 pt-0.5">
                           <div class="flex justify-between items-start gap-4">
-                            <h5 class="text-sm font-extrabold text-gray-800 tracking-tight leading-tight">{{ $item['title'] }}</h5>
+                            <h5 class="text-sm font-semibold text-gray-800 tracking-tight leading-tight">{{ $item['title'] }}</h5>
                             <span class="text-[10px] font-bold text-gray-400 whitespace-nowrap">
                               {{ \Carbon\Carbon::parse($item['date'])->diffForHumans() }}
                             </span>
                           </div>
                           <p class="text-xs text-gray-500 leading-relaxed mt-1.5">{{ $item['description'] }}</p>
-                          <span class="text-[9px] text-gray-400 font-bold uppercase tracking-widest block mt-2">
+                          <span class="text-[9px] text-gray-400 font-bold block mt-2">
                             {{ \Carbon\Carbon::parse($item['date'])->isoFormat('D MMM YYYY HH:mm') }}
                           </span>
                         </div>
