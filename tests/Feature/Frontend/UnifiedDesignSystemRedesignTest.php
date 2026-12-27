@@ -32,7 +32,7 @@ test('unified SULAONE design tokens and FigCraft Code Connect manifest are prese
 
     $decoded = json_decode((string) file_get_contents($connectManifest), true);
     expect($decoded)->toBeArray()
-        ->and($decoded['components'] ?? [])->toHaveCount(7);
+        ->and($decoded['links'] ?? [])->toHaveCount(7);
 });
 
 test('public welcome landing page and login portal render with SULAONE Manuscript Paper and Heritage Emerald system', function () {
