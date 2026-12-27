@@ -124,7 +124,7 @@
             </div>
 
             <div class="rounded-xl bg-[#172B23]/90 border border-[#243D33] border-s-2 border-s-[#C89328] p-5 space-y-2.5 text-xs text-[#DCE6E0]">
-                <p class="font-semibold text-[#E4B95E]">{{ __('Yayasan Badan Wakaf Sultan Agung Semarang') }}</p>
+                <p class="font-semibold text-[#E4B95E]">{{ school_foundation_name() }}</p>
                 <ul class="space-y-2">
                     <li class="flex items-start gap-2.5">
                         <span class="w-1.5 h-1.5 rounded-full bg-[#56CF9E] mt-1.5 shrink-0"></span>

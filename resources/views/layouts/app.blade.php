@@ -23,7 +23,7 @@
         $__safe_sidebar = preg_match('/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/', (string) $appearance->sidebar_color) ? $appearance->sidebar_color : '#0F1D18';
     @endphp
     @if(app()->getLocale() === 'ar')
-        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
     @else
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family={{ str_replace(' ', '+', $__safe_font) }}:wght@400;500;600;700&display=swap" rel="stylesheet">
     @endif
@@ -41,7 +41,7 @@
             --sula-primary-hover: {{ $__safe_secondary }};
 
             @if(app()->getLocale() === 'ar')
-                --font-sans: 'IBM Plex Sans Arabic', 'Amiri', ui-sans-serif, system-ui, sans-serif;
+                --font-sans: 'IBM Plex Sans Arabic', 'Cairo', 'Amiri', ui-sans-serif, system-ui, sans-serif;
             @else
                 --font-sans: 'Plus Jakarta Sans', '{{ $__safe_font }}', ui-sans-serif, system-ui, sans-serif;
             @endif
@@ -117,7 +117,7 @@
 
     <!-- PWA Manifest & Meta -->
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#06684C">
+    <meta name="theme-color" content="#0d9488">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" href="/images/logo-kotak.png">
@@ -245,7 +245,7 @@
             </main>
 
             <!-- Unified Mobile Bottom Navigation Bar (< 768px, harmonized with Android Hanyakra) -->
-            <nav aria-label="{{ __('Navigasi Cepat Mobile') }}" class="md:hidden fixed bottom-0 inset-x-0 z-20 bg-white dark:bg-[#151917] border-t border-[#DAD7CC] dark:border-[#2D3531] px-2 pt-1.5 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] no-print">
+            <div role="navigation" aria-label="{{ __('Navigasi Cepat Mobile') }}" class="md:hidden fixed bottom-0 inset-x-0 z-20 bg-white dark:bg-[#151917] border-t border-[#DAD7CC] dark:border-[#2D3531] px-2 pt-1.5 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] no-print">
                 <div class="grid grid-cols-4 gap-1">
                     @canVisit('dashboard')
                         <a href="{{ route('dashboard') }}" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] font-medium transition-colors {{ request()->routeIs('dashboard') ? 'bg-[#DCF2E9] dark:bg-[#0A3D2C] text-[#044432] dark:text-[#56CF9E] font-semibold' : 'text-[#4B524D] dark:text-[#A7B0AA]' }}">
@@ -281,7 +281,7 @@
                         <span class="truncate max-w-full">{{ __('navigation.profile') }}</span>
                     </a>
                 </div>
-            </nav>
+            </div>
         </div>
     </div>
 

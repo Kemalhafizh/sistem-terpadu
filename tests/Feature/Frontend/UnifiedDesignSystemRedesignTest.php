@@ -16,9 +16,9 @@ test('unified SULAONE design tokens and FigCraft Code Connect manifest are prese
 
     expect($css)
         ->toContain('--sula-primary: #06684c')
-        ->toContain('--sula-paper: #f6f5f0')
-        ->toContain('--sula-accent-gold: #8c5d08')
-        ->toContain('--sula-canvas: #0e1110')
+        ->toContain('--sula-bg: #f6f5f0')
+        ->toContain('--sula-gold: #8c5d08')
+        ->toContain('--sula-bg: #0e1110')
         ->toContain('Plus Jakarta Sans')
         ->toContain('IBM Plex Sans Arabic')
         ->toContain('.sula-card-accent')
