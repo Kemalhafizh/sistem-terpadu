@@ -3,245 +3,406 @@
 @variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-primary-50: #ecfdf5;
-  --color-primary-100: #d1fae5;
-  --color-primary-200: #a7f3d0;
-  --color-primary-300: #6ee7b7;
-  --color-primary-400: #34d399;
-  --color-primary-500: #10b981;
-  --color-primary-600: #059669;
-  --color-primary-700: #047857;
-  --color-primary-800: #065f46;
-  --color-primary-900: #064e3b;
-  --color-primary-950: #022c22;
-  
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  /* SULAONE Heritage Emerald Ramp (aligned 1:1 with Android Hanyakra core/ui) */
+  --color-primary-50: #edf8f3;
+  --color-primary-100: #dcf2e9;
+  --color-primary-200: #b4e2cf;
+  --color-primary-300: #7eceaf;
+  --color-primary-400: #56cf9e;
+  --color-primary-500: #0a7f5d;
+  --color-primary-600: #06684c;
+  --color-primary-700: #044432;
+  --color-primary-800: #0a3427;
+  --color-primary-900: #0f1d18;
+  --color-primary-950: #091310;
+
+  /* Wakaf Brass Gold Accent */
+  --color-gold-50: #faf0da;
+  --color-gold-100: #f3dfb3;
+  --color-gold-400: #e4b95e;
+  --color-gold-500: #c89328;
+  --color-gold-600: #8c5d08;
+  --color-gold-700: #6b4605;
+
+  /* Warm Manuscript Paper & Obsidian Forest Neutrals */
+  --color-paper-50: #fbfbf8;
+  --color-paper-100: #f6f5f0;
+  --color-paper-200: #eeece5;
+  --color-paper-300: #dad7cc;
+  --color-ink-900: #141815;
+  --color-ink-600: #4b524d;
+  --color-ink-500: #646d67;
+
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Amiri', ui-sans-serif, system-ui, sans-serif;
+  --font-quran: 'Amiri', Georgia, serif;
+}
+
+:root {
+  --sula-bg: #f6f5f0;
+  --sula-surface: #ffffff;
+  --sula-surface-subtle: #eeece5;
+  --sula-surface-raised: #e9e7df;
+  --sula-border: #dad7cc;
+  --sula-border-subtle: #e6e3da;
+  --sula-ink: #141815;
+  --sula-ink-secondary: #4b524d;
+  --sula-ink-muted: #646d67;
+  --sula-primary: #06684c;
+  --sula-primary-hover: #044432;
+  --sula-primary-soft: #dcf2e9;
+  --sula-primary-on-soft: #044432;
+  --sula-gold: #8c5d08;
+  --sula-gold-bright: #c89328;
+  --sula-gold-soft: #faf0da;
+  --sula-rail-bg: #0f1d18;
+  --sula-rail-surface: #172b23;
+  --sula-rail-border: #243d33;
+  --sula-rail-text: #e6efea;
+  --sula-rail-muted: #9bb3a8;
+  --sula-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  --sula-bg: #0e1110;
+  --sula-surface: #151917;
+  --sula-surface-subtle: #1a1f1d;
+  --sula-surface-raised: #1f2522;
+  --sula-border: #2d3531;
+  --sula-border-subtle: #232a27;
+  --sula-ink: #eceeeb;
+  --sula-ink-secondary: #a7b0aa;
+  --sula-ink-muted: #88928b;
+  --sula-primary: #56cf9e;
+  --sula-primary-hover: #72dab0;
+  --sula-primary-soft: #0a3d2c;
+  --sula-primary-on-soft: #b4f1d5;
+  --sula-gold: #e4b95e;
+  --sula-gold-bright: #e4b95e;
+  --sula-gold-soft: #43310d;
+  --sula-rail-bg: #0a0f0d;
+  --sula-rail-surface: #141c19;
+  --sula-rail-border: #222d28;
+  --sula-rail-text: #dce6e0;
+  --sula-rail-muted: #85968d;
 }
 
 @layer base {
+  html {
+    background-color: var(--sula-bg);
+    color: var(--sula-ink);
+  }
+
   body {
-    @apply bg-gray-50 text-gray-900 antialiased;
+    background-color: var(--sula-bg);
+    color: var(--sula-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Tabular numerals for grades, attendance percentages, rupiah & document codes */
+  .tabular-nums,
+  .sula-tabular,
+  table td,
+  table th {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Strict Arabic RTL typography: zero letter spacing, comfortable diacritic line-height, no faux italic */
+  [dir="rtl"] body,
+  [dir="rtl"] * {
+    letter-spacing: 0 !important;
+  }
+
+  [dir="rtl"] body {
+    font-family: var(--font-arabic);
+    line-height: 1.65;
+  }
+
+  [dir="rtl"] em,
+  [dir="rtl"] i,
+  [dir="rtl"] .italic {
+    font-style: normal;
+  }
+
+  [dir="rtl"] .icon-directional {
+    transform: scaleX(-1);
   }
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+/* SULAONE Signature Surface Primitives */
+.sula-card {
+  background-color: var(--sula-surface);
+  border: 1px solid var(--sula-border);
+  border-radius: 14px;
+  transition: border-color 160ms var(--sula-ease), background-color 160ms var(--sula-ease);
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.4s ease-out forwards;
+.sula-card-accent {
+  position: relative;
+  overflow: hidden;
 }
 
-/* Custom Scrollbar for modern look */
+.sula-card-accent::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 2px;
+  background-color: var(--sula-primary);
+}
+
+.sula-card-accent-gold::before {
+  background-color: var(--sula-gold-bright);
+}
+
+/* Unified surface harmonization for legacy light & dark pages */
+.bg-gray-50,
+.bg-gray-50\/50,
+.bg-slate-50 {
+  background-color: var(--sula-bg);
+}
+
+.dark {
+  .bg-white {
+    background-color: var(--sula-surface) !important;
+  }
+
+  .bg-gray-50,
+  .bg-gray-50\/50,
+  .bg-gray-100,
+  .bg-slate-50,
+  .bg-slate-900,
+  .bg-gray-900 {
+    background-color: var(--sula-bg) !important;
+  }
+
+  .bg-slate-800,
+  .bg-gray-800 {
+    background-color: var(--sula-surface) !important;
+  }
+
+  thead.bg-gray-50,
+  tr.bg-gray-50,
+  th.bg-gray-50 {
+    background-color: var(--sula-surface-subtle) !important;
+  }
+
+  .border-gray-50,
+  .border-gray-100,
+  .border-gray-200,
+  .border-gray-300,
+  .border-slate-100,
+  .border-slate-200,
+  .border-slate-700,
+  .border-gray-700 {
+    border-color: var(--sula-border) !important;
+  }
+
+  .text-gray-900,
+  .text-slate-900 {
+    color: var(--sula-ink) !important;
+  }
+
+  .text-gray-800,
+  .text-slate-800 {
+    color: var(--sula-ink) !important;
+  }
+
+  .text-gray-700,
+  .text-slate-700 {
+    color: #d6dbd7 !important;
+  }
+
+  .text-gray-600,
+  .text-slate-600 {
+    color: var(--sula-ink-secondary) !important;
+  }
+
+  .text-gray-500,
+  .text-slate-500 {
+    color: var(--sula-ink-muted) !important;
+  }
+
+  .text-gray-400,
+  .text-slate-400 {
+    color: #748079 !important;
+  }
+
+  .hover\:bg-gray-50:hover,
+  .hover\:bg-slate-50:hover {
+    background-color: var(--sula-surface-raised) !important;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    background-color: var(--sula-surface-subtle) !important;
+    color: var(--sula-ink) !important;
+    border-color: var(--sula-border) !important;
+  }
+}
+
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-transparent;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-gray-300 rounded-full hover:bg-gray-400 transition-colors;
+  background-color: #c7c3b7;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #9e9a8e;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  @apply bg-gray-700 hover:bg-gray-600;
+  background-color: #2d3531;
 }
 
-/* ==========================================
-   Premium Dark Mode Palette & Overrides
-   ========================================== */
-.dark {
-  /* Core Backgrounds */
-  .bg-white {
-    background-color: #1e293b !important; /* bg-slate-800 */
-  }
-  
-  .bg-gray-50,
-  .bg-gray-50\/50,
-  .bg-gray-100 {
-    background-color: #0f172a !important; /* bg-slate-900 */
-  }
+.dark ::-webkit-scrollbar-thumb:hover {
+  background-color: #414d47;
+}
 
-  /* Table Specifics */
-  thead.bg-gray-50,
-  tr.bg-gray-50,
-  th.bg-gray-50 {
-    background-color: #1e293b !important;
+/* Purposeful Motion — Single Easing Curve, Zero Layout-Jitter */
+@keyframes sulaFadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
   }
-
-  /* Borders */
-  .border-gray-50,
-  .border-gray-100,
-  .border-gray-200,
-  .border-gray-300,
-  .border-gray-400 {
-    border-color: #334155 !important; /* border-slate-700 */
-  }
-
-  /* Typography Contrast Correction */
-  .text-gray-900 {
-    color: #f8fafc !important; /* slate-50 */
-  }
-  
-  .text-gray-800 {
-    color: #f1f5f9 !important; /* slate-100 */
-  }
-  
-  .text-gray-700 {
-    color: #e2e8f0 !important; /* slate-200 */
-  }
-  
-  .text-gray-600 {
-    color: #cbd5e1 !important; /* slate-300 */
-  }
-  
-  .text-gray-500 {
-    color: #94a3b8 !important; /* slate-400 */
-  }
-  
-  .text-gray-400 {
-    color: #64748b !important; /* slate-500 */
-  }
-
-  /* Hovers & Interactive States */
-  .hover\:bg-gray-50:hover {
-    background-color: #334155 !important;
-  }
-
-  /* Form Element Corrections */
-  input:not([type="checkbox"]):not([type="radio"]),
-  select,
-  textarea {
-    background-color: #0f172a !important;
-    color: #f8fafc !important;
-    border-color: #334155 !important;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-/* ==========================================
-   Modul 14.2: Animasi & Micro-Interactions
-   ========================================== */
-
-/* 1. Page transition: fade-in saat pindah halaman */
-@keyframes pageFadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+.page-enter,
+.animate-fade-in {
+  animation: sulaFadeRise 260ms var(--sula-ease) forwards;
 }
 
-.page-enter {
-  animation: pageFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* 2. Card hover: sedikit naik + shadow lebih besar */
 .card-hover {
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 160ms var(--sula-ease), background-color 160ms var(--sula-ease), box-shadow 180ms var(--sula-ease);
 }
 
 .card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.08), 0 4px 20px -10px rgba(0, 0, 0, 0.04);
+  border-color: color-mix(in srgb, var(--sula-primary) 35%, var(--sula-border));
+  box-shadow: 0 4px 16px rgba(20, 24, 21, 0.05);
 }
 
 .dark .card-hover:hover {
-  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5), 0 4px 20px -10px rgba(0, 0, 0, 0.3);
+  box-shadow: none;
+  border-color: color-mix(in srgb, var(--sula-primary) 40%, var(--sula-border));
 }
 
-/* 3. Button click: scale down sedikit */
 .btn-click {
-  transition: transform 0.1s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 120ms var(--sula-ease), background-color 150ms var(--sula-ease), border-color 150ms var(--sula-ease);
 }
 
 .btn-click:active {
-  transform: scale(0.96);
+  transform: scale(0.98);
 }
 
-/* 4. Skeleton loading: shimmer effect */
+.sidebar-item {
+  transition: background-color 150ms var(--sula-ease), color 150ms var(--sula-ease), border-color 150ms var(--sula-ease);
+}
+
 @keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+  background: linear-gradient(90deg, #eeece5 25%, #e3e0d7 50%, #eeece5 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite linear;
 }
 
 .dark .skeleton {
-  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+  background: linear-gradient(90deg, #1a1f1d 25%, #252b28 50%, #1a1f1d 75%);
   background-size: 200% 100%;
 }
 
-/* 5. Counter animation: fallback fade-slide-up */
-@keyframes countUp {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.counter-animate {
-  animation: countUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* 6. Notification bell: shake saat ada notif baru */
-@keyframes shake {
-  0%, 100% { transform: rotate(0deg); }
-  20%, 60% { transform: rotate(-10deg); }
-  40%, 80% { transform: rotate(10deg); }
-}
-
-.notif-shake {
-  animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both;
-  transform-origin: top center;
-}
-
-/* 7. Success feedback: checkmark/success scale-in */
-@keyframes scaleIn {
-  0% { transform: scale(0.9); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
-}
-
-.success-check {
-  animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-/* 8. Toast notification: slide in dari kanan */
 @keyframes slideInRight {
-  from { transform: translateX(100%); opacity: 0; }
-  to { transform: translateX(0); opacity: 1; }
+  from {
+    transform: translateX(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 
 .toast-enter {
-  animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: slideInRight 220ms var(--sula-ease) forwards;
 }
 
-/* 9. Modal: scale + fade in */
 @keyframes modalIn {
-  from { transform: scale(0.95); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+  from {
+    transform: scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .modal-enter {
-  animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: modalIn 180ms var(--sula-ease) forwards;
 }
 
-/* 10. Sidebar menu item: indent animation saat hover */
-.sidebar-item {
-  transition: padding-inline-start 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s;
+/* Responsive Touch Targets & Safe-Area Mobile Bottom Navigation */
+@media (max-width: 767px) {
+  button,
+  select,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  [role="button"] {
+    min-height: 44px;
+  }
+
+  .pb-mobile-nav {
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
-.sidebar-item:hover {
-  padding-inline-start: 1.25rem !important;
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 1rem;
+  border-radius: 14px;
 }
 
-/* ==========================================
-   Print Stylesheet
-   ========================================== */
+.swipe-scroll {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.swipe-item {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* Print Stylesheet */
 @media print {
   nav,
+  aside,
   footer,
   button,
   .btn,
@@ -253,11 +414,11 @@
     display: none !important;
   }
 
-  body, 
-  html, 
+  body,
+  html,
   main {
-    background: #fff !important;
-    color: #000 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
     font-size: 12pt !important;
     width: 100% !important;
     height: auto !important;
@@ -274,14 +435,13 @@
     display: block !important;
   }
 
-  .glass,
-  .glass-dark,
+  .sula-card,
   .bg-white,
   .bg-slate-900 {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
-    color: #000 !important;
+    color: #000000 !important;
   }
 
   article,
@@ -291,42 +451,3 @@
     page-break-inside: avoid;
   }
 }
-
-/* ==========================================
-   Modul 20.2: PWA & Responsive Polish
-   ========================================== */
-
-/* Ensure touch-friendly tap targets for controls on mobile screens without blowing up inline links or checkboxes */
-@media (max-width: 768px) {
-  button, select, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), [role="button"] {
-    min-height: 42px;
-  }
-  .btn, .button {
-    padding-top: 0.75rem !important;
-    padding-bottom: 0.75rem !important;
-  }
-}
-
-/* Responsive tables with smooth horizontal scroll container */
-.table-responsive {
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  margin-bottom: 1rem;
-  border-radius: 1rem;
-}
-
-/* Swipe scroll container */
-.swipe-scroll {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-}
-.swipe-item {
-  scroll-snap-align: start;
-  flex-shrink: 0;
-}
-
-

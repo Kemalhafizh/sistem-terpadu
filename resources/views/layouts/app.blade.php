@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" {!! app()->getLocale() === 'ar' ? 'dir="rtl"' : 'dir="ltr"' !!}>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="user-theme" content="{{ auth()->check() ? auth()->user()->preferred_theme : 'system' }}">
     <meta name="user-authenticated" content="{{ auth()->check() ? 'true' : 'false' }}">
@@ -13,49 +13,54 @@
     <!-- Favicon -->
     <link class="favicon" rel="icon" type="image/png" href="{{ $appearance->favicon_path ? asset('storage/' . $appearance->favicon_path) : asset('images/logo-kotak.png') }}">
 
-    <!-- Fonts -->
+    <!-- Fonts: Plus Jakarta Sans (Latin) & IBM Plex Sans Arabic + Amiri (Arabic RTL) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     @php
         $__safe_font = \App\Support\SafeCssSanitizer::cleanFontFamily($appearance->font_family);
-        $__safe_primary = preg_match('/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/', (string) $appearance->primary_color) ? $appearance->primary_color : '#3b82f6';
-        $__safe_secondary = preg_match('/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/', (string) $appearance->secondary_color) ? $appearance->secondary_color : '#8b5cf6';
-        $__safe_sidebar = preg_match('/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/', (string) $appearance->sidebar_color) ? $appearance->sidebar_color : '#0f172a';
+        $__safe_primary = preg_match('/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/', (string) $appearance->primary_color) ? $appearance->primary_color : '#06684C';
+        $__safe_secondary = preg_match('/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/', (string) $appearance->secondary_color) ? $appearance->secondary_color : '#044432';
+        $__safe_sidebar = preg_match('/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/', (string) $appearance->sidebar_color) ? $appearance->sidebar_color : '#0F1D18';
     @endphp
     @if(app()->getLocale() === 'ar')
-        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
     @else
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family={{ str_replace(' ', '+', $__safe_font) }}:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family={{ str_replace(' ', '+', $__safe_font) }}:wght@400;500;600;700&display=swap" rel="stylesheet">
     @endif
 
     <!-- Dynamic Appearance Branding Styles -->
     <style>
         :root {
-            --color-primary-500: {{ $__safe_primary }} !important;
-            --color-primary-600: {{ $__safe_secondary }} !important;
-            --color-primary-700: {{ $__safe_secondary }} !important;
-            --color-primary-800: {{ $__safe_sidebar }} !important;
-            --color-primary-900: {{ $__safe_sidebar }} !important;
-            --color-primary-950: {{ $__safe_sidebar }} !important;
-            
+            --color-primary-500: {{ $__safe_primary }};
+            --color-primary-600: {{ $__safe_primary }};
+            --color-primary-700: {{ $__safe_secondary }};
+            --color-primary-800: {{ $__safe_sidebar }};
+            --color-primary-900: {{ $__safe_sidebar }};
+            --color-primary-950: {{ $__safe_sidebar }};
+            --sula-primary: {{ $__safe_primary }};
+            --sula-primary-hover: {{ $__safe_secondary }};
+
             @if(app()->getLocale() === 'ar')
-                --font-sans: 'Cairo', 'Amiri', ui-sans-serif, system-ui, sans-serif !important;
+                --font-sans: 'IBM Plex Sans Arabic', 'Amiri', ui-sans-serif, system-ui, sans-serif;
             @else
-                --font-sans: '{{ $__safe_font }}', 'Inter', ui-sans-serif, system-ui, sans-serif !important;
+                --font-sans: 'Plus Jakarta Sans', '{{ $__safe_font }}', ui-sans-serif, system-ui, sans-serif;
             @endif
         }
-        
-        body {
-            font-family: var(--font-sans) !important;
+
+        .dark {
+            --sula-primary: #56cf9e;
+            --sula-primary-hover: #72dab0;
         }
 
-        [dir="rtl"] {
-            text-align: right;
+        body {
+            font-family: var(--font-sans);
         }
+
         [dir="rtl"] .dropdown-menu-end {
             right: auto !important;
             left: 0 !important;
         }
+
         [dir="rtl"] select {
             background-position: left 0.5rem center !important;
             padding-left: 2rem !important;
@@ -86,13 +91,12 @@
                 document.documentElement.classList.remove('dark');
             }
         }
-        
+
         function toggleTheme() {
             const isDark = document.documentElement.classList.toggle('dark');
             const themeValue = isDark ? 'dark' : 'light';
             localStorage.setItem('theme', themeValue);
-            
-            // Sync with backend if authenticated
+
             const isAuthenticated = document.querySelector('meta[name="user-authenticated"]')?.getAttribute('content') === 'true';
             if (isAuthenticated) {
                 fetch('/preferences/theme/' + themeValue, {
@@ -106,14 +110,14 @@
 
             window.dispatchEvent(new CustomEvent('theme-changed', { detail: isDark }));
         }
-        
+
         applyTheme();
     </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <!-- PWA Manifest & Meta -->
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#0d9488">
+    <meta name="theme-color" content="#06684C">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" href="/images/logo-kotak.png">
@@ -127,7 +131,7 @@
             });
         }
     </script>
-    
+
     <!-- Offline Queue & Sync Manager -->
     <script src="/offline-queue.js" defer></script>
 
@@ -135,9 +139,9 @@
     {{ $styles ?? '' }}
     @stack('styles')
 </head>
-<body class="font-sans antialiased text-gray-900 dark:text-gray-100 bg-gray-50 dark:bg-gray-900 flex h-screen overflow-hidden flex-col" 
-    x-data="{ 
-        sidebarOpen: false, 
+<body class="font-sans antialiased text-[#141815] dark:text-[#ECEEEB] bg-[#F6F5F0] dark:bg-[#0E1110] flex h-screen overflow-hidden flex-col"
+    x-data="{
+        sidebarOpen: false,
         sidebarCollapsed: localStorage.getItem('sidebarCollapsed') === 'true',
         loading: false,
         isOnline: navigator.onLine,
@@ -151,14 +155,14 @@
         }
     }"
     x-init="
-        window.addEventListener('online', () => { 
-            isOnline = true; 
+        window.addEventListener('online', () => {
+            isOnline = true;
             showOfflineToast = false;
             showOnlineBackToast = true;
             setTimeout(() => { showOnlineBackToast = false; }, 3000);
         });
-        window.addEventListener('offline', () => { 
-            isOnline = false; 
+        window.addEventListener('offline', () => {
+            isOnline = false;
             showOfflineToast = true;
             showOnlineBackToast = false;
         });
@@ -181,19 +185,15 @@
     @include('partials.pwa-feedback')
 
     <!-- Skip Navigation Link (Accessibility) -->
-    <a href="#main-content" 
-       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-300 focus:px-4 focus:py-2 focus:bg-primary-600 focus:text-white focus:rounded-xl focus:shadow-xl focus:text-sm focus:font-bold focus:outline-none"
+    <a href="#main-content"
+       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-300 focus:px-4 focus:py-2 focus:bg-[#06684C] focus:text-white focus:rounded-lg focus:text-sm focus:font-medium focus:outline-none"
     >
-        Langsung ke konten utama
+        {{ __('Langsung ke konten utama') }}
     </a>
 
     <!-- Global Loading Overlay -->
-    <div x-show="loading" class="fixed inset-0 z-100 flex items-center justify-center bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm transition-opacity" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" style="display:none">
-        <div class="relative">
-            <div class="w-12 h-12 border-4 border-primary-200 dark:border-primary-900 rounded-full animate-spin border-t-primary-600"></div>
-            <div class="absolute inset-0 flex items-center justify-center">
-            </div>
-        </div>
+    <div x-show="loading" class="fixed inset-0 z-100 flex items-center justify-center bg-[#F6F5F0]/60 dark:bg-[#0E1110]/70 backdrop-blur-xs transition-opacity" x-transition:enter="ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" style="display:none">
+        <div class="w-10 h-10 border-[3px] border-[#DCF2E9] dark:border-[#0A3D2C] rounded-full animate-spin border-t-[#06684C] dark:border-t-[#56CF9E]"></div>
     </div>
 
     <!-- Toast Notifications -->
@@ -201,34 +201,33 @@
 
     {{-- Impersonation Banner --}}
     @if(session()->has('impersonate_by'))
-        <div class="bg-red-600 text-white p-3 text-center text-xs font-black uppercase tracking-widest z-50 flex items-center justify-center gap-4">
-            <svg class="w-4 h-4 animate-pulse" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-            <span>MAINTENANCE MODE: ANDA SEDANG MENYAMAR SEBAGAI {{ auth()->user()->name }}</span>
+        <div class="bg-[#B81D24] text-white px-4 py-2.5 text-center text-xs font-medium z-50 flex flex-wrap items-center justify-center gap-3">
+            <span>{{ __('Mode Pratinjau Peran: Anda sedang masuk sebagai') }} {{ auth()->user()->name }}</span>
             <form method="POST" action="{{ route('admin.impersonate.leave') }}" class="inline">
                 @csrf
-                <button type="submit" class="px-4 py-1 bg-white text-red-600 rounded-lg hover:bg-gray-100 transition-all font-bold">KEMBALI KE ADMIN</button>
+                <button type="submit" class="px-3 py-1 bg-white text-[#B81D24] rounded-lg hover:bg-[#FCEDEC] transition-colors font-semibold text-xs">{{ __('Kembali ke Admin') }}</button>
             </form>
         </div>
     @endif
 
     <div class="flex flex-1 overflow-hidden">
-        <!-- Mobile Sidebar Overlay -->
-        <div x-show="sidebarOpen" class="fixed inset-0 z-20 bg-gray-900/50 backdrop-blur-sm md:hidden" @click="sidebarOpen = false" x-transition.opacity></div>
+        <!-- Mobile Sidebar Backdrop -->
+        <div x-show="sidebarOpen" class="fixed inset-0 z-20 bg-[#141815]/50 backdrop-blur-xs md:hidden" @click="sidebarOpen = false" x-transition.opacity style="display:none"></div>
 
         <!-- Sidebar -->
         <x-sidebar />
 
-        <!-- Main Content -->
-        <div class="flex-1 flex flex-col overflow-hidden align-top relative">
+        <!-- Main Workspace Column -->
+        <div class="flex-1 flex flex-col overflow-hidden align-top relative min-w-0">
             <!-- Top Navigation -->
             @include('layouts.navigation')
 
             <!-- Page Heading with Breadcrumb -->
             @isset($header)
-                <header class="bg-white dark:bg-gray-800 shadow border-b border-gray-200 dark:border-gray-700 z-10 relative">
-                    <div class="w-full py-5 px-4 sm:px-6 lg:px-8 text-gray-800 dark:text-gray-100">
+                <header class="bg-white dark:bg-[#151917] border-b border-[#DAD7CC] dark:border-[#2D3531] z-10 relative">
+                    <div class="w-full max-w-[1440px] mx-auto py-4 px-4 sm:px-6 lg:px-8 text-[#141815] dark:text-[#ECEEEB]">
                         @isset($breadcrumbs)
-                            <div class="mb-3">
+                            <div class="mb-2">
                                 {{ $breadcrumbs }}
                             </div>
                         @endisset
@@ -238,12 +237,52 @@
             @endisset
 
             <!-- Page Content -->
-            <main id="main-content" class="flex-1 overflow-y-auto bg-gray-50/50 dark:bg-gray-900/50 p-4 md:p-6 lg:p-10 transition-all duration-300 page-enter">
-                {{ $slot ?? '' }}
-                @yield('content')
+            <main id="main-content" class="flex-1 overflow-y-auto bg-[#F6F5F0] dark:bg-[#0E1110] px-4 py-5 md:px-6 md:py-6 lg:px-8 lg:py-8 pb-mobile-nav page-enter">
+                <div class="w-full max-w-[1440px] mx-auto">
+                    {{ $slot ?? '' }}
+                    @yield('content')
+                </div>
             </main>
-        </div>
 
+            <!-- Unified Mobile Bottom Navigation Bar (< 768px, harmonized with Android Hanyakra) -->
+            <nav aria-label="{{ __('Navigasi Cepat Mobile') }}" class="md:hidden fixed bottom-0 inset-x-0 z-20 bg-white dark:bg-[#151917] border-t border-[#DAD7CC] dark:border-[#2D3531] px-2 pt-1.5 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] no-print">
+                <div class="grid grid-cols-4 gap-1">
+                    @canVisit('dashboard')
+                        <a href="{{ route('dashboard') }}" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] font-medium transition-colors {{ request()->routeIs('dashboard') ? 'bg-[#DCF2E9] dark:bg-[#0A3D2C] text-[#044432] dark:text-[#56CF9E] font-semibold' : 'text-[#4B524D] dark:text-[#A7B0AA]' }}">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                            <span class="truncate max-w-full">{{ __('navigation.dashboard') }}</span>
+                        </a>
+                    @else
+                        <button type="button" @click="sidebarOpen = true" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] font-medium text-[#4B524D] dark:text-[#A7B0AA]">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg>
+                            <span class="truncate max-w-full">{{ __('navigation.dashboard') }}</span>
+                        </button>
+                    @endcanVisit
+
+                    @canVisit('calendar.index')
+                        <a href="{{ route('calendar.index') }}" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] font-medium transition-colors {{ request()->routeIs('calendar.*') ? 'bg-[#DCF2E9] dark:bg-[#0A3D2C] text-[#044432] dark:text-[#56CF9E] font-semibold' : 'text-[#4B524D] dark:text-[#A7B0AA]' }}">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span class="truncate max-w-full">{{ __('navigation.calendar') }}</span>
+                        </a>
+                    @else
+                        <button type="button" @click="sidebarOpen = true" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] font-medium text-[#4B524D] dark:text-[#A7B0AA]">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span class="truncate max-w-full">{{ __('navigation.calendar') }}</span>
+                        </button>
+                    @endcanVisit
+
+                    <button type="button" @click="sidebarOpen = !sidebarOpen" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] font-medium transition-colors" :class="sidebarOpen ? 'bg-[#DCF2E9] dark:bg-[#0A3D2C] text-[#044432] dark:text-[#56CF9E] font-semibold' : 'text-[#4B524D] dark:text-[#A7B0AA]'">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                        <span class="truncate max-w-full">{{ __('Menu') }}</span>
+                    </button>
+
+                    <a href="{{ route('profile.edit') }}" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] font-medium transition-colors {{ request()->routeIs('profile.*') ? 'bg-[#DCF2E9] dark:bg-[#0A3D2C] text-[#044432] dark:text-[#56CF9E] font-semibold' : 'text-[#4B524D] dark:text-[#A7B0AA]' }}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                        <span class="truncate max-w-full">{{ __('navigation.profile') }}</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
     </div>
 
     <!-- KaTeX LaTeX Math & Chemical Equation Renderer for Saintek -->

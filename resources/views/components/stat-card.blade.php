@@ -12,46 +12,34 @@
 @php
     $colorMap = [
         'primary' => [
-            'bg' => 'bg-primary-50 dark:bg-primary-950/30',
-            'border' => 'border-primary-100 dark:border-primary-900/30',
-            'text' => 'text-primary-600 dark:text-primary-400',
-            'iconBg' => 'bg-primary-100 dark:bg-primary-900/50',
-            'iconText' => 'text-primary-700 dark:text-primary-300'
+            'accent' => 'border-t-2 border-t-[#06684C] dark:border-t-[#56CF9E]',
+            'iconBg' => 'bg-[#DCF2E9] dark:bg-[#0A3D2C]',
+            'iconText' => 'text-[#06684C] dark:text-[#56CF9E]'
         ],
         'success' => [
-            'bg' => 'bg-emerald-50 dark:bg-emerald-950/30',
-            'border' => 'border-emerald-100 dark:border-emerald-900/30',
-            'text' => 'text-emerald-600 dark:text-emerald-400',
-            'iconBg' => 'bg-emerald-100 dark:bg-emerald-900/50',
-            'iconText' => 'text-emerald-700 dark:text-emerald-300'
+            'accent' => 'border-t-2 border-t-[#0F6B43] dark:border-t-[#4DD096]',
+            'iconBg' => 'bg-[#E3F4EC] dark:bg-[#0E3A28]',
+            'iconText' => 'text-[#0F6B43] dark:text-[#4DD096]'
         ],
         'danger' => [
-            'bg' => 'bg-red-50 dark:bg-red-950/30',
-            'border' => 'border-red-100 dark:border-red-900/30',
-            'text' => 'text-red-600 dark:text-red-400',
-            'iconBg' => 'bg-red-100 dark:bg-red-900/50',
-            'iconText' => 'text-red-700 dark:text-red-300'
+            'accent' => 'border-t-2 border-t-[#B81D24] dark:border-t-[#F46B6A]',
+            'iconBg' => 'bg-[#FCEDEC] dark:bg-[#491518]',
+            'iconText' => 'text-[#B81D24] dark:text-[#F46B6A]'
         ],
         'warning' => [
-            'bg' => 'bg-amber-50 dark:bg-amber-950/30',
-            'border' => 'border-amber-100 dark:border-amber-900/30',
-            'text' => 'text-amber-600 dark:text-amber-400',
-            'iconBg' => 'bg-amber-100 dark:bg-amber-900/50',
-            'iconText' => 'text-amber-700 dark:text-amber-300'
+            'accent' => 'border-t-2 border-t-[#8C5D08] dark:border-t-[#E4B95E]',
+            'iconBg' => 'bg-[#F8EFE0] dark:bg-[#3A2B0A]',
+            'iconText' => 'text-[#8C5D08] dark:text-[#E4B95E]'
         ],
         'info' => [
-            'bg' => 'bg-blue-50 dark:bg-blue-950/30',
-            'border' => 'border-blue-100 dark:border-blue-900/30',
-            'text' => 'text-blue-600 dark:text-blue-400',
-            'iconBg' => 'bg-blue-100 dark:bg-blue-900/50',
-            'iconText' => 'text-blue-700 dark:text-blue-300'
+            'accent' => 'border-t-2 border-t-[#1458A6] dark:border-t-[#7FB2F0]',
+            'iconBg' => 'bg-[#E5F0FB] dark:bg-[#102B4A]',
+            'iconText' => 'text-[#1458A6] dark:text-[#7FB2F0]'
         ],
         'secondary' => [
-            'bg' => 'bg-slate-50 dark:bg-slate-800/30',
-            'border' => 'border-slate-100 dark:border-slate-700/30',
-            'text' => 'text-slate-600 dark:text-slate-400',
-            'iconBg' => 'bg-slate-100 dark:bg-slate-800/80',
-            'iconText' => 'text-slate-700 dark:text-slate-300'
+            'accent' => 'border-t-2 border-t-[#8E8C82] dark:border-t-[#5A635E]',
+            'iconBg' => 'bg-[#EEECE5] dark:bg-[#1F2522]',
+            'iconText' => 'text-[#4B524D] dark:text-[#A7B0AA]'
         ]
     ];
 
@@ -80,11 +68,52 @@
     }
 @endphp
 
-<div class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700/80 rounded-2xl p-6 card-hover group">
-    <div class="flex items-center justify-between">
-        {{-- Icon (Left) --}}
+<div class="bg-white dark:bg-[#151917] border border-[#DAD7CC] dark:border-[#2D3531] {{ $style['accent'] }} rounded-2xl p-5 card-hover">
+    <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+            <h3 class="text-xs font-medium text-[#4B524D] dark:text-[#A7B0AA] truncate">
+                {{ $title }}
+            </h3>
+            <div class="flex items-baseline flex-wrap mt-2 gap-x-2 gap-y-1">
+                <span class="text-2xl md:text-[28px] font-semibold text-[#141815] dark:text-[#ECEEEB] tracking-tight tabular-nums leading-none"
+                      @if($isNumericOnly)
+                      x-data="{ count: 0, target: {{ $numericValue }} }"
+                      x-init="
+                        let duration = 650;
+                        let startTimestamp = null;
+                        const step = (timestamp) => {
+                            if (!startTimestamp) startTimestamp = timestamp;
+                            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                            count = progress * target;
+                            if (progress < 1) {
+                                window.requestAnimationFrame(step);
+                            } else {
+                                count = target;
+                            }
+                        };
+                        window.requestAnimationFrame(step);
+                      "
+                      x-text="
+                        let display = count;
+                        @if($hasPrefix)
+                            display = 'Rp ' + Math.floor(display).toLocaleString('id-ID');
+                        @elseif($hasPercent)
+                            display = (Number.isInteger(display) ? display : display.toFixed(1)) + '%';
+                        @else
+                            display = Math.floor(display).toLocaleString('id-ID');
+                        @endif
+                        return display;
+                      "
+                      @endif
+                >
+                    {{ $value }}
+                </span>
+            </div>
+        </div>
+
+        {{-- Icon --}}
         @if(isset($icon) || $slot->isNotEmpty())
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 {{ $style['iconBg'] }} {{ $style['iconText'] }}">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 {{ $style['iconBg'] }} {{ $style['iconText'] }}">
                 @if(isset($icon))
                     {!! $icon !!}
                 @else
@@ -92,68 +121,30 @@
                 @endif
             </div>
         @endif
-        
-        {{-- Trend Indicator (Right) --}}
-        @if($trendValue)
-            <div class="flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold {{ $trendDirection === 'up' ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400' : 'bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400' }}">
-                @if($trendDirection === 'up')
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
-                    </svg>
-                @else
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                    </svg>
-                @endif
-                <span>{{ $trendValue }}</span>
-            </div>
-        @endif
     </div>
 
-    {{-- Value and Label --}}
-    <div class="mt-4">
-        <h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-            {{ $title }}
-        </h3>
-        <div class="flex items-baseline mt-1 gap-2">
-            <span class="text-2xl md:text-3xl font-black text-gray-900 dark:text-white tracking-tight"
-                  @if($isNumericOnly)
-                  x-data="{ count: 0, target: {{ $numericValue }} }"
-                  x-init="
-                    let duration = 800;
-                    let startTimestamp = null;
-                    const step = (timestamp) => {
-                        if (!startTimestamp) startTimestamp = timestamp;
-                        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                        count = progress * target;
-                        if (progress < 1) {
-                            window.requestAnimationFrame(step);
-                        } else {
-                            count = target;
-                        }
-                    };
-                    window.requestAnimationFrame(step);
-                  }"
-                  x-text="
-                    let display = count;
-                    @if($hasPrefix)
-                        display = 'Rp ' + Math.floor(display).toLocaleString('id-ID');
-                    @elseif($hasPercent)
-                        display = (Number.isInteger(display) ? display : display.toFixed(1)) + '%';
+    {{-- Trend / Subtext --}}
+    @if($trendValue || $trendText)
+        <div class="mt-3.5 pt-3 border-t border-[#E6E3D8] dark:border-[#242B27] flex items-center justify-between gap-2">
+            @if($trendValue)
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium tabular-nums {{ $trendDirection === 'up' ? 'bg-[#E3F4EC] dark:bg-[#0E3A28] text-[#0F6B43] dark:text-[#4DD096]' : 'bg-[#FCEDEC] dark:bg-[#491518] text-[#B81D24] dark:text-[#F46B6A]' }}">
+                    @if($trendDirection === 'up')
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+                        </svg>
                     @else
-                        display = Math.floor(display).toLocaleString('id-ID');
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                        </svg>
                     @endif
-                    return display;
-                  "
-                  @endif
-            >
-                {{ $value }}
-            </span>
+                    <span>{{ $trendValue }}</span>
+                </span>
+            @endif
             @if($trendText)
-                <span class="text-xs text-gray-400 dark:text-gray-500 truncate font-medium">
+                <span class="text-xs text-[#646D67] dark:text-[#88928B] truncate">
                     {{ $trendText }}
                 </span>
             @endif
         </div>
-    </div>
+    @endif
 </div>

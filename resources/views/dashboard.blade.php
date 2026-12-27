@@ -1,85 +1,86 @@
 <x-app-layout>
   <x-slot name="header">
-    <h2 class="font-bold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight">
+    <h2 class="font-semibold text-xl sm:text-2xl text-[#141815] dark:text-[#ECEEEB] leading-tight tracking-tight">
       {{ __('dashboard.dashboard_title') }}
     </h2>
   </x-slot>
 
-  <div class="py-12">
-    <div class="w-full px-4 sm:px-6 lg:px-8 space-y-10">
-      
+  <div class="py-2 sm:py-4">
+    <div class="w-full space-y-6 sm:space-y-8">
+
       <!-- Banner Section -->
       @include('dashboard.partials.welcome-banner')
 
       <!-- Papan Pengumuman (Mading Digital) -->
       @if(isset($announcements) && $announcements->count() > 0)
-        <div class="space-y-4">
+        <div class="space-y-3">
           @foreach($announcements ?? [] as $announcement)
-            <div class="rounded-3xl p-6 shadow-md flex flex-col md:flex-row gap-6 relative overflow-hidden transition-all duration-300 hover:shadow-lg border {{ $announcement->is_pinned ? 'bg-amber-50/20 dark:bg-amber-950/10 border-amber-300/40' : ($announcement->priority == 'urgent' ? 'bg-red-50 dark:bg-red-950/20 border-red-200 dark:border-red-900/30' : 'bg-white dark:bg-gray-800 border-gray-100 dark:border-gray-700') }}">
+            <div class="rounded-2xl p-5 flex flex-col md:flex-row gap-5 relative overflow-hidden transition-colors border {{ $announcement->is_pinned ? 'bg-[#F8EFE0]/45 dark:bg-[#3A2B0A]/25 border-[#8C5D08]/30 dark:border-[#E4B95E]/30 border-t-2 border-t-[#C89328]' : ($announcement->priority == 'urgent' ? 'bg-[#FCEDEC] dark:bg-[#491518]/30 border-[#B81D24]/30 border-t-2 border-t-[#B81D24]' : 'bg-white dark:bg-[#151917] border-[#DAD7CC] dark:border-[#2D3531]') }}">
               @if($announcement->is_pinned)
-                <div class="absolute top-0 right-0 rtl:left-0 rtl:right-auto px-3 py-1 bg-amber-500 text-white text-[10px] font-black uppercase tracking-widest rounded-bl-lg rtl:rounded-br-lg rtl:rounded-bl-none flex items-center z-10">
+                <div class="absolute top-0 end-0 px-3 py-1 bg-[#8C5D08] text-white text-[11px] font-medium rounded-es-lg flex items-center z-10">
                    {{ __('dashboard.pinned_fallback') }}
                 </div>
               @elseif($announcement->priority == 'urgent')
-                <div class="absolute top-0 right-0 rtl:left-0 rtl:right-auto px-3 py-1 bg-red-500 text-white text-[10px] font-black uppercase tracking-widest rounded-bl-lg rtl:rounded-br-lg rtl:rounded-bl-none flex items-center animate-pulse z-10">
-                  <svg class="w-3 h-3 mr-1 rtl:ml-1 rtl:mr-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                <div class="absolute top-0 end-0 px-3 py-1 bg-[#B81D24] text-white text-[11px] font-medium rounded-es-lg flex items-center gap-1 z-10">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                   {{ __('dashboard.urgent') }}
                 </div>
               @endif
-              
+
               @if($announcement->image_path)
                 <div class="shrink-0">
-                  <img src="{{ Storage::url($announcement->image_path) }}" alt="Poster" class="w-full md:w-48 h-32 object-cover rounded-2xl border {{ $announcement->priority == 'urgent' ? 'border-red-200 dark:border-red-950' : 'border-gray-200 dark:border-gray-700' }}">
+                  <img src="{{ Storage::url($announcement->image_path) }}" alt="Poster" class="w-full md:w-44 h-32 object-cover rounded-xl border {{ $announcement->priority == 'urgent' ? 'border-[#B81D24]/25' : 'border-[#DAD7CC] dark:border-[#2D3531]' }}">
                 </div>
               @endif
-              
+
               <div class="grow flex flex-col justify-between">
                 <div>
                   <div class="flex flex-wrap items-center gap-2 mb-2">
-                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider {{ 
-                      $announcement->category === 'akademik' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300' : (
-                      $announcement->category === 'keuangan' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' : (
-                      $announcement->category === 'kegiatan' ? 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300' : (
-                      $announcement->category === 'keislaman' ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' : 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300')))
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-medium {{
+                      $announcement->category === 'akademik' ? 'bg-[#E5F0FB] text-[#1458A6] dark:bg-[#102B4A] dark:text-[#C5DDF9]' : (
+                      $announcement->category === 'keuangan' ? 'bg-[#E3F4EC] text-[#0F6B43] dark:bg-[#0E3A28] dark:text-[#C2F0D8]' : (
+                      $announcement->category === 'kegiatan' ? 'bg-[#DCF2E9] text-[#044432] dark:bg-[#0A3D2C] dark:text-[#C2F0D8]' : (
+                      $announcement->category === 'keislaman' ? 'bg-[#F8EFE0] text-[#8C5D08] dark:bg-[#3A2B0A] dark:text-[#F4DC9F]' : 'bg-[#EEECE5] text-[#4B524D] dark:bg-[#1F2522] dark:text-[#A7B0AA]')))
                     }}">
                        {{ __('dashboard.category_' . ($announcement->category ?? 'umum')) }}
                     </span>
                     @if($announcement->require_acknowledgement)
                       @if($announcement->isAcknowledgedBy(auth()->id()))
-                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 flex items-center gap-1">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E3F4EC] text-[#0F6B43] dark:bg-[#0E3A28] dark:text-[#C2F0D8] flex items-center gap-1">
                            {{ __('dashboard.acknowledged_fallback') }}
                         </span>
                       @else
-                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300 animate-pulse flex items-center gap-1">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#FCEDEC] text-[#B81D24] dark:bg-[#491518] dark:text-[#FFB4AB] flex items-center gap-1">
                            {{ __('dashboard.needs_acknowledgement') }}
                         </span>
                       @endif
                     @endif
                   </div>
-                  <h4 class="text-lg font-black {{ $announcement->priority == 'urgent' ? 'text-red-800 dark:text-red-300' : 'text-gray-900 dark:text-white' }} mb-2">
+                  <h4 class="text-base sm:text-lg font-semibold {{ $announcement->priority == 'urgent' ? 'text-[#8F151A] dark:text-[#FFB4AB]' : 'text-[#141815] dark:text-[#ECEEEB]' }} mb-1.5">
                     {{ $announcement->title }}
                   </h4>
-                  <p class="text-sm {{ $announcement->priority == 'urgent' ? 'text-red-700/95 dark:text-red-400' : 'text-gray-600 dark:text-gray-300' }} leading-relaxed line-clamp-2">
+                  <p class="text-sm {{ $announcement->priority == 'urgent' ? 'text-[#8F151A]/90 dark:text-[#FFB4AB]/90' : 'text-[#4B524D] dark:text-[#A7B0AA]' }} leading-relaxed line-clamp-2">
                     {{ Str::limit($announcement->content, 180) }}
                   </p>
                 </div>
-                
-                <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-gray-100/50 dark:border-gray-700/50">
-                  <div class="flex items-center text-xs font-bold text-gray-400 dark:text-gray-500">
-                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-                    {{ __('dashboard.from') }}: {{ $announcement?->creator?->name }}
-                    <span class="mx-2">•</span>
-                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                    {{ $announcement->created_at?->diffForHumans() }}
+
+                <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3.5 border-t border-[#E6E3D8] dark:border-[#242B27]">
+                  <div class="flex items-center flex-wrap text-xs text-[#646D67] dark:text-[#88928B] gap-1.5">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    <span>{{ __('dashboard.from') }}: {{ $announcement?->creator?->name }}</span>
+                    <span class="mx-1">&bull;</span>
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    <span>{{ $announcement->created_at?->diffForHumans() }}</span>
                   </div>
                   <div class="flex items-center gap-2">
                     @if(in_array(auth()->user()->role, ['admin', 'superadmin', 'kepala_sekolah', 'waka_humas']) || $announcement->created_by === auth()->id())
-                      <a href="{{ route('announcements.receipts', $announcement) }}" class="inline-flex items-center justify-center px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 rounded-xl text-xs font-bold hover:bg-gray-50 dark:hover:bg-gray-700 transition-all">
+                      <a href="{{ route('announcements.receipts', $announcement) }}" class="inline-flex items-center justify-center px-3.5 py-2 border border-[#DAD7CC] dark:border-[#2D3531] text-[#141815] dark:text-[#ECEEEB] bg-white dark:bg-[#1A1F1D] rounded-xl text-xs font-medium hover:bg-[#F6F5F0] dark:hover:bg-[#1F2522] transition-colors">
                          {{ __('dashboard.read_receipts') ?? 'Penerima' }}
                       </a>
                     @endif
-                    <a href="{{ route('announcements.show', $announcement) }}" class="inline-flex items-center justify-center px-5 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-primary-600/10">
-                      {{ __('dashboard.view_details') ?? 'Lihat Selengkapnya' }} →
+                    <a href="{{ route('announcements.show', $announcement) }}" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#06684C] hover:bg-[#044432] dark:bg-[#56CF9E] dark:hover:bg-[#72DAB0] dark:text-[#023424] text-white rounded-xl text-xs font-semibold transition-colors">
+                      <span>{{ __('dashboard.view_details') ?? 'Lihat Selengkapnya' }}</span>
+                      <span class="rtl:rotate-180 inline-block">&rarr;</span>
                     </a>
                   </div>
                 </div>
@@ -157,21 +158,21 @@
       }" class="relative">
 
         <!-- Header Customizer Panel -->
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-          <h3 class="text-xl font-extrabold text-gray-800 dark:text-white flex items-center">
-            <span class="w-8 h-8 bg-indigo-100 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-lg flex items-center justify-center me-3 shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5">
+          <h3 class="text-base sm:text-lg font-semibold text-[#141815] dark:text-[#ECEEEB] flex items-center gap-2.5">
+            <span class="w-8 h-8 bg-[#DCF2E9] dark:bg-[#0A3D2C] text-[#06684C] dark:text-[#56CF9E] rounded-lg flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
             </span>
-            {{ __('dashboard.school_overview_dashboard') }}
+            <span>{{ __('dashboard.school_overview_dashboard') }}</span>
           </h3>
-          <button @click="showDrawer = true" class="inline-flex items-center px-4 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 rounded-xl text-xs font-black uppercase tracking-wider hover:bg-gray-50 dark:hover:bg-gray-700 transition-all shadow-sm">
-            <svg class="w-4 h-4 me-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
-            {{ __('dashboard.customize_dashboard') }}
+          <button type="button" @click="showDrawer = true" class="inline-flex items-center gap-2 px-3.5 py-2 bg-white dark:bg-[#151917] border border-[#DAD7CC] dark:border-[#2D3531] text-[#141815] dark:text-[#ECEEEB] rounded-xl text-xs font-medium hover:bg-[#EEECE5] dark:hover:bg-[#1F2522] transition-colors cursor-pointer">
+            <svg class="w-4 h-4 text-[#06684C] dark:text-[#56CF9E]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+            <span>{{ __('dashboard.customize_dashboard') }}</span>
           </button>
         </div>
 
         <!-- Main Layout Container (Order managed dynamically) -->
-        <div class="flex flex-col gap-10">
+        <div class="flex flex-col gap-6 sm:gap-8">
 
           <!-- ========================================== -->
           <!-- ADMIN & KEPALA SEKOLAH WIDGETS       -->
@@ -180,36 +181,36 @@
           @if(auth()->user()->dashboardRole() === 'leadership')
 
             <!-- Widget: General Stats -->
-            <div x-show="isWidgetVisible('general_stats')" :style="'order: ' + getWidgetOrder('general_stats')" class="w-full transition-all duration-300" style="display: none;">
+            <div x-show="isWidgetVisible('general_stats')" :style="'order: ' + getWidgetOrder('general_stats')" class="w-full transition-all duration-200" style="display: none;">
               @include('dashboard.partials.stats-admin')
             </div>
 
             <!-- Widget: Quick Access Menu -->
-            <div x-show="isWidgetVisible('quick_access')" :style="'order: ' + getWidgetOrder('quick_access')" class="w-full transition-all duration-300" style="display: none;">
-              <div class="bg-slate-900/90 dark:bg-slate-950/80 backdrop-blur-md border border-slate-800 rounded-4xl p-8 text-white relative overflow-hidden shadow-xl">
+            <div x-show="isWidgetVisible('quick_access')" :style="'order: ' + getWidgetOrder('quick_access')" class="w-full transition-all duration-200" style="display: none;">
+              <div class="bg-[#0F1D18] dark:bg-[#12201B] border border-[#243D33] border-t-2 border-t-[#C89328] rounded-2xl p-6 text-white relative overflow-hidden">
                 <div class="relative z-10">
-                  <h4 class="text-lg font-black mb-4 flex items-center text-amber-400">
+                  <h4 class="text-sm font-semibold mb-4 flex items-center text-[#E4B95E]">
                      {{ __('dashboard.quick_access') }}
                   </h4>
-                  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                     @canVisit('mutabaah.index')
-                    <a href="{{ route('mutabaah.index') }}" class="bg-slate-800/80 hover:bg-slate-700/80 p-4 rounded-2xl transition-all border border-slate-700 hover:border-emerald-500">
-                      <p class="text-sm font-bold">{{ __('dashboard.islamic_tahfidz_module') }}</p>
+                    <a href="{{ route('mutabaah.index') }}" class="bg-[#172B23] hover:bg-[#1F372D] p-4 rounded-xl transition-colors border border-[#243D33] hover:border-[#56CF9E]">
+                      <p class="text-sm font-medium text-white">{{ __('dashboard.islamic_tahfidz_module') }}</p>
                     </a>
                     @endcanVisit
                     @canVisit('points.index')
-                    <a href="{{ route('points.index') }}" class="bg-slate-800/80 hover:bg-slate-700/80 p-4 rounded-2xl transition-all border border-slate-700 hover:border-red-500">
-                      <p class="text-sm font-bold">{{ __('dashboard.bk_discipline_module') }}</p>
+                    <a href="{{ route('points.index') }}" class="bg-[#172B23] hover:bg-[#1F372D] p-4 rounded-xl transition-colors border border-[#243D33] hover:border-[#E4B95E]">
+                      <p class="text-sm font-medium text-white">{{ __('dashboard.bk_discipline_module') }}</p>
                     </a>
                     @endcanVisit
                     @canVisit('finance.billings.index')
-                    <a href="{{ route('finance.billings.index') }}" class="bg-slate-800/80 hover:bg-slate-700/80 p-4 rounded-2xl transition-all border border-slate-700 hover:border-blue-500">
-                      <p class="text-sm font-bold">{{ __('dashboard.finance_spp_module') }}</p>
+                    <a href="{{ route('finance.billings.index') }}" class="bg-[#172B23] hover:bg-[#1F372D] p-4 rounded-xl transition-colors border border-[#243D33] hover:border-[#56CF9E]">
+                      <p class="text-sm font-medium text-white">{{ __('dashboard.finance_spp_module') }}</p>
                     </a>
                     @endcanVisit
                     @canVisit('users.index')
-                    <a href="{{ route('users.index') }}" class="bg-slate-800/80 hover:bg-slate-700/80 p-4 rounded-2xl transition-all border border-slate-700 hover:border-purple-500">
-                      <p class="text-sm font-bold">{{ __('dashboard.user_teacher_management') }}</p>
+                    <a href="{{ route('users.index') }}" class="bg-[#172B23] hover:bg-[#1F372D] p-4 rounded-xl transition-colors border border-[#243D33] hover:border-[#E4B95E]">
+                      <p class="text-sm font-medium text-white">{{ __('dashboard.user_teacher_management') }}</p>
                     </a>
                     @endcanVisit
                   </div>

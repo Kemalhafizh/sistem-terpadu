@@ -1,52 +1,50 @@
-<aside 
+<aside
     x-init="
         if (window.innerWidth >= 1024 && window.innerWidth < 1440 && localStorage.getItem('sidebarCollapsed') === null) {
             sidebarCollapsed = true;
         }
-        window.addEventListener('resize', () => {
-            if (window.innerWidth < 1280 && window.innerWidth >= 1024 && !sidebarCollapsed) {
-                // sidebarCollapsed = true; // Optional: auto-collapse on resize
-            }
-        });
     "
     :class="[
         sidebarOpen ? 'translate-x-0' : '-translate-x-full rtl:translate-x-full',
-        sidebarCollapsed ? 'md:w-20' : 'md:w-64 lg:w-72 xl:w-64'
-    ]" 
-    class="fixed inset-y-0 start-0 z-30 bg-primary-900 dark:bg-black text-white flex flex-col shadow-xl transition-all duration-300 md:relative md:translate-x-0 md:rtl:translate-x-0 overflow-x-hidden"
+        sidebarCollapsed ? 'md:w-[76px]' : 'md:w-64 lg:w-[264px]'
+    ]"
+    class="fixed inset-y-0 start-0 z-30 bg-[#0F1D18] dark:bg-[#0A0F0D] text-[#E6EEE9] flex flex-col border-e border-[#1E332A] dark:border-[#1B2420] transition-all duration-200 md:relative md:translate-x-0 md:rtl:translate-x-0 overflow-x-hidden"
     aria-label="Sidebar Navigation"
 >
-    <!-- Logo -->
-    <div class="px-6 py-6 border-b border-primary-800 dark:border-gray-800 bg-primary-950/50 dark:bg-gray-900/50 flex items-center justify-center min-h-[97px]">
+    <!-- Signature Top Gold Hairline -->
+    <div class="h-0.5 w-full bg-[#C89328] shrink-0"></div>
+
+    <!-- Institutional Logo Lockup -->
+    <div class="px-4 py-4 border-b border-[#1E332A] dark:border-[#1B2420] flex items-center justify-center min-h-[72px]">
         <div class="flex items-center" :class="sidebarCollapsed ? 'justify-center' : 'gap-3 w-full'">
-            <div class="h-12 w-12 bg-white rounded-xl shadow-lg flex items-center justify-center p-1 overflow-hidden shrink-0">
-                <img src="{{ $appearance->logo_path ? asset('storage/' . $appearance->logo_path) : asset('images/logo-kotak.png') }}" alt="{{ school_short_name() }} Logo" class="h-full object-contain" 
-                     onerror="this.parentElement.innerHTML = '<span class=\'text-primary-700 font-bold text-xs text-center\'>SA-1</span>'">
+            <div class="h-10 w-10 bg-white rounded-xl flex items-center justify-center p-1 overflow-hidden shrink-0 border border-white/10">
+                <img src="{{ $appearance->logo_path ? asset('storage/' . $appearance->logo_path) : asset('images/logo-kotak.png') }}" alt="{{ school_short_name() }} Logo" class="h-full object-contain"
+                     onerror="this.parentElement.innerHTML = '<span class=\'text-[#06684C] font-semibold text-xs text-center\'>SA-1</span>'">
             </div>
-            <div x-show="!sidebarCollapsed" class="whitespace-nowrap transition-opacity duration-300">
+            <div x-show="!sidebarCollapsed" class="min-w-0 transition-opacity duration-200">
                 @if($appearance->app_name === 'Sistem Terpadu SMA ISA 1')
-                    <h1 class="text-sm font-extrabold text-white leading-tight uppercase tracking-tight">Sulaone</h1>
-                    <p class="text-[10px] font-semibold text-primary-300 tracking-widest uppercase">SISTA &bull; {{ school_short_name() }}</p>
+                    <h1 class="text-sm font-semibold text-white leading-tight truncate">Sulaone</h1>
+                    <p class="text-[11px] font-medium text-[#9BB3A8] truncate mt-0.5">SISTA &bull; {{ school_short_name() }}</p>
                 @else
-                    <h1 class="text-sm font-extrabold text-white leading-tight uppercase tracking-tight overflow-hidden text-ellipsis max-w-[150px]" title="{{ $appearance->app_name }}">
-                        {{ Str::limit($appearance->app_name, 20) }}
+                    <h1 class="text-sm font-semibold text-white leading-tight truncate max-w-[160px]" title="{{ $appearance->app_name }}">
+                        {{ Str::limit($appearance->app_name, 22) }}
                     </h1>
                 @endif
             </div>
         </div>
     </div>
     <!-- Menu -->
-    <nav 
-        id="sidebar-nav" 
-        class="flex-1 overflow-y-auto py-4 px-3 space-y-1 overflow-x-hidden"
+    <nav
+        id="sidebar-nav"
+        class="flex-1 overflow-y-auto py-3 px-2.5 space-y-0.5 overflow-x-hidden"
         @scroll.debounce.100ms="sessionStorage.setItem('sidebar-scroll', $el.scrollTop)"
         x-init="setTimeout(() => { $el.scrollTop = sessionStorage.getItem('sidebar-scroll') || 0 }, 100)"
     >
         {{-- Helper component for links --}}
         @php
-            $linkClass = "block px-3 py-2.5 rounded-lg font-medium transition-colors relative group sidebar-item ";
-            $activeClass = "bg-primary-800 text-white shadow-sm border border-primary-700/50";
-            $inactiveClass = "text-primary-100 hover:bg-primary-800/60 hover:text-white";
+            $linkClass = "block px-3 py-2 rounded-lg text-[13px] font-medium transition-colors relative group sidebar-item ";
+            $activeClass = "bg-[#172B23] dark:bg-[#14231C] text-white font-semibold border-s-2 border-s-[#C89328]";
+            $inactiveClass = "text-[#CFE0D7] hover:bg-[#172B23]/70 hover:text-white";
             $sidebarUser = auth()->user();
             $sidebarRoles = $sidebarUser->effectiveRoles();
             $isStudentOrParent = array_intersect($sidebarRoles, [...\App\Support\Access\StudentDataAccess::STUDENT_ROLES, ...\App\Support\Access\StudentDataAccess::PARENT_ROLES]) !== [];
@@ -182,7 +180,7 @@
         {{-- Master Data: Hanya Admin & Kepsek --}}
         @if($sidebarUser->isAdmin() || $sidebarUser->hasRole('kepala_sekolah') || $sidebarUser->hasRole('kepsek'))
         <div class="pt-4 pb-2" x-show="!sidebarCollapsed">
-            <p class="px-3 text-xs font-semibold text-primary-300 uppercase tracking-wider whitespace-nowrap">{{ __('navigation.header_master_data') }}</p>
+            <p class="px-3 text-[11px] font-medium text-[#9BB3A8] whitespace-nowrap">{{ __('navigation.header_master_data') }}</p>
         </div>
         <div class="pt-4 pb-2 text-center" x-show="sidebarCollapsed" style="display:none;">
             <p class="text-[10px] font-bold text-primary-300 uppercase tracking-widest" title="{{ __('navigation.header_master_data') }}">•</p>
@@ -191,7 +189,7 @@
 
         {{-- Keislaman (Tahfidz & Mutaba'ah) --}}
         <div class="pt-4 pb-2" x-show="!sidebarCollapsed">
-            <p class="px-3 text-xs font-semibold text-primary-300 uppercase tracking-wider whitespace-nowrap">{{ __('navigation.header_islamic') }}</p>
+            <p class="px-3 text-[11px] font-medium text-[#9BB3A8] whitespace-nowrap">{{ __('navigation.header_islamic') }}</p>
         </div>
         <div class="pt-4 pb-2 text-center" x-show="sidebarCollapsed" style="display:none;">
             <p class="text-[10px] font-bold text-primary-300 uppercase tracking-widest" title="{{ __('navigation.header_islamic') }}">•</p>
@@ -257,7 +255,7 @@
         @endphp
         @if($personnelSectionVisible)
         <div class="pt-4 pb-2" x-show="!sidebarCollapsed">
-            <p class="px-3 text-xs font-semibold text-primary-300 uppercase tracking-wider whitespace-nowrap">{{ __('navigation.header_personnel') }}</p>
+            <p class="px-3 text-[11px] font-medium text-[#9BB3A8] whitespace-nowrap">{{ __('navigation.header_personnel') }}</p>
         </div>
         <div class="pt-4 pb-2 text-center" x-show="sidebarCollapsed" style="display:none;">
             <p class="text-[10px] font-bold text-primary-300 uppercase tracking-widest" title="{{ __('navigation.header_personnel') }}">•</p>
@@ -341,7 +339,7 @@
         {{-- Modul Akademik: Admin, Kepsek, Waka Kurikulum, Staf TU --}}
         @if((auth()->user()->isAdmin() || auth()->user()->hasRole('staf_tu')) && (auth()->user()->role != 'waka_sarpras' && auth()->user()->role != 'waka_humas' && auth()->user()->role != 'waka_kesiswaan'))
         <div class="pt-4 pb-2" x-show="!sidebarCollapsed">
-            <p class="px-3 text-xs font-semibold text-primary-300 uppercase tracking-wider whitespace-nowrap">{{ __('navigation.header_academic') }}</p>
+            <p class="px-3 text-[11px] font-medium text-[#9BB3A8] whitespace-nowrap">{{ __('navigation.header_academic') }}</p>
         </div>
         <div class="pt-4 pb-2 text-center" x-show="sidebarCollapsed" style="display:none;">
             <p class="text-[10px] font-bold text-primary-300 uppercase tracking-widest" title="{{ __('navigation.header_academic') }}">•</p>
@@ -496,7 +494,7 @@
         {{-- Modul Sarpras: Admin, Waka Sarpras, Kepala Sekolah --}}
         @if($sidebarUser->hasRole('waka_sarpras') || $sidebarUser->isAdmin() || $sidebarUser->hasRole('kepala_sekolah') || $sidebarUser->hasRole('kepsek'))
         <div class="pt-4 pb-2" x-show="!sidebarCollapsed">
-            <p class="px-3 text-xs font-semibold text-primary-300 uppercase tracking-wider whitespace-nowrap">{{ __('navigation.header_sarpras') }}</p>
+            <p class="px-3 text-[11px] font-medium text-[#9BB3A8] whitespace-nowrap">{{ __('navigation.header_sarpras') }}</p>
         </div>
         <div class="pt-4 pb-2 text-center" x-show="sidebarCollapsed" style="display:none;">
             <p class="text-[10px] font-bold text-primary-300 uppercase tracking-widest" title="{{ __('navigation.header_sarpras') }}">•</p>
@@ -560,7 +558,7 @@
         {{-- Modul Administrasi: Admin, Staf TU --}}
         @if($sidebarUser->hasRole('staf_tu') || $sidebarUser->isAdmin())
         <div class="pt-4 pb-2" x-show="!sidebarCollapsed">
-            <p class="px-3 text-xs font-semibold text-primary-300 uppercase tracking-wider whitespace-nowrap">{{ __('navigation.header_administration') }}</p>
+            <p class="px-3 text-[11px] font-medium text-[#9BB3A8] whitespace-nowrap">{{ __('navigation.header_administration') }}</p>
         </div>
         <div class="pt-4 pb-2 text-center" x-show="sidebarCollapsed" style="display:none;">
             <p class="text-[10px] font-bold text-primary-300 uppercase tracking-widest" title="{{ __('navigation.header_administration') }}">•</p>
@@ -601,7 +599,7 @@
         {{-- Modul HRD: Admin, Superadmin, Kepala Sekolah --}}
         @if($sidebarUser->isAdmin() || $sidebarUser->hasRole('kepala_sekolah') || $sidebarUser->hasRole('kepsek'))
         <div class="pt-4 pb-2" x-show="!sidebarCollapsed">
-            <p class="px-3 text-xs font-semibold text-primary-300 uppercase tracking-wider whitespace-nowrap">{{ __('navigation.header_staff') }}</p>
+            <p class="px-3 text-[11px] font-medium text-[#9BB3A8] whitespace-nowrap">{{ __('navigation.header_staff') }}</p>
         </div>
         <div class="pt-4 pb-2 text-center" x-show="sidebarCollapsed" style="display:none;">
             <p class="text-[10px] font-bold text-primary-300 uppercase tracking-widest" title="{{ __('navigation.header_staff') }}">•</p>
@@ -620,7 +618,7 @@
         {{-- Modul Guru: Guru, Admin --}}
         @if(\App\Http\Middleware\RoleMiddleware::allowsUser($sidebarUser, [...\App\Support\Access\StudentDataAccess::TEACHER_ROLES, 'wali_kelas']) || $sidebarUser->isAdmin())
         <div class="pt-4 pb-2" x-show="!sidebarCollapsed">
-            <p class="px-3 text-xs font-semibold text-primary-300 uppercase tracking-wider whitespace-nowrap">{{ __('navigation.header_teacher') }}</p>
+            <p class="px-3 text-[11px] font-medium text-[#9BB3A8] whitespace-nowrap">{{ __('navigation.header_teacher') }}</p>
         </div>
         <div class="pt-4 pb-2 text-center" x-show="sidebarCollapsed" style="display:none;">
             <p class="text-[10px] font-bold text-primary-300 uppercase tracking-widest" title="{{ __('navigation.header_teacher') }}">•</p>
