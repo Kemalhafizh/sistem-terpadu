@@ -25,26 +25,26 @@
     }
 
     $colorMap = [
-        'success' => 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900/40',
-        'danger' => 'bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300 border-red-200 dark:border-red-900/40',
-        'warning' => 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-200 dark:border-amber-900/40',
-        'info' => 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border-blue-200 dark:border-blue-900/40',
-        'primary' => 'bg-primary-50 text-primary-700 dark:bg-primary-950/40 dark:text-primary-300 border-primary-200 dark:border-primary-900/40',
-        'neutral' => 'bg-slate-50 text-slate-800 dark:bg-slate-800/80 dark:text-slate-300 border-slate-200 dark:border-slate-700/60'
+        'success' => 'bg-[#E3F4EC] text-[#0F6B43] dark:bg-[#0E3A28] dark:text-[#C2F0D8] border-[#0F6B43]/20 dark:border-[#4DD096]/25',
+        'danger' => 'bg-[#FCEDEC] text-[#B81D24] dark:bg-[#491518] dark:text-[#FFB4AB] border-[#B81D24]/20 dark:border-[#F46B6A]/25',
+        'warning' => 'bg-[#F8EFE0] text-[#8C5D08] dark:bg-[#3A2B0A] dark:text-[#F4DC9F] border-[#8C5D08]/20 dark:border-[#E4B95E]/25',
+        'info' => 'bg-[#E5F0FB] text-[#1458A6] dark:bg-[#102B4A] dark:text-[#C5DDF9] border-[#1458A6]/20 dark:border-[#7FB2F0]/25',
+        'primary' => 'bg-[#DCF2E9] text-[#044432] dark:bg-[#0A3D2C] dark:text-[#C2F0D8] border-[#06684C]/20 dark:border-[#56CF9E]/25',
+        'neutral' => 'bg-[#EEECE5] text-[#4B524D] dark:bg-[#1F2522] dark:text-[#A7B0AA] border-[#DAD7CC] dark:border-[#2D3531]'
     ];
 
     $style = $colorMap[$type] ?? $colorMap['neutral'];
 @endphp
 
-<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border {{ $style }}">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border {{ $style }}">
     @if($showDot)
-        <span class="w-1.5 h-1.5 rounded-full mr-1.5 shrink-0
-            {{ $type === 'success' ? 'bg-emerald-500' : '' }}
-            {{ $type === 'danger' ? 'bg-red-500' : '' }}
-            {{ $type === 'warning' ? 'bg-amber-500' : '' }}
-            {{ $type === 'info' ? 'bg-blue-500' : '' }}
-            {{ $type === 'primary' ? 'bg-primary-500' : '' }}
-            {{ $type === 'neutral' ? 'bg-slate-400' : '' }}">
+        <span class="w-1.5 h-1.5 rounded-full me-1.5 shrink-0
+            {{ $type === 'success' ? 'bg-[#0F6B43] dark:bg-[#4DD096]' : '' }}
+            {{ $type === 'danger' ? 'bg-[#B81D24] dark:bg-[#F46B6A]' : '' }}
+            {{ $type === 'warning' ? 'bg-[#8C5D08] dark:bg-[#E4B95E]' : '' }}
+            {{ $type === 'info' ? 'bg-[#1458A6] dark:bg-[#7FB2F0]' : '' }}
+            {{ $type === 'primary' ? 'bg-[#06684C] dark:bg-[#56CF9E]' : '' }}
+            {{ $type === 'neutral' ? 'bg-[#646D67] dark:bg-[#88928B]' : '' }}">
         </span>
     @endif
     {{ $slot->isEmpty() ? $status : $slot }}

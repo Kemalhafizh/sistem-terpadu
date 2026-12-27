@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "links": [
+    {
+      "component": "SulaButtonPrimary",
+      "language": "raw",
+      "name": "PrimaryButton",
+      "source": "resources/views/components/primary-button.blade.php",
+      "template": "<x-primary-button>{{ __('Simpan') }}</x-primary-button>",
+      "notes": "Primary Heritage Emerald CTA button (#06684C light / #56CF9E dark), 44px touch target, sentence-case."
+    },
+    {
+      "component": "SulaButtonSecondary",
+      "language": "raw",
+      "name": "SecondaryButton",
+      "source": "resources/views/components/secondary-button.blade.php",
+      "template": "<x-secondary-button>{{ __('Batal') }}</x-secondary-button>",
+      "notes": "Secondary subtle paper/slate button with 1px hairline border."
+    },
+    {
+      "component": "SulaButtonDanger",
+      "language": "raw",
+      "name": "DangerButton",
+      "source": "resources/views/components/danger-button.blade.php",
+      "template": "<x-danger-button>{{ __('Tolak Permohonan') }}</x-danger-button>",
+      "notes": "Destructive action button (#B81D24) with >= 6.4:1 WCAG AA contrast."
+    },
+    {
+      "component": "KPI/Kehadiran Hari Ini",
+      "language": "raw",
+      "name": "StatCard",
+      "source": "resources/views/components/stat-card.blade.php",
+      "template": "<x-stat-card title=\"Kehadiran Hari Ini\" value=\"96.4%\" trend-value=\"+1.2%\" trend-text=\"vs pekan lalu\" color=\"primary\" />",
+      "notes": "Quiet tabular KPI card with 2px SULAONE signature top hairline and zero decorative sparklines."
+    },
+    {
+      "component": "SulaStatusPill",
+      "language": "raw",
+      "name": "StatusBadge",
+      "source": "resources/views/components/status-badge.blade.php",
+      "template": "<x-status-badge status=\"success\" :show-dot=\"true\">{{ __('Terverifikasi') }}</x-status-badge>",
+      "notes": "Sentence-case semantic status pill harmonized with Android StatusPill tones."
+    },
+    {
+      "component": "SulaInputField",
+      "language": "raw",
+      "name": "TextInput",
+      "source": "resources/views/components/text-input.blade.php",
+      "template": "<x-input-label for=\"identifier\" :value=\"__('Identitas akun')\" />\n<x-text-input id=\"identifier\" name=\"email\" type=\"text\" class=\"mt-1.5 block w-full\" />",
+      "notes": "44px accessible input field with Heritage Emerald focus ring and RTL logical alignment."
+    },
+    {
+      "component": "SulaInlineBanner",
+      "language": "raw",
+      "name": "InlineBanner",
+      "source": "resources/views/components/toast.blade.php",
+      "template": "<div class=\"sula-card border-s-4 border-s-sky-700 bg-sky-50/80 dark:bg-sky-950/30 p-4 text-sm\">...</div>",
+      "notes": "Calm semantic notice banner with 4px start hairline accent."
+    }
+  ]
+}

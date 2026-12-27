@@ -5,7 +5,7 @@
     'breadcrumbs' => null,
 ])
 
-<div class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-gray-100 dark:border-gray-800 pb-5">
+<div class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-[#DAD7CC] dark:border-[#2D3531] pb-5">
     <div>
         {{-- Breadcrumbs --}}
         @if($breadcrumbs)
@@ -15,16 +15,16 @@
         @endif
 
         {{-- Title & Subtitle --}}
-        <h1 class="text-2xl md:text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">
+        <h1 class="text-xl md:text-2xl font-semibold text-[#141815] dark:text-[#ECEEEB] tracking-tight">
             @if($title)
                 {{ $title }}
             @else
                 {{ $slot }}
             @endif
         </h1>
-        
+
         @if($subtitle)
-            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 font-medium leading-relaxed">
+            <p class="mt-1 text-sm text-[#4B524D] dark:text-[#A7B0AA] leading-relaxed">
                 {{ $subtitle }}
             </p>
         @endif
@@ -32,7 +32,7 @@
 
     {{-- Actions Slot --}}
     @if(isset($actions))
-        <div class="flex items-center gap-3 shrink-0 self-start md:self-center">
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0 self-start md:self-center">
             {{ $actions }}
         </div>
     @endif
