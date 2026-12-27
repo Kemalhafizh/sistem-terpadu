@@ -44,7 +44,9 @@ test('public welcome landing page and login portal render with SULAONE Manuscrip
         ->toContain('Plus Jakarta Sans')
         ->toContain('#06684C')
         ->toContain('#F6F5F0')
-        ->toContain('Sulaone');
+        ->toContain('Sulaone')
+        ->toContain('images/logo-lonjong.png')
+        ->toContain('images/logo-kotak.png');
 
     $loginHtml = $this->get(route('login'))
         ->assertOk()
@@ -54,12 +56,16 @@ test('public welcome landing page and login portal render with SULAONE Manuscrip
         ->toContain('sula-card-accent')
         ->toContain('#0F1D18')
         ->toContain('#06684C')
+        ->toContain('images/logo-kotak.png')
         ->toContain('name="_token"')
         ->toContain('name="email"')
         ->toContain('name="password"');
 });
 
-test('authenticated dashboard renders Obsidian Emerald sidebar, responsive mobile bottom navigation, and Arabic RTL mode', function () {
+test('authenticated dashboard renders Obsidian Emerald sidebar, official school logo, responsive mobile bottom navigation, and Arabic RTL mode', function () {
+    expect(is_file(public_path('images/logo-kotak.png')))->toBeTrue()
+        ->and(is_file(public_path('images/logo-lonjong.png')))->toBeTrue();
+
     $admin = User::factory()->create([
         'role' => 'admin',
         'must_change_password' => false,
@@ -72,6 +78,7 @@ test('authenticated dashboard renders Obsidian Emerald sidebar, responsive mobil
 
     expect($html)
         ->toContain('bg-[#0F1D18]')
+        ->toContain('images/logo-kotak.png')
         ->toContain('pb-mobile-nav')
         ->toContain('md:hidden fixed bottom-0')
         ->toContain('border-t-[#C89328]');
