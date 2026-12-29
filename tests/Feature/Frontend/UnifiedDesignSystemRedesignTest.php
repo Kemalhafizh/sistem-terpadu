@@ -47,8 +47,8 @@ test('public welcome landing page and login portal use 2026 handcrafted editoria
         ->getContent();
 
     expect($welcomeHtml)
-        ->toContain('Instrument Serif')
-        ->toContain('Plus Jakarta Sans')
+        ->toContain('Instrument+Serif')
+        ->toContain('Plus+Jakarta+Sans')
         ->toContain('#006B4F')
         ->toContain('#FAF9F6')
         ->toContain('sula-glass-nav')
@@ -67,7 +67,7 @@ test('public welcome landing page and login portal use 2026 handcrafted editoria
 
     expect($loginHtml)
         ->toContain('sula-card')
-        ->toContain('Instrument Serif')
+        ->toContain('Instrument+Serif')
         ->toContain('#006B4F')
         ->toContain('#F2F2F7')
         ->toContain('images/logo-kotak.png')
