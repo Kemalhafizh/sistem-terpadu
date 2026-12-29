@@ -81,7 +81,7 @@
                     </div>
                 </div>
 
-                <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+                <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
                     <div class="pb-6 border-b border-gray-100 dark:border-gray-700 mb-8">
                         <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Pemetaan Kolom Visual</h3>
                         <p class="text-xs text-gray-400 dark:text-gray-500 mt-1 tracking-normal font-semibold">Cocokkan kolom target kementerian (kiri) dengan kolom lokal SISTA (kanan)</p>

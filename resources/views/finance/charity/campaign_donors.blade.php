@@ -44,7 +44,7 @@
         @endif
 
         <!-- Campaign Stats Detail Panel -->
-        <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] border border-gray-100 dark:border-gray-700 p-8 shadow-sm">
+        <div class="bg-white dark:bg-gray-800 rounded-[18px] border border-gray-100 dark:border-gray-700 p-8 shadow-sm">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div class="lg:col-span-2 space-y-4">
                     <span class="inline-block px-3 py-1 bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 rounded-full text-[10px] font-semibold tracking-normal">
@@ -57,7 +57,7 @@
                         {{ $campaign->description }}
                     </p>
                 </div>
-                <div class="bg-gray-50 dark:bg-gray-900/40 rounded-[2rem] p-6 border border-gray-100 dark:border-gray-800 space-y-4">
+                <div class="bg-gray-50 dark:bg-gray-900/40 rounded-[18px] p-6 border border-gray-100 dark:border-gray-800 space-y-4">
                     <h4 class="text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">
                         Keuangan Kampanye
                     </h4>
@@ -128,7 +128,7 @@
         </div>
 
         <!-- Donations Table -->
-        <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+        <div class="bg-white dark:bg-gray-800 rounded-[18px] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-100 dark:divide-gray-700">
                     <thead>
@@ -289,7 +289,7 @@
              style="display: none;"
              @keydown.escape.window="showEvidenceModal = false">
             
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] border border-gray-200 dark:border-gray-700 shadow-[0_12px_32px_rgba(0,0,0,0.08)] max-w-lg w-full overflow-hidden transform transition-all"
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] border border-gray-200 dark:border-gray-700 shadow-[0_12px_32px_rgba(0,0,0,0.08)] max-w-lg w-full overflow-hidden transform transition-all"
                  @click.away="showEvidenceModal = false"
                  x-transition:enter="ease-out duration-300"
                  x-transition:enter-start="opacity-0 scale-95"

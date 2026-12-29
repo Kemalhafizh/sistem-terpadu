@@ -41,7 +41,7 @@
                 
                 {{-- Left/Middle column: Calendar View --}}
                 <div class="lg:col-span-2 space-y-6">
-                    <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-6">
+                    <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 p-6">
                         @php
                             $carbonDate = \Carbon\Carbon::parse($date);
                             $monthName = $carbonDate->translatedFormat('F Y');
@@ -154,7 +154,7 @@
 
                 {{-- Right column: Day Details Panel --}}
                 <div class="space-y-6">
-                    <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                         <div class="px-6 py-4 bg-gray-50/50 border-b border-gray-100 flex items-center justify-between">
                             <div>
                                 <h3 class="text-xs font-semibold text-gray-400 tracking-normal">Detail Amalan</h3>

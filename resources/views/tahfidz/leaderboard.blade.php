@@ -41,7 +41,7 @@
                     {{-- 2nd Place --}}
                     @if($leaderboard->count() >= 2)
                         @php $st2 = $leaderboard->values()[1]; @endphp
-                        <div class="bg-white rounded-[2rem] p-6 text-center border border-gray-100 shadow-sm relative overflow-hidden order-2 md:order-1">
+                        <div class="bg-white rounded-[18px] p-6 text-center border border-gray-100 shadow-sm relative overflow-hidden order-2 md:order-1">
                             <div class="absolute top-0 left-0 right-0 h-2 bg-slate-300"></div>
                             <span class="text-3xl block mt-2"></span>
                             <span class="text-[9px] font-semibold text-slate-400 tracking-normal">Peringkat 2</span>
@@ -58,7 +58,7 @@
                     {{-- 1st Place --}}
                     @if($leaderboard->count() >= 1)
                         @php $st1 = $leaderboard->values()[0]; @endphp
-                        <div class="bg-white rounded-[2.5rem] p-8 text-center border-2 border-amber-300 shadow-xl relative overflow-hidden order-1 md:order-2 md:scale-105">
+                        <div class="bg-white rounded-[18px] p-8 text-center border-2 border-amber-300 shadow-xl relative overflow-hidden order-1 md:order-2 md:scale-105">
                             <div class="absolute top-0 left-0 right-0 h-3 bg-amber-400"></div>
                             <span class="text-5xl block mt-2"></span>
                             <span class="text-[10px] font-semibold text-amber-500 uppercase tracking-[0.2em]">Peringkat 1</span>
@@ -75,7 +75,7 @@
                     {{-- 3rd Place --}}
                     @if($leaderboard->count() >= 3)
                         @php $st3 = $leaderboard->values()[2]; @endphp
-                        <div class="bg-white rounded-[2rem] p-6 text-center border border-gray-100 shadow-sm relative overflow-hidden order-3">
+                        <div class="bg-white rounded-[18px] p-6 text-center border border-gray-100 shadow-sm relative overflow-hidden order-3">
                             <div class="absolute top-0 left-0 right-0 h-2 bg-amber-600"></div>
                             <span class="text-3xl block mt-2"></span>
                             <span class="text-[9px] font-semibold text-amber-700 tracking-normal">Peringkat 3</span>
@@ -91,7 +91,7 @@
                 </div>
 
                 {{-- Leaderboard Table for rest of ranks --}}
-                <div class="bg-white rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100">
+                <div class="bg-white rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100">
                     <h3 class="text-xs font-semibold uppercase tracking-[0.3em] text-gray-400 mb-6">Peringkat Lengkap Hafalan</h3>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">

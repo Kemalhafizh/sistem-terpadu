@@ -9,7 +9,7 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-8 animate-fade-in">
             
             <!-- Welcome Info Box / Install Banner -->
-            <div class="bg-gray-900 rounded-[2rem] p-6 sm:p-8 text-white relative overflow-hidden shadow-xl">
+            <div class="bg-gray-900 rounded-[18px] p-6 sm:p-8 text-white relative overflow-hidden shadow-xl">
                 
                 <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div class="space-y-2">

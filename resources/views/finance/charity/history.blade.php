@@ -49,7 +49,7 @@
         </div>
 
         <!-- Donation History Table Section -->
-        <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+        <div class="bg-white dark:bg-gray-800 rounded-[18px] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
             <div class="p-8 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center flex-wrap gap-4">
                 <div>
                     <h3 class="font-semibold text-lg text-gray-800 dark:text-white">Catatan Donasi Saya</h3>

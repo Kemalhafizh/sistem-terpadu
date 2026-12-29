@@ -46,7 +46,7 @@
                 <!-- COLUMN 1 & 2: Clinical Details (2/3) -->
                 <div class="lg:col-span-2 space-y-6">
                     <!-- General Medical Case Card -->
-                    <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
                         <div class="flex justify-between items-center flex-wrap gap-4">
                             <h4 class="text-base font-semibold text-gray-900 dark:text-white flex items-center">
                                 <span class="w-2 h-5 bg-teal-600 rounded-full mr-3"></span>
@@ -136,7 +136,7 @@
                     </div>
 
                     <!-- Medicines Given Card -->
-                    <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
                         <h4 class="text-base font-semibold text-gray-900 dark:text-white flex items-center">
                             <span class="w-2 h-5 bg-emerald-600 rounded-full mr-3"></span>
                             Obat-Obatan Yang Diberikan
@@ -183,7 +183,7 @@
                 <!-- COLUMN 3: Student Clinical Card & Parents WA Status (1/3) -->
                 <div class="space-y-6">
                     <!-- Student Demographics Card -->
-                    <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
                         <div class="flex flex-col items-center text-center pb-4 border-b border-gray-100 dark:border-gray-700">
                             <div class="w-20 h-20 bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 rounded-2xl flex items-center justify-center font-semibold text-3xl mb-4 shadow-inner">
                                 {{ substr($visit->student->user->name ?? '-', 0, 1) }}
@@ -213,7 +213,7 @@
                     </div>
 
                     <!-- WhatsApp Parent Alert Status Card -->
-                    <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
                         <h4 class="text-base font-semibold text-gray-900 dark:text-white flex items-center">
                             <span class="w-2 h-5 bg-teal-700 rounded-full mr-3"></span>
                             Notifikasi Orang Tua

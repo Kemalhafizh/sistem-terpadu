@@ -37,7 +37,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <!-- Campaign Summary Details (Left/Top) -->
             <div class="lg:col-span-1 space-y-6">
-                <div class="bg-white dark:bg-gray-800 p-6 rounded-[2rem] border border-gray-100 dark:border-gray-700 shadow-sm space-y-4">
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-[18px] border border-gray-100 dark:border-gray-700 shadow-sm space-y-4">
                     <span class="inline-block px-3 py-1 bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 rounded-full text-[9px] font-semibold tracking-normal">
                         {{ $campaign->type }}
                     </span>
@@ -76,7 +76,7 @@
 
             <!-- Donation Form (Right/Bottom) -->
             <div class="lg:col-span-2">
-                <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] border border-gray-100 dark:border-gray-700 shadow-sm overflow-hidden">
+                <div class="bg-white dark:bg-gray-800 rounded-[18px] border border-gray-100 dark:border-gray-700 shadow-sm overflow-hidden">
                     <div class="p-8 border-b border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-900/20">
                         <h3 class="font-semibold text-lg text-gray-800 dark:text-white">Formulir Donasi</h3>
                         <p class="text-xs text-gray-400 mt-1">Lengkapi detail pembayaran donasi di bawah ini secara teliti.</p>

@@ -73,7 +73,7 @@
             </nav>
 
             <!-- SLA Compliance Panel -->
-            <div class="bg-white dark:bg-slate-800 rounded-[2.5rem] p-8 border border-slate-100 dark:border-slate-700/50 shadow-xl">
+            <div class="bg-white dark:bg-slate-800 rounded-[18px] p-8 border border-slate-100 dark:border-slate-700/50 shadow-xl">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
                     <div>
                         <span class="text-[0.65rem] font-semibold tracking-normal text-teal-600 dark:text-teal-400">KPI KEPATUHAN</span>
@@ -119,7 +119,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 
                 <!-- Box 1: Rerata Durasi per Tipe Alur -->
-                <div class="bg-white dark:bg-slate-800 rounded-[2.5rem] p-8 border border-slate-100 dark:border-slate-700/50 shadow-xl flex flex-col justify-between">
+                <div class="bg-white dark:bg-slate-800 rounded-[18px] p-8 border border-slate-100 dark:border-slate-700/50 shadow-xl flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-6">
                             <div>
@@ -159,7 +159,7 @@
                 </div>
 
                 <!-- Box 2: Bottleneck Analysis per Peran -->
-                <div class="bg-white dark:bg-slate-800 rounded-[2.5rem] p-8 border border-slate-100 dark:border-slate-700/50 shadow-xl flex flex-col justify-between">
+                <div class="bg-white dark:bg-slate-800 rounded-[18px] p-8 border border-slate-100 dark:border-slate-700/50 shadow-xl flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-6">
                             <div>

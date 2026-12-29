@@ -22,7 +22,7 @@
                 <!-- PANEL SCANNER & INPUT MANUAL (Kiri) -->
                 <div class="lg:col-span-1 space-y-6">
                     <!-- Scanner Kamera -->
-                    <div class="bg-white p-6 rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden relative">
+                    <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100 overflow-hidden relative">
                         <div class="absolute top-4 right-4 flex items-center gap-1.5">
                             <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full"></span>
                             <span class="text-[10px] font-semibold text-gray-400 tracking-normal">Kamera Aktif</span>
@@ -45,7 +45,7 @@
                     </div>
 
                     <!-- Input Kode Manual -->
-                    <div class="bg-white p-6 rounded-[2.5rem] shadow-sm border border-gray-100">
+                    <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100">
                         <h3 class="text-sm font-semibold text-gray-900 tracking-normal mb-4">Input Kode Manual</h3>
                         <form id="manual-scan-form" onsubmit="handleManualScan(event)">
                             <div class="flex gap-2">
@@ -58,7 +58,7 @@
 
                 <!-- DETAIL TRANSAKSI & FLOW SIRKULASI (Kanan) -->
                 <div class="lg:col-span-2 space-y-6">
-                    <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-gray-100 min-h-[400px] flex flex-col">
+                    <div class="bg-white p-8 rounded-[18px] shadow-sm border border-gray-100 min-h-[400px] flex flex-col">
                         <!-- State Kosong (Belum Scan) -->
                         <div id="circulation-empty-state" class="flex-1 flex flex-col items-center justify-center text-center py-10">
                             <div class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mb-4">
@@ -146,7 +146,7 @@
             </div>
 
             <!-- MONITORING MONITOR TABEL PEMINJAMAN (Bawah) -->
-            <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
+            <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                 <div class="border-b border-gray-100 p-6 flex flex-wrap items-center justify-between gap-4 bg-gray-50/50">
                     <div>
                         <h3 class="font-semibold text-lg text-gray-900 leading-tight">Monitoring Aktivitas Sirkulasi</h3>

@@ -73,7 +73,7 @@
             </div>
 
             @if($selectedClassroom && $activePreset)
-                <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
+                <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="min-w-full border-collapse">
                             <thead>
@@ -137,11 +137,11 @@
                     </div>
                 </div>
             @elseif($selectedClassroom)
-                <div class="bg-amber-50 rounded-[2.5rem] p-12 text-center border border-amber-100">
+                <div class="bg-amber-50 rounded-[18px] p-12 text-center border border-amber-100">
                     <p class="text-amber-700 font-bold italic text-xs">Preset Waktu belum aktif. Aktifkan preset terlebih dahulu di menu "Preset Waktu".</p>
                 </div>
             @else
-                <div class="bg-gray-50 rounded-[2.5rem] p-12 text-center border border-gray-100">
+                <div class="bg-gray-50 rounded-[18px] p-12 text-center border border-gray-100">
                     <span class="text-4xl block"></span>
                     <h3 class="font-semibold text-lg text-gray-800 mt-3">Plotting Sesi Belajar Kelas</h3>
                     <p class="text-xs text-gray-400 mt-1 max-w-sm mx-auto">Pilih kelas di atas untuk mulai menyusun plotting jadwal pelajaran per hari dan jam sesi.</p>
@@ -152,7 +152,7 @@
 
     <!-- Plot Modal -->
     <div id="plot-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-[2rem] p-8 max-w-lg w-full shadow-[0_12px_32px_rgba(0,0,0,0.08)] relative overflow-hidden">
+        <div class="bg-white rounded-[18px] p-8 max-w-lg w-full shadow-[0_12px_32px_rgba(0,0,0,0.08)] relative overflow-hidden">
             <div class="absolute top-0 left-0 w-full h-2 bg-primary-600"></div>
             <h3 class="text-xl font-semibold text-gray-800 mb-6 flex items-center">
                 <span id="label-day" class="text-primary-600 mr-2 tracking-normal text-[10px] bg-primary-50 px-3 py-1 rounded-lg">SENIN</span>

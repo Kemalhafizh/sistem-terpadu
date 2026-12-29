@@ -49,7 +49,7 @@
             <!-- Ringkasan Kinerja Laba Rugi -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <!-- Pendapatan Card -->
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100 relative overflow-hidden">
+                <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100 relative overflow-hidden">
                     <div class="absolute -right-6 -top-6 w-20 h-20 bg-emerald-50 rounded-full"></div>
                     <div class="relative z-10">
                         <p class="text-[10px] font-semibold text-gray-400 tracking-normal mb-1">Total Pendapatan (Revenues)</p>
@@ -59,7 +59,7 @@
                 </div>
 
                 <!-- Beban Card -->
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100 relative overflow-hidden">
+                <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100 relative overflow-hidden">
                     <div class="absolute -right-6 -top-6 w-20 h-20 bg-red-50 rounded-full"></div>
                     <div class="relative z-10">
                         <p class="text-[10px] font-semibold text-gray-400 tracking-normal mb-1">Total Beban (Expenses)</p>
@@ -69,7 +69,7 @@
                 </div>
 
                 <!-- Laba Bersih Card -->
-                <div class="bg-gradient-to-br {{ $netIncome >= 0 ? 'from-emerald-600 to-teal-700' : 'from-red-600 to-rose-700' }} p-6 rounded-[2rem] shadow-xl text-white relative overflow-hidden">
+                <div class="bg-gradient-to-br {{ $netIncome >= 0 ? 'from-emerald-600 to-teal-700' : 'from-red-600 to-rose-700' }} p-6 rounded-[18px] shadow-xl text-white relative overflow-hidden">
                     <div class="absolute -right-6 -top-6 w-24 h-24 bg-white/10 rounded-full blur-lg"></div>
                     <div class="relative z-10">
                         <p class="text-[10px] font-semibold text-emerald-100/80 tracking-normal mb-1">Laba Bersih (Net Income)</p>
@@ -84,7 +84,7 @@
             </div>
 
             <!-- Detail Laba Rugi -->
-            <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
+            <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                 <div class="p-8 border-b border-gray-50 flex justify-between items-center">
                     <h4 class="text-lg font-semibold text-gray-800 flex items-center">
                         <span class="w-2 h-6 bg-emerald-500 rounded-full mr-3"></span> Rincian Pendapatan & Beban
@@ -138,7 +138,7 @@
                     </div>
 
                     <!-- Bagian 3: Laba Bersih -->
-                    <div class="pt-6 border-t-2 border-dashed border-gray-100 flex justify-between items-center bg-gray-900 text-white p-6 rounded-[2rem] mt-6 shadow-lg shadow-gray-900/10">
+                    <div class="pt-6 border-t-2 border-dashed border-gray-100 flex justify-between items-center bg-gray-900 text-white p-6 rounded-[18px] mt-6 shadow-lg shadow-gray-900/10">
                         <div>
                             <h4 class="text-sm font-semibold tracking-normal">III. LABA BERSIH (NET INCOME)</h4>
                             <p class="text-[9px] text-gray-400 mt-1 uppercase font-bold tracking-wider">Hasil Bersih Setelah Dikurangi Beban Operasional</p>

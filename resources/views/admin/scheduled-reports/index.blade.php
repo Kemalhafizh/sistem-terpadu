@@ -42,7 +42,7 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-10">
             
             <!-- Banner Dashboard -->
-            <div class="bg-gradient-to-r from-slate-900 to-primary-950 text-white rounded-[2rem] p-8 border border-primary-500/10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 hover:shadow-primary-500/5 transition-all duration-300">
+            <div class="bg-gradient-to-r from-slate-900 to-primary-950 text-white rounded-[18px] p-8 border border-primary-500/10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 hover:shadow-primary-500/5 transition-all duration-300">
                 <div class="space-y-2">
                     <h3 class="text-xl font-semibold text-primary-300"> Pusat Laporan Otomatis & Email Digest</h3>
                     <p class="text-xs text-slate-300 font-medium leading-relaxed max-w-2xl">
@@ -55,7 +55,7 @@
             </div>
 
             <!-- List of Schedules -->
-            <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100">
+            <div class="bg-white rounded-[18px] p-8 shadow-sm border border-gray-100">
                 <h4 class="text-lg font-semibold text-gray-900 mb-6 flex items-center">
                     <span class="w-2.5 h-6 bg-primary-600 rounded-full mr-3"></span>
                     Jadwal Laporan Terdaftar
@@ -146,7 +146,7 @@
                 
                 <span class="hidden sm:inline-block sm:h-screen sm:align-middle" aria-hidden="true">&#8203;</span>
 
-                <div class="inline-block transform overflow-hidden rounded-[2.5rem] bg-white text-left align-bottom shadow-[0_12px_32px_rgba(0,0,0,0.08)] transition-all sm:my-8 sm:w-full sm:max-w-xl sm:align-middle border border-gray-100">
+                <div class="inline-block transform overflow-hidden rounded-[18px] bg-white text-left align-bottom shadow-[0_12px_32px_rgba(0,0,0,0.08)] transition-all sm:my-8 sm:w-full sm:max-w-xl sm:align-middle border border-gray-100">
                     <div class="px-8 py-6 border-b border-gray-50 bg-gray-50/50 flex justify-between items-center">
                         <h3 class="text-lg font-semibold text-gray-900 tracking-tight">+ Buat Jadwal Laporan Baru</h3>
                         <button @click="showCreateModal = false" class="p-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-500 transition-all">
@@ -250,7 +250,7 @@
                 
                 <span class="hidden sm:inline-block sm:h-screen sm:align-middle" aria-hidden="true">&#8203;</span>
 
-                <div class="inline-block transform overflow-hidden rounded-[2.5rem] bg-white text-left align-bottom shadow-[0_12px_32px_rgba(0,0,0,0.08)] transition-all sm:my-8 sm:w-full sm:max-w-xl sm:align-middle border border-gray-100">
+                <div class="inline-block transform overflow-hidden rounded-[18px] bg-white text-left align-bottom shadow-[0_12px_32px_rgba(0,0,0,0.08)] transition-all sm:my-8 sm:w-full sm:max-w-xl sm:align-middle border border-gray-100">
                     <div class="px-8 py-6 border-b border-gray-50 bg-gray-50/50 flex justify-between items-center">
                         <h3 class="text-lg font-semibold text-gray-900 tracking-tight">Edit Jadwal Laporan</h3>
                         <button @click="showEditModal = false" class="p-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-500 transition-all">

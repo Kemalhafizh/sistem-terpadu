@@ -48,7 +48,7 @@
             </div>
 
             @if($selectedTeacher && $activePreset)
-                <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
+                <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="min-w-full border-collapse">
                             <thead>
@@ -100,11 +100,11 @@
                     </div>
                 </div>
             @elseif($selectedTeacher)
-                <div class="bg-amber-50 rounded-[2.5rem] p-12 text-center border border-amber-100">
+                <div class="bg-amber-50 rounded-[18px] p-12 text-center border border-amber-100">
                     <p class="text-amber-700 font-bold italic text-xs">Preset Waktu belum aktif. Hubungi bagian kurikulum untuk mengaktifkan preset.</p>
                 </div>
             @else
-                <div class="bg-gray-50 rounded-[2.5rem] p-12 text-center border border-gray-100">
+                <div class="bg-gray-50 rounded-[18px] p-12 text-center border border-gray-100">
                     <span class="text-4xl block"></span>
                     <h3 class="font-semibold text-lg text-gray-800 mt-3">Jadwal Mengajar Dewan Guru</h3>
                     <p class="text-xs text-gray-400 mt-1 max-w-sm mx-auto">Silakan pilih guru pengampu di atas untuk menampilkan grid jadwal mengajar mingguan mereka secara real-time.</p>

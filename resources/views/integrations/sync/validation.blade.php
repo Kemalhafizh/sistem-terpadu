@@ -28,7 +28,7 @@
 
             {{-- Audit Overview Banners --}}
             @if($totalCount === 0)
-                <div class="bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-emerald-500/10 border border-emerald-500/30 rounded-[2.5rem] p-8 shadow-md relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-emerald-500/10 border border-emerald-500/30 rounded-[18px] p-8 shadow-md relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
                     <div class="flex items-center gap-5">
                         <div class="w-16 h-16 bg-emerald-500/20 border border-emerald-500/40 rounded-2xl flex items-center justify-center text-3xl shrink-0 shadow-lg shadow-emerald-500/20">
                             
@@ -50,7 +50,7 @@
                 </div>
             @else
                 @if($hasErrors)
-                    <div class="bg-gradient-to-r from-rose-500/10 via-red-500/10 to-rose-500/10 border-2 border-rose-500/30 rounded-[2.5rem] p-8 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="bg-gradient-to-r from-rose-500/10 via-red-500/10 to-rose-500/10 border-2 border-rose-500/30 rounded-[18px] p-8 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
                         <div class="flex items-center gap-5">
                             <div class="w-16 h-16 bg-rose-500/20 border border-rose-500/40 rounded-2xl flex items-center justify-center text-3xl shrink-0 shadow-lg shadow-rose-500/20">
                                 
@@ -74,7 +74,7 @@
                         </div>
                     </div>
                 @else
-                    <div class="bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-amber-500/10 border border-amber-500/30 rounded-[2.5rem] p-8 shadow-md relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-amber-500/10 border border-amber-500/30 rounded-[18px] p-8 shadow-md relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
                         <div class="flex items-center gap-5">
                             <div class="w-16 h-16 bg-amber-500/20 border border-amber-500/40 rounded-2xl flex items-center justify-center text-3xl shrink-0 shadow-lg shadow-amber-500/20">
                                 
@@ -98,7 +98,7 @@
             @endif
 
             {{-- Audit Issues Table --}}
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
                 <div class="pb-6 border-b border-gray-100 dark:border-gray-700 mb-6">
                     <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Daftar Masalah Audit</h3>
                     <p class="text-xs text-gray-400 dark:text-gray-500 mt-1 tracking-normal font-semibold">Detail ketidaksesuaian data terhadap standar kementerian</p>

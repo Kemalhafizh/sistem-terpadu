@@ -35,7 +35,7 @@
             @endif
 
             <!-- Overdue Table -->
-            <div class="bg-white p-6 rounded-[2.5rem] border border-gray-100 shadow-sm space-y-4">
+            <div class="bg-white p-6 rounded-[18px] border border-gray-100 shadow-sm space-y-4">
                 <div class="flex justify-between items-center border-b border-gray-50 pb-4">
                     <h3 class="text-base font-semibold text-gray-800 tracking-normal">
                         Daftar Peminjaman Melewati Jatuh Tempo

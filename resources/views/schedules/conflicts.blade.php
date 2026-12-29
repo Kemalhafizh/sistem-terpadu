@@ -27,7 +27,7 @@
             @endif
 
             {{-- Audit Summary Card --}}
-            <div class="bg-white rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="bg-white rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="flex items-center space-x-4">
                     <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl {{ count($conflicts) > 0 ? 'bg-rose-50 text-rose-600 border border-rose-100' : 'bg-emerald-50 text-emerald-600 border border-emerald-100' }}">
                         {{ count($conflicts) > 0 ? '' : '' }}
@@ -45,7 +45,7 @@
             </div>
 
             {{-- Conflict Details List --}}
-            <div class="bg-white rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 space-y-6">
+            <div class="bg-white rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 space-y-6">
                 <div class="border-b border-gray-50 pb-4">
                     <h3 class="font-semibold text-lg text-gray-800">Daftar Konflik Jadwal Terbuka</h3>
                     <p class="text-xs text-gray-400 mt-1">Daftar jadwal di bawah ini mengalami bentrok waktu mengajar guru, jam pelajaran kelas, atau pemakaian ruangan ganda.</p>

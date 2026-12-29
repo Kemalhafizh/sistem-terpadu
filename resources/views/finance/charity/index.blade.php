@@ -38,7 +38,7 @@
         @endphp
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <!-- Total Campaigns -->
-            <div class="bg-white dark:bg-gray-800 p-6 rounded-[2rem] border border-gray-100 dark:border-gray-700 shadow-sm relative overflow-hidden group">
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-[18px] border border-gray-100 dark:border-gray-700 shadow-sm relative overflow-hidden group">
                 <div class="absolute -right-4 -bottom-4 text-gray-100 dark:text-gray-700/50 opacity-50 group-hover:scale-110 transition-transform duration-500">
                     <svg class="w-32 h-32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
@@ -54,7 +54,7 @@
             </div>
 
             <!-- Active Campaigns -->
-            <div class="bg-teal-50/50 dark:bg-teal-950/20 p-6 rounded-[2rem] border border-teal-100 dark:border-teal-900/50 shadow-sm relative overflow-hidden group">
+            <div class="bg-teal-50/50 dark:bg-teal-950/20 p-6 rounded-[18px] border border-teal-100 dark:border-teal-900/50 shadow-sm relative overflow-hidden group">
                 <div class="absolute -right-4 -bottom-4 text-teal-100 dark:text-teal-900/20 opacity-50 group-hover:scale-110 transition-transform duration-500">
                     <svg class="w-32 h-32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -70,7 +70,7 @@
             </div>
 
             <!-- Total Collected -->
-            <div class="bg-linear-to-br from-teal-600 to-emerald-600 p-6 rounded-[2rem] text-white shadow-xl shadow-teal-600/10 relative overflow-hidden group">
+            <div class="bg-linear-to-br from-teal-600 to-emerald-600 p-6 rounded-[18px] text-white shadow-xl shadow-teal-600/10 relative overflow-hidden group">
                 <div class="absolute -right-4 -bottom-4 text-teal-500/20 opacity-50 group-hover:scale-110 transition-transform duration-500">
                     <svg class="w-32 h-32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -87,7 +87,7 @@
         </div>
 
         <!-- Campaign Table Section -->
-        <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+        <div class="bg-white dark:bg-gray-800 rounded-[18px] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
             <div class="p-8 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center flex-wrap gap-4">
                 <div>
                     <h3 class="font-semibold text-lg text-gray-800 dark:text-white">Daftar Kampanye Donasi</h3>

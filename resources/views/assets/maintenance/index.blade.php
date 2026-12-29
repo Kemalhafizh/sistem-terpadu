@@ -60,7 +60,7 @@
             <div class="flex space-x-6 min-w-[1250px] lg:min-w-0 lg:grid lg:grid-cols-5 lg:space-x-0 lg:gap-4 items-start">
                 
                 <!-- 1. BARU (PENDING) -->
-                <div class="flex-1 min-w-[240px] bg-slate-50/50 dark:bg-gray-900/20 p-4 rounded-[2rem] border border-gray-200 dark:border-gray-800/80 flex flex-col space-y-4">
+                <div class="flex-1 min-w-[240px] bg-slate-50/50 dark:bg-gray-900/20 p-4 rounded-[18px] border border-gray-200 dark:border-gray-800/80 flex flex-col space-y-4">
                     <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3">
                         <div class="flex items-center space-x-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse"></span>
@@ -81,7 +81,7 @@
                 </div>
 
                 <!-- 2. INVESTIGASI (INVESTIGATING) -->
-                <div class="flex-1 min-w-[240px] bg-slate-50/50 dark:bg-gray-900/20 p-4 rounded-[2rem] border border-gray-200 dark:border-gray-800/80 flex flex-col space-y-4">
+                <div class="flex-1 min-w-[240px] bg-slate-50/50 dark:bg-gray-900/20 p-4 rounded-[18px] border border-gray-200 dark:border-gray-800/80 flex flex-col space-y-4">
                     <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3">
                         <div class="flex items-center space-x-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
@@ -102,7 +102,7 @@
                 </div>
 
                 <!-- 3. PERBAIKAN (REPAIRING) -->
-                <div class="flex-1 min-w-[240px] bg-slate-50/50 dark:bg-gray-900/20 p-4 rounded-[2rem] border border-gray-200 dark:border-gray-800/80 flex flex-col space-y-4">
+                <div class="flex-1 min-w-[240px] bg-slate-50/50 dark:bg-gray-900/20 p-4 rounded-[18px] border border-gray-200 dark:border-gray-800/80 flex flex-col space-y-4">
                     <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3">
                         <div class="flex items-center space-x-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
@@ -123,7 +123,7 @@
                 </div>
 
                 <!-- 4. SELESAI (RESOLVED) -->
-                <div class="flex-1 min-w-[240px] bg-slate-50/50 dark:bg-gray-900/20 p-4 rounded-[2rem] border border-gray-200 dark:border-gray-800/80 flex flex-col space-y-4">
+                <div class="flex-1 min-w-[240px] bg-slate-50/50 dark:bg-gray-900/20 p-4 rounded-[18px] border border-gray-200 dark:border-gray-800/80 flex flex-col space-y-4">
                     <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3">
                         <div class="flex items-center space-x-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
@@ -144,7 +144,7 @@
                 </div>
 
                 <!-- 5. AFKIR (SCRAPPED) -->
-                <div class="flex-1 min-w-[240px] bg-slate-50/50 dark:bg-gray-900/20 p-4 rounded-[2rem] border border-gray-200 dark:border-gray-800/80 flex flex-col space-y-4">
+                <div class="flex-1 min-w-[240px] bg-slate-50/50 dark:bg-gray-900/20 p-4 rounded-[18px] border border-gray-200 dark:border-gray-800/80 flex flex-col space-y-4">
                     <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3">
                         <div class="flex items-center space-x-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>

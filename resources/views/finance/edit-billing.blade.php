@@ -7,7 +7,7 @@
 
     <div class="py-12">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
+            <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                 <div class="p-8 bg-primary-50 border-b border-primary-100">
                     <div class="flex items-center">
                         <div class="w-12 h-12 bg-primary-600 rounded-2xl flex items-center justify-center text-white mr-4 shadow-lg shadow-primary-200">

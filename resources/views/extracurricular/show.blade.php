@@ -56,7 +56,7 @@
             <!-- Layout Grid: Banner & Core Info -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <!-- Left Banner Card -->
-                <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] overflow-hidden border border-gray-100 dark:border-gray-700/50 shadow-lg flex flex-col group h-fit">
+                <div class="bg-white dark:bg-gray-800 rounded-[18px] overflow-hidden border border-gray-100 dark:border-gray-700/50 shadow-lg flex flex-col group h-fit">
                     <div class="h-56 bg-slate-100 dark:bg-gray-900 relative">
                         @if($extracurricular->cover_image)
                             <img src="{{ asset('storage/' . $extracurricular->cover_image) }}" alt="{{ $extracurricular->name }}" class="w-full h-full object-cover">
@@ -118,7 +118,7 @@
                     </div>
 
                     <!-- Tab Panel 1: Profile & Member Roster -->
-                    <div x-show="activeTab === 'profile'" x-transition:enter="transition ease-out duration-300" class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-8">
+                    <div x-show="activeTab === 'profile'" x-transition:enter="transition ease-out duration-300" class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-8">
                         <div>
                             <h4 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center">
                                 <span class="w-2 h-6 bg-emerald-600 rounded-full mr-3"></span>
@@ -181,7 +181,7 @@
                     </div>
 
                     <!-- Tab Panel 2: Activity Gallery Timeline -->
-                    <div x-show="activeTab === 'gallery'" x-transition:enter="transition ease-out duration-300" class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-8" style="display:none;">
+                    <div x-show="activeTab === 'gallery'" x-transition:enter="transition ease-out duration-300" class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-8" style="display:none;">
                         <div class="flex justify-between items-center">
                             <div>
                                 <h4 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center">

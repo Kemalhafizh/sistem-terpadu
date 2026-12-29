@@ -34,7 +34,7 @@
             <!-- Statistik Summary Cards -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <!-- Total Expenditure -->
-                <div class="bg-white border border-gray-100 rounded-[2rem] p-6 flex items-center shadow-sm">
+                <div class="bg-white border border-gray-100 rounded-[18px] p-6 flex items-center shadow-sm">
                     <div class="w-12 h-12 rounded-2xl bg-primary-50 text-primary-600 flex items-center justify-center mr-4">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                     </div>
@@ -45,7 +45,7 @@
                 </div>
 
                 <!-- Draft Count -->
-                <div class="bg-white border border-gray-100 rounded-[2rem] p-6 flex items-center shadow-sm">
+                <div class="bg-white border border-gray-100 rounded-[18px] p-6 flex items-center shadow-sm">
                     <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mr-4">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
                     </div>
@@ -56,7 +56,7 @@
                 </div>
 
                 <!-- Approved Count -->
-                <div class="bg-white border border-gray-100 rounded-[2rem] p-6 flex items-center shadow-sm">
+                <div class="bg-white border border-gray-100 rounded-[18px] p-6 flex items-center shadow-sm">
                     <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mr-4">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
@@ -67,7 +67,7 @@
                 </div>
 
                 <!-- Paid Count -->
-                <div class="bg-white border border-gray-100 rounded-[2rem] p-6 flex items-center shadow-sm">
+                <div class="bg-white border border-gray-100 rounded-[18px] p-6 flex items-center shadow-sm">
                     <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mr-4">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
                     </div>
@@ -79,7 +79,7 @@
             </div>
 
             <!-- Filter Panel -->
-            <div class="bg-white rounded-[2rem] border border-gray-100 p-6 shadow-sm">
+            <div class="bg-white rounded-[18px] border border-gray-100 p-6 shadow-sm">
                 <form action="{{ route('hrd.payrolls.index') }}" method="GET" class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div class="flex flex-wrap md:flex-nowrap gap-4 items-end flex-grow">
                         <!-- Filter Bulan -->
@@ -148,7 +148,7 @@
             </div>
 
             <!-- Data Table Payroll -->
-            <div class="bg-white rounded-[2rem] border border-gray-100 overflow-hidden shadow-sm">
+            <div class="bg-white rounded-[18px] border border-gray-100 overflow-hidden shadow-sm">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>

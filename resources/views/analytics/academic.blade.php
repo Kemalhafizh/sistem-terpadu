@@ -33,14 +33,14 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <!-- Distribution Column Chart -->
-                <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+                <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
                     <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Distribusi Nilai Siswa</h4>
                     <p class="text-xs text-gray-400 font-bold mb-6">Jumlah siswa pada rentang nilai (0-100)</p>
                     <div id="distributionChart" class="w-full h-80"></div>
                 </div>
 
                 <!-- Class Averages Bar Chart -->
-                <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+                <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
                     <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Rata-Rata Nilai per Kelas</h4>
                     <p class="text-xs text-gray-400 font-bold mb-6">Komparasi nilai rata-rata antar rombongan belajar</p>
                     <div id="classAverageChart" class="w-full h-80"></div>

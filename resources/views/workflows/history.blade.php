@@ -54,7 +54,7 @@
             </nav>
 
             <!-- Filter Panel -->
-            <div class="bg-white dark:bg-slate-800 rounded-[2rem] p-6 border border-slate-100 dark:border-slate-700/50 shadow-md">
+            <div class="bg-white dark:bg-slate-800 rounded-[18px] p-6 border border-slate-100 dark:border-slate-700/50 shadow-md">
                 <form action="{{ route('workflows.history') }}" method="GET" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
                     <div>
                         <label class="block text-[0.65rem] font-semibold tracking-widest text-slate-400 uppercase mb-2">Tipe Alur Kerja</label>
@@ -93,7 +93,7 @@
             </div>
 
             <!-- Table of Logs -->
-            <div class="bg-white dark:bg-slate-800 rounded-[2.5rem] border border-slate-100 dark:border-slate-700/50 shadow-xl overflow-hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-[18px] border border-slate-100 dark:border-slate-700/50 shadow-xl overflow-hidden">
                 <div class="p-8 border-b border-slate-100 dark:border-slate-700/50">
                     <h3 class="text-xl font-semibold text-slate-900 dark:text-white">Log Audit Penyelesaian</h3>
                     <p class="text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">Seluruh berkas pengajuan yang telah mencapai keputusan akhir atau dibatalkan oleh pemohon.</p>

@@ -23,7 +23,7 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <!-- Forecast Line Chart -->
-                <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+                <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
                     <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Proyeksi Collection Rate</h4>
                     <p class="text-xs text-gray-400 font-bold mb-6">Persentase tagihan terbayar per bulan jatuh tempo; proyeksi = rata-rata bergerak 3 bulan</p>
                     @if (collect($forecast)->whereNotNull('actual')->isEmpty())
@@ -33,7 +33,7 @@
                     @endif
                 </div>
 
-                <div class="bg-amber-50 dark:bg-amber-900/20 rounded-[2.5rem] p-8 shadow-sm border border-amber-100 dark:border-amber-800/50 flex flex-col justify-center">
+                <div class="bg-amber-50 dark:bg-amber-900/20 rounded-[18px] p-8 shadow-sm border border-amber-100 dark:border-amber-800/50 flex flex-col justify-center">
                     <div class="text-center">
                         <h4 class="text-xl font-semibold text-amber-800 dark:text-amber-400 mb-2">Total Outstanding Tunggakan</h4>
                         <h2 class="text-5xl font-semibold text-gray-900 dark:text-white my-4">Rp {{ number_format($finance['global']['unpaid'], 0, ',', '.') }}</h2>

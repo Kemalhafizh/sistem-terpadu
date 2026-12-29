@@ -11,7 +11,7 @@ beforeEach(function () {
     Notification::fake();
 });
 
-test('unified SULAONE 2026 Apple HIG design tokens and FigCraft Code Connect manifest are present and valid', function () {
+test('unified SULAONE 2026 Apple HIG iOS 27 & macOS 27 Golden Gate design tokens and FigCraft Code Connect manifest are present and valid', function () {
     $css = file_get_contents(resource_path('css/app.css')) ?: '';
 
     expect($css)
@@ -19,6 +19,8 @@ test('unified SULAONE 2026 Apple HIG design tokens and FigCraft Code Connect man
         ->toContain('--sula-bg: #f2f2f7')
         ->toContain('--sula-bg: #000000')
         ->toContain('--sula-surface: #1c1c1e')
+        ->toContain('rgba(50, 50, 54, 0.94)')
+        ->toContain('border-radius: 18px')
         ->toContain('--font-display:')
         ->toContain('Instrument Serif')
         ->toContain('Plus Jakarta Sans')
@@ -77,7 +79,7 @@ test('public welcome landing page and login portal use 2026 handcrafted editoria
         ->not->toContain('font-black');
 });
 
-test('authenticated dashboard renders adaptive macOS Tahoe sidebar, official school logo, iOS 26 floating capsule mobile dock, and Arabic RTL mode without AI slop', function () {
+test('authenticated dashboard renders adaptive macOS 27 Golden Gate sidebar with accent icons, official school logo, iOS 27 floating capsule mobile dock, and Arabic RTL mode without AI slop', function () {
     expect(is_file(public_path('images/logo-kotak.png')))->toBeTrue()
         ->and(is_file(public_path('images/logo-lonjong.png')))->toBeTrue();
 
@@ -93,6 +95,8 @@ test('authenticated dashboard renders adaptive macOS Tahoe sidebar, official sch
 
     expect($html)
         ->toContain('bg-[#FBFBFD]')
+        ->toContain('text-[#006B4F]/70')
+        ->toContain('dark:bg-[#0D3828]')
         ->toContain('images/logo-kotak.png')
         ->toContain('pb-mobile-nav')
         ->toContain('sula-glass-dock')

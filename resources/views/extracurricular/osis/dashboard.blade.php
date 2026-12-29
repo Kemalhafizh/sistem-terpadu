@@ -53,7 +53,7 @@
             <!-- 3-Grid KPI Cards -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <!-- Stat 1: Total Pemasukan -->
-                <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-[2rem] p-6 shadow-sm border border-gray-200/50 dark:border-gray-700/50 flex items-center justify-between group">
+                <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-[18px] p-6 shadow-sm border border-gray-200/50 dark:border-gray-700/50 flex items-center justify-between group">
                     <div class="space-y-2">
                         <p class="text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">Total Pemasukan</p>
                         <h3 class="text-3xl font-semibold text-emerald-600 dark:text-emerald-400">Rp {{ number_format($totalIncome, 0, ',', '.') }}</h3>
@@ -62,7 +62,7 @@
                 </div>
 
                 <!-- Stat 2: Total Pengeluaran -->
-                <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-[2rem] p-6 shadow-sm border border-gray-200/50 dark:border-gray-700/50 flex items-center justify-between group">
+                <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-[18px] p-6 shadow-sm border border-gray-200/50 dark:border-gray-700/50 flex items-center justify-between group">
                     <div class="space-y-2">
                         <p class="text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">Total Pengeluaran</p>
                         <h3 class="text-3xl font-semibold text-red-600 dark:text-red-500">Rp {{ number_format($totalExpense, 0, ',', '.') }}</h3>
@@ -71,7 +71,7 @@
                 </div>
 
                 <!-- Stat 3: Saldo Aktif -->
-                <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-[2rem] p-6 shadow-sm border border-gray-200/50 dark:border-gray-700/50 flex items-center justify-between group">
+                <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-[18px] p-6 shadow-sm border border-gray-200/50 dark:border-gray-700/50 flex items-center justify-between group">
                     <div class="space-y-2">
                         <p class="text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">Saldo Bersih</p>
                         <h3 class="text-3xl font-semibold text-teal-600 dark:text-teal-400">Rp {{ number_format($currentBalance, 0, ',', '.') }}</h3>
@@ -83,7 +83,7 @@
             <!-- E-Voting & Proker Quick Cards -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <!-- Pemilu OSIS -->
-                <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 border border-gray-200/50 dark:border-gray-700/50 shadow-md space-y-4">
+                <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 border border-gray-200/50 dark:border-gray-700/50 shadow-md space-y-4">
                     <h3 class="font-semibold text-sm text-gray-800 dark:text-white flex items-center">
                          Pemilihan Ketua OSIS Aktif
                     </h3>
@@ -110,7 +110,7 @@
                 </div>
 
                 <!-- Program Kerja Terbaru -->
-                <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 border border-gray-200/50 dark:border-gray-700/50 shadow-md space-y-4">
+                <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 border border-gray-200/50 dark:border-gray-700/50 shadow-md space-y-4">
                     <h3 class="font-semibold text-sm text-gray-800 dark:text-white flex items-center">
                          Program Kerja OSIS
                     </h3>
@@ -133,7 +133,7 @@
             </div>
 
             <!-- Buku Kas Table -->
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 border border-gray-200/50 dark:border-gray-700/50 shadow-md space-y-6">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 border border-gray-200/50 dark:border-gray-700/50 shadow-md space-y-6">
                 <div>
                     <h4 class="text-lg font-semibold text-gray-900 dark:text-white">
                          Jurnal Kas & Transaksi OSIS

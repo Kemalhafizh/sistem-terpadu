@@ -11,7 +11,7 @@
     </style>
 </head>
 <body class="bg-gray-100/50 flex items-center justify-center min-h-screen p-4">
-    <div class="bg-white w-full max-w-md rounded-[2.5rem] shadow-[0_12px_32px_rgba(0,0,0,0.08)] overflow-hidden border border-gray-100 flex flex-col h-[600px] relative">
+    <div class="bg-white w-full max-w-md rounded-[18px] shadow-[0_12px_32px_rgba(0,0,0,0.08)] overflow-hidden border border-gray-100 flex flex-col h-[600px] relative">
         <!-- Header -->
         <div class="bg-primary-600 p-6 text-white text-center relative">
             <div class="absolute top-4 left-6 flex items-center">

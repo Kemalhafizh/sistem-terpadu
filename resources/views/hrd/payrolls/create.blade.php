@@ -6,7 +6,7 @@
 
     <div class="py-12">
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white rounded-[2rem] border border-gray-100 shadow-sm overflow-hidden">
+            <div class="bg-white rounded-[18px] border border-gray-100 shadow-sm overflow-hidden">
                 <div class="p-6 border-b border-gray-100 bg-gray-50/50">
                     <h3 class="font-semibold text-lg text-gray-900">Form Kalkulasi Payroll Bulanan</h3>
                     <p class="text-xs text-gray-500 mt-1">Harap pilih periode bulan dan tahun penagihan payroll yang ingin diproses.</p>

@@ -14,7 +14,7 @@
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             
             <!-- Main Detail Card -->
-            <div class="bg-white dark:bg-slate-800 rounded-[2.5rem] p-6 sm:p-10 shadow-sm border border-gray-100 dark:border-slate-700 space-y-6 relative overflow-hidden group">
+            <div class="bg-white dark:bg-slate-800 rounded-[18px] p-6 sm:p-10 shadow-sm border border-gray-100 dark:border-slate-700 space-y-6 relative overflow-hidden group">
                 
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="space-y-1">
@@ -71,7 +71,7 @@
                 @if($submission)
                     @if($submission->status === 'locked_cheated')
                         <!-- Lock Cheated Status Warning Card -->
-                        <div class="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/50 p-6 sm:p-8 rounded-[2.5rem] space-y-4 shadow-sm relative overflow-hidden">
+                        <div class="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/50 p-6 sm:p-8 rounded-[18px] space-y-4 shadow-sm relative overflow-hidden">
                             <div class="flex items-start space-x-4">
                                 <div class="flex-shrink-0 w-12 h-12 bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-200 rounded-2xl flex items-center justify-center">
                                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
@@ -87,7 +87,7 @@
                         </div>
                     @elseif($submission->status === 'graded')
                         <!-- Graded Status Card -->
-                        <div class="bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/50 p-6 sm:p-8 rounded-[2.5rem] grid grid-cols-1 md:grid-cols-3 gap-6 shadow-sm">
+                        <div class="bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/50 p-6 sm:p-8 rounded-[18px] grid grid-cols-1 md:grid-cols-3 gap-6 shadow-sm">
                             <div class="md:col-span-2 space-y-4">
                                 <div class="flex items-center space-x-3 text-emerald-800 dark:text-emerald-400">
                                     <div class="w-10 h-10 bg-emerald-100 dark:bg-emerald-900 text-emerald-600 rounded-xl flex items-center justify-center">
@@ -143,7 +143,7 @@
                         <!-- Form Submission -->
                         @if($elearningAssignment->is_secure_mode)
                             <!-- SECURE MODE INSTRUCTIONS -->
-                            <div class="bg-slate-900 text-white rounded-[2.5rem] p-6 sm:p-10 shadow-xl space-y-6 relative overflow-hidden">
+                            <div class="bg-slate-900 text-white rounded-[18px] p-6 sm:p-10 shadow-xl space-y-6 relative overflow-hidden">
 
                                 <div class="space-y-2 text-center">
                                     <div class="w-16 h-16 bg-red-600 rounded-2xl mx-auto flex items-center justify-center text-white shadow-lg shadow-red-950/50">

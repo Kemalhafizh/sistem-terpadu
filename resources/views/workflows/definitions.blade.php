@@ -135,7 +135,7 @@
             @endif
 
             <!-- Main Panel Container -->
-            <div class="bg-white dark:bg-slate-800 rounded-[2.5rem] border border-slate-100 dark:border-slate-700/50 shadow-xl overflow-hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-[18px] border border-slate-100 dark:border-slate-700/50 shadow-xl overflow-hidden">
                 <div class="p-8 border-b border-slate-100 dark:border-slate-700/50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div>
                         <h3 class="text-xl font-semibold text-slate-900 dark:text-white">Daftar Alur Persetujuan</h3>
@@ -233,7 +233,7 @@
             <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" @click="isOpen = false"></div>
 
             <!-- Modal Content Card -->
-            <div class="bg-white dark:bg-slate-800 rounded-[2.5rem] max-w-2xl w-full mx-4 overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-slate-100 dark:border-slate-700/50 z-10 max-h-[90vh] flex flex-col"
+            <div class="bg-white dark:bg-slate-800 rounded-[18px] max-w-2xl w-full mx-4 overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-slate-100 dark:border-slate-700/50 z-10 max-h-[90vh] flex flex-col"
                  x-transition:enter="transition ease-out duration-300 transform"
                  x-transition:enter-start="scale-95 translate-y-4"
                  x-transition:enter-end="scale-100 translate-y-0"

@@ -50,13 +50,13 @@
             <!-- KPI Cards -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <!-- Total Projected -->
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
+                <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100">
                     <p class="text-[10px] font-semibold text-gray-400 tracking-normal mb-1">Total Target Pendapatan</p>
                     <h3 class="text-2xl font-semibold text-gray-900">Rp {{ number_format($totalProjected, 0, ',', '.') }}</h3>
                     <p class="text-[10px] text-gray-400 mt-2 font-bold italic">Berdasarkan total tagihan terbit</p>
                 </div>
                 <!-- Total Collected -->
-                <div class="bg-emerald-600 p-6 rounded-[2rem] shadow-xl text-white">
+                <div class="bg-emerald-600 p-6 rounded-[18px] shadow-xl text-white">
                     <p class="text-[10px] font-semibold text-emerald-100 tracking-normal mb-1">Dana Terkumpul (Cash In)</p>
                     <h3 class="text-2xl font-semibold">Rp {{ number_format($totalCollected, 0, ',', '.') }}</h3>
                     <div class="mt-2 flex items-center text-[10px] font-bold">
@@ -64,13 +64,13 @@
                     </div>
                 </div>
                 <!-- Total Outstanding -->
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
+                <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100">
                     <p class="text-[10px] font-semibold text-gray-400 tracking-normal mb-1">Sisa Piutang (Arrears)</p>
                     <h3 class="text-2xl font-semibold text-red-600">Rp {{ number_format($totalOutstanding, 0, ',', '.') }}</h3>
                     <p class="text-[10px] text-red-400 mt-2 font-bold italic">Menunggu pembayaran</p>
                 </div>
                 <!-- Status -->
-                <div class="bg-gray-900 p-6 rounded-[2rem] shadow-sm text-white">
+                <div class="bg-gray-900 p-6 rounded-[18px] shadow-sm text-white">
                     <p class="text-[10px] font-semibold text-gray-400 tracking-normal mb-1">Kesehatan Finansial</p>
                     <h3 class="text-2xl font-semibold {{ $collectionRate > 80 ? 'text-emerald-400' : 'text-amber-400' }}">
                         {{ $collectionRate > 80 ? 'Sangat Sehat' : ($collectionRate > 50 ? 'Stabil' : 'Perlu Atensi') }}
@@ -81,7 +81,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <!-- Monthly Trend Chart -->
-                <div class="lg:col-span-2 bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100">
+                <div class="lg:col-span-2 bg-white rounded-[18px] p-8 shadow-sm border border-gray-100">
                     <h4 class="text-lg font-semibold text-gray-800 mb-8 flex items-center">
                         <span class="w-2 h-6 bg-primary-600 rounded-full mr-3"></span> Tren Pendapatan Bulanan
                     </h4>
@@ -91,7 +91,7 @@
                 </div>
 
                 <!-- Arrears by Class -->
-                <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100">
+                <div class="bg-white rounded-[18px] p-8 shadow-sm border border-gray-100">
                     <h4 class="text-lg font-semibold text-gray-800 mb-6 flex items-center">
                         <span class="w-2 h-6 bg-red-500 rounded-full mr-3"></span> Tunggakan per Kelas
                     </h4>
@@ -119,7 +119,7 @@
             </div>
 
             <!-- Top Debtors Table -->
-            <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
+            <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                 <div class="p-8 border-b border-gray-50 flex justify-between items-center">
                     <h4 class="text-lg font-semibold text-gray-800 flex items-center">
                         <span class="w-2 h-6 bg-amber-500 rounded-full mr-3"></span> 10 Penunggak Terbesar

@@ -17,7 +17,7 @@
         </div>
     </x-slot>
 
-    <div class="bg-white/85 dark:bg-gray-800/85 backdrop-blur-md p-8 rounded-[2rem] border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-x-auto min-h-[600px] flex flex-col items-center">
+    <div class="bg-white/85 dark:bg-gray-800/85 backdrop-blur-md p-8 rounded-[18px] border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-x-auto min-h-[600px] flex flex-col items-center">
         <!-- CSS Tree Style -->
         <style>
             .org-tree {

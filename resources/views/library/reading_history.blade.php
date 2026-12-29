@@ -24,7 +24,7 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-8">
             
             <!-- Ringkasan Anggota -->
-            <div class="bg-white p-6 rounded-[2.5rem] border border-gray-100 shadow-sm flex flex-col md:flex-row gap-8 items-center">
+            <div class="bg-white p-6 rounded-[18px] border border-gray-100 shadow-sm flex flex-col md:flex-row gap-8 items-center">
                 <!-- Avatar & Identitas -->
                 <div class="flex items-center gap-4 border-r border-gray-100 pr-8 md:w-1/3">
                     <div class="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center font-semibold text-xl shadow-inner">
@@ -72,7 +72,7 @@
             </div>
 
             <!-- Buku Aktif Sedang Dipinjam -->
-            <div class="bg-white p-6 rounded-[2.5rem] border border-gray-100 shadow-sm space-y-4">
+            <div class="bg-white p-6 rounded-[18px] border border-gray-100 shadow-sm space-y-4">
                 <div class="flex justify-between items-center border-b border-gray-50 pb-4">
                     <h3 class="text-base font-semibold text-gray-800 tracking-normal flex items-center gap-2">
                         <span class="w-2.5 h-2.5 rounded-full bg-primary-500 animate-pulse"></span>
@@ -120,7 +120,7 @@
             </div>
 
             <!-- Riwayat Lengkap Selesai -->
-            <div class="bg-white p-6 rounded-[2.5rem] border border-gray-100 shadow-sm space-y-4">
+            <div class="bg-white p-6 rounded-[18px] border border-gray-100 shadow-sm space-y-4">
                 <h3 class="text-base font-semibold text-gray-800 tracking-normal">Daftar Riwayat Peminjaman Selesai</h3>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">

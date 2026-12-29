@@ -28,7 +28,7 @@
             {{-- Progres Visual --}}
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <!-- Recap Card & Target -->
-                <div class="lg:col-span-1 bg-primary-900 rounded-[2.5rem] p-6 sm:p-8 text-white relative overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.08)] flex flex-col justify-between min-h-[320px]">
+                <div class="lg:col-span-1 bg-primary-900 rounded-[18px] p-6 sm:p-8 text-white relative overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.08)] flex flex-col justify-between min-h-[320px]">
                     
                     <div>
                         <h3 class="text-xs font-semibold uppercase tracking-[0.3em] mb-4 opacity-60">Statistik Hafalan</h3>
@@ -82,7 +82,7 @@
                 </div>
 
                 <!-- Timeline / Log -->
-                <div class="lg:col-span-2 bg-white rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 flex flex-col">
+                <div class="lg:col-span-2 bg-white rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 flex flex-col">
                     <h3 class="text-xs font-semibold uppercase tracking-[0.3em] text-gray-400 mb-8">Riwayat Setoran Terbaru</h3>
                     <div class="space-y-6 flex-1">
                         @foreach($logs as $log)
@@ -126,7 +126,7 @@
     {{-- Modal Input Tahfidz --}}
     @if(auth()->user()->isAdmin() || auth()->user()->role === 'guru')
         <div id="modal-tahfidz" class="fixed inset-0 bg-primary-950/80 backdrop-blur-md z-[100] flex items-center justify-center hidden p-4">
-            <div class="bg-white w-full max-w-lg rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden shadow-3xl">
+            <div class="bg-white w-full max-w-lg rounded-[18px] sm:rounded-[18px] overflow-hidden shadow-3xl">
                 <div class="px-6 py-4 sm:px-8 sm:py-6 bg-primary-900 text-white flex justify-between items-center">
                     <h3 class="font-semibold tracking-normal text-xs sm:text-sm">Input Setoran Baru</h3>
                     <button onclick="document.getElementById('modal-tahfidz').classList.add('hidden')" class="text-white hover:opacity-50 transition-all"></button>

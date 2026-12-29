@@ -65,7 +65,7 @@ $maxWidth = [
 
     <div
         x-show="show"
-        class="mb-6 bg-white dark:bg-[#1C1C1E] rounded-[24px] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.2)] border border-black/[0.07] dark:border-white/[0.1] transform transition-all sm:w-full {{ $maxWidth }} sm:mx-auto"
+        class="mb-6 bg-white dark:bg-[#1C1C1E] rounded-[20px] overflow-hidden shadow-[0_18px_48px_rgba(0,0,0,0.18)] border border-black/[0.10] dark:border-white/[0.14] transform transition-all sm:w-full {{ $maxWidth }} sm:mx-auto"
         x-transition:enter="transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
         x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-[0.97]"
         x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"

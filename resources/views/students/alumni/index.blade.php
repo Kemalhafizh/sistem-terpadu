@@ -13,26 +13,26 @@
             
             <!-- Quick Stats -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
+                <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100">
                     <p class="text-[10px] font-semibold text-gray-400 tracking-normal mb-1">Total Alumni</p>
                     <h3 class="text-2xl font-semibold text-gray-900">{{ number_format($alumni->total()) }}</h3>
                 </div>
-                <div class="bg-blue-600 p-6 rounded-[2rem] shadow-lg text-white">
+                <div class="bg-blue-600 p-6 rounded-[18px] shadow-lg text-white">
                     <p class="text-[10px] font-semibold text-blue-100 tracking-normal mb-1">Lanjut Kuliah</p>
                     <h3 class="text-2xl font-semibold">{{ $alumni->where('current_activity', 'study')->count() }}</h3>
                 </div>
-                <div class="bg-amber-500 p-6 rounded-[2rem] shadow-lg text-white">
+                <div class="bg-amber-500 p-6 rounded-[18px] shadow-lg text-white">
                     <p class="text-[10px] font-semibold text-amber-100 tracking-normal mb-1">Bekerja/Wirausaha</p>
                     <h3 class="text-2xl font-semibold">{{ $alumni->whereIn('current_activity', ['work', 'entrepreneur'])->count() }}</h3>
                 </div>
-                <div class="bg-gray-900 p-6 rounded-[2rem] shadow-sm text-white">
+                <div class="bg-gray-900 p-6 rounded-[18px] shadow-sm text-white">
                     <p class="text-[10px] font-semibold text-gray-400 tracking-normal mb-1">Update Terkini</p>
                     <h3 class="text-2xl font-semibold text-primary-400">{{ date('Y') }}</h3>
                 </div>
             </div>
 
             <!-- Alumni Table -->
-            <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
+            <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                 <div class="p-8 border-b border-gray-50 flex justify-between items-center">
                     <h4 class="text-lg font-semibold text-gray-800">Daftar Lulusan</h4>
                     <form action="{{ route('alumni.index') }}" method="GET">

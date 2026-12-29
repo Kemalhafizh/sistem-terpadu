@@ -19,7 +19,7 @@
 
     <div class="py-6 overflow-x-hidden">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white rounded-[2.5rem] p-6 sm:p-10 shadow-sm border border-gray-100" 
+            <div class="bg-white rounded-[18px] p-6 sm:p-10 shadow-sm border border-gray-100" 
                  x-data="{ 
                      target: '{{ old('target', 'all_students') }}',
                      searchStudent: '',

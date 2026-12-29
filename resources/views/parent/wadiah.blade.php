@@ -164,7 +164,7 @@
 
         <!-- Right Grid: Spending Limit Form (lg:col-span-5) -->
         <div class="lg:col-span-5">
-          <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-xl border border-slate-100 dark:border-gray-700/60 flex flex-col justify-between h-full">
+          <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-xl border border-slate-100 dark:border-gray-700/60 flex flex-col justify-between h-full">
             <div>
               <span class="text-[10px] font-semibold text-primary-600 dark:text-primary-400 tracking-normal block">Kontrol Orang Tua</span>
               <h3 class="text-xl font-semibold text-gray-900 dark:text-white mt-1">Batasan Belanja Harian</h3>
@@ -238,7 +238,7 @@
       </div>
 
       <!-- Full Width Bottom Grid: Transaction Table with Order Breakdown -->
-      <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-slate-200/60 dark:border-gray-700/60 animate-fade-in-up">
+      <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-slate-200/60 dark:border-gray-700/60 animate-fade-in-up">
         <div class="flex justify-between items-center mb-6">
           <div>
             <span class="text-[10px] font-semibold text-slate-400 tracking-normal block">Mutasi Rekening Anak</span>

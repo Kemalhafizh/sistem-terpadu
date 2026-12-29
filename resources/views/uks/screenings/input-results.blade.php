@@ -24,7 +24,7 @@
                 @csrf
                 <input type="hidden" name="screening_id" value="{{ $screening->id }}">
 
-                <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
+                <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
                     <div class="flex justify-between items-center flex-wrap gap-4">
                         <div>
                             <h4 class="text-base font-semibold text-gray-900 dark:text-white flex items-center">

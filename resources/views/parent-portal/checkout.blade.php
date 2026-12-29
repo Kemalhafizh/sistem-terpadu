@@ -26,7 +26,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
         <!-- Rincian Pembayaran Card -->
-        <div class="md:col-span-3 bg-white rounded-[2.5rem] p-8 shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-gray-200/60 relative overflow-hidden flex flex-col justify-between group hover:shadow-md transition-all duration-300">
+        <div class="md:col-span-3 bg-white rounded-[18px] p-8 shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-gray-200/60 relative overflow-hidden flex flex-col justify-between group hover:shadow-md transition-all duration-300">
           <div class="absolute top-0 right-0 w-40 h-40 bg-primary-50/30 rounded-bl-[6rem] -mr-16 -mt-16 -z-0"></div>
           
           <div class="relative z-10">
@@ -154,7 +154,7 @@
             showCancelButton: true,
             cancelButtonText: 'Batal',
             customClass: {
-              popup: 'rounded-[2rem]',
+              popup: 'rounded-[18px]',
               confirmButton: 'rounded-xl font-bold py-3 px-6 mr-2',
               cancelButton: 'rounded-xl font-bold py-3 px-6'
             }
@@ -175,7 +175,7 @@
               icon: 'success',
               showConfirmButton: false,
               timer: 2000,
-              customClass: { popup: 'rounded-[2rem]' }
+              customClass: { popup: 'rounded-[18px]' }
             }).then(() => {
               window.location.href = "{{ route('parent-portal.billings', $student) }}";
             });
@@ -187,7 +187,7 @@
               icon: 'warning',
               confirmButtonText: 'OK',
               confirmButtonColor: '#4f46e5',
-              customClass: { popup: 'rounded-[2rem]' }
+              customClass: { popup: 'rounded-[18px]' }
             });
           },
           onError: function (result) {
@@ -197,7 +197,7 @@
               icon: 'error',
               confirmButtonText: 'Tutup',
               confirmButtonColor: '#ef4444',
-              customClass: { popup: 'rounded-[2rem]' }
+              customClass: { popup: 'rounded-[18px]' }
             });
           },
           onClose: function () {

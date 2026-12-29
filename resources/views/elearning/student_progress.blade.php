@@ -22,7 +22,7 @@
             </div>
 
             <!-- Student Profile Summary -->
-            <div class="bg-white dark:bg-slate-800 rounded-[2rem] p-6 sm:p-8 border border-gray-100 dark:border-slate-700 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="bg-white dark:bg-slate-800 rounded-[18px] p-6 sm:p-8 border border-gray-100 dark:border-slate-700 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div class="flex items-center space-x-4">
                     <div class="w-12 h-12 bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400 rounded-2xl flex items-center justify-center font-semibold text-lg uppercase shrink-0">
                         {{ substr($student->user?->name ?? 'S', 0, 1) }}

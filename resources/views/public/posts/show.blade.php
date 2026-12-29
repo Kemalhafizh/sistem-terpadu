@@ -53,7 +53,7 @@
             </header>
 
             <!-- Cover Image -->
-            <div class="w-full h-[400px] rounded-[2.5rem] overflow-hidden shadow-md">
+            <div class="w-full h-[400px] rounded-[18px] overflow-hidden shadow-md">
                 @if($post->cover_image)
                     <img src="{{ asset('storage/' . $post->cover_image) }}" alt="{{ $post->title }}" class="w-full h-full object-cover">
                 @else
@@ -64,7 +64,7 @@
             </div>
 
             <!-- Body -->
-            <div class="glass rounded-[2rem] p-8 md:p-12 shadow-sm border border-slate-200/80">
+            <div class="glass rounded-[18px] p-8 md:p-12 shadow-sm border border-slate-200/80">
                 <div class="prose prose-slate max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-primary-600 hover:prose-a:text-primary-700 prose-img:rounded-2xl leading-relaxed text-slate-600 font-medium text-base">
                     {!! \App\Support\SafeHtmlSanitizer::clean($post->body) !!}
                 </div>
@@ -81,7 +81,7 @@
 
         <!-- Sidebar (Related Posts) -->
         <aside class="space-y-8 animate-fade-in-up delay-100">
-            <div class="glass rounded-[2rem] p-8 shadow-sm border border-slate-200/80">
+            <div class="glass rounded-[18px] p-8 shadow-sm border border-slate-200/80">
                 <h3 class="text-lg font-semibold text-slate-900 mb-6 flex items-center">
                     <span class="w-2.5 h-6 bg-primary-600 rounded-full mr-3 inline-block"></span>
                     Rekomendasi Berita

@@ -34,7 +34,7 @@
     <div class="py-12">
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-8">
 
-            <div class="bg-rose-50 dark:bg-rose-900/20 rounded-[2rem] p-6 shadow-sm border border-rose-100 dark:border-rose-800/50 flex items-start gap-4">
+            <div class="bg-rose-50 dark:bg-rose-900/20 rounded-[18px] p-6 shadow-sm border border-rose-100 dark:border-rose-800/50 flex items-start gap-4">
                 <div class="w-12 h-12 rounded-xl bg-rose-100 dark:bg-rose-800 text-rose-600 dark:text-rose-400 flex items-center justify-center flex-shrink-0">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 </div>
@@ -48,7 +48,7 @@
             </div>
 
             @if($atRiskStudents->isEmpty())
-                <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-[2.5rem] p-16 shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col items-center justify-center text-center">
+                <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-[18px] p-16 shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col items-center justify-center text-center">
                     <div class="w-24 h-24 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-500 rounded-full flex items-center justify-center mb-6 shadow-sm">
                         <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
@@ -58,7 +58,7 @@
             @else
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     @foreach($atRiskStudents as $index => $risk)
-                        <div class="bg-white dark:bg-gray-800 rounded-[2rem] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col">
+                        <div class="bg-white dark:bg-gray-800 rounded-[18px] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col">
                             <!-- Header Status -->
                             <div class="p-6 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center bg-gray-50 dark:bg-gray-800/50">
                                 <div>

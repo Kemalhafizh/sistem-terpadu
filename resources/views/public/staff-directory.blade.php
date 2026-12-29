@@ -70,7 +70,7 @@
                     $roleLabel = $roleLabels[$roleKey] ?? ucfirst(str_replace('_', ' ', $roleKey));
                     $roleColor = $roleColors[$roleKey] ?? 'from-slate-100 to-slate-200 text-slate-700';
                 @endphp
-                <div class="glass rounded-[2rem] p-8 border border-slate-200/60 shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300 text-center group animate-fade-in-up" style="animation-delay: {{ ($index % 12) * 80 }}ms;">
+                <div class="glass rounded-[18px] p-8 border border-slate-200/60 shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300 text-center group animate-fade-in-up" style="animation-delay: {{ ($index % 12) * 80 }}ms;">
 
                     {{-- Avatar --}}
                     <div class="relative mx-auto mb-6 w-24 h-24">
@@ -103,7 +103,7 @@
     @else
         {{-- Empty State --}}
         <div class="max-w-2xl mx-auto animate-fade-in-up">
-            <div class="glass rounded-[2.5rem] p-16 text-center border border-slate-200/80">
+            <div class="glass rounded-[18px] p-16 text-center border border-slate-200/80">
                 <div class="w-20 h-20 mx-auto mb-6 rounded-[1.5rem] bg-gradient-to-br from-primary-50 to-emerald-50 border border-primary-200/40 flex items-center justify-center">
                     <svg class="w-10 h-10 text-primary-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                 </div>

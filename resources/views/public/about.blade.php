@@ -17,7 +17,7 @@
 
     {{-- HERO SECTION --}}
     <section class="relative mb-24 animate-fade-in-up">
-        <div class="relative glass rounded-[2.5rem] overflow-hidden border border-slate-200/80 shadow-xl">
+        <div class="relative glass rounded-[18px] overflow-hidden border border-slate-200/80 shadow-xl">
             {{-- Decorative gradient overlay --}}
             <div class="absolute inset-0 bg-gradient-to-br from-primary-600/10 via-transparent to-emerald-500/10 pointer-events-none"></div>
 
@@ -54,7 +54,7 @@
 
             {{-- Content --}}
             <div class="lg:col-span-3 space-y-6">
-                <div class="glass rounded-[2rem] p-8 md:p-10 border border-slate-200/80 shadow-sm hover:shadow-lg transition-shadow duration-300">
+                <div class="glass rounded-[18px] p-8 md:p-10 border border-slate-200/80 shadow-sm hover:shadow-lg transition-shadow duration-300">
                     <p class="text-slate-600 text-base leading-relaxed font-medium mb-6">
                         {{ school_name() }} didirikan pada tahun 1963 oleh {{ school_foundation_name() }} sebagai bagian dari upaya besar mencerdaskan kehidupan bangsa yang berlandaskan nilai-nilai Islam. Berawal dari beberapa ruang kelas sederhana di kawasan Kaligawe, sekolah ini terus tumbuh menjadi lembaga pendidikan Islam terkemuka di Kota Semarang.
                     </p>
@@ -95,7 +95,7 @@
 
         <div class="grid md:grid-cols-2 gap-8">
             {{-- Visi --}}
-            <div class="glass rounded-[2rem] p-8 md:p-10 border border-slate-200/80 shadow-sm hover:shadow-lg transition-all duration-300 relative overflow-hidden group">
+            <div class="glass rounded-[18px] p-8 md:p-10 border border-slate-200/80 shadow-sm hover:shadow-lg transition-all duration-300 relative overflow-hidden group">
                 <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-primary-500/10 to-transparent rounded-bl-full pointer-events-none group-hover:from-primary-500/20 transition-all duration-500"></div>
 
                 <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-primary-500 to-primary-600 shadow-lg shadow-primary-500/20 mb-6">
@@ -109,7 +109,7 @@
             </div>
 
             {{-- Misi --}}
-            <div class="glass rounded-[2rem] p-8 md:p-10 border border-slate-200/80 shadow-sm hover:shadow-lg transition-all duration-300 relative overflow-hidden group">
+            <div class="glass rounded-[18px] p-8 md:p-10 border border-slate-200/80 shadow-sm hover:shadow-lg transition-all duration-300 relative overflow-hidden group">
                 <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-emerald-500/10 to-transparent rounded-bl-full pointer-events-none group-hover:from-emerald-500/20 transition-all duration-500"></div>
 
                 <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-lg shadow-emerald-500/20 mb-6">
@@ -155,7 +155,7 @@
 
     {{-- SAMBUTAN KEPALA SEKOLAH --}}
     <section class="mb-12 animate-fade-in-up" style="animation-delay: .3s">
-        <div class="glass rounded-[2.5rem] p-8 md:p-14 border border-slate-200/80 shadow-sm relative overflow-hidden">
+        <div class="glass rounded-[18px] p-8 md:p-14 border border-slate-200/80 shadow-sm relative overflow-hidden">
             {{-- Decorative SVG pattern --}}
             <div class="absolute top-0 right-0 opacity-[0.04] pointer-events-none">
                 <svg width="400" height="400" viewBox="0 0 400 400" fill="none"><circle cx="200" cy="200" r="200" stroke="currentColor" stroke-width="0.5" class="text-primary-600"/><circle cx="200" cy="200" r="160" stroke="currentColor" stroke-width="0.5" class="text-primary-600"/><circle cx="200" cy="200" r="120" stroke="currentColor" stroke-width="0.5" class="text-primary-600"/><circle cx="200" cy="200" r="80" stroke="currentColor" stroke-width="0.5" class="text-primary-600"/><circle cx="200" cy="200" r="40" stroke="currentColor" stroke-width="0.5" class="text-primary-600"/></svg>
@@ -169,7 +169,7 @@
                 {{-- Avatar placeholder --}}
                 <div class="md:col-span-2 flex justify-center">
                     <div class="relative">
-                        <div class="w-52 h-52 md:w-60 md:h-60 rounded-[2rem] bg-gradient-to-br from-primary-100 to-emerald-100 border-2 border-white shadow-xl flex items-center justify-center">
+                        <div class="w-52 h-52 md:w-60 md:h-60 rounded-[18px] bg-gradient-to-br from-primary-100 to-emerald-100 border-2 border-white shadow-xl flex items-center justify-center">
                             <svg class="w-24 h-24 text-primary-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
                         </div>
                         {{-- Decorative floating dot --}}

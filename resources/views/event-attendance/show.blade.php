@@ -38,7 +38,7 @@
             {{-- Summary Grid --}}
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {{-- Left Card: Event Details --}}
-                <div class="bg-white p-6 sm:p-8 rounded-[2.5rem] shadow-sm border border-gray-100 space-y-5">
+                <div class="bg-white p-6 sm:p-8 rounded-[18px] shadow-sm border border-gray-100 space-y-5">
                     <div class="border-b border-gray-50 pb-3">
                         <span class="px-2.5 py-0.5 rounded-full text-[9px] font-semibold tracking-normal bg-primary-50 text-primary-600 border border-primary-100">
                             {{ str_replace('_', ' ', $event->type) }}
@@ -89,7 +89,7 @@
                 </div>
 
                 {{-- Right Card: Attendance Charts & Statistics --}}
-                <div class="lg:col-span-2 bg-white p-6 sm:p-8 rounded-[2.5rem] shadow-sm border border-gray-100 flex flex-col md:flex-row gap-8">
+                <div class="lg:col-span-2 bg-white p-6 sm:p-8 rounded-[18px] shadow-sm border border-gray-100 flex flex-col md:flex-row gap-8">
                     
                     {{-- Stats Counters --}}
                     <div class="flex-1 flex flex-col justify-between space-y-6">
@@ -133,7 +133,7 @@
             </div>
 
             {{-- Attendees Detailed Table --}}
-            <div class="bg-white rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 overflow-x-auto">
+            <div class="bg-white rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 overflow-x-auto">
                 <div class="flex items-center justify-between border-b border-gray-50 pb-4 mb-4">
                     <h3 class="font-semibold text-lg text-gray-800">Daftar Kehadiran Peserta</h3>
                     <span class="text-[9px] font-semibold text-gray-400 tracking-normal">Jumlah: {{ count($records) }} Peserta</span>

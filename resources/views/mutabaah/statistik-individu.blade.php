@@ -43,7 +43,7 @@
             </div>
 
             {{-- Line Chart Card --}}
-            <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-6">
+            <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 p-6">
                 <h3 class="text-sm font-semibold text-gray-800 tracking-normal mb-6 flex items-center gap-2">
                     <span class="p-1.5 bg-emerald-50 text-emerald-600 rounded-lg"></span>
                     Tren Grafik Skor Harian (15 Input Terakhir)

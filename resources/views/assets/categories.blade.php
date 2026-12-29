@@ -9,7 +9,7 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
             
             <!-- Form Tambah -->
-            <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-gray-100 h-fit">
+            <div class="bg-white p-8 rounded-[18px] shadow-sm border border-gray-100 h-fit">
                 <h3 class="text-lg font-semibold text-gray-800 mb-6 uppercase tracking-tighter">Tambah Kategori</h3>
                 <form action="{{ route('asset-categories.store') }}" method="POST" class="space-y-6">
                     @csrf
@@ -26,7 +26,7 @@
             </div>
 
             <!-- List Kategori -->
-            <div class="md:col-span-2 bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
+            <div class="md:col-span-2 bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                 <table class="w-full text-left">
                     <thead class="bg-gray-50 border-b border-gray-100">
                         <tr>

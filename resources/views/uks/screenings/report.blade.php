@@ -32,7 +32,7 @@
             <!-- Stat Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
                 <!-- Stat 1: Total Screened -->
-                <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-[2rem] p-6 shadow-sm border border-gray-100 dark:border-gray-700/50 flex items-center justify-between group hover:border-teal-500/50 transition-all duration-300">
+                <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-[18px] p-6 shadow-sm border border-gray-100 dark:border-gray-700/50 flex items-center justify-between group hover:border-teal-500/50 transition-all duration-300">
                     <div class="space-y-2">
                         <p class="text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">Siswa Diperiksa</p>
                         <h3 class="text-4xl font-semibold text-gray-900 dark:text-white">{{ $totalScreened }}</h3>
@@ -46,7 +46,7 @@
                 </div>
 
                 <!-- Stat 2: Avg Height -->
-                <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-[2rem] p-6 shadow-sm border border-gray-100 dark:border-gray-700/50 flex items-center justify-between group hover:border-blue-500/50 transition-all duration-300">
+                <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-[18px] p-6 shadow-sm border border-gray-100 dark:border-gray-700/50 flex items-center justify-between group hover:border-blue-500/50 transition-all duration-300">
                     <div class="space-y-2">
                         <p class="text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">Rata-rata Tinggi</p>
                         <h3 class="text-4xl font-semibold text-blue-600 dark:text-blue-500">{{ $averageHeight }} <span class="text-xs font-semibold text-gray-400 dark:text-gray-500">cm</span></h3>
@@ -60,7 +60,7 @@
                 </div>
 
                 <!-- Stat 3: Avg Weight -->
-                <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-[2rem] p-6 shadow-sm border border-gray-100 dark:border-gray-700/50 flex items-center justify-between group hover:border-primary-500/50 transition-all duration-300">
+                <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-[18px] p-6 shadow-sm border border-gray-100 dark:border-gray-700/50 flex items-center justify-between group hover:border-primary-500/50 transition-all duration-300">
                     <div class="space-y-2">
                         <p class="text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">Rata-rata Berat</p>
                         <h3 class="text-4xl font-semibold text-primary-600 dark:text-primary-500">{{ $averageWeight }} <span class="text-xs font-semibold text-gray-400 dark:text-gray-500">kg</span></h3>
@@ -75,7 +75,7 @@
             </div>
 
             <!-- Chart Section (Classroom Averages) -->
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50">
                 <div class="flex justify-between items-center mb-6">
                     <div>
                         <h4 class="text-lg font-semibold text-gray-900 dark:text-white tracking-tight">Perbandingan Pertumbuhan Tinggi & Berat per Kelas</h4>
@@ -87,7 +87,7 @@
             </div>
 
             <!-- Table of Results -->
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 flex flex-col">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 flex flex-col">
                 <h4 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center mb-6">
                     <span class="w-2 h-6 bg-teal-600 rounded-full mr-3"></span>
                     Rincian Hasil Pemeriksaan Individu

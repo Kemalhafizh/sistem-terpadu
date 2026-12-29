@@ -18,7 +18,7 @@
         <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-emerald-50 rounded-full blur-[100px] opacity-40 -ml-40 -mb-40" style="position: absolute; bottom: 0; left: 0; width: 400px; height: 400px; background-color: #ecfdf5; border-radius: 9999px; filter: blur(100px); opacity: 0.4; margin-left: -10rem; margin-bottom: -10rem;"></div>
 
         <div class="max-w-xl w-full text-center relative z-10" style="max-width: 36rem; width: 100%; text-align: center; position: relative; z-index: 10;">
-            <div class="mb-12 inline-block p-1 bg-white rounded-[2rem] shadow-xl shadow-primary-900/5" style="background-color: #ffffff;">
+            <div class="mb-12 inline-block p-1 bg-white rounded-[18px] shadow-xl shadow-primary-900/5" style="background-color: #ffffff;">
                 <div class="bg-primary-600 w-24 h-24 rounded-[1.8rem] flex items-center justify-center text-white shadow-lg" style="width: 6rem; height: 6rem; background-color: #059669; display: flex; align-items: center; justify-content: center; color: #ffffff; border-radius: 1.8rem; margin: 0 auto;">
                     @yield('icon')
                 </div>

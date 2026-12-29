@@ -247,7 +247,7 @@
       <!-- Connectors layout on Desktop -->
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
         <!-- Step 1 -->
-        <div class="bg-white p-7 rounded-[2rem] border border-slate-200/60 text-center transform hover:scale-[1.02] hover:shadow-xl hover:shadow-emerald-500/5 hover:border-emerald-500/20 transition-all duration-350 flex flex-col justify-between group shadow-sm">
+        <div class="bg-white p-7 rounded-[18px] border border-slate-200/60 text-center transform hover:scale-[1.02] hover:shadow-xl hover:shadow-emerald-500/5 hover:border-emerald-500/20 transition-all duration-350 flex flex-col justify-between group shadow-sm">
           <div>
             <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-base font-semibold mx-auto mb-6 shadow-inner group-hover:bg-emerald-500 group-hover:text-white transition-all duration-350">1</div>
             <h3 class="text-sm font-semibold text-slate-900 mb-3">{{ __('spmb.flow_step_1_title') }}</h3>
@@ -258,7 +258,7 @@
         </div>
 
         <!-- Step 2 -->
-        <div class="bg-white p-7 rounded-[2rem] border border-slate-200/60 text-center transform hover:scale-[1.02] hover:shadow-xl hover:shadow-emerald-500/5 hover:border-emerald-500/20 transition-all duration-350 flex flex-col justify-between group shadow-sm">
+        <div class="bg-white p-7 rounded-[18px] border border-slate-200/60 text-center transform hover:scale-[1.02] hover:shadow-xl hover:shadow-emerald-500/5 hover:border-emerald-500/20 transition-all duration-350 flex flex-col justify-between group shadow-sm">
           <div>
             <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-base font-semibold mx-auto mb-6 shadow-inner group-hover:bg-emerald-500 group-hover:text-white transition-all duration-350">2</div>
             <h3 class="text-sm font-semibold text-slate-900 mb-3">{{ __('spmb.flow_step_2_title') }}</h3>
@@ -269,7 +269,7 @@
         </div>
 
         <!-- Step 3 -->
-        <div class="bg-white p-7 rounded-[2rem] border border-slate-200/60 text-center transform hover:scale-[1.02] hover:shadow-xl hover:shadow-emerald-500/5 hover:border-emerald-500/20 transition-all duration-350 flex flex-col justify-between group shadow-sm">
+        <div class="bg-white p-7 rounded-[18px] border border-slate-200/60 text-center transform hover:scale-[1.02] hover:shadow-xl hover:shadow-emerald-500/5 hover:border-emerald-500/20 transition-all duration-350 flex flex-col justify-between group shadow-sm">
           <div>
             <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-base font-semibold mx-auto mb-6 shadow-inner group-hover:bg-emerald-500 group-hover:text-white transition-all duration-350">3</div>
             <h3 class="text-sm font-semibold text-slate-900 mb-3">{{ __('spmb.flow_step_3_title') }}</h3>
@@ -280,7 +280,7 @@
         </div>
 
         <!-- Step 4 (Highlighted Card) -->
-        <div class="bg-emerald-50/60 p-7 rounded-[2rem] border border-emerald-200 text-center transform hover:scale-[1.02] hover:shadow-xl hover:shadow-emerald-500/5 transition-all duration-350 flex flex-col justify-between group shadow-sm">
+        <div class="bg-emerald-50/60 p-7 rounded-[18px] border border-emerald-200 text-center transform hover:scale-[1.02] hover:shadow-xl hover:shadow-emerald-500/5 transition-all duration-350 flex flex-col justify-between group shadow-sm">
           <div>
             <div class="w-12 h-12 bg-emerald-500 text-white rounded-2xl flex items-center justify-center text-base font-semibold mx-auto mb-6 shadow-md">4</div>
             <h3 class="text-sm font-semibold text-emerald-950 mb-3">{{ __('spmb.flow_step_4_title') }}</h3>
@@ -373,7 +373,7 @@
       </p>
       <a 
         href="{{ route('spmb.create') }}" 
-        class="inline-flex px-8 py-4 bg-white text-emerald-700 hover:bg-slate-50 font-bold rounded-[2rem] text-sm shadow-xl shadow-slate-950/10 hover:scale-[1.03] active:scale-[0.98] transition-all transform duration-300"
+        class="inline-flex px-8 py-4 bg-white text-emerald-700 hover:bg-slate-50 font-bold rounded-[18px] text-sm shadow-xl shadow-slate-950/10 hover:scale-[1.03] active:scale-[0.98] transition-all transform duration-300"
       >
         {{ __('spmb.cta_btn') }} &rarr;
       </a>

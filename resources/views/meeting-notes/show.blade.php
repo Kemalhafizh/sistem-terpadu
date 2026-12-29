@@ -53,27 +53,27 @@
 
             <!-- Meta info cards -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
+                <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100">
                     <p class="text-[9px] font-semibold text-gray-400 tracking-normal mb-1.5">Jenis Rapat</p>
                     <span class="px-2.5 py-1 bg-primary-50 text-primary-700 border border-primary-100 rounded-lg text-[10px] font-semibold tracking-normal inline-block">
                         {{ str_replace('_', ' ', $meetingNote->type) }}
                     </span>
                 </div>
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
+                <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100">
                     <p class="text-[9px] font-semibold text-gray-400 tracking-normal mb-1.5">Waktu Rapat</p>
                     <h3 class="text-sm font-semibold text-gray-800 uppercase leading-snug">
                         {{ $meetingNote->meeting_date->translatedFormat('d F Y') }}
                     </h3>
                     <p class="text-[10px] text-gray-400 font-bold mt-1">Pukul {{ date('H:i', strtotime($meetingNote->start_time)) }} WIB - Selesai</p>
                 </div>
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
+                <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100">
                     <p class="text-[9px] font-semibold text-gray-400 tracking-normal mb-1.5">Lokasi Tempat</p>
                     <h3 class="text-sm font-semibold text-gray-800 uppercase leading-snug">
                         {{ $meetingNote->location ?? 'Tidak Ditentukan' }}
                     </h3>
                     <p class="text-[10px] text-gray-400 font-bold mt-1">Fisik / Virtual Classroom</p>
                 </div>
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
+                <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100">
                     <p class="text-[9px] font-semibold text-gray-400 tracking-normal mb-1.5">Notulis Pembuat</p>
                     <h3 class="text-sm font-semibold text-gray-800 uppercase leading-snug">
                         {{ $meetingNote->creator->name ?? 'Staf Sekolah' }}
@@ -86,7 +86,7 @@
                 <!-- Main Meeting Notes Body -->
                 <div class="lg:col-span-2 space-y-8">
                     <!-- Agenda -->
-                    <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100 space-y-4">
+                    <div class="bg-white rounded-[18px] p-8 shadow-sm border border-gray-100 space-y-4">
                         <h4 class="text-sm font-semibold text-gray-800 tracking-normal flex items-center border-b border-gray-50 pb-3">
                             <span class="w-1.5 h-4 bg-primary-600 rounded-full mr-2"></span> Agenda Rapat
                         </h4>
@@ -96,7 +96,7 @@
                     </div>
 
                     <!-- Pembahasan -->
-                    <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100 space-y-4">
+                    <div class="bg-white rounded-[18px] p-8 shadow-sm border border-gray-100 space-y-4">
                         <h4 class="text-sm font-semibold text-gray-800 tracking-normal flex items-center border-b border-gray-50 pb-3">
                             <span class="w-1.5 h-4 bg-primary-600 rounded-full mr-2"></span> Pembahasan & Diskusi
                         </h4>
@@ -106,7 +106,7 @@
                     </div>
 
                     <!-- Keputusan -->
-                    <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100 space-y-4">
+                    <div class="bg-white rounded-[18px] p-8 shadow-sm border border-gray-100 space-y-4">
                         <h4 class="text-sm font-semibold text-gray-800 tracking-normal flex items-center border-b border-gray-50 pb-3">
                             <span class="w-1.5 h-4 bg-emerald-600 rounded-full mr-2"></span> Hasil Keputusan Rapat
                         </h4>
@@ -119,7 +119,7 @@
                 <!-- Attendees & Action Items Sidebar -->
                 <div class="lg:col-span-1 space-y-8">
                     <!-- Attendees List -->
-                    <div class="bg-white rounded-[2.5rem] p-6 shadow-sm border border-gray-100 space-y-4">
+                    <div class="bg-white rounded-[18px] p-6 shadow-sm border border-gray-100 space-y-4">
                         <h4 class="text-sm font-semibold text-gray-800 tracking-normal flex items-center border-b border-gray-50 pb-3">
                             <span class="w-1.5 h-4 bg-primary-600 rounded-full mr-2"></span> Daftar Kehadiran ({{ $attendeeUsers->count() }})
                         </h4>
@@ -144,7 +144,7 @@
                     </div>
 
                     <!-- Action Items Tracker Widget -->
-                    <div class="bg-white rounded-[2.5rem] p-6 shadow-sm border border-gray-100 space-y-4" 
+                    <div class="bg-white rounded-[18px] p-6 shadow-sm border border-gray-100 space-y-4" 
                          x-data="{ 
                              actionItems: {{ json_encode($meetingNote->action_items ?? []) }},
                              toggleItem(itemId) {

@@ -700,7 +700,7 @@
     </div>
   </section>
 
-  <!-- 5. SPMB Admissions Monograph (iOS 26 Inset Grouped Steps) -->
+  <!-- 5. SPMB Admissions Monograph (iOS 27 Inset Grouped Steps) -->
   <section id="spmb" class="py-20 lg:py-24 bg-[#F2F2F7]">
     <div class="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">

@@ -47,7 +47,7 @@
             @endif
 
             <!-- Filter Panel -->
-            <div class="bg-white dark:bg-gray-800 rounded-[2rem] p-6 shadow-sm border border-gray-100 dark:border-gray-700/50">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 shadow-sm border border-gray-100 dark:border-gray-700/50">
                 <form method="GET" action="{{ route('uks.visits.index') }}" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
                     <!-- Search Input -->
                     <div class="md:col-span-2 space-y-1">
@@ -101,7 +101,7 @@
             </div>
 
             <!-- Table Panel -->
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 shadow-sm border border-gray-100 dark:border-gray-700/50 overflow-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 shadow-sm border border-gray-100 dark:border-gray-700/50 overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>

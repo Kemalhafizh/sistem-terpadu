@@ -26,7 +26,7 @@
     </div>
 
     {{-- 360° Viewer Placeholder --}}
-    <div class="glass rounded-[2.5rem] overflow-hidden border border-slate-200/60 shadow-sm mb-16 animate-fade-in-up" style="animation-delay: 150ms;">
+    <div class="glass rounded-[18px] overflow-hidden border border-slate-200/60 shadow-sm mb-16 animate-fade-in-up" style="animation-delay: 150ms;">
         <div class="relative w-full" style="min-height: 28rem;">
             {{-- Institutional Gradient Background --}}
             <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-primary-900 to-teal-900 overflow-hidden">
@@ -63,7 +63,7 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
 
         {{-- Card 1: Gedung Utama --}}
-        <div class="glass rounded-[2rem] p-8 border border-slate-200/60 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group animate-fade-in-up" style="animation-delay: 300ms;">
+        <div class="glass rounded-[18px] p-8 border border-slate-200/60 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group animate-fade-in-up" style="animation-delay: 300ms;">
             <div class="w-16 h-16 rounded-[1.25rem] bg-gradient-to-br from-blue-400 to-primary-500 flex items-center justify-center mb-6 shadow-lg shadow-blue-500/20 group-hover:scale-110 transition-transform duration-300">
                 <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M2 22h20M3 22V6l9-4 9 4v16M9 22v-5a3 3 0 016 0v5M7 10h.01M12 10h.01M17 10h.01M7 14h.01M12 14h.01M17 14h.01"></path>
@@ -75,7 +75,7 @@
         </div>
 
         {{-- Card 2: Area Olahraga --}}
-        <div class="glass rounded-[2rem] p-8 border border-slate-200/60 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group animate-fade-in-up" style="animation-delay: 450ms;">
+        <div class="glass rounded-[18px] p-8 border border-slate-200/60 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group animate-fade-in-up" style="animation-delay: 450ms;">
             <div class="w-16 h-16 rounded-[1.25rem] bg-gradient-to-br from-emerald-400 to-green-500 flex items-center justify-center mb-6 shadow-lg shadow-emerald-500/20 group-hover:scale-110 transition-transform duration-300">
                 <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -87,7 +87,7 @@
         </div>
 
         {{-- Card 3: Masjid & Taman --}}
-        <div class="glass rounded-[2rem] p-8 border border-slate-200/60 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group animate-fade-in-up" style="animation-delay: 600ms;">
+        <div class="glass rounded-[18px] p-8 border border-slate-200/60 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group animate-fade-in-up" style="animation-delay: 600ms;">
             <div class="w-16 h-16 rounded-[1.25rem] bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center mb-6 shadow-lg shadow-amber-500/20 group-hover:scale-110 transition-transform duration-300">
                 <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-1.2 0-2.4.6-3 1.5C8.4 5.4 7.2 6 6 6c-2.2 0-4 1.8-4 4v8a2 2 0 002 2h16a2 2 0 002-2v-8c0-2.2-1.8-4-4-4-1.2 0-2.4-.6-3-1.5-.6-.9-1.8-1.5-3-1.5zM12 3v4M8 20v-3a4 4 0 018 0v3"></path>

@@ -10,7 +10,7 @@
      style="display: none;"
      @keydown.escape.window="closeHub()">
      
-    <div class="bg-slate-900 rounded-[2.5rem] shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-slate-800 flex flex-col lg:flex-row w-full max-w-7xl h-[90vh] overflow-hidden">
+    <div class="bg-slate-900 rounded-[18px] shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-slate-800 flex flex-col lg:flex-row w-full max-w-7xl h-[90vh] overflow-hidden">
         
         <!-- SIDEBAR CONFIGURATION (Left Side) -->
         <div class="w-full lg:w-[380px] bg-slate-900 border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col justify-between overflow-y-auto p-6 md:p-8">

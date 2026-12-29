@@ -23,7 +23,7 @@
             @endif
 
             <!-- Filter Section -->
-            <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-6 mb-8 flex flex-col md:flex-row gap-4 justify-between items-center">
+            <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 p-6 mb-8 flex flex-col md:flex-row gap-4 justify-between items-center">
                 <form method="GET" action="{{ route('hrd.employees.index') }}" class="flex w-full md:w-auto gap-2">
                     <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari Nama atau NIY..." class="rounded-xl border-gray-200 bg-gray-50 focus:ring-primary-500 focus:border-primary-500 text-sm w-full md:w-64">
                     
@@ -44,7 +44,7 @@
                 </form>
             </div>
 
-            <div class="bg-white overflow-hidden shadow-sm rounded-[2rem] border border-gray-100">
+            <div class="bg-white overflow-hidden shadow-sm rounded-[18px] border border-gray-100">
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm text-left">
                         <thead class="text-xs text-gray-400 tracking-normal bg-gray-50/50 border-b border-gray-100">

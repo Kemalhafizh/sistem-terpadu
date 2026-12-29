@@ -22,7 +22,7 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-8 animate-fade-in">
 
             <!-- Class Cover Banner -->
-            <div class="bg-gradient-to-r {{ $elearningClass->is_archived ? 'from-slate-700 to-slate-900' : 'from-emerald-800 to-emerald-950' }} text-white rounded-[2rem] p-6 sm:p-10 shadow-lg relative overflow-hidden">
+            <div class="bg-gradient-to-r {{ $elearningClass->is_archived ? 'from-slate-700 to-slate-900' : 'from-emerald-800 to-emerald-950' }} text-white rounded-[18px] p-6 sm:p-10 shadow-lg relative overflow-hidden">
                 <div class="relative z-10 space-y-3">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="inline-flex px-2.5 py-1 bg-emerald-600/30 text-emerald-300 rounded text-[10px] font-semibold tracking-normal">

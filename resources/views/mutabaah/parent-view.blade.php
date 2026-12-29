@@ -62,7 +62,7 @@
             </div>
 
             {{-- Weekly Reports List --}}
-            <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
+            <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                 <div class="px-8 py-5 bg-gray-50/50 border-b border-gray-100">
                     <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-[0.2em]">Rangkuman Rekap Mingguan Anak</h3>
                 </div>

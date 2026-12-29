@@ -17,7 +17,7 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-8">
             
             <!-- Welcome Recommendation Box (Glassmorphic) -->
-            <div class="p-8 rounded-[2.5rem] bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 text-white relative overflow-hidden shadow-lg shadow-emerald-100 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="p-8 rounded-[18px] bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 text-white relative overflow-hidden shadow-lg shadow-emerald-100 flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="space-y-3 z-10">
                     <h3 class="text-xl font-semibold tracking-normal">Saran Buku Pintar khusus untukmu, {{ explode(' ', $student->user->name)[0] }}!</h3>
                     <p class="text-xs text-emerald-50 max-w-2xl font-bold leading-relaxed">
@@ -36,7 +36,7 @@
                 <h3 class="text-base font-semibold text-gray-800 tracking-normal mb-6">Rekomendasi Buku Pilihan Hari Ini</h3>
                 <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
                     @forelse($recommendedBooks as $book)
-                        <div class="group relative bg-white rounded-[2rem] overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                        <div class="group relative bg-white rounded-[18px] overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
                             <!-- Book Cover -->
                             <div class="aspect-[3/4] relative overflow-hidden bg-gray-100">
                                 @if($book?->cover_path)

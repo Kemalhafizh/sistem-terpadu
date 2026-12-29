@@ -194,7 +194,7 @@
           @endif
 
           <!-- 4. Finance Widget -->
-          <div class="bg-white rounded-[2.5rem] p-6 shadow-sm border border-gray-200/60">
+          <div class="bg-white rounded-[18px] p-6 shadow-sm border border-gray-200/60">
             <div class="flex justify-between items-center mb-6">
               <div>
                 <h4 class="text-sm font-medium text-gray-800">Keuangan & SPP Siswa</h4>
@@ -239,7 +239,7 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             
             <!-- BK Points Behavior Widget -->
-            <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-200/60 flex flex-col justify-between group hover:shadow-md transition-colors duration-150">
+            <div class="bg-white rounded-[18px] p-6 shadow-sm border border-gray-200/60 flex flex-col justify-between group hover:shadow-md transition-colors duration-150">
               <div>
                 <div class="flex justify-between items-center mb-6">
                   <h4 class="text-xs font-medium text-gray-400">Catatan Perilaku & BK</h4>
@@ -267,7 +267,7 @@
             </div>
 
             <!-- UKS Health logs Widget -->
-            <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-200/60 flex flex-col justify-between group hover:shadow-md transition-colors duration-150">
+            <div class="bg-white rounded-[18px] p-6 shadow-sm border border-gray-200/60 flex flex-col justify-between group hover:shadow-md transition-colors duration-150">
               <div>
                 <div class="flex justify-between items-center mb-6">
                   <h4 class="text-xs font-medium text-gray-400">Catatan Kesehatan UKS</h4>
@@ -316,7 +316,7 @@
           </div>
 
           <!-- Counseling Sessions (BK Terjadwal/Selesai) -->
-          <div class="bg-white rounded-[2.5rem] p-6 shadow-sm border border-gray-200/60">
+          <div class="bg-white rounded-[18px] p-6 shadow-sm border border-gray-200/60">
             <div class="flex justify-between items-center mb-6">
               <div>
                 <h4 class="text-sm font-medium text-gray-800">Jadwal Bimbingan Konseling</h4>
@@ -358,7 +358,7 @@
 
           <!-- Syahadah Kelulusan Keislaman & Guru Wali (Non-Konfidensial) -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-200/60 space-y-4">
+            <div class="bg-white rounded-[18px] p-6 shadow-sm border border-gray-200/60 space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <h4 class="text-sm font-medium text-gray-800">{{ __('Syahadah Kelulusan Keislaman') }}</h4>
                 @if (! empty($islamicCertification))
@@ -411,7 +411,7 @@
               @endif
             </div>
 
-            <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-200/60 space-y-4">
+            <div class="bg-white rounded-[18px] p-6 shadow-sm border border-gray-200/60 space-y-4">
               <div>
                 <h4 class="text-sm font-medium text-gray-800">{{ __('Guru Wali & Catatan Bimbingan') }}</h4>
                 @if (! empty($mentorAssignment))
@@ -464,7 +464,7 @@
             ];
           @endphp
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-200/60 space-y-4">
+            <div class="bg-white rounded-[18px] p-6 shadow-sm border border-gray-200/60 space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <h4 class="text-sm font-medium text-gray-800">{{ __('Status Eligibilitas SNBP Anak') }}</h4>
                 @if (! empty($snbpPublishedRanking))
@@ -508,7 +508,7 @@
               @endif
             </div>
 
-            <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-200/60 space-y-4">
+            <div class="bg-white rounded-[18px] p-6 shadow-sm border border-gray-200/60 space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <h4 class="text-sm font-medium text-gray-800">{{ __('Rencana Studi PTN & UNISSULA Anak') }}</h4>
                 @if (! empty($universityPlan))
@@ -561,7 +561,7 @@
 
           @if (! empty($graduationDocument))
             <!-- Kartu Ringkas Dokumen Kelulusan Anak (SKL, Kliring & Ijazah) -->
-            <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-200/60 space-y-4">
+            <div class="bg-white rounded-[18px] p-6 shadow-sm border border-gray-200/60 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h4 class="text-sm font-medium text-gray-800">{{ __('Dokumen Kelulusan Anak (SKL & Ijazah)') }}</h4>
                 <span class="px-2.5 py-1 rounded-lg text-[10px] font-medium uppercase bg-emerald-50 text-emerald-700">
@@ -603,7 +603,7 @@
 
         <!-- Right 1 Column: Integrated Chronological Activity Timeline Feed -->
         <div class="xl:col-span-1">
-          <div class="bg-white rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-200/60 sticky top-6">
+          <div class="bg-white rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-200/60 sticky top-6">
             <h4 class="text-lg font-medium text-gray-800 tracking-tight flex items-center gap-2.5">
               <span class="w-2.5 h-6 bg-primary-600 rounded-full"></span>
               Feed Aktivitas Siswa

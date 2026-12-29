@@ -45,7 +45,7 @@
 
                     {{-- Card — Desktop: alternates left/right, Mobile: always right of line --}}
                     <div class="ml-16 md:ml-0 md:w-[calc(50%-2.5rem)] {{ $isLeft ? 'md:mr-auto md:pr-0' : 'md:ml-auto md:pl-0' }}">
-                        <div class="glass rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl border border-slate-200/60 transition-all duration-300 group hover:-translate-y-1">
+                        <div class="glass rounded-[18px] overflow-hidden shadow-sm hover:shadow-xl border border-slate-200/60 transition-all duration-300 group hover:-translate-y-1">
 
                             {{-- Cover Image --}}
                             @if($achievement->cover_image)
@@ -104,7 +104,7 @@
     @else
         {{-- Empty State --}}
         <div class="max-w-2xl mx-auto animate-fade-in-up">
-            <div class="glass rounded-[2.5rem] p-16 text-center border border-slate-200/80">
+            <div class="glass rounded-[18px] p-16 text-center border border-slate-200/80">
                 <div class="w-20 h-20 mx-auto mb-6 rounded-[1.5rem] bg-gradient-to-br from-amber-50 to-yellow-50 border border-amber-200/40 flex items-center justify-center">
                     <svg class="w-10 h-10 text-amber-300" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
                 </div>

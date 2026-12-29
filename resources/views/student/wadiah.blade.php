@@ -36,7 +36,7 @@
                 <!-- Left Grid: Wallet Card (lg:col-span-7) -->
                 <div class="lg:col-span-7 space-y-8">
                     <!-- Card Design -->
-                    <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-primary-950 rounded-[2.5rem] p-8 md:p-10 shadow-[0_12px_32px_rgba(0,0,0,0.08)] text-white relative overflow-hidden group border border-white/10">
+                    <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-primary-950 rounded-[18px] p-8 md:p-10 shadow-[0_12px_32px_rgba(0,0,0,0.08)] text-white relative overflow-hidden group border border-white/10">
                         <div class="relative z-10 flex flex-col justify-between h-full min-h-[300px]">
                             <!-- Card Header -->
                             <div class="flex justify-between items-start">
@@ -102,7 +102,7 @@
 
                 <!-- Right Grid: Interactive QR Card (lg:col-span-5) -->
                 <div class="lg:col-span-5">
-                    <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-xl border border-slate-100 dark:border-gray-700/60 relative overflow-hidden h-full flex flex-col justify-between"
+                    <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-xl border border-slate-100 dark:border-gray-700/60 relative overflow-hidden h-full flex flex-col justify-between"
                          x-data="{
                              revealed: false,
                              nis: '{{ $account->student->nis }}',
@@ -199,7 +199,7 @@
             </div>
 
             <!-- Full Width Bottom Grid: Recent Transactions -->
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-slate-200/60 dark:border-gray-700/60">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-slate-200/60 dark:border-gray-700/60">
                 <div class="flex justify-between items-center mb-6">
                     <div>
                         <span class="text-[10px] font-semibold text-slate-400 tracking-normal block">Mutasi Rekening</span>

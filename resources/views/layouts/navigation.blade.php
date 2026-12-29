@@ -1,10 +1,10 @@
-<nav x-data="{ open: false }" class="sula-glass-nav border-b border-black/[0.06] dark:border-white/[0.08] shrink-0 sticky top-0 z-20">
-  <!-- Primary Top Bar (56px height) -->
+<nav x-data="{ open: false }" class="sula-glass-nav border-b border-black/[0.09] dark:border-white/[0.12] shrink-0 sticky top-0 z-20">
+  <!-- Primary Top Bar (56px height, iOS 27 / macOS 27 uniform scroll-edge chrome) -->
   <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between items-center h-14">
       <div class="flex items-center gap-2">
         <!-- Mobile Sidebar Trigger -->
-        <button type="button" @click="sidebarOpen = !sidebarOpen" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/90 dark:bg-[#1C1C1E]/90 border border-black/[0.06] dark:border-white/[0.08] text-[#1C1C1E] dark:text-[#F2F2F7] hover:bg-white dark:hover:bg-[#2C2C2E] focus:outline-none focus:ring-2 focus:ring-[#006B4F] transition-colors" aria-label="Buka Sidebar Mobile">
+        <button type="button" @click="sidebarOpen = !sidebarOpen" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/95 dark:bg-[#323236]/95 border border-black/[0.10] dark:border-white/[0.15] text-[#1C1C1E] dark:text-[#F2F2F7] hover:bg-white dark:hover:bg-[#3A3A3E] focus:outline-none focus:ring-2 focus:ring-[#006B4F] transition-colors" aria-label="Buka Sidebar Mobile">
           <svg class="w-4 h-4" stroke="currentColor" stroke-width="1.65" fill="none" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -66,7 +66,7 @@
             }
           }
         }">
-          <button type="button" @click="open = !open" class="w-9 h-9 rounded-full bg-white/90 dark:bg-[#1C1C1E]/90 border border-black/[0.06] dark:border-white/[0.08] text-[#1C1C1E] dark:text-[#F2F2F7] hover:bg-white dark:hover:bg-[#2C2C2E] focus:outline-none focus:ring-2 focus:ring-[#006B4F] transition-colors relative inline-flex items-center justify-center cursor-pointer" aria-label="Buka Notifikasi">
+          <button type="button" @click="open = !open" class="w-9 h-9 rounded-full bg-white/95 dark:bg-[#323236]/95 border border-black/[0.10] dark:border-white/[0.15] text-[#1C1C1E] dark:text-[#F2F2F7] hover:bg-white dark:hover:bg-[#2C2C2E] focus:outline-none focus:ring-2 focus:ring-[#006B4F] transition-colors relative inline-flex items-center justify-center cursor-pointer" aria-label="Buka Notifikasi">
             <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
             </svg>
@@ -102,7 +102,7 @@
         <!-- Language Switcher -->
         <div class="relative" x-data="{ open: false }">
           <button type="button" @click="open = !open"
-              class="h-9 px-3 rounded-full bg-white/90 dark:bg-[#1C1C1E]/90 border border-black/[0.06] dark:border-white/[0.08] text-[#1C1C1E] dark:text-[#F2F2F7] hover:bg-white dark:hover:bg-[#2C2C2E] focus:outline-none focus:ring-2 focus:ring-[#006B4F] transition-colors inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
+              class="h-9 px-3 rounded-full bg-white/95 dark:bg-[#323236]/95 border border-black/[0.10] dark:border-white/[0.15] text-[#1C1C1E] dark:text-[#F2F2F7] hover:bg-white dark:hover:bg-[#2C2C2E] focus:outline-none focus:ring-2 focus:ring-[#006B4F] transition-colors inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
               title="{{ __('navigation.language') }}"
               aria-label="{{ __('navigation.language') }}">
             <svg class="w-4 h-4 text-[#5C5C62] dark:text-[#98989F]" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true">
@@ -155,7 +155,7 @@
           onclick="toggleTheme()"
           x-data="{ isDark: document.documentElement.classList.contains('dark') }"
           @theme-changed.window="isDark = $event.detail"
-          class="w-9 h-9 rounded-full bg-white/90 dark:bg-[#1C1C1E]/90 border border-black/[0.06] dark:border-white/[0.08] text-[#1C1C1E] dark:text-[#F2F2F7] hover:bg-white dark:hover:bg-[#2C2C2E] focus:outline-none focus:ring-2 focus:ring-[#006B4F] transition-colors inline-flex items-center justify-center cursor-pointer"
+          class="w-9 h-9 rounded-full bg-white/95 dark:bg-[#323236]/95 border border-black/[0.10] dark:border-white/[0.15] text-[#1C1C1E] dark:text-[#F2F2F7] hover:bg-white dark:hover:bg-[#2C2C2E] focus:outline-none focus:ring-2 focus:ring-[#006B4F] transition-colors inline-flex items-center justify-center cursor-pointer"
           title="{{ __('navigation.theme') }}"
           aria-label="{{ __('navigation.theme') }}"
         >
@@ -170,7 +170,7 @@
         <!-- Account Capsule Dropdown -->
         <x-dropdown align="right" width="48">
           <x-slot name="trigger">
-            <button type="button" class="inline-flex items-center gap-2 ps-1.5 pe-3 py-1 rounded-full border border-black/[0.06] dark:border-white/[0.08] bg-white/90 dark:bg-[#1C1C1E]/90 hover:bg-white dark:hover:bg-[#2C2C2E] text-sm font-medium text-[#0B0B0F] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#006B4F] transition-colors cursor-pointer">
+            <button type="button" class="inline-flex items-center gap-2 ps-1.5 pe-3 py-1 rounded-full border border-black/[0.10] dark:border-white/[0.15] bg-white/95 dark:bg-[#323236]/95 hover:bg-white dark:hover:bg-[#3A3A3E] text-sm font-medium text-[#0B0B0F] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#006B4F] transition-colors cursor-pointer">
               <span class="w-7 h-7 rounded-full bg-[#006B4F]/12 dark:bg-[#30D18D]/16 text-[#006B4F] dark:text-[#30D18D] text-xs font-semibold inline-flex items-center justify-center shrink-0">
                 {{ mb_strtoupper(mb_substr(Auth::user()->name, 0, 1)) }}
               </span>

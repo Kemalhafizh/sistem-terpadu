@@ -25,9 +25,9 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-8">
             
             <!-- Profil Ringkas & Stat Poin -->
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50">
                 <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
-                    <div class="w-24 h-24 bg-primary-100 dark:bg-primary-950/50 text-primary-700 dark:text-primary-400 rounded-[2rem] flex items-center justify-center font-semibold text-4xl shadow-sm shrink-0">
+                    <div class="w-24 h-24 bg-primary-100 dark:bg-primary-950/50 text-primary-700 dark:text-primary-400 rounded-[18px] flex items-center justify-center font-semibold text-4xl shadow-sm shrink-0">
                         {{ substr($student->user->name, 0, 1) }}
                     </div>
                     <div class="flex-1 text-center md:text-left space-y-2">
@@ -62,7 +62,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 
                 <!-- Timeline Riwayat Konseling -->
-                <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50">
+                <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50">
                     <h3 class="text-base font-semibold text-gray-900 dark:text-white tracking-normal mb-6 flex items-center">
                         <span class="w-2.5 h-5 bg-primary-600 rounded mr-3"></span>
                         Riwayat Pertemuan Konseling
@@ -120,7 +120,7 @@
                 </div>
 
                 <!-- Buku Pelanggaran Disiplin (Poin BK) -->
-                <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50">
+                <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50">
                     <h3 class="text-base font-semibold text-gray-900 dark:text-white tracking-normal mb-6 flex items-center">
                         <span class="w-2.5 h-5 bg-red-500 rounded mr-3"></span>
                         Buku Saku Poin Kedisiplinan

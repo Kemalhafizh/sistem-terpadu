@@ -32,7 +32,7 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-6">
 
             {{-- Event Details Glassmorphic Card --}}
-            <div class="bg-gradient-to-r from-primary-950 to-primary-900 rounded-[2.5rem] p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+            <div class="bg-gradient-to-r from-primary-950 to-primary-900 rounded-[18px] p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
                 <div class="absolute right-0 bottom-0 translate-y-12 translate-x-12 opacity-10 pointer-events-none">
                     <span class="text-[12rem]"></span>
                 </div>
@@ -108,7 +108,7 @@
             <form method="POST" action="{{ route('event-attendance.store-attendance', $event->id) }}" class="space-y-6">
                 @csrf
 
-                <div class="bg-white rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 overflow-x-auto">
+                <div class="bg-white rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 overflow-x-auto">
                     <table class="w-full text-left border-collapse min-w-[950px]">
                         <thead>
                             <tr class="border-b border-gray-100 text-[10px] font-semibold text-gray-400 tracking-normal">

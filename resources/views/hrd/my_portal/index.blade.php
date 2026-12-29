@@ -33,7 +33,7 @@
                 
                 <!-- Kiri: Presensi Hari Ini (dari mesin sidik jari) -->
                 <div class="lg:col-span-1">
-                    <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-8 text-center sticky top-8 space-y-6">
+                    <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 p-8 text-center sticky top-8 space-y-6">
                         <div>
                             <div class="w-20 h-20 mx-auto bg-gray-900 text-white rounded-2xl flex items-center justify-center font-semibold text-3xl mb-4 shadow-md">
                                 {{ substr(auth()->user()->name, 0, 1) }}
@@ -61,7 +61,7 @@
                 <div class="lg:col-span-2 space-y-8">
                     
                     <!-- Form Pengajuan Cuti -->
-                    <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                         <div class="p-6 border-b border-gray-100 bg-gray-50/50">
                             <h3 class="font-semibold text-lg text-gray-900">Pengajuan Izin / Cuti</h3>
                             <p class="text-xs text-gray-500 mt-1">Kirimkan permohonan ketidakhadiran secara terencana di sini.</p>
@@ -105,7 +105,7 @@
                     <!-- Riwayat Singkat (Absensi & Cuti) -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <!-- List Absensi -->
-                        <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
+                        <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                             <div class="p-5 border-b border-gray-100 bg-gray-50/20">
                                 <h3 class="font-semibold text-gray-900 text-base">Histori Absen (5 Hari Terakhir)</h3>
                             </div>
@@ -133,7 +133,7 @@
                         </div>
 
                         <!-- List Cuti -->
-                        <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
+                        <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                             <div class="p-5 border-b border-gray-100 bg-gray-50/20">
                                 <h3 class="font-semibold text-gray-900 text-base">Pengajuan Cuti Saya</h3>
                             </div>
@@ -169,7 +169,7 @@
                     </div>
 
                     <!-- Slip Gaji Bulanan Karyawan -->
-                    <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                         <div class="p-6 border-b border-gray-100 bg-gray-50/50">
                             <h3 class="font-semibold text-lg text-gray-900">Histori Slip Gaji Saya</h3>
                             <p class="text-xs text-gray-500 mt-1">Unduh slip gaji resmi bulanan yang telah diterbitkan oleh bendahara sekolah.</p>

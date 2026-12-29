@@ -32,25 +32,25 @@
             <!-- Projection KPI Cards -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <!-- Collection Rate -->
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
+                <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100">
                     <p class="text-[10px] font-semibold text-gray-400 tracking-normal mb-1">Rasio Kolektabilitas (6 Bln)</p>
                     <h3 class="text-2xl font-semibold text-gray-900">{{ number_format($collectionRate, 1) }}%</h3>
                     <p class="text-[10px] text-emerald-600 mt-2 font-bold italic">Rasio efisiensi kas masuk historis</p>
                 </div>
                 <!-- Total Forecast Billings -->
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
+                <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100">
                     <p class="text-[10px] font-semibold text-gray-400 tracking-normal mb-1">Tagihan 6 Bulan Depan</p>
                     <h3 class="text-2xl font-semibold text-gray-900">Rp {{ number_format(array_sum($billingAmounts), 0, ',', '.') }}</h3>
                     <p class="text-[10px] text-gray-400 mt-2 font-bold italic">Total tagihan akan jatuh tempo</p>
                 </div>
                 <!-- Projected Cash Inflow -->
-                <div class="bg-emerald-600 p-6 rounded-[2rem] shadow-xl text-white">
+                <div class="bg-emerald-600 p-6 rounded-[18px] shadow-xl text-white">
                     <p class="text-[10px] font-semibold text-emerald-100 tracking-normal mb-1">Estimasi Kas Masuk</p>
                     <h3 class="text-2xl font-semibold">Rp {{ number_format(array_sum($projectedCollections), 0, ',', '.') }}</h3>
                     <p class="text-[10px] text-emerald-100 mt-2 font-bold italic">Berdasarkan rasio kolektabilitas {{ number_format($collectionRate, 1) }}%</p>
                 </div>
                 <!-- Projected Outstanding -->
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
+                <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100">
                     <p class="text-[10px] font-semibold text-gray-400 tracking-normal mb-1">Estimasi Outstanding (Tunggakan)</p>
                     <h3 class="text-2xl font-semibold text-red-600">Rp {{ number_format(array_sum($projectedOutstandings), 0, ',', '.') }}</h3>
                     <p class="text-[10px] text-red-400 mt-2 font-bold italic">Potensi sisa piutang tertunda</p>
@@ -58,7 +58,7 @@
             </div>
 
             <!-- Chart Section -->
-            <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100 space-y-4">
+            <div class="bg-white rounded-[18px] p-8 shadow-sm border border-gray-100 space-y-4">
                 <h4 class="text-base font-semibold text-gray-800 tracking-normal flex items-center">
                     <span class="w-2 h-5 bg-emerald-500 rounded-full mr-2.5"></span> Grafik Proyeksi Aliran Kas Masuk (6 Bulan Mendatang)
                 </h4>
@@ -66,7 +66,7 @@
             </div>
 
             <!-- Projection Table -->
-            <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
+            <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                 <div class="p-8 border-b border-gray-50 flex justify-between items-center">
                     <h4 class="text-base font-semibold text-gray-800 tracking-normal flex items-center">
                         <span class="w-2 h-5 bg-primary-500 rounded-full mr-2.5"></span> Rincian Proyeksi Bulanan

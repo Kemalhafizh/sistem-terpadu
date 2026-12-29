@@ -76,7 +76,7 @@
                     
                     <!-- LEFT COLUMN: Student Profile & Vital Info (1/3) -->
                     <div class="space-y-6">
-                        <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50">
+                        <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50">
                             <h4 class="text-base font-semibold text-gray-900 dark:text-white flex items-center mb-6">
                                 <span class="w-2 h-5 bg-teal-600 rounded-full mr-3"></span>
                                 1. Identitas Siswa Sakit
@@ -136,7 +136,7 @@
 
                     <!-- RIGHT COLUMN: Medical Records & Treatment (2/3) -->
                     <div class="lg:col-span-2 space-y-6">
-                        <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
                             <h4 class="text-base font-semibold text-gray-900 dark:text-white flex items-center">
                                 <span class="w-2 h-5 bg-teal-600 rounded-full mr-3"></span>
                                 2. Keluhan & Tindakan Medis
@@ -214,7 +214,7 @@
                         </div>
 
                         <!-- MEDICINES SECTION: Multi-row selector (AlpineJS) -->
-                        <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
                             <div class="flex justify-between items-center">
                                 <h4 class="text-base font-semibold text-gray-900 dark:text-white flex items-center">
                                     <span class="w-2 h-5 bg-teal-600 rounded-full mr-3"></span>

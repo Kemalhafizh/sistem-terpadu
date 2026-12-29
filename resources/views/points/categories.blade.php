@@ -16,7 +16,7 @@
             @endif
 
             <!-- Add New Category Form -->
-            <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-gray-100">
+            <div class="bg-white p-8 rounded-[18px] shadow-sm border border-gray-100">
                 <h3 class="text-lg font-semibold text-gray-800 mb-6">Tambah Kategori Baru</h3>
                 <form action="{{ route('point-categories.store') }}" method="POST" class="flex flex-col md:flex-row gap-4 items-end">
                     @csrf
@@ -44,7 +44,7 @@
             <!-- Categories Table -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Pelanggaran -->
-                <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
+                <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                     <div class="p-6 bg-red-50 border-b border-red-100">
                         <h3 class="font-semibold text-red-700 flex items-center">
                             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"></path></svg>
@@ -77,7 +77,7 @@
                 </div>
 
                 <!-- Prestasi -->
-                <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
+                <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                     <div class="p-6 bg-emerald-50 border-b border-emerald-100">
                         <h3 class="font-semibold text-emerald-700 flex items-center">
                             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>

@@ -83,7 +83,7 @@
         {{-- Student Profile & KPI Cards --}}
         <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {{-- Student Card --}}
-          <div class="bg-gradient-to-br from-primary-950 to-primary-900 rounded-[2.5rem] p-6 text-white shadow-xl relative overflow-hidden flex flex-col justify-between">
+          <div class="bg-gradient-to-br from-primary-950 to-primary-900 rounded-[18px] p-6 text-white shadow-xl relative overflow-hidden flex flex-col justify-between">
             <div class="absolute right-0 top-0 translate-y-2 -translate-x-2 opacity-10 pointer-events-none">
               <span class="text-9xl"></span>
             </div>
@@ -105,7 +105,7 @@
           </div>
 
           {{-- Rate KPI --}}
-          <div class="bg-white p-6 rounded-[2.5rem] shadow-sm border border-gray-100 flex flex-col justify-between">
+          <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100 flex flex-col justify-between">
             <p class="text-[9px] font-semibold text-gray-400 tracking-normal mb-4">Tingkat Kehadiran</p>
             <div class="flex items-baseline space-x-2">
               <span class="text-4xl font-semibold {{ $summary['rate'] >= 85 ? 'text-emerald-600' : ($summary['rate'] >= 70 ? 'text-amber-500' : 'text-rose-600') }}">
@@ -121,7 +121,7 @@
           </div>
 
           {{-- Present vs Absent --}}
-          <div class="bg-white p-6 rounded-[2.5rem] shadow-sm border border-gray-100 grid grid-cols-2 gap-4">
+          <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100 grid grid-cols-2 gap-4">
             <div class="bg-emerald-50/50 p-4 rounded-2xl border border-emerald-100/50 flex flex-col justify-between">
               <span class="text-[9px] text-emerald-600 font-semibold tracking-normal">Hadir + Late</span>
               <span class="text-2xl font-semibold text-emerald-700 block mt-2">{{ $summary['hadir'] }}</span>
@@ -133,7 +133,7 @@
           </div>
 
           {{-- Izin/Sakit --}}
-          <div class="bg-white p-6 rounded-[2.5rem] shadow-sm border border-gray-100 flex flex-col justify-between">
+          <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100 flex flex-col justify-between">
             <p class="text-[9px] font-semibold text-gray-400 tracking-normal mb-4">Izin & Sakit</p>
             <div class="flex items-baseline space-x-2">
               <span class="text-4xl font-semibold text-amber-600">{{ $summary['izin'] }}</span>
@@ -193,7 +193,7 @@
         </div>
 
         {{-- History Log Table --}}
-        <div class="bg-white rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 overflow-x-auto">
+        <div class="bg-white rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 overflow-x-auto">
           <h3 class="font-semibold text-lg text-gray-800 border-b border-gray-50 pb-4 mb-4">Riwayat Log Kehadiran Kegiatan</h3>
           
           <table class="w-full text-left border-collapse min-w-[700px]">
@@ -294,7 +294,7 @@
 
       @else
         {{-- Empty/Selection State --}}
-        <div class="bg-white rounded-[2.5rem] p-12 text-center border border-gray-100 space-y-4">
+        <div class="bg-white rounded-[18px] p-12 text-center border border-gray-100 space-y-4">
           <span class="text-6xl block"></span>
           <h3 class="font-semibold text-lg text-gray-800">Silakan pilih kelas dan siswa terlebih dahulu</h3>
           <p class="text-xs text-gray-400 max-w-md mx-auto">Pilih kelas di atas untuk memunculkan daftar siswa, kemudian pilih salah satu siswa untuk melihat rangkuman statistik dan riwayat presensi kegiatan mereka.</p>

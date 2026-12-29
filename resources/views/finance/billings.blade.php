@@ -35,7 +35,7 @@
             @endif
 
             <!-- Filter Section -->
-            <div class="bg-white dark:bg-gray-800 p-6 rounded-[2rem] shadow-sm border border-gray-100 dark:border-gray-700">
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-[18px] shadow-sm border border-gray-100 dark:border-gray-700">
                 <form action="{{ route('finance.billings.index') }}" method="GET" class="flex flex-col md:flex-row items-center gap-4">
                     <div class="relative w-full md:w-96">
                         <div class="absolute inset-y-0 start-0 ps-3 flex items-center pointer-events-none">
@@ -73,7 +73,7 @@
             </div>
 
             <!-- Billings Table -->
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
                 <div class="overflow-x-auto animate-fade-in">
                     <table class="min-w-full">
                         <thead>
@@ -167,7 +167,7 @@
 
     <!-- Modal Category -->
     <div id="modal-category" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-gray-800 rounded-[2rem] p-8 sm:p-10 max-w-md w-full shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-gray-100 dark:border-gray-700 relative overflow-hidden">
+        <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 sm:p-10 max-w-md w-full shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-gray-100 dark:border-gray-700 relative overflow-hidden">
             <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-6">Master Kategori Pembayaran</h3>
             <form action="{{ route('finance.categories.store') }}" method="POST">
                 @csrf
@@ -195,7 +195,7 @@
 
     <!-- Modal Bulk Generate -->
     <div id="modal-bulk" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-gray-800 rounded-[2rem] p-8 sm:p-10 max-w-lg w-full shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-gray-100 dark:border-gray-700 relative overflow-hidden">
+        <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 sm:p-10 max-w-lg w-full shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-gray-100 dark:border-gray-700 relative overflow-hidden">
             <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-6">Generate Tagihan Masal</h3>
             <form action="{{ route('finance.billings.bulk') }}" method="POST">
                 @csrf
@@ -247,7 +247,7 @@
 
     <!-- Modal Payment -->
     <div id="modal-payment" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 sm:p-10 max-w-lg w-full shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-gray-100 dark:border-gray-700 relative overflow-hidden">
+        <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 sm:p-10 max-w-lg w-full shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-gray-100 dark:border-gray-700 relative overflow-hidden">
             <h3 class="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-2">Input Pembayaran</h3>
             <p class="text-primary-600 dark:text-primary-400 font-bold text-sm mb-8" id="pay-info">Tagihan: -</p>
 
@@ -291,7 +291,7 @@
 
     <!-- Modal History -->
     <div id="modal-history" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 sm:p-10 max-w-2xl w-full shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-gray-100 dark:border-gray-700 relative overflow-hidden">
+        <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 sm:p-10 max-w-2xl w-full shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-gray-100 dark:border-gray-700 relative overflow-hidden">
             <div class="flex justify-between items-start mb-8">
                 <div>
                     <h3 class="text-2xl font-semibold text-gray-800 dark:text-gray-100">Riwayat Pembayaran</h3>

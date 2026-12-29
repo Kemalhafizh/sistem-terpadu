@@ -7,7 +7,7 @@
 
     <div class="py-8 max-w-4xl mx-auto">
         <!-- Welcome Card -->
-        <div class="bg-gradient-to-r from-primary-900 to-primary-900 rounded-[2rem] p-8 text-white relative overflow-hidden shadow-xl mb-8">
+        <div class="bg-gradient-to-r from-primary-900 to-primary-900 rounded-[18px] p-8 text-white relative overflow-hidden shadow-xl mb-8">
             <div class="relative z-10">
                 <h3 class="text-2xl font-semibold mb-2">Halo, {{ $alumni->student->user->name }}!</h3>
                 <p class="text-primary-100 text-sm max-w-2xl leading-relaxed">
@@ -34,7 +34,7 @@
         @endif
 
         <!-- Form Card -->
-        <div class="bg-white dark:bg-gray-800 rounded-[2rem] shadow-sm border border-gray-100 dark:border-gray-700 p-8"
+        <div class="bg-white dark:bg-gray-800 rounded-[18px] shadow-sm border border-gray-100 dark:border-gray-700 p-8"
              x-data="{ 
                  activity: '{{ old('current_activity', $existingResponse?->alumni?->current_activity ?? $alumni->current_activity ?? 'other') }}',
                  relevance: {{ old('relevance_score', $existingResponse?->relevance_score ?? 5) }},

@@ -207,7 +207,7 @@
                                 console.error(err);
                             }
                         }
-                    }" class="bg-white rounded-[2rem] shadow-sm border border-gray-200/60 flex flex-col h-[650px] overflow-hidden">
+                    }" class="bg-white rounded-[18px] shadow-sm border border-gray-200/60 flex flex-col h-[650px] overflow-hidden">
                         <!-- Chat Header -->
                         <div class="px-8 py-5 border-b border-gray-100 bg-gray-50/50 flex items-center justify-between">
                             <div class="flex items-center gap-4">

@@ -7,7 +7,7 @@
 
     <div class="py-12">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] shadow-md border border-gray-100 dark:border-gray-700 overflow-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] shadow-md border border-gray-100 dark:border-gray-700 overflow-hidden">
                 <form method="POST" action="{{ route('announcements.store') }}" enctype="multipart/form-data" x-data="{ targetRole: '' }" class="p-10 space-y-8">
                     @csrf
 

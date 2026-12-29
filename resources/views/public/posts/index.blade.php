@@ -15,7 +15,7 @@
     </div>
 
     <!-- Filter & Search Panel -->
-    <div class="glass rounded-[2rem] p-6 md:p-8 shadow-sm border border-slate-200/80 mb-12 animate-fade-in-up delay-100">
+    <div class="glass rounded-[18px] p-6 md:p-8 shadow-sm border border-slate-200/80 mb-12 animate-fade-in-up delay-100">
         <form action="{{ route('public.posts') }}" method="GET" class="grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
             <!-- Search field -->
             <div class="md:col-span-2 space-y-2">
@@ -54,7 +54,7 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 animate-fade-in-up delay-200">
         @if(isset($posts) && $posts->count() > 0)
             @foreach($posts as $post)
-                <article class="glass rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group border border-slate-200/60">
+                <article class="glass rounded-[18px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group border border-slate-200/60">
                     <div class="relative h-56 w-full overflow-hidden">
                         @if($post->cover_image)
                             <img src="{{ asset('storage/' . $post->cover_image) }}" alt="{{ $post->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">

@@ -16,7 +16,7 @@
 
     <div class="py-12">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white rounded-[2.5rem] p-8 md:p-10 shadow-sm border border-gray-100">
+            <div class="bg-white rounded-[18px] p-8 md:p-10 shadow-sm border border-gray-100">
 
                 <form action="{{ route('meeting-notes.store') }}" method="POST" class="space-y-8">
                     @csrf

@@ -40,19 +40,19 @@
             <!-- Summary Cards -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <!-- Monthly Revenue -->
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
+                <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100">
                     <p class="text-[10px] font-semibold text-gray-400 tracking-normal mb-1">Total Pendapatan Bulan Ini</p>
                     <h3 class="text-2xl font-semibold text-emerald-600">Rp {{ number_format($totalRevenue, 0, ',', '.') }}</h3>
                     <p class="text-[10px] text-gray-400 mt-2 font-bold italic">Akumulasi kredit akun pendapatan (4xxx)</p>
                 </div>
                 <!-- Monthly Expense -->
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
+                <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100">
                     <p class="text-[10px] font-semibold text-gray-400 tracking-normal mb-1">Total Beban/Pengeluaran Bulan Ini</p>
                     <h3 class="text-2xl font-semibold text-red-600">Rp {{ number_format($totalExpense, 0, ',', '.') }}</h3>
                     <p class="text-[10px] text-gray-400 mt-2 font-bold italic">Akumulasi debit akun beban (5xxx)</p>
                 </div>
                 <!-- Monthly Net Profit/Loss -->
-                <div class="{{ $netIncome >= 0 ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white' }} p-6 rounded-[2rem] shadow-xl">
+                <div class="{{ $netIncome >= 0 ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white' }} p-6 rounded-[18px] shadow-xl">
                     <p class="text-[10px] font-semibold {{ $netIncome >= 0 ? 'text-emerald-100' : 'text-rose-100' }} tracking-normal mb-1">Selisih Bersih (Laba/Rugi)</p>
                     <h3 class="text-2xl font-semibold">Rp {{ number_format($netIncome, 0, ',', '.') }}</h3>
                     <p class="text-[10px] {{ $netIncome >= 0 ? 'text-emerald-100' : 'text-rose-100' }} mt-2 font-bold italic">Hasil selisih bersih operasional</p>
@@ -61,7 +61,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <!-- Revenue Accounts Breakdown -->
-                <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100 space-y-6">
+                <div class="bg-white rounded-[18px] p-8 shadow-sm border border-gray-100 space-y-6">
                     <h4 class="text-base font-semibold text-gray-800 tracking-normal flex items-center border-b border-gray-50 pb-4">
                         <span class="w-2 h-5 bg-emerald-500 rounded-full mr-2.5"></span> Rincian Pendapatan (Inflow)
                     </h4>
@@ -98,7 +98,7 @@
                 </div>
 
                 <!-- Expense Accounts Breakdown -->
-                <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100 space-y-6">
+                <div class="bg-white rounded-[18px] p-8 shadow-sm border border-gray-100 space-y-6">
                     <h4 class="text-base font-semibold text-gray-800 tracking-normal flex items-center border-b border-gray-50 pb-4">
                         <span class="w-2 h-5 bg-red-500 rounded-full mr-2.5"></span> Rincian Beban & Pengeluaran (Outflow)
                     </h4>

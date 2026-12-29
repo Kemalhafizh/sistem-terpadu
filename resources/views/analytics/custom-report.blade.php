@@ -19,7 +19,7 @@
 
     <div class="py-12">
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-8">
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
                 <form class="space-y-6">
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <!-- Metrik Utama -->
@@ -63,7 +63,7 @@
             </div>
             
             <!-- Result Placeholder -->
-            <div class="bg-gray-50 dark:bg-gray-800/50 rounded-[2.5rem] p-12 border border-dashed border-gray-300 dark:border-gray-600 flex flex-col items-center justify-center text-center">
+            <div class="bg-gray-50 dark:bg-gray-800/50 rounded-[18px] p-12 border border-dashed border-gray-300 dark:border-gray-600 flex flex-col items-center justify-center text-center">
                 <div class="w-20 h-20 text-gray-300 dark:text-gray-600 mb-4">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                 </div>

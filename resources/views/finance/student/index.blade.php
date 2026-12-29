@@ -16,7 +16,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <!-- Summary Card -->
                 <div class="lg:col-span-1">
-                    <div class="bg-gradient-to-br from-primary-800 to-primary-600 rounded-[2.5rem] p-8 shadow-xl text-white">
+                    <div class="bg-gradient-to-br from-primary-800 to-primary-600 rounded-[18px] p-8 shadow-xl text-white">
                         <p class="text-[11px] font-semibold tracking-normal opacity-80 mb-6">Total Tagihan Belum Lunas</p>
                         @php $total = $billings->where('status', '!=', 'paid')->sum(function($b){ return $b->remaining_balance; }); @endphp
                         <p class="text-4xl font-semibold tracking-tighter mb-8">Rp {{ number_format($total, 0, ',', '.') }}</p>
@@ -38,7 +38,7 @@
                     <h3 class="font-semibold text-gray-800 uppercase text-xs tracking-widest px-2">Daftar Tagihan & Iuran</h3>
                     
                     @forelse($billings ?? [] as $billing)
-                        <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-100 flex items-center justify-between group hover:shadow-md transition-all">
+                        <div class="bg-white rounded-[18px] p-6 shadow-sm border border-gray-100 flex items-center justify-between group hover:shadow-md transition-all">
                             <div class="flex items-center space-x-4">
                                 <div class="w-12 h-12 {{ $billing->status == 'paid' ? 'bg-emerald-100 text-emerald-600' : 'bg-red-50 text-red-500' }} rounded-2xl flex items-center justify-center">
                                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
@@ -58,7 +58,7 @@
                             </div>
                         </div>
                     @empty
-                        <div class="bg-gray-50 rounded-[2.5rem] p-20 text-center border-2 border-dashed border-gray-200">
+                        <div class="bg-gray-50 rounded-[18px] p-20 text-center border-2 border-dashed border-gray-200">
                             <p class="text-gray-400 italic font-bold">Tidak ada tagihan aktif.</p>
                         </div>
                     @endforelse

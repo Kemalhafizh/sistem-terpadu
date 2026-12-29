@@ -29,7 +29,7 @@
             </div>
         @endif
 
-        <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+        <div class="bg-white dark:bg-gray-800 rounded-[18px] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
             <div class="p-8 border-b border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-900/20">
                 <h3 class="font-semibold text-lg text-gray-800 dark:text-white">Formulir Kampanye</h3>
                 <p class="text-xs text-gray-400 mt-1">Masukkan informasi mendetail untuk program penggalangan dana ZIS & Wakaf.</p>

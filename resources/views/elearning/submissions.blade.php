@@ -14,7 +14,7 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-8">
             
             <!-- Assignment Summary Card -->
-            <div class="bg-white dark:bg-slate-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-slate-700 relative overflow-hidden group">
+            <div class="bg-white dark:bg-slate-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-slate-700 relative overflow-hidden group">
                 <div class="relative z-10 space-y-3">
                     <span class="inline-flex px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 rounded text-[10px] font-semibold tracking-normal">
                         {{ $elearningAssignment->elearningClass->name }}
@@ -31,7 +31,7 @@
             </div>
 
             <!-- Submissions Table Section -->
-            <div class="bg-white dark:bg-slate-800 rounded-[2rem] shadow-sm border border-gray-100 dark:border-slate-700 overflow-hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-[18px] shadow-sm border border-gray-100 dark:border-slate-700 overflow-hidden">
                 <div class="p-6 border-b border-gray-100 dark:border-slate-700/50">
                     <h4 class="text-base font-semibold text-gray-900 dark:text-white">Daftar Pengumpulan Lembar Ujian Siswa</h4>
                 </div>

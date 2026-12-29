@@ -28,7 +28,7 @@
             @endif
 
             {{-- Info Card --}}
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-700 p-8 relative overflow-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] shadow-sm border border-gray-100 dark:border-gray-700 p-8 relative overflow-hidden">
                 {{-- Decorative gradient accent --}}
                 <div class="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-teal-50 to-transparent dark:from-teal-900/20 rounded-bl-full pointer-events-none"></div>
 
@@ -48,7 +48,7 @@
             </div>
 
             {{-- Tag Management Form --}}
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
                 {{-- Card Header --}}
                 <div class="px-8 py-6 border-b border-gray-100 dark:border-gray-700 flex items-center space-x-3">
                     <div class="w-8 h-8 bg-teal-50 dark:bg-teal-900/40 rounded-xl flex items-center justify-center">

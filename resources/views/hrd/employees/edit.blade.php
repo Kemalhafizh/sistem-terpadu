@@ -13,7 +13,7 @@
 
     <div class="py-12">
         <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 p-8 sm:p-12">
+            <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 p-8 sm:p-12">
                 
                 @if($errors->any())
                     <div class="mb-8 bg-red-50 border border-red-200 text-red-700 px-6 py-4 rounded-xl shadow-sm">
@@ -121,7 +121,7 @@
                     </div>
 
                     <div class="pt-6">
-                        <button type="submit" class="w-full py-4 bg-primary-600 text-white rounded-[2rem] font-semibold text-lg shadow-[0_12px_32px_rgba(0,0,0,0.08)] shadow-primary-900/30 hover:scale-[1.02] transition-transform">
+                        <button type="submit" class="w-full py-4 bg-primary-600 text-white rounded-[18px] font-semibold text-lg shadow-[0_12px_32px_rgba(0,0,0,0.08)] shadow-primary-900/30 hover:scale-[1.02] transition-transform">
                             SIMPAN PERUBAHAN
                         </button>
                     </div>

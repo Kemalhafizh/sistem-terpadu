@@ -47,7 +47,7 @@
             </div>
 
             <!-- Jurnal Entries List -->
-            <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
+            <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                 <div class="p-8 border-b border-gray-50 flex justify-between items-center bg-gray-50/30">
                     <div>
                         <h4 class="text-lg font-semibold text-gray-800 flex items-center">

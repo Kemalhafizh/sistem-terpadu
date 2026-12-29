@@ -6,7 +6,7 @@
     </x-slot>
 
     <div class="py-6 sm:py-12 max-w-4xl mx-auto px-4">
-        <div class="bg-white dark:bg-slate-800 rounded-[2.5rem] p-6 sm:p-10 shadow-xl border border-gray-100 dark:border-slate-700 relative overflow-hidden group">
+        <div class="bg-white dark:bg-slate-800 rounded-[18px] p-6 sm:p-10 shadow-xl border border-gray-100 dark:border-slate-700 relative overflow-hidden group">
 
             <div class="relative z-10 text-center space-y-6">
                 <!-- App Icon -->

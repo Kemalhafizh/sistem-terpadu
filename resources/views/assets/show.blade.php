@@ -14,7 +14,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 
                 <!-- Label Aset (Physical Label Design) -->
-                <div class="md:col-span-1 bg-white p-6 rounded-[2rem] shadow-xl border-4 border-gray-900 flex flex-col items-center text-center">
+                <div class="md:col-span-1 bg-white p-6 rounded-[18px] shadow-xl border-4 border-gray-900 flex flex-col items-center text-center">
                     <div class="text-[10px] font-semibold uppercase tracking-[0.3em] text-gray-400 mb-4">Properti Sekolah</div>
                     <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data={{ $asset->asset_code }}" alt="QR Code" class="w-32 h-32 mb-4">
                     <div class="font-mono font-semibold text-lg tracking-tighter mb-2">{{ $asset->asset_code }}</div>
@@ -29,7 +29,7 @@
 
                 <!-- Info Detail -->
                 <div class="md:col-span-2 space-y-6">
-                    <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-gray-100">
+                    <div class="bg-white p-8 rounded-[18px] shadow-sm border border-gray-100">
                         <h3 class="text-lg font-semibold text-gray-800 mb-6 flex items-center">
                             <span class="w-2 h-6 bg-primary-600 rounded-full mr-3"></span> Spesifikasi Aset
                         </h3>
@@ -58,7 +58,7 @@
                         </div>
                     </div>
 
-                    <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-gray-100">
+                    <div class="bg-white p-8 rounded-[18px] shadow-sm border border-gray-100">
                         <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
                             <span class="w-2 h-6 bg-emerald-500 rounded-full mr-3"></span> Status & Kondisi
                         </h3>

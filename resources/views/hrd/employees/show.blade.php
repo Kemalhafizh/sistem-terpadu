@@ -24,7 +24,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <!-- Kolom Kiri: Profil Card -->
                 <div class="md:col-span-1">
-                    <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-8 text-center sticky top-8">
+                    <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 p-8 text-center sticky top-8">
                         <div class="w-32 h-32 mx-auto bg-primary-100 text-primary-600 rounded-full flex items-center justify-center font-semibold text-5xl mb-6 shadow-inner">
                             {{ substr($employee?->user?->name, 0, 1) }}
                         </div>
@@ -64,7 +64,7 @@
                 <div class="md:col-span-2 space-y-8">
                     
                     <!-- Absensi Terakhir -->
-                    <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                         <div class="p-6 border-b border-gray-100 flex justify-between items-center">
                             <h3 class="font-semibold text-lg text-gray-900">Histori Absensi (10 Terakhir)</h3>
                             <!-- Could add a link to full attendance here -->
@@ -106,7 +106,7 @@
                     </div>
 
                     <!-- Riwayat Cuti -->
-                    <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                         <div class="p-6 border-b border-gray-100 flex justify-between items-center">
                             <h3 class="font-semibold text-lg text-gray-900">Riwayat Pengajuan Cuti / Izin</h3>
                         </div>

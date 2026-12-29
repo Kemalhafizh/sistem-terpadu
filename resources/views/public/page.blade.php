@@ -31,7 +31,7 @@
     </header>
 
     <!-- Main Content Container -->
-    <div class="glass rounded-[2rem] p-8 md:p-12 shadow-sm border border-slate-200/80 animate-fade-in-up delay-100">
+    <div class="glass rounded-[18px] p-8 md:p-12 shadow-sm border border-slate-200/80 animate-fade-in-up delay-100">
         <div class="prose prose-slate max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-primary-600 hover:prose-a:text-primary-700 prose-img:rounded-2xl leading-relaxed text-slate-600 font-medium text-base">
             {!! \App\Support\SafeHtmlSanitizer::clean($page->content) !!}
         </div>

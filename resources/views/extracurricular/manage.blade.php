@@ -38,7 +38,7 @@
             @endif
 
             <!-- Main Control Selection -->
-            <div class="bg-white dark:bg-gray-800 rounded-[2rem] p-6 shadow-sm border border-gray-100 dark:border-gray-700/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 shadow-sm border border-gray-100 dark:border-gray-700/50 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="space-y-1 w-full sm:w-auto">
                     <h4 class="text-lg font-semibold text-gray-900 dark:text-white tracking-tight">Pilih Ekstrakurikuler yang Dikelola</h4>
                     <p class="text-xs font-semibold text-gray-400 dark:text-gray-500 tracking-normal">Silakan pilih ekskul untuk membuka panel presensi & dokumentasi</p>
@@ -55,7 +55,7 @@
             </div>
 
             <!-- Empty State if none selected -->
-            <div x-show="selectedEkskulId === ''" class="bg-white dark:bg-gray-800 rounded-[2rem] p-12 text-center border border-gray-100 dark:border-gray-700/50 shadow-sm flex flex-col items-center justify-center">
+            <div x-show="selectedEkskulId === ''" class="bg-white dark:bg-gray-800 rounded-[18px] p-12 text-center border border-gray-100 dark:border-gray-700/50 shadow-sm flex flex-col items-center justify-center">
                 <svg class="w-16 h-16 text-slate-300 dark:text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path>
                 </svg>
@@ -71,7 +71,7 @@
                     
                     <!-- Left: Post activity reports -->
                     <div class="space-y-8">
-                        <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
                             <div>
                                 <h4 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center">
                                     <span class="w-2 h-6 bg-emerald-600 rounded-full mr-3"></span>
@@ -114,7 +114,7 @@
 
                     <!-- Right: Batch attendance sheet -->
                     <div class="lg:col-span-2 space-y-8">
-                        <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6 flex flex-col">
+                        <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6 flex flex-col">
                             <div>
                                 <h4 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center">
                                     <span class="w-2 h-6 bg-emerald-600 rounded-full mr-3"></span>

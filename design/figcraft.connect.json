@@ -31,7 +31,7 @@
       "name": "StatCard",
       "source": "resources/views/components/stat-card.blade.php",
       "template": "<x-stat-card title=\"Kehadiran Hari Ini\" value=\"96.4%\" trend-value=\"+1.2%\" trend-text=\"vs pekan lalu\" color=\"primary\" />",
-      "notes": "Apple Health inspired 20px inset squircle tabular metric tile with subtle semantic dot and zero top stripes."
+      "notes": "Apple Health inspired 18px macOS 27 Golden Gate inset squircle tabular metric tile with subtle semantic dot and zero top stripes."
     },
     {
       "component": "SulaStatusPill",
@@ -39,7 +39,7 @@
       "name": "StatusBadge",
       "source": "resources/views/components/status-badge.blade.php",
       "template": "<x-status-badge status=\"success\" :show-dot=\"true\">{{ __('Terverifikasi') }}</x-status-badge>",
-      "notes": "Borderless iOS 26 tinted capsule pill harmonized 1:1 with Android StatusPill."
+      "notes": "Borderless iOS 27 tinted capsule pill harmonized 1:1 with Android StatusPill."
     },
     {
       "component": "SulaInputField",

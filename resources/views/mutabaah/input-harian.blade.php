@@ -25,7 +25,7 @@
                 <input type="hidden" name="date" value="{{ $date }}">
 
                 {{-- Shalat Fardhu Wajib --}}
-                <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-6 space-y-4">
+                <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 p-6 space-y-4">
                     <div class="flex items-center justify-between border-b border-gray-100 pb-3">
                         <h3 class="text-sm font-semibold text-gray-800 tracking-normal flex items-center gap-2">
                             <span class="p-1.5 bg-emerald-50 text-emerald-600 rounded-lg"></span>
@@ -73,7 +73,7 @@
                 </div>
 
                 {{-- Shalat Sunnah & Quran --}}
-                <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-6 space-y-4">
+                <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 p-6 space-y-4">
                     <div class="flex items-center justify-between border-b border-gray-100 pb-3">
                         <h3 class="text-sm font-semibold text-gray-800 tracking-normal flex items-center gap-2">
                             <span class="p-1.5 bg-amber-50 text-amber-600 rounded-lg"></span>
@@ -131,7 +131,7 @@
                 </div>
 
                 {{-- Amalan Harian Lainnya --}}
-                <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-6 space-y-4">
+                <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 p-6 space-y-4">
                     <div class="flex items-center justify-between border-b border-gray-100 pb-3">
                         <h3 class="text-sm font-semibold text-gray-800 tracking-normal flex items-center gap-2">
                             <span class="p-1.5 bg-rose-50 text-rose-600 rounded-lg"></span>
@@ -192,7 +192,7 @@
                 </div>
 
                 {{-- Catatan Harian / Refleksi --}}
-                <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-6 space-y-4">
+                <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 p-6 space-y-4">
                     <h3 class="text-sm font-semibold text-gray-800 tracking-normal flex items-center gap-2 border-b border-gray-100 pb-3">
                         <span class="p-1.5 bg-primary-50 text-primary-600 rounded-lg"></span>
                         Catatan Harian & Refleksi Diri

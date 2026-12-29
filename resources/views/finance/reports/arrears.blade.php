@@ -40,17 +40,17 @@
 
             <!-- Arrears Summary Cards -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
+                <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100">
                     <p class="text-[10px] font-semibold text-gray-400 tracking-normal mb-1">Total Tagihan Dirilis</p>
                     <h3 class="text-2xl font-semibold text-gray-900">Rp {{ number_format($classrooms->sum('total_bill'), 0, ',', '.') }}</h3>
                     <p class="text-[10px] text-gray-400 mt-2 font-bold italic">Semua jenis iuran siswa aktif</p>
                 </div>
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
+                <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100">
                     <p class="text-[10px] font-semibold text-gray-400 tracking-normal mb-1">Total Dana Terbayar</p>
                     <h3 class="text-2xl font-semibold text-emerald-600">Rp {{ number_format($classrooms->sum('total_paid'), 0, ',', '.') }}</h3>
                     <p class="text-[10px] text-emerald-400 mt-2 font-bold italic">Rasio Lunas: {{ $classrooms->sum('total_bill') > 0 ? number_format(($classrooms->sum('total_paid') / $classrooms->sum('total_bill')) * 100, 1) : 0 }}%</p>
                 </div>
-                <div class="bg-red-50 p-6 rounded-[2rem] shadow-sm border border-red-100">
+                <div class="bg-red-50 p-6 rounded-[18px] shadow-sm border border-red-100">
                     <p class="text-[10px] font-semibold text-red-500 tracking-normal mb-1">Total Sisa Tunggakan</p>
                     <h3 class="text-2xl font-semibold text-red-600">Rp {{ number_format($classrooms->sum('outstanding'), 0, ',', '.') }}</h3>
                     <p class="text-[10px] text-red-400 mt-2 font-bold italic">Menanti penyelesaian pembayaran</p>
@@ -59,7 +59,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <!-- Class List and Summary -->
-                <div class="lg:col-span-1 bg-white rounded-[2.5rem] p-6 shadow-sm border border-gray-100 space-y-6">
+                <div class="lg:col-span-1 bg-white rounded-[18px] p-6 shadow-sm border border-gray-100 space-y-6">
                     <h4 class="text-base font-semibold text-gray-800 tracking-normal flex items-center">
                         <span class="w-2 h-5 bg-primary-600 rounded-full mr-2.5"></span> Daftar Tunggakan Kelas
                     </h4>
@@ -82,7 +82,7 @@
                 </div>
 
                 <!-- Classroom Details -->
-                <div class="lg:col-span-2 bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100 space-y-6">
+                <div class="lg:col-span-2 bg-white rounded-[18px] p-8 shadow-sm border border-gray-100 space-y-6">
                     @if($selectedClassroom)
                         <div class="flex justify-between items-center border-b border-gray-50 pb-4">
                             <div>

@@ -53,7 +53,7 @@
                     @endphp
 
                     @if($selectedPreset)
-                        <div class="bg-white rounded-[2rem] p-8 shadow-sm border border-gray-100">
+                        <div class="bg-white rounded-[18px] p-8 shadow-sm border border-gray-100">
                             <h3 class="text-xl font-semibold text-gray-800 mb-6">Setup Sesi: {{ $selectedPreset->name }}</h3>
                             
                             <div class="overflow-x-auto">
@@ -93,7 +93,7 @@
                             </div>
                         </div>
                     @else
-                        <div class="bg-gray-50 rounded-[2rem] p-12 text-center border-2 border-dashed border-gray-200">
+                        <div class="bg-gray-50 rounded-[18px] p-12 text-center border-2 border-dashed border-gray-200">
                             <p class="text-gray-500 font-medium">Pilih salah satu preset di sebelah kiri untuk mengatur waktu sesi.</p>
                         </div>
                     @endif

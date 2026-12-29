@@ -26,7 +26,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
         <!-- Rincian Pembayaran Card -->
-        <div class="md:col-span-3 bg-white rounded-[2.5rem] p-8 shadow-[0_12px_32px_rgba(0,0,0,0.08)] shadow-gray-200/50 border border-gray-100/80 relative overflow-hidden flex flex-col justify-between">
+        <div class="md:col-span-3 bg-white rounded-[18px] p-8 shadow-[0_12px_32px_rgba(0,0,0,0.08)] shadow-gray-200/50 border border-gray-100/80 relative overflow-hidden flex flex-col justify-between">
           <div class="absolute top-0 right-0 w-40 h-40 bg-emerald-50/50 rounded-bl-[6rem] -mr-16 -mt-16 -z-0"></div>
           
           <div class="relative z-10">
@@ -170,7 +170,7 @@
             confirmButtonText: 'Saya Mengerti',
             confirmButtonColor: '#10b981',
             customClass: {
-              popup: 'rounded-[2rem]',
+              popup: 'rounded-[18px]',
               confirmButton: 'rounded-xl font-bold py-3 px-6'
             }
           });
@@ -186,7 +186,7 @@
               icon: 'success',
               showConfirmButton: false,
               timer: 2000,
-              customClass: { popup: 'rounded-[2rem]' }
+              customClass: { popup: 'rounded-[18px]' }
             }).then(() => {
               window.location.href = "{{ route('finance.student.index') }}";
             });
@@ -198,7 +198,7 @@
               icon: 'warning',
               confirmButtonText: 'OK',
               confirmButtonColor: '#10b981',
-              customClass: { popup: 'rounded-[2rem]' }
+              customClass: { popup: 'rounded-[18px]' }
             });
           },
           onError: function (result) {
@@ -208,7 +208,7 @@
               icon: 'error',
               confirmButtonText: 'Tutup',
               confirmButtonColor: '#ef4444',
-              customClass: { popup: 'rounded-[2rem]' }
+              customClass: { popup: 'rounded-[18px]' }
             });
           },
           onClose: function () {
@@ -230,7 +230,7 @@
           didOpen: () => {
             Swal.showLoading();
           },
-          customClass: { popup: 'rounded-[2rem]' }
+          customClass: { popup: 'rounded-[18px]' }
         });
 
         try {
@@ -272,7 +272,7 @@
               confirmButtonText: 'Lihat Daftar Tagihan',
               confirmButtonColor: '#10b981',
               customClass: {
-                popup: 'rounded-[2rem]',
+                popup: 'rounded-[18px]',
                 confirmButton: 'rounded-xl font-bold py-3 px-6'
               }
             }).then(() => {
@@ -288,7 +288,7 @@
             icon: 'error',
             confirmButtonText: 'Tutup',
             confirmButtonColor: '#ef4444',
-            customClass: { popup: 'rounded-[2rem]' }
+            customClass: { popup: 'rounded-[18px]' }
           });
         }
       }

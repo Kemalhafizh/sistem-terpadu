@@ -23,14 +23,14 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <!-- Penalty vs Rewards Bar Chart -->
-                <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+                <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
                     <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Poin BPI per Kelas</h4>
                     <p class="text-xs text-gray-400 font-bold mb-6">Penghargaan Prestasi vs Penalti Pelanggaran</p>
                     <div id="bkBarChart" class="w-full h-80"></div>
                 </div>
 
                 <!-- Global Breakdown -->
-                <div class="bg-teal-50 dark:bg-teal-900/20 rounded-[2.5rem] p-8 shadow-sm border border-teal-100 dark:border-teal-800/50">
+                <div class="bg-teal-50 dark:bg-teal-900/20 rounded-[18px] p-8 shadow-sm border border-teal-100 dark:border-teal-800/50">
                     <h4 class="text-lg font-semibold text-teal-900 dark:text-teal-400 mb-6 text-center">Rekapitulasi Global</h4>
                     <div class="grid grid-cols-2 gap-6">
                         <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 text-center flex flex-col items-center justify-center">

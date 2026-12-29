@@ -44,7 +44,7 @@
                     @csrf
                     <input type="hidden" name="classroom_id" value="{{ $classroom->id }}">
 
-                    <div class="bg-white rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 overflow-x-auto">
+                    <div class="bg-white rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 overflow-x-auto">
                         <table class="w-full text-left border-collapse min-w-[900px]">
                             <thead>
                                 <tr class="border-b border-gray-100 text-[10px] font-semibold text-gray-400 tracking-normal">

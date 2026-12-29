@@ -31,7 +31,7 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-8">
             
             <!-- Search & Filter Bar -->
-            <div class="bg-white p-6 rounded-[2.5rem] shadow-sm border border-gray-100">
+            <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100">
                 <form action="{{ route('library.index') }}" method="GET" class="flex flex-wrap items-center gap-4">
                     <div class="flex-1 min-w-[200px] relative">
                         <input type="text" name="search" value="{{ request('search') }}" class="w-full pl-12 pr-4 py-3 rounded-2xl border-gray-50 bg-gray-50 text-sm focus:bg-white transition-all" placeholder="Cari judul buku atau materi...">
@@ -56,7 +56,7 @@
             <!-- Library Grid -->
             <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
                 @forelse($books as $book)
-                    <div class="group relative bg-white rounded-[2rem] overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                    <div class="group relative bg-white rounded-[18px] overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
                         <!-- Book Cover -->
                         <div class="aspect-[3/4] relative overflow-hidden bg-gray-100">
                             @if($book?->cover_path)

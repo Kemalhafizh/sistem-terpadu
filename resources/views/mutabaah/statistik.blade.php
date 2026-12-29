@@ -69,7 +69,7 @@
                 <div class="lg:col-span-2 space-y-6">
                     
                     {{-- Grade distribution chart --}}
-                    <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-6">
+                    <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 p-6">
                         <h3 class="text-sm font-semibold text-gray-800 tracking-normal mb-4">Distribusi Grade Pekan Ini</h3>
                         <div class="h-64 relative flex items-center justify-center">
                             @if($summaries->count() > 0)
@@ -84,7 +84,7 @@
                     </div>
 
                     {{-- Average score vs peers --}}
-                    <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-6">
+                    <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 p-6">
                         <h3 class="text-sm font-semibold text-gray-800 tracking-normal mb-4">Grafik Nilai Rata-rata Siswa</h3>
                         <div class="h-72 relative">
                             @if($summaries->count() > 0)
@@ -103,7 +103,7 @@
                 <div class="space-y-6">
                     
                     {{-- Quick Stat Summary Card --}}
-                    <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-6 space-y-4">
+                    <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 p-6 space-y-4">
                         <h3 class="text-sm font-semibold text-gray-800 tracking-normal border-b border-gray-100 pb-3">Ringkasan Pekan Ini</h3>
                         <div class="space-y-3.5">
                             <div class="flex items-center justify-between text-xs font-bold">
@@ -126,7 +126,7 @@
                     </div>
 
                     {{-- Leaderboard (Istiqomah Top Performers) --}}
-                    <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                         <div class="px-6 py-4 bg-gray-50/50 border-b border-gray-100">
                             <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-[0.2em]">Top 5 Siswa Istiqomah</h3>
                         </div>

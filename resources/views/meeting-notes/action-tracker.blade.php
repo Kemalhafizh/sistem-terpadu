@@ -18,7 +18,7 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-8">
 
             <!-- Filter Panel -->
-            <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-100">
+            <div class="bg-white rounded-[18px] p-6 shadow-sm border border-gray-100">
                 <form action="{{ route('meeting-notes.tracker') }}" method="GET" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
                     <div>
                         <label class="block text-[10px] font-semibold text-gray-400 tracking-normal mb-1.5">Pencarian Tugas atau PIC</label>
@@ -48,7 +48,7 @@
             </div>
 
             <!-- Action Items Table -->
-            <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100" 
+            <div class="bg-white rounded-[18px] p-8 shadow-sm border border-gray-100" 
                  x-data="{
                      toggleItem(meetingId, itemId, event) {
                          const btn = event.currentTarget;

@@ -88,7 +88,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 
                 <!-- SISI KIRI: ASET -->
-                <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden flex flex-col justify-between">
+                <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden flex flex-col justify-between">
                     <div>
                         <div class="p-8 border-b border-gray-50 flex justify-between items-center bg-gray-50/40">
                             <h4 class="text-md font-semibold text-gray-800 flex items-center">
@@ -125,7 +125,7 @@
                 </div>
 
                 <!-- SISI KANAN: KEWAJIBAN & EKUITAS -->
-                <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden flex flex-col justify-between">
+                <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden flex flex-col justify-between">
                     <div>
                         <div class="p-8 border-b border-gray-50 flex justify-between items-center bg-gray-50/40">
                             <h4 class="text-md font-semibold text-gray-800 flex items-center">

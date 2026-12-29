@@ -50,7 +50,7 @@
 <body class="antialiased min-h-screen flex flex-col items-center justify-center p-4">
 
     <!-- Struk Card -->
-    <div class="max-w-md w-full bg-white rounded-[2.5rem] shadow-[0_12px_32px_rgba(0,0,0,0.08)] overflow-hidden border border-slate-200/60 print-card">
+    <div class="max-w-md w-full bg-white rounded-[18px] shadow-[0_12px_32px_rgba(0,0,0,0.08)] overflow-hidden border border-slate-200/60 print-card">
         
         <!-- Header Struk (Voucher Header) -->
         <div class="bg-emerald-500 py-8 px-6 text-center text-white relative print-header">

@@ -28,7 +28,7 @@
 </head>
 <body class="bg-slate-50 flex items-center justify-center min-h-screen p-4" x-data="{ copied: false }">
 
-  <div class="max-w-xl w-full bg-white rounded-[2.5rem] p-8 md:p-10 shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-slate-200/60 relative glass-card">
+  <div class="max-w-xl w-full bg-white rounded-[18px] p-8 md:p-10 shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-slate-200/60 relative glass-card">
     <!-- Back button -->
     <!-- Back button & Language Selector -->
     <div class="absolute top-8 left-8 right-8 flex justify-between items-center z-50">

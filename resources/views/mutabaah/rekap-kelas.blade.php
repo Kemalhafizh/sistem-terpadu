@@ -122,7 +122,7 @@
             @endif
 
             {{-- Table list --}}
-            <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
+            <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                 <div class="px-8 py-5 bg-gray-50/50 border-b border-gray-100 flex items-center justify-between">
                     <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-[0.2em]">Daftar Mutaba'ah Siswa</h3>
                     <span class="text-[10px] font-bold text-gray-400 tracking-normal">Total: {{ $totalSiswa }} Siswa</span>
@@ -251,7 +251,7 @@
 
     {{-- Comment Modal --}}
     <div id="commentModal" class="fixed inset-0 z-50 bg-gray-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-[2rem] border border-gray-100 shadow-xl max-w-md w-full overflow-hidden transform scale-95 transition-all">
+        <div class="bg-white rounded-[18px] border border-gray-100 shadow-xl max-w-md w-full overflow-hidden transform scale-95 transition-all">
             <div class="px-6 py-4 bg-gray-50/50 border-b border-gray-100 flex items-center justify-between">
                 <h3 class="text-sm font-semibold text-gray-800 tracking-normal">Tulis Catatan Pembinaan</h3>
                 <button onclick="closeCommentModal()" class="text-gray-400 hover:text-gray-600 transition-colors">

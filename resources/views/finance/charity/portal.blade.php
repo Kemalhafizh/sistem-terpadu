@@ -41,7 +41,7 @@
 
         <!-- Wadiah savings of the caller's own family (none for staff) -->
         @foreach($wallets as $wallet)
-        <div class="bg-linear-to-r from-teal-600 via-emerald-600 to-cyan-700 p-8 rounded-[2.5rem] text-white shadow-xl shadow-teal-700/10 relative overflow-hidden max-w-md">
+        <div class="bg-linear-to-r from-teal-600 via-emerald-600 to-cyan-700 p-8 rounded-[18px] text-white shadow-xl shadow-teal-700/10 relative overflow-hidden max-w-md">
             <div class="absolute -right-10 -bottom-10 opacity-25 text-white">
                 <svg class="w-48 h-48" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
@@ -82,7 +82,7 @@
         <!-- Grid List of Active Campaigns -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @forelse($campaigns as $campaign)
-                <div class="bg-white dark:bg-gray-800 rounded-[2rem] border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                <div class="bg-white dark:bg-gray-800 rounded-[18px] border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden">
                     <div class="p-6 space-y-4">
                         <div class="flex justify-between items-center">
                             @switch($campaign->type)
@@ -171,7 +171,7 @@
                     </div>
                 </div>
             @empty
-                <div class="col-span-full py-16 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-[2.5rem] text-center text-gray-400 dark:text-gray-500 font-medium">
+                <div class="col-span-full py-16 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-[18px] text-center text-gray-400 dark:text-gray-500 font-medium">
                     <div class="flex flex-col items-center justify-center space-y-3">
                         <svg class="w-12 h-12 text-gray-300 dark:text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4a2 2 0 012-2m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />

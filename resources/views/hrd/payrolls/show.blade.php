@@ -45,7 +45,7 @@
                 <div class="lg:col-span-2 space-y-8">
                     
                     <!-- Employee Details Card -->
-                    <div class="bg-white border border-gray-100 rounded-[2rem] p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div class="bg-white border border-gray-100 rounded-[18px] p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                         <div class="flex items-center space-x-4">
                             <div class="w-16 h-16 bg-primary-50 rounded-[1.25rem] flex items-center justify-center font-semibold text-2xl text-primary-600 shadow-inner">
                                 {{ substr($payroll->employee->name, 0, 1) }}
@@ -99,7 +99,7 @@
                     </div>
 
                     <!-- Dynamic Adjustments Form -->
-                    <div class="bg-white rounded-[2rem] border border-gray-100 p-6 shadow-sm">
+                    <div class="bg-white rounded-[18px] border border-gray-100 p-6 shadow-sm">
                         <div class="flex items-center space-x-3 mb-6">
                             <div class="w-10 h-10 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
@@ -164,7 +164,7 @@
                     </div>
 
                     <!-- Attendance Logs Review -->
-                    <div class="bg-white rounded-[2rem] border border-gray-100 overflow-hidden shadow-sm">
+                    <div class="bg-white rounded-[18px] border border-gray-100 overflow-hidden shadow-sm">
                         <div class="p-6 border-b border-gray-50">
                             <h3 class="text-lg font-semibold text-gray-900">{{ __('Log Presensi') }}</h3>
                             <p class="text-sm text-gray-500 font-medium mt-1">{{ __('Presensi harian pegawai pada periode ini, dari mesin sidik jari atau dicatat TU.') }}</p>
@@ -218,7 +218,7 @@
                 <div class="space-y-8">
                     
                     <!-- Payslip Summary Box -->
-                    <div class="bg-gray-900 rounded-[2.5rem] text-white p-8 shadow-xl relative overflow-hidden">
+                    <div class="bg-gray-900 rounded-[18px] text-white p-8 shadow-xl relative overflow-hidden">
                         
                         <div class="relative space-y-6">
                             <div class="flex items-center justify-between">

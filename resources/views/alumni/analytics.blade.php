@@ -70,7 +70,7 @@
         <!-- Charts Grid Section -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <!-- 1. Pie Chart: Sebaran Aktivitas Alumni (2 cols in layout for balance or 1 col) -->
-            <div class="bg-white dark:bg-gray-800 rounded-[2rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col h-full">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col h-full">
                 <div class="mb-6">
                     <h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Sebaran Aktivitas Lulusan</h4>
                     <p class="text-[10px] font-bold text-gray-400 dark:text-gray-500 tracking-normal mt-1">Status karir dan studi pasca sekolah</p>
@@ -85,7 +85,7 @@
             </div>
 
             <!-- 2. Bar Chart: Rentang Pendapatan Alumni (Gaji) -->
-            <div class="bg-white dark:bg-gray-800 rounded-[2rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col h-full">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col h-full">
                 <div class="mb-6">
                     <h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Sebaran Pendapatan Alumni</h4>
                     <p class="text-[10px] font-bold text-gray-400 dark:text-gray-500 tracking-normal mt-1">Gaji bulanan alumni bekerja & wirausaha</p>
@@ -100,7 +100,7 @@
             </div>
 
             <!-- 3. Line Chart: Tren Respon Kelulusan Tahunan -->
-            <div class="bg-white dark:bg-gray-800 rounded-[2rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col h-full">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col h-full">
                 <div class="mb-6">
                     <h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Tren Tracer Study Tahunan</h4>
                     <p class="text-[10px] font-bold text-gray-400 dark:text-gray-500 tracking-normal mt-1">Jumlah lulusan yang berpartisipasi per angkatan</p>
@@ -116,7 +116,7 @@
         </div>
 
         <!-- Latest Feedback Suggestions (Table style) -->
-        <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+        <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
             <div class="flex justify-between items-center mb-6">
                 <div>
                     <h4 class="text-xl font-semibold text-gray-900 dark:text-gray-100">Masukan & Saran Alumni Terbaru</h4>

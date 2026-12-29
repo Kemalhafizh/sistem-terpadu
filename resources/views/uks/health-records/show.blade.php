@@ -28,7 +28,7 @@
                     
                     <!-- LEFT PANEL: Student Profile Summary Card -->
                     <div class="space-y-6">
-                        <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 text-center flex flex-col items-center">
+                        <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 text-center flex flex-col items-center">
                             <div class="w-24 h-24 bg-gradient-to-br from-teal-500 to-emerald-600 text-white rounded-full flex items-center justify-center font-semibold text-3xl shadow-lg shadow-teal-500/20 mb-4">
                                 {{ substr($student->user->name, 0, 1) }}
                             </div>
@@ -65,7 +65,7 @@
 
                     <!-- RIGHT PANEL: Medical Record Form (2/3) -->
                     <div class="lg:col-span-2 space-y-6">
-                        <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
                             <h4 class="text-base font-semibold text-gray-900 dark:text-white flex items-center">
                                 <span class="w-2 h-5 bg-teal-600 rounded-full mr-3"></span>
                                 Form Isian Rekam Medis

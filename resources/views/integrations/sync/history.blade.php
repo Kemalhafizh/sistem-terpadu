@@ -19,7 +19,7 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-10">
 
             {{-- History Logs Table Card --}}
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
                 <div class="pb-6 border-b border-gray-100 dark:border-gray-700 mb-6">
                     <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Log Aktivitas Sinkronisasi</h3>
                     <p class="text-xs text-gray-400 dark:text-gray-500 mt-1 tracking-normal font-semibold">Riwayat lengkap audit ekspor kementerian</p>
@@ -136,7 +136,7 @@
             <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" @click="showModal = false"></div>
             
             <!-- Modal Card -->
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-xl border border-gray-100 dark:border-gray-700 max-w-3xl w-full relative z-10 max-h-[85vh] flex flex-col">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-xl border border-gray-100 dark:border-gray-700 max-w-3xl w-full relative z-10 max-h-[85vh] flex flex-col">
                 <div class="flex justify-between items-center pb-4 border-b border-gray-100 dark:border-gray-700 mb-4">
                     <div>
                         <span class="text-[9px] font-semibold tracking-normal text-teal-600 dark:text-teal-400">Audit Trace Log</span>

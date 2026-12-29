@@ -29,7 +29,7 @@
                 <div class="lg:col-span-2 space-y-8">
                     
                     <!-- Detail Permasalahan Awal -->
-                    <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-primary-100 dark:border-primary-900/30">
+                    <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-primary-100 dark:border-primary-900/30">
                         <h4 class="text-xs font-semibold uppercase text-primary-500 tracking-wider mb-3">Tujuan / Alasan Pengajuan</h4>
                         <div class="p-5 bg-primary-50/20 dark:bg-primary-950/10 border border-primary-100/50 dark:border-primary-900/20 rounded-2xl">
                             <p class="text-sm text-gray-800 dark:text-gray-200 leading-relaxed italic">
@@ -39,7 +39,7 @@
                     </div>
 
                     <!-- Rekam Catatan Rahasia (Terenkripsi) -->
-                    <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50">
+                    <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50">
                         <div class="flex justify-between items-center mb-6">
                             <div>
                                 <h3 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center">
@@ -153,7 +153,7 @@
                 <div class="space-y-8">
                     
                     <!-- Profil Murid -->
-                    <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 shadow-sm border border-gray-100 dark:border-gray-700/50 flex flex-col items-center text-center">
+                    <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 shadow-sm border border-gray-100 dark:border-gray-700/50 flex flex-col items-center text-center">
                         <div class="w-20 h-20 bg-primary-100 dark:bg-primary-950/50 text-primary-700 dark:text-primary-400 rounded-full flex items-center justify-center font-semibold text-3xl shadow-sm mb-4">
                             {{ substr($session->student->user->name, 0, 1) }}
                         </div>
@@ -183,7 +183,7 @@
                     </div>
 
                     <!-- Riwayat Konseling Terdahulu -->
-                    <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 shadow-sm border border-gray-100 dark:border-gray-700/50">
+                    <div class="bg-white dark:bg-gray-800 rounded-[18px] p-6 shadow-sm border border-gray-100 dark:border-gray-700/50">
                         <h4 class="text-sm font-semibold text-gray-900 dark:text-white tracking-normal mb-4">
                             Konseling Terdahulu
                         </h4>

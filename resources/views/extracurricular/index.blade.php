@@ -50,7 +50,7 @@
 
             @if(auth()->user()->role === 'student')
                 <!-- Student Dashboard Summary Card -->
-                <div class="bg-gradient-to-r from-emerald-600/90 to-teal-700/90 dark:from-emerald-950/80 dark:to-teal-950/80 border border-emerald-500/20 backdrop-blur-md rounded-[2.5rem] p-6 md:p-8 text-white shadow-xl relative overflow-hidden group">
+                <div class="bg-gradient-to-r from-emerald-600/90 to-teal-700/90 dark:from-emerald-950/80 dark:to-teal-950/80 border border-emerald-500/20 backdrop-blur-md rounded-[18px] p-6 md:p-8 text-white shadow-xl relative overflow-hidden group">
                     <div class="relative z-10 space-y-4">
                         <div>
                             <span class="px-3 py-1 bg-white/20 dark:bg-emerald-900/40 rounded-full text-[10px] font-semibold tracking-normal">Status Keanggotaan</span>
@@ -79,7 +79,7 @@
                         $isFull = !is_null($ekskul->max_members) && $slots <= 0;
                         $isRegistered = isset($myEkskulIds) && in_array($ekskul->id, $myEkskulIds);
                     @endphp
-                    <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-[2.5rem] overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700/50 hover:border-emerald-500/40 hover:-translate-y-2 transition-all duration-300 flex flex-col group">
+                    <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-[18px] overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700/50 hover:border-emerald-500/40 hover:-translate-y-2 transition-all duration-300 flex flex-col group">
                         <!-- Cover Image -->
                         <div class="h-48 w-full bg-slate-100 dark:bg-gray-900 relative overflow-hidden">
                             @if($ekskul->cover_image)
@@ -171,7 +171,7 @@
                         </div>
                     </div>
                 @empty
-                    <div class="col-span-full bg-white dark:bg-gray-800 rounded-[2rem] p-12 text-center border border-gray-100 dark:border-gray-700/50 shadow-sm flex flex-col items-center justify-center">
+                    <div class="col-span-full bg-white dark:bg-gray-800 rounded-[18px] p-12 text-center border border-gray-100 dark:border-gray-700/50 shadow-sm flex flex-col items-center justify-center">
                         <svg class="w-16 h-16 text-slate-300 dark:text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
                         </svg>
