@@ -71,13 +71,13 @@
                     <table class="w-full text-sm">
                         <thead>
                             <tr class="bg-gray-50/80 dark:bg-gray-900/40 border-b border-gray-200/60 dark:border-gray-700/60">
-                                <th class="px-6 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">#</th>
-                                <th class="px-6 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Mata Pelajaran</th>
-                                <th class="px-6 py-3.5 text-center text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Kelas</th>
-                                <th class="px-6 py-3.5 text-center text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Semester</th>
-                                <th class="px-6 py-3.5 text-center text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Status</th>
-                                <th class="px-6 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Pengunggah</th>
-                                <th class="px-6 py-3.5 text-center text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Aksi</th>
+                                <th class="px-6 py-3.5 text-left text-xs font-semibold tracking-normal text-gray-500 dark:text-gray-400">#</th>
+                                <th class="px-6 py-3.5 text-left text-xs font-semibold tracking-normal text-gray-500 dark:text-gray-400">Mata Pelajaran</th>
+                                <th class="px-6 py-3.5 text-center text-xs font-semibold tracking-normal text-gray-500 dark:text-gray-400">Kelas</th>
+                                <th class="px-6 py-3.5 text-center text-xs font-semibold tracking-normal text-gray-500 dark:text-gray-400">Semester</th>
+                                <th class="px-6 py-3.5 text-center text-xs font-semibold tracking-normal text-gray-500 dark:text-gray-400">Status</th>
+                                <th class="px-6 py-3.5 text-left text-xs font-semibold tracking-normal text-gray-500 dark:text-gray-400">Pengunggah</th>
+                                <th class="px-6 py-3.5 text-center text-xs font-semibold tracking-normal text-gray-500 dark:text-gray-400">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100 dark:divide-gray-700/50">
@@ -187,7 +187,7 @@
                 <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm" @click="showUploadModal = false"></div>
 
                 {{-- Modal --}}
-                <div class="relative w-full max-w-lg rounded-2xl border border-white/20 dark:border-gray-700/40 bg-white/95 dark:bg-gray-800/95 backdrop-blur-xl shadow-2xl"
+                <div class="relative w-full max-w-lg rounded-2xl border border-white/20 dark:border-gray-700/40 bg-white/95 dark:bg-gray-800/95 backdrop-blur-xl shadow-[0_12px_32px_rgba(0,0,0,0.08)]"
                      x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0 scale-95 translate-y-4" x-transition:enter-end="opacity-100 scale-100 translate-y-0"
                      x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95 translate-y-4"
                      @click.away="showUploadModal = false">
@@ -283,12 +283,12 @@
                     <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm" @click="showReviewModal = false"></div>
 
                     {{-- Modal --}}
-                    <div class="relative w-full max-w-lg rounded-2xl border border-white/20 dark:border-gray-700/40 bg-white/95 dark:bg-gray-800/95 backdrop-blur-xl shadow-2xl"
+                    <div class="relative w-full max-w-lg rounded-2xl border border-white/20 dark:border-gray-700/40 bg-white/95 dark:bg-gray-800/95 backdrop-blur-xl shadow-[0_12px_32px_rgba(0,0,0,0.08)]"
                          @click.away="showReviewModal = false">
                         {{-- Header --}}
                         <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200/60 dark:border-gray-700/60">
                             <div class="flex items-center gap-3">
-                                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-400 to-indigo-500 text-white shadow-md">
+                                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-400 to-primary-500 text-white shadow-md">
                                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                                 </div>
                                 <h3 class="text-lg font-bold text-gray-900 dark:text-white">Review Silabus</h3>
@@ -341,7 +341,7 @@
                                     Batal
                                 </button>
                                 <button type="submit"
-                                        class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-md shadow-blue-500/25 hover:shadow-lg hover:shadow-blue-500/40 transition-all duration-300">
+                                        class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-blue-500 to-primary-500 text-white shadow-md shadow-blue-500/25 hover:shadow-lg hover:shadow-blue-500/40 transition-all duration-300">
                                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                                     Simpan Review
                                 </button>
@@ -359,7 +359,7 @@
                  x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
                  x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
                 <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm" @click="showDeleteModal = false"></div>
-                <div class="relative w-full max-w-sm rounded-2xl border border-white/20 dark:border-gray-700/40 bg-white/95 dark:bg-gray-800/95 backdrop-blur-xl shadow-2xl p-6 text-center"
+                <div class="relative w-full max-w-sm rounded-2xl border border-white/20 dark:border-gray-700/40 bg-white/95 dark:bg-gray-800/95 backdrop-blur-xl shadow-[0_12px_32px_rgba(0,0,0,0.08)] p-6 text-center"
                      @click.away="showDeleteModal = false">
                     <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/40 mb-4">
                         <svg class="h-7 w-7 text-red-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>

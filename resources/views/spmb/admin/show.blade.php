@@ -5,7 +5,7 @@
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
             </a>
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Detail Pendaftar: <span class="font-black text-emerald-600">{{ $registration->registration_number }}</span>
+                Detail Pendaftar: <span class="font-semibold text-emerald-600">{{ $registration->registration_number }}</span>
             </h2>
         </div>
     </x-slot>
@@ -16,7 +16,7 @@
             <!-- Informasi Status -->
             <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-wrap justify-between items-center gap-4">
                 <div>
-                    <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Status Kelulusan</span>
+                    <span class="block text-xs font-bold text-slate-400 tracking-normal mb-1">Status Kelulusan</span>
                     @if($registration->status == 'pending')
                         <span class="px-3 py-1 bg-amber-50 text-amber-700 font-bold border border-amber-200 rounded-lg text-xs uppercase">Menunggu Seleksi</span>
                     @elseif($registration->status == 'reviewing')
@@ -29,7 +29,7 @@
                 </div>
 
                 <div>
-                    <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Status Verifikasi Berkas</span>
+                    <span class="block text-xs font-bold text-slate-400 tracking-normal mb-1">Status Verifikasi Berkas</span>
                     @if($registration->document_status == 'verified')
                         <span class="px-3 py-1 bg-emerald-50 text-emerald-700 font-bold border border-emerald-200 rounded-lg text-xs uppercase">Semua Berkas Terverifikasi</span>
                     @elseif($registration->document_status == 'rejected')
@@ -54,7 +54,7 @@
                         <form action="{{ route('spmb.admin.status', $registration) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin menerima anak ini dan membuatkan akun Siswa untuknya secara otomatis?');">
                             @csrf
                             <input type="hidden" name="status" value="accepted">
-                            <button type="submit" class="px-5 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-black rounded-lg text-xs uppercase tracking-wider shadow-md transition-all">Terima & Buat Akun</button>
+                            <button type="submit" class="px-5 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-lg text-xs tracking-normal shadow-md transition-all">Terima & Buat Akun</button>
                         </form>
                     @endif
                 </div>
@@ -71,44 +71,44 @@
                         <div class="p-6">
                             <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-6 text-xs">
                                 <div class="sm:col-span-1">
-                                    <dt class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Nama Lengkap</dt>
-                                    <dd class="mt-1 text-sm font-black text-slate-900">{{ $registration->full_name }}</dd>
+                                    <dt class="text-[10px] font-bold text-slate-400 tracking-normal">Nama Lengkap</dt>
+                                    <dd class="mt-1 text-sm font-semibold text-slate-900">{{ $registration->full_name }}</dd>
                                 </div>
                                 <div class="sm:col-span-1">
-                                    <dt class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">NISN</dt>
+                                    <dt class="text-[10px] font-bold text-slate-400 tracking-normal">NISN</dt>
                                     <dd class="mt-1 text-sm font-bold text-slate-900">{{ $registration->nisn ?: '-' }}</dd>
                                 </div>
                                 <div class="sm:col-span-1">
-                                    <dt class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Jenis Kelamin</dt>
+                                    <dt class="text-[10px] font-bold text-slate-400 tracking-normal">Jenis Kelamin</dt>
                                     <dd class="mt-1 text-sm font-bold text-slate-900">{{ $registration->gender == 'L' ? 'Laki-laki' : 'Perempuan' }}</dd>
                                 </div>
                                 <div class="sm:col-span-1">
-                                    <dt class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tempat / Tanggal Lahir</dt>
+                                    <dt class="text-[10px] font-bold text-slate-400 tracking-normal">Tempat / Tanggal Lahir</dt>
                                     <dd class="mt-1 text-sm font-bold text-slate-900">{{ $registration->birth_place }}, {{ $registration->birth_date?->format('d F Y') ?: '-' }}</dd>
                                 </div>
                                 <div class="sm:col-span-1">
-                                    <dt class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Asal Sekolah</dt>
+                                    <dt class="text-[10px] font-bold text-slate-400 tracking-normal">Asal Sekolah</dt>
                                     <dd class="mt-1 text-sm font-bold text-slate-900">{{ $registration->previous_school }}</dd>
                                 </div>
                                 <div class="sm:col-span-1">
-                                    <dt class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Gelombang & Jalur Masuk</dt>
+                                    <dt class="text-[10px] font-bold text-slate-400 tracking-normal">Gelombang & Jalur Masuk</dt>
                                     <dd class="mt-1 text-sm font-bold text-slate-900">
                                         {{ $registration->spmbWave->name ?? 'Gelombang 1' }} | {{ $registration->spmbTrack->name ?? 'Reguler' }}
                                     </dd>
                                 </div>
                                 <div class="sm:col-span-1">
-                                    <dt class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Nama Wali / Orang Tua</dt>
+                                    <dt class="text-[10px] font-bold text-slate-400 tracking-normal">Nama Wali / Orang Tua</dt>
                                     <dd class="mt-1 text-sm font-bold text-slate-900">{{ $registration->parent_name ?: '-' }}</dd>
                                 </div>
                                 <div class="sm:col-span-1">
-                                    <dt class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">WhatsApp Orang Tua</dt>
+                                    <dt class="text-[10px] font-bold text-slate-400 tracking-normal">WhatsApp Orang Tua</dt>
                                     <dd class="mt-1 text-sm font-bold text-slate-900 flex items-center">
                                         {{ $registration->parent_phone }}
                                         <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $registration->parent_phone) }}" target="_blank" class="ml-2 text-green-500 hover:text-green-600"> Chat</a>
                                     </dd>
                                 </div>
                                 <div class="sm:col-span-2">
-                                    <dt class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Alamat Lengkap</dt>
+                                    <dt class="text-[10px] font-bold text-slate-400 tracking-normal">Alamat Lengkap</dt>
                                     <dd class="mt-1 text-sm text-slate-950 font-medium">{{ $registration->address ?: '-' }}</dd>
                                 </div>
                             </dl>
@@ -124,37 +124,37 @@
                             <div class="grid grid-cols-2 md:grid-cols-5 gap-3 text-xs mb-6">
                                 <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
                                     <span class="block text-[9px] font-bold text-slate-400 uppercase">Matematika</span>
-                                    <strong class="text-sm font-black text-slate-800 mt-1 block">{{ $registration->rapor_scores['matematika'] ?? '-' }}</strong>
+                                    <strong class="text-sm font-semibold text-slate-800 mt-1 block">{{ $registration->rapor_scores['matematika'] ?? '-' }}</strong>
                                 </div>
                                 <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
                                     <span class="block text-[9px] font-bold text-slate-400 uppercase">IPA</span>
-                                    <strong class="text-sm font-black text-slate-800 mt-1 block">{{ $registration->rapor_scores['ipa'] ?? '-' }}</strong>
+                                    <strong class="text-sm font-semibold text-slate-800 mt-1 block">{{ $registration->rapor_scores['ipa'] ?? '-' }}</strong>
                                 </div>
                                 <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
                                     <span class="block text-[9px] font-bold text-slate-400 uppercase">IPS</span>
-                                    <strong class="text-sm font-black text-slate-800 mt-1 block">{{ $registration->rapor_scores['ips'] ?? '-' }}</strong>
+                                    <strong class="text-sm font-semibold text-slate-800 mt-1 block">{{ $registration->rapor_scores['ips'] ?? '-' }}</strong>
                                 </div>
                                 <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
                                     <span class="block text-[9px] font-bold text-slate-400 uppercase">B. Indonesia</span>
-                                    <strong class="text-sm font-black text-slate-800 mt-1 block">{{ $registration->rapor_scores['indonesia'] ?? '-' }}</strong>
+                                    <strong class="text-sm font-semibold text-slate-800 mt-1 block">{{ $registration->rapor_scores['indonesia'] ?? '-' }}</strong>
                                 </div>
                                 <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
                                     <span class="block text-[9px] font-bold text-slate-400 uppercase">B. Inggris</span>
-                                    <strong class="text-sm font-black text-slate-800 mt-1 block">{{ $registration->rapor_scores['inggris'] ?? '-' }}</strong>
+                                    <strong class="text-sm font-semibold text-slate-800 mt-1 block">{{ $registration->rapor_scores['inggris'] ?? '-' }}</strong>
                                 </div>
                             </div>
 
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-inter border-t border-slate-100 pt-6">
                                 <div>
-                                    <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Hafalan Quran (Tahfidz)</span>
+                                    <span class="block text-[10px] font-bold text-slate-400 tracking-normal">Hafalan Quran (Tahfidz)</span>
                                     <strong class="text-slate-800 mt-1 block">{{ $registration->tahfidz_data['juz_count'] ?? 0 }} Juz</strong>
                                 </div>
                                 <div>
-                                    <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Nilai Ujian Masuk</span>
+                                    <span class="block text-[10px] font-bold text-slate-400 tracking-normal">Nilai Ujian Masuk</span>
                                     <strong class="text-slate-800 mt-1 block">{{ $registration->entrance_test_score ?: 'Belum Tes' }}</strong>
                                 </div>
                                 <div>
-                                    <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Skor Terhitung & Peringkat</span>
+                                    <span class="block text-[10px] font-bold text-slate-400 tracking-normal">Skor Terhitung & Peringkat</span>
                                     <strong class="text-emerald-700 mt-1 block">{{ $registration->total_score ?: '-' }} (Rank #{{ $registration->rank ?: '-' }})</strong>
                                 </div>
                             </div>
@@ -173,8 +173,8 @@
                                 <div class="border border-slate-200 rounded-xl p-4 space-y-3 bg-slate-50">
                                     <div class="flex justify-between items-center">
                                         <div>
-                                            <p class="text-xs font-black text-slate-800 capitalize">{{ $doc->document_type == 'kk' ? 'Kartu Keluarga' : ($doc->document_type == 'certificate' ? 'Ijazah / SKL' : $doc->document_type) }}</p>
-                                            <span class="text-[9px] font-bold uppercase tracking-wider mt-0.5 block
+                                            <p class="text-xs font-semibold text-slate-800 capitalize">{{ $doc->document_type == 'kk' ? 'Kartu Keluarga' : ($doc->document_type == 'certificate' ? 'Ijazah / SKL' : $doc->document_type) }}</p>
+                                            <span class="text-[9px] font-bold tracking-normal mt-0.5 block
                                                 @if($doc->verification_status === 'verified') text-emerald-600
                                                 @elseif($doc->verification_status === 'rejected') text-red-500
                                                 @else text-amber-600 @endif"
@@ -213,7 +213,7 @@
                 <div x-show="modalOpen" x-transition.opacity class="fixed inset-0 bg-slate-900 bg-opacity-75 transition-opacity" @click="modalOpen = false" aria-hidden="true"></div>
                 <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
 
-                <div x-show="modalOpen" x-transition.scale class="inline-block align-bottom bg-white rounded-xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-3xl sm:w-full">
+                <div x-show="modalOpen" x-transition.scale class="inline-block align-bottom bg-white rounded-xl text-left overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.08)] transform transition-all sm:my-8 sm:align-middle sm:max-w-3xl sm:w-full">
                     <div class="bg-white p-4 flex justify-between items-center border-b border-slate-100">
                         <h3 class="text-lg leading-6 font-bold text-slate-900" x-text="modalTitle"></h3>
                         <button @click="modalOpen = false" class="text-slate-400 hover:text-slate-500">

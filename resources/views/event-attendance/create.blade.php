@@ -2,15 +2,15 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row md:items-center justify-between space-y-4 md:space-y-0">
             <div>
-                <h2 class="font-black text-2xl text-gray-800 tracking-tighter">
+                <h2 class="font-semibold text-2xl text-gray-800 tracking-tighter">
                     {{ __('Buat Kegiatan & Acara Baru') }}
                 </h2>
-                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">
+                <p class="text-xs font-bold text-gray-400 tracking-normal mt-1">
                     Inisialisasi Sistem Presensi Non-KBM
                 </p>
             </div>
             <div>
-                <a href="{{ route('event-attendance.index') }}" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all">
+                <a href="{{ route('event-attendance.index') }}" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl text-[10px] font-semibold tracking-normal transition-all">
                     ⬅ KEMBALI
                 </a>
             </div>
@@ -27,7 +27,7 @@
                  }">
                 
                 <div class="mb-8 border-b border-gray-100 pb-6">
-                    <h3 class="font-black text-lg text-gray-800">Detail Rencana Kegiatan</h3>
+                    <h3 class="font-semibold text-lg text-gray-800">Detail Rencana Kegiatan</h3>
                     <p class="text-xs text-gray-400 mt-1">Isi informasi kegiatan dengan lengkap. Sistem akan otomatis menginisialisasi draf kehadiran (dengan status default Alpa) untuk seluruh peserta yang ditargetkan.</p>
                 </div>
 
@@ -36,7 +36,7 @@
 
                     @if($errors->any())
                         <div class="bg-rose-50 border border-rose-100 text-rose-700 px-5 py-4 rounded-2xl relative" role="alert">
-                            <h4 class="font-black text-xs uppercase tracking-wider mb-2">Terjadi Kesalahan:</h4>
+                            <h4 class="font-semibold text-xs tracking-normal mb-2">Terjadi Kesalahan:</h4>
                             <ul class="list-disc list-inside text-xs font-bold space-y-1">
                                 @foreach($errors->all() as $error)
                                     <li>{{ $error }}</li>
@@ -49,13 +49,13 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {{-- Nama Kegiatan --}}
                         <div class="md:col-span-2">
-                            <label for="name" class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Nama Kegiatan / Acara <span class="text-rose-500">*</span></label>
+                            <label for="name" class="block text-[10px] font-semibold text-gray-400 tracking-normal mb-2">Nama Kegiatan / Acara <span class="text-rose-500">*</span></label>
                             <input type="text" id="name" name="name" value="{{ old('name') }}" placeholder="Contoh: Upacara Bendera Hari Senin / Sholat Dzuhur Berjamaah" class="w-full bg-gray-50 border-none rounded-xl px-4 py-3 font-bold text-xs focus:ring-4 focus:ring-primary-100" required>
                         </div>
 
                         {{-- Tipe Kegiatan --}}
                         <div>
-                            <label for="type" class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Tipe Kegiatan <span class="text-rose-500">*</span></label>
+                            <label for="type" class="block text-[10px] font-semibold text-gray-400 tracking-normal mb-2">Tipe Kegiatan <span class="text-rose-500">*</span></label>
                             <select id="type" name="type" class="w-full bg-gray-50 border-none rounded-xl px-4 py-3 font-bold text-xs focus:ring-4 focus:ring-primary-100" required>
                                 <option value="">-- Pilih Tipe --</option>
                                 <option value="upacara" {{ old('type') === 'upacara' ? 'selected' : '' }}>Upacara Bendera</option>
@@ -72,26 +72,26 @@
 
                         {{-- Tanggal Kegiatan --}}
                         <div>
-                            <label for="event_date" class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Tanggal Pelaksanaan <span class="text-rose-500">*</span></label>
+                            <label for="event_date" class="block text-[10px] font-semibold text-gray-400 tracking-normal mb-2">Tanggal Pelaksanaan <span class="text-rose-500">*</span></label>
                             <input type="date" id="event_date" name="event_date" value="{{ old('event_date', date('Y-m-d')) }}" class="w-full bg-gray-50 border-none rounded-xl px-4 py-3 font-bold text-xs focus:ring-4 focus:ring-primary-100" required>
                         </div>
 
                         {{-- Waktu Mulai --}}
                         <div>
-                            <label for="start_time" class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Waktu Mulai <span class="text-gray-400 text-[9px] font-normal">(Opsional)</span></label>
+                            <label for="start_time" class="block text-[10px] font-semibold text-gray-400 tracking-normal mb-2">Waktu Mulai <span class="text-gray-400 text-[9px] font-normal">(Opsional)</span></label>
                             <input type="time" id="start_time" name="start_time" value="{{ old('start_time') }}" class="w-full bg-gray-50 border-none rounded-xl px-4 py-3 font-bold text-xs focus:ring-4 focus:ring-primary-100">
                         </div>
 
                         {{-- Waktu Selesai --}}
                         <div>
-                            <label for="end_time" class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Waktu Selesai <span class="text-gray-400 text-[9px] font-normal">(Opsional)</span></label>
+                            <label for="end_time" class="block text-[10px] font-semibold text-gray-400 tracking-normal mb-2">Waktu Selesai <span class="text-gray-400 text-[9px] font-normal">(Opsional)</span></label>
                             <input type="time" id="end_time" name="end_time" value="{{ old('end_time') }}" class="w-full bg-gray-50 border-none rounded-xl px-4 py-3 font-bold text-xs focus:ring-4 focus:ring-primary-100">
                         </div>
                     </div>
 
                     {{-- Target Sasaran Peserta --}}
                     <div class="border-t border-gray-100 pt-6">
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Sasaran Peserta / Target Presensi <span class="text-rose-500">*</span></label>
+                        <label class="block text-[10px] font-semibold text-gray-400 tracking-normal mb-4">Sasaran Peserta / Target Presensi <span class="text-rose-500">*</span></label>
                         
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
                             {{-- Option: All Students --}}
@@ -99,7 +99,7 @@
                                    :class="target === 'all_students' ? 'border-primary-600 bg-primary-50/20' : 'border-transparent'">
                                 <input type="radio" name="target" value="all_students" x-model="target" class="sr-only">
                                 <span class="text-xl mb-2"></span>
-                                <span class="text-[10px] font-black uppercase tracking-wider text-gray-800">Semua Murid</span>
+                                <span class="text-[10px] font-semibold tracking-normal text-gray-800">Semua Murid</span>
                                 <span class="text-[9px] text-gray-400 mt-1">Seluruh siswa aktif sekolah</span>
                             </label>
 
@@ -108,7 +108,7 @@
                                    :class="target === 'all_teachers' ? 'border-primary-600 bg-primary-50/20' : 'border-transparent'">
                                 <input type="radio" name="target" value="all_teachers" x-model="target" class="sr-only">
                                 <span class="text-xl mb-2"></span>
-                                <span class="text-[10px] font-black uppercase tracking-wider text-gray-800">Semua Guru</span>
+                                <span class="text-[10px] font-semibold tracking-normal text-gray-800">Semua Guru</span>
                                 <span class="text-[9px] text-gray-400 mt-1">Seluruh staf & guru pengajar</span>
                             </label>
 
@@ -117,7 +117,7 @@
                                    :class="target === 'specific_class' ? 'border-primary-600 bg-primary-50/20' : 'border-transparent'">
                                 <input type="radio" name="target" value="specific_class" x-model="target" class="sr-only">
                                 <span class="text-xl mb-2"></span>
-                                <span class="text-[10px] font-black uppercase tracking-wider text-gray-800">Kelas Spesifik</span>
+                                <span class="text-[10px] font-semibold tracking-normal text-gray-800">Kelas Spesifik</span>
                                 <span class="text-[9px] text-gray-400 mt-1">Siswa dari kelas-kelas tertentu</span>
                             </label>
 
@@ -126,7 +126,7 @@
                                    :class="target === 'specific_group' ? 'border-primary-600 bg-primary-50/20' : 'border-transparent'">
                                 <input type="radio" name="target" value="specific_group" x-model="target" class="sr-only">
                                 <span class="text-xl mb-2"></span>
-                                <span class="text-[10px] font-black uppercase tracking-wider text-gray-800">Grup Kustom</span>
+                                <span class="text-[10px] font-semibold tracking-normal text-gray-800">Grup Kustom</span>
                                 <span class="text-[9px] text-gray-400 mt-1">Kombinasi personal pilihan</span>
                             </label>
                         </div>
@@ -136,10 +136,10 @@
                              x-transition:enter="transition ease-out duration-200"
                              x-transition:enter-start="opacity-0 transform -translate-y-2"
                              x-transition:enter-end="opacity-100 transform translate-y-0"
-                             class="bg-gray-50/50 rounded-3xl p-6 border border-gray-100 space-y-4"
+                             class="bg-gray-50/50 rounded-2xl p-6 border border-gray-100 space-y-4"
                              style="display: none;">
                             <div class="flex items-center justify-between">
-                                <h4 class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Pilih Kelas Sasaran</h4>
+                                <h4 class="text-[10px] font-semibold text-gray-400 tracking-normal">Pilih Kelas Sasaran</h4>
                                 <span class="text-[9px] font-bold text-primary-600 bg-primary-50 px-2 py-0.5 rounded-full">Bisa memilih lebih dari satu</span>
                             </div>
                             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
@@ -157,14 +157,14 @@
                              x-transition:enter="transition ease-out duration-200"
                              x-transition:enter-start="opacity-0 transform -translate-y-2"
                              x-transition:enter-end="opacity-100 transform translate-y-0"
-                             class="bg-gray-50/50 rounded-3xl p-6 border border-gray-100 space-y-6"
+                             class="bg-gray-50/50 rounded-2xl p-6 border border-gray-100 space-y-6"
                              style="display: none;">
                             
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 {{-- Sub-panel: Siswa --}}
                                 <div class="bg-white rounded-2xl p-4 border border-gray-100 flex flex-col h-96">
                                     <div class="mb-4">
-                                        <h5 class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Pilih Siswa</h5>
+                                        <h5 class="text-[10px] font-semibold text-gray-400 tracking-normal mb-2">Pilih Siswa</h5>
                                         <input type="text" x-model="searchStudent" placeholder="Cari nama siswa..." class="w-full bg-gray-50 border-none rounded-xl px-3 py-2 font-bold text-[11px] focus:ring-4 focus:ring-primary-100">
                                     </div>
                                     <div class="flex-1 overflow-y-auto divide-y divide-gray-50 pr-2">
@@ -175,7 +175,7 @@
                                                     <div class="flex items-center space-x-3">
                                                         <input type="checkbox" name="target_ids[]" value="{{ $student->user->id }}" class="rounded text-primary-600 focus:ring-primary-500 border-gray-300">
                                                         <div class="text-left">
-                                                            <p class="text-xs font-black text-gray-800">{{ $student->user->name }}</p>
+                                                            <p class="text-xs font-semibold text-gray-800">{{ $student->user->name }}</p>
                                                             <p class="text-[9px] text-gray-400">{{ $student->classroom->name ?? 'Tanpa Kelas' }} • NISN: {{ $student->nisn }}</p>
                                                         </div>
                                                     </div>
@@ -188,7 +188,7 @@
                                 {{-- Sub-panel: Guru --}}
                                 <div class="bg-white rounded-2xl p-4 border border-gray-100 flex flex-col h-96">
                                     <div class="mb-4">
-                                        <h5 class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Pilih Staf & Guru</h5>
+                                        <h5 class="text-[10px] font-semibold text-gray-400 tracking-normal mb-2">Pilih Staf & Guru</h5>
                                         <input type="text" x-model="searchTeacher" placeholder="Cari nama guru..." class="w-full bg-gray-50 border-none rounded-xl px-3 py-2 font-bold text-[11px] focus:ring-4 focus:ring-primary-100">
                                     </div>
                                     <div class="flex-1 overflow-y-auto divide-y divide-gray-50 pr-2">
@@ -198,7 +198,7 @@
                                                 <div class="flex items-center space-x-3">
                                                     <input type="checkbox" name="target_ids[]" value="{{ $teacher->id }}" class="rounded text-primary-600 focus:ring-primary-500 border-gray-300">
                                                     <div class="text-left">
-                                                        <p class="text-xs font-black text-gray-800">{{ $teacher->name }}</p>
+                                                        <p class="text-xs font-semibold text-gray-800">{{ $teacher->name }}</p>
                                                         <p class="text-[9px] text-gray-400">NIP/NIK: {{ $teacher->nip ?? '-' }}</p>
                                                     </div>
                                                 </div>
@@ -212,16 +212,16 @@
 
                     {{-- Catatan Kegiatan --}}
                     <div class="border-t border-gray-100 pt-6">
-                        <label for="notes" class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Catatan Tambahan / Agenda Acara</label>
+                        <label for="notes" class="block text-[10px] font-semibold text-gray-400 tracking-normal mb-2">Catatan Tambahan / Agenda Acara</label>
                         <textarea id="notes" name="notes" rows="4" placeholder="Tuliskan catatan khusus atau deskripsi kegiatan di sini..." class="w-full bg-gray-50 border-none rounded-xl px-4 py-3 font-bold text-xs focus:ring-4 focus:ring-primary-100">{{ old('notes') }}</textarea>
                     </div>
 
                     {{-- Action Buttons --}}
                     <div class="border-t border-gray-100 pt-8 flex items-center justify-end space-x-3">
-                        <a href="{{ route('event-attendance.index') }}" class="px-5 py-3 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl text-xs font-black uppercase tracking-widest transition-all">
+                        <a href="{{ route('event-attendance.index') }}" class="px-5 py-3 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl text-xs font-semibold tracking-normal transition-all">
                             Batal
                         </a>
-                        <button type="submit" class="px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-xl shadow-primary-900/10">
+                        <button type="submit" class="px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all shadow-xl shadow-primary-900/10">
                              Buat Kegiatan
                         </button>
                     </div>

@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight flex items-center">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight flex items-center">
                     <a href="{{ route('uks.dashboard') }}" class="hover:text-teal-600 transition-colors mr-2">
                         <span class="w-8 h-8 bg-teal-100 dark:bg-teal-950/50 text-teal-600 dark:text-teal-400 rounded-lg flex items-center justify-center">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -12,10 +12,10 @@
                     </a>
                     {{ __('Daftar Kunjungan UKS') }}
                 </h2>
-                <p class="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-1 uppercase tracking-wider">{{ mb_strtoupper(school_short_name()) }} • CATATAN MEDIS KUNJUNGAN</p>
+                <p class="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-1 tracking-normal">{{ mb_strtoupper(school_short_name()) }} • CATATAN MEDIS KUNJUNGAN</p>
             </div>
             
-            <a href="{{ route('uks.visits.create') }}" class="inline-flex items-center px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-teal-600/10">
+            <a href="{{ route('uks.visits.create') }}" class="inline-flex items-center px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all shadow-md shadow-teal-600/10">
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                 </svg>
@@ -51,7 +51,7 @@
                 <form method="GET" action="{{ route('uks.visits.index') }}" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
                     <!-- Search Input -->
                     <div class="md:col-span-2 space-y-1">
-                        <label for="search" class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Cari Siswa / Keluhan</label>
+                        <label for="search" class="text-xs font-bold text-gray-500 dark:text-gray-400 tracking-normal">Cari Siswa / Keluhan</label>
                         <div class="relative">
                             <input type="text" name="search" id="search" value="{{ request('search') }}" placeholder="Cari nama siswa, NIS, atau keluhan..." 
                                 class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 pl-10 text-sm focus:border-teal-500 focus:ring-teal-500 dark:text-gray-300">
@@ -65,7 +65,7 @@
 
                     <!-- Severity Filter -->
                     <div class="space-y-1">
-                        <label for="severity" class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Tingkat Gejala</label>
+                        <label for="severity" class="text-xs font-bold text-gray-500 dark:text-gray-400 tracking-normal">Tingkat Gejala</label>
                         <select name="severity" id="severity" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2.5 text-sm focus:border-teal-500 focus:ring-teal-500 dark:text-gray-300">
                             <option value="">Semua Tingkat</option>
                             <option value="ringan" {{ request('severity') === 'ringan' ? 'selected' : '' }}>Ringan</option>
@@ -76,7 +76,7 @@
 
                     <!-- Disposition Filter -->
                     <div class="space-y-1">
-                        <label for="disposition" class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Tindakan / Disposisi</label>
+                        <label for="disposition" class="text-xs font-bold text-gray-500 dark:text-gray-400 tracking-normal">Tindakan / Disposisi</label>
                         <select name="disposition" id="disposition" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2.5 text-sm focus:border-teal-500 focus:ring-teal-500 dark:text-gray-300">
                             <option value="">Semua Tindakan</option>
                             <option value="kembali_kelas" {{ request('disposition') === 'kembali_kelas' ? 'selected' : '' }}>Kembali Kelas</option>
@@ -89,11 +89,11 @@
                     <!-- Filter Actions -->
                     <div class="md:col-span-4 flex justify-end gap-2 mt-2">
                         @if(request()->anyFilled(['search', 'severity', 'disposition']))
-                            <a href="{{ route('uks.visits.index') }}" class="px-4 py-2 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-black uppercase tracking-wider transition-all">
+                            <a href="{{ route('uks.visits.index') }}" class="px-4 py-2 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-semibold tracking-normal transition-all">
                                 Reset Filter
                             </a>
                         @endif
-                        <button type="submit" class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-teal-600/10">
+                        <button type="submit" class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all shadow-md shadow-teal-600/10">
                             Terapkan Filter
                         </button>
                     </div>
@@ -106,13 +106,13 @@
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="border-b border-gray-100 dark:border-gray-700">
-                                <th class="pb-4 text-xs font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">Siswa / Kelas</th>
-                                <th class="pb-4 text-xs font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">Waktu Kunjungan</th>
-                                <th class="pb-4 text-xs font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">Keluhan & Diagnosis</th>
-                                <th class="pb-4 text-xs font-black uppercase tracking-widest text-gray-400 dark:text-gray-500 text-center">Tingkat Gejala</th>
-                                <th class="pb-4 text-xs font-black uppercase tracking-widest text-gray-400 dark:text-gray-500 text-center">Disposisi</th>
-                                <th class="pb-4 text-xs font-black uppercase tracking-widest text-gray-400 dark:text-gray-500 text-center">Parent WA</th>
-                                <th class="pb-4 text-xs font-black uppercase tracking-widest text-gray-400 dark:text-gray-500 text-right">Aksi</th>
+                                <th class="pb-4 text-xs font-semibold tracking-normal text-gray-400 dark:text-gray-500">Siswa / Kelas</th>
+                                <th class="pb-4 text-xs font-semibold tracking-normal text-gray-400 dark:text-gray-500">Waktu Kunjungan</th>
+                                <th class="pb-4 text-xs font-semibold tracking-normal text-gray-400 dark:text-gray-500">Keluhan & Diagnosis</th>
+                                <th class="pb-4 text-xs font-semibold tracking-normal text-gray-400 dark:text-gray-500 text-center">Tingkat Gejala</th>
+                                <th class="pb-4 text-xs font-semibold tracking-normal text-gray-400 dark:text-gray-500 text-center">Disposisi</th>
+                                <th class="pb-4 text-xs font-semibold tracking-normal text-gray-400 dark:text-gray-500 text-center">Parent WA</th>
+                                <th class="pb-4 text-xs font-semibold tracking-normal text-gray-400 dark:text-gray-500 text-right">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
@@ -121,11 +121,11 @@
                                     <!-- Student details -->
                                     <td class="py-4">
                                         <div class="flex items-center">
-                                            <div class="w-10 h-10 bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 rounded-xl flex items-center justify-center shrink-0 font-extrabold text-sm mr-3">
+                                            <div class="w-10 h-10 bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 rounded-xl flex items-center justify-center shrink-0 font-semibold text-sm mr-3">
                                                 {{ substr($visit->student->user->name ?? '-', 0, 1) }}
                                             </div>
                                             <div>
-                                                <h5 class="text-sm font-extrabold text-gray-900 dark:text-white group-hover:text-teal-600 transition-colors">
+                                                <h5 class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-teal-600 transition-colors">
                                                     {{ $visit->student->user->name ?? 'N/A' }}
                                                 </h5>
                                                 <p class="text-xs text-gray-400 dark:text-gray-500 font-semibold mt-0.5">
@@ -138,7 +138,7 @@
                                     <!-- Time of visit -->
                                     <td class="py-4 text-xs font-semibold text-gray-600 dark:text-gray-400">
                                         <div>{{ $visit->visit_time->translatedFormat('d M Y') }}</div>
-                                        <div class="text-[10px] text-gray-400 dark:text-gray-500 mt-0.5 font-bold uppercase tracking-wider">
+                                        <div class="text-[10px] text-gray-400 dark:text-gray-500 mt-0.5 font-bold tracking-normal">
                                             {{ $visit->visit_time->translatedFormat('H:i') }} WIB
                                             @if($visit->leave_time)
                                                 - {{ $visit->leave_time->translatedFormat('H:i') }}
@@ -148,7 +148,7 @@
 
                                     <!-- Complaint & Diagnosis -->
                                     <td class="py-4 max-w-xs">
-                                        <div class="text-xs font-extrabold text-teal-600 dark:text-teal-400 truncate">
+                                        <div class="text-xs font-semibold text-teal-600 dark:text-teal-400 truncate">
                                             "{{ $visit->complaint }}"
                                         </div>
                                         @if($visit->diagnosis)
@@ -163,11 +163,11 @@
                                     <!-- Severity Badge -->
                                     <td class="py-4 text-center">
                                         @if($visit->severity === 'berat')
-                                            <span class="px-2.5 py-1 bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-900/30 rounded-lg text-[10px] font-black uppercase tracking-wider">Berat</span>
+                                            <span class="px-2.5 py-1 bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-900/30 rounded-lg text-[10px] font-semibold tracking-normal">Berat</span>
                                         @elseif($visit->severity === 'sedang')
-                                            <span class="px-2.5 py-1 bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-900/30 rounded-lg text-[10px] font-black uppercase tracking-wider">Sedang</span>
+                                            <span class="px-2.5 py-1 bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-900/30 rounded-lg text-[10px] font-semibold tracking-normal">Sedang</span>
                                         @else
-                                            <span class="px-2.5 py-1 bg-teal-50 dark:bg-teal-950/30 text-teal-700 dark:text-teal-400 border border-teal-200 dark:border-teal-900/30 rounded-lg text-[10px] font-black uppercase tracking-wider">Ringan</span>
+                                            <span class="px-2.5 py-1 bg-teal-50 dark:bg-teal-950/30 text-teal-700 dark:text-teal-400 border border-teal-200 dark:border-teal-900/30 rounded-lg text-[10px] font-semibold tracking-normal">Ringan</span>
                                         @endif
                                     </td>
 
@@ -182,13 +182,13 @@
                                             ];
                                             $disp = $dispLabels[$visit->disposition] ?? ['bg-gray-50 text-gray-700', 'Istirahat'];
                                         @endphp
-                                        <span class="px-2.5 py-1 {{ $disp[0] }} border rounded-lg text-[10px] font-black uppercase tracking-wider">{{ $disp[1] }}</span>
+                                        <span class="px-2.5 py-1 {{ $disp[0] }} border rounded-lg text-[10px] font-semibold tracking-normal">{{ $disp[1] }}</span>
                                     </td>
 
                                     <!-- Parent WA Badge -->
                                     <td class="py-4 text-center">
                                         @if($visit->parent_notified)
-                                            <span class="inline-flex items-center text-emerald-600 dark:text-emerald-400 font-extrabold text-xs" title="Terkirim via Whatsapp">
+                                            <span class="inline-flex items-center text-emerald-600 dark:text-emerald-400 font-semibold text-xs" title="Terkirim via Whatsapp">
                                                 <svg class="w-4 h-4 mr-1 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
                                                     <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
                                                 </svg>

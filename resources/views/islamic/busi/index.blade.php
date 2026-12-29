@@ -794,7 +794,7 @@
             class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4"
             @keydown.escape.window="closeSyahadahQr()"
         >
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl" @click.away="closeSyahadahQr()">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-5 shadow-[0_12px_32px_rgba(0,0,0,0.08)]" @click.away="closeSyahadahQr()">
                 <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
                     <div>
                         <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">{{ __('QR Verifikasi Syahadah Keislaman') }}</h3>

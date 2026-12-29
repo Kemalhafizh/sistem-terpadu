@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="font-extrabold text-2xl text-slate-900 dark:text-white tracking-tight leading-tight">
+            <h2 class="font-semibold text-2xl text-slate-900 dark:text-white tracking-tight leading-tight">
                 Sinkronisasi &amp; Impor Dapodik
             </h2>
             <div class="flex flex-wrap items-center gap-2.5">
@@ -38,12 +38,12 @@
             @endif
 
             @if(session('batch_credentials_token'))
-                <div class="p-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 flex flex-wrap items-center justify-between gap-4">
+                <div class="p-5 rounded-2xl bg-primary-50 dark:bg-primary-950/40 border border-primary-200 dark:border-primary-800 flex flex-wrap items-center justify-between gap-4">
                     <div>
-                        <p class="font-bold text-indigo-900 dark:text-indigo-200 text-sm">Akun pengguna baru berhasil dibuat dari impor Dapodik.</p>
-                        <p class="text-xs text-indigo-700 dark:text-indigo-300 mt-1">Unduh lembar kredensial PDF untuk dibagikan melalui wali kelas atau TU. Pengguna wajib mengganti kata sandi pada login pertama.</p>
+                        <p class="font-bold text-primary-900 dark:text-primary-200 text-sm">Akun pengguna baru berhasil dibuat dari impor Dapodik.</p>
+                        <p class="text-xs text-primary-700 dark:text-primary-300 mt-1">Unduh lembar kredensial PDF untuk dibagikan melalui wali kelas atau TU. Pengguna wajib mengganti kata sandi pada login pertama.</p>
                     </div>
-                    <a href="{{ route('users.import-credentials.download', session('batch_credentials_token')) }}" class="inline-flex items-center px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold rounded-xl transition-colors">
+                    <a href="{{ route('users.import-credentials.download', session('batch_credentials_token')) }}" class="inline-flex items-center px-5 py-2.5 bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold rounded-xl transition-colors">
                         Unduh Lembar Akun (PDF)
                     </a>
                 </div>
@@ -85,7 +85,7 @@
                 <form method="POST" action="{{ route('admin.integrations.dapodik.import') }}" enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
                     @csrf
                     <div>
-                        <label for="import_type" class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">Jenis Data</label>
+                        <label for="import_type" class="block text-xs font-bold text-slate-600 dark:text-slate-300 tracking-normal mb-2">Jenis Data</label>
                         <select name="type" id="import_type" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl py-2.5 px-3 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-500">
                             <option value="students" {{ $type === 'students' ? 'selected' : '' }}>Peserta Didik (Siswa)</option>
                             <option value="teachers" {{ $type === 'teachers' ? 'selected' : '' }}>PTK / Guru &amp; Staf</option>
@@ -93,7 +93,7 @@
                         </select>
                     </div>
                     <div>
-                        <label for="import_file" class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">File (.xlsx / .xls / .csv)</label>
+                        <label for="import_file" class="block text-xs font-bold text-slate-600 dark:text-slate-300 tracking-normal mb-2">File (.xlsx / .xls / .csv)</label>
                         <input type="file" name="file" id="import_file" accept=".xlsx,.xls,.csv" required class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl py-2 px-3 text-sm text-slate-700 dark:text-slate-200">
                     </div>
                     <div class="flex items-center gap-2 py-2.5">
@@ -140,7 +140,7 @@
 
                             @if(in_array($type, ['students', 'attendances']))
                                 <div>
-                                    <label for="classroom_id" class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">Filter Rombel Kelas</label>
+                                    <label for="classroom_id" class="block text-xs font-bold text-slate-600 dark:text-slate-300 tracking-normal mb-2">Filter Rombel Kelas</label>
                                     <select name="classroom_id" id="classroom_id" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl py-2.5 px-3 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-500">
                                         <option value="">Semua Kelas</option>
                                         @foreach($classrooms as $cls)
@@ -152,7 +152,7 @@
 
                             @if($type === 'attendances')
                                 <div>
-                                    <label for="month" class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">Bulan Rekap</label>
+                                    <label for="month" class="block text-xs font-bold text-slate-600 dark:text-slate-300 tracking-normal mb-2">Bulan Rekap</label>
                                     <input type="month" name="month" id="month" value="{{ request('month', date('Y-m')) }}" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl py-2.5 px-3 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-500">
                                 </div>
                             @endif
@@ -187,7 +187,7 @@
                         <div class="overflow-x-auto">
                             <table class="w-full text-start border-collapse">
                                 <thead>
-                                    <tr class="border-b border-slate-200 dark:border-slate-700 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                    <tr class="border-b border-slate-200 dark:border-slate-700 text-xs font-bold tracking-normal text-slate-500 dark:text-slate-400">
                                         @if($type === 'students')
                                             <th class="pb-3 text-start">NISN</th>
                                             <th class="pb-3 text-start">NIS</th>
@@ -284,7 +284,7 @@
                 <!-- Right Pre-Validation Column -->
                 <div class="lg:col-span-1 space-y-6">
                     <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-sm min-h-[300px]">
-                        <h4 class="text-sm font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider mb-4">
+                        <h4 class="text-sm font-bold text-emerald-700 dark:text-emerald-400 tracking-normal mb-4">
                             Pra-Validasi Kelayakan Dapodik
                         </h4>
 

@@ -4,13 +4,13 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight flex items-center gap-2">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight flex items-center gap-2">
                     <span></span> Jurnal Mengajar Harian Guru
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Daftar pencatatan aktivitas pembelajaran, metode, kehadiran siswa, dan tinjauan kelas harian.</p>
             </div>
             @if(auth()->user()->role === 'guru')
-            <a href="{{ route('teaching-journals.create') }}" class="inline-flex items-center justify-center bg-primary-600 hover:bg-primary-700 text-white rounded-xl py-2.5 px-5 text-sm font-black uppercase tracking-wider shadow-lg shadow-primary-500/20 hover:shadow-primary-500/35 transition-all duration-300 transform hover:-translate-y-0.5">
+            <a href="{{ route('teaching-journals.create') }}" class="inline-flex items-center justify-center bg-primary-600 hover:bg-primary-700 text-white rounded-xl py-2.5 px-5 text-sm font-semibold tracking-normal shadow-lg shadow-primary-500/20 hover:shadow-primary-500/35 transition-all duration-300 transform hover:-translate-y-0.5">
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4"></path></svg>
                 Isi Jurnal Baru
             </a>
@@ -26,8 +26,8 @@
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                 </div>
                 <div>
-                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Total Jurnal</p>
-                    <h3 class="text-xl font-extrabold text-gray-800 dark:text-white mt-0.5">{{ $journals->total() }}</h3>
+                    <p class="text-xs font-bold text-gray-400 tracking-normal">Total Jurnal</p>
+                    <h3 class="text-xl font-semibold text-gray-800 dark:text-white mt-0.5">{{ $journals->total() }}</h3>
                 </div>
             </div>
             
@@ -36,8 +36,8 @@
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
                 </div>
                 <div>
-                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Draft</p>
-                    <h3 class="text-xl font-extrabold text-gray-800 dark:text-white mt-0.5">{{ $journals->where('status', 'draft')->count() }}</h3>
+                    <p class="text-xs font-bold text-gray-400 tracking-normal">Draft</p>
+                    <h3 class="text-xl font-semibold text-gray-800 dark:text-white mt-0.5">{{ $journals->where('status', 'draft')->count() }}</h3>
                 </div>
             </div>
 
@@ -46,8 +46,8 @@
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 </div>
                 <div>
-                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Diajukan</p>
-                    <h3 class="text-xl font-extrabold text-gray-800 dark:text-white mt-0.5">{{ $journals->where('status', 'submitted')->count() }}</h3>
+                    <p class="text-xs font-bold text-gray-400 tracking-normal">Diajukan</p>
+                    <h3 class="text-xl font-semibold text-gray-800 dark:text-white mt-0.5">{{ $journals->where('status', 'submitted')->count() }}</h3>
                 </div>
             </div>
 
@@ -56,16 +56,16 @@
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 </div>
                 <div>
-                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Disetujui</p>
-                    <h3 class="text-xl font-extrabold text-gray-800 dark:text-white mt-0.5">{{ $journals->where('status', 'reviewed')->count() }}</h3>
+                    <p class="text-xs font-bold text-gray-400 tracking-normal">Disetujui</p>
+                    <h3 class="text-xl font-semibold text-gray-800 dark:text-white mt-0.5">{{ $journals->where('status', 'reviewed')->count() }}</h3>
                 </div>
             </div>
         </div>
 
         <!-- Panel Filter Multi-opsi & Export -->
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl space-y-4">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl space-y-4">
             <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-gray-100 dark:border-gray-700/50 pb-4">
-                <h4 class="text-sm font-black text-gray-700 dark:text-gray-300 uppercase tracking-wider flex items-center gap-2">
+                <h4 class="text-sm font-semibold text-gray-700 dark:text-gray-300 tracking-normal flex items-center gap-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
                     Pencarian & Filter Data
                 </h4>
@@ -98,7 +98,7 @@
             <form action="{{ route('teaching-journals.index') }}" method="GET" class="grid grid-cols-1 md:grid-cols-4 gap-4">
                 @if(auth()->user()->role !== 'guru')
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Guru Pengajar</label>
+                    <label class="block text-xs font-bold tracking-normal text-gray-400 mb-1.5">Guru Pengajar</label>
                     <select name="teacher_id" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2 text-sm text-gray-800 dark:text-gray-200 focus:ring-1 focus:ring-primary-500">
                         <option value="">Semua Guru</option>
                         @foreach($teachers as $t)
@@ -108,7 +108,7 @@
                 </div>
                 @endif
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Kelas</label>
+                    <label class="block text-xs font-bold tracking-normal text-gray-400 mb-1.5">Kelas</label>
                     <select name="classroom_id" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2 text-sm text-gray-800 dark:text-gray-200 focus:ring-1 focus:ring-primary-500">
                         <option value="">Semua Kelas</option>
                         @foreach($classrooms as $c)
@@ -117,7 +117,7 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Status Jurnal</label>
+                    <label class="block text-xs font-bold tracking-normal text-gray-400 mb-1.5">Status Jurnal</label>
                     <select name="status" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2 text-sm text-gray-800 dark:text-gray-200 focus:ring-1 focus:ring-primary-500">
                         <option value="">Semua Status</option>
                         <option value="draft" {{ request('status') === 'draft' ? 'selected' : '' }}>Draft (Selesai Disimpan)</option>
@@ -127,7 +127,7 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Bulan</label>
+                        <label class="block text-xs font-bold tracking-normal text-gray-400 mb-1.5">Bulan</label>
                         <select name="month" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-2 py-2 text-sm text-gray-800 dark:text-gray-200 focus:ring-1 focus:ring-primary-500">
                             <option value="">Bulan</option>
                             @for($m = 1; $m <= 12; $m++)
@@ -136,7 +136,7 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Tahun</label>
+                        <label class="block text-xs font-bold tracking-normal text-gray-400 mb-1.5">Tahun</label>
                         <select name="year" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-2 py-2 text-sm text-gray-800 dark:text-gray-200 focus:ring-1 focus:ring-primary-500">
                             <option value="">Tahun</option>
                             <option value="2026" {{ request('year') == 2026 ? 'selected' : '' }}>2026</option>
@@ -156,19 +156,19 @@
         </div>
 
         <!-- Tabel Jurnal Mengajar -->
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-gray-50/50 dark:bg-gray-900/50 border-b border-gray-200/50 dark:border-gray-700/50">
-                            <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-gray-500">Tanggal / Jam</th>
+                            <th class="px-6 py-4 text-xs font-bold tracking-normal text-gray-500">Tanggal / Jam</th>
                             @if(auth()->user()->role !== 'guru')
-                            <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-gray-500">Nama Guru</th>
+                            <th class="px-6 py-4 text-xs font-bold tracking-normal text-gray-500">Nama Guru</th>
                             @endif
-                            <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-gray-500">Kelas / Mapel</th>
-                            <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-gray-500">Materi / Topik</th>
-                            <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-gray-500">Status</th>
-                            <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-gray-500 text-center">Aksi</th>
+                            <th class="px-6 py-4 text-xs font-bold tracking-normal text-gray-500">Kelas / Mapel</th>
+                            <th class="px-6 py-4 text-xs font-bold tracking-normal text-gray-500">Materi / Topik</th>
+                            <th class="px-6 py-4 text-xs font-bold tracking-normal text-gray-500">Status</th>
+                            <th class="px-6 py-4 text-xs font-bold tracking-normal text-gray-500 text-center">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-200/40 dark:divide-gray-700/40">
@@ -192,11 +192,11 @@
                             </td>
                             <td class="px-6 py-4">
                                 @if($j->status === 'draft')
-                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300 border border-gray-200 dark:border-gray-700/50">DRAFT</span>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300 border border-gray-200 dark:border-gray-700/50">DRAFT</span>
                                 @elseif($j->status === 'submitted')
-                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-amber-100 text-amber-800 dark:bg-amber-950/30 dark:text-amber-400 border border-amber-200 dark:border-amber-900/50">MENUNGGU REVIEW</span>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/30 dark:text-amber-400 border border-amber-200 dark:border-amber-900/50">MENUNGGU REVIEW</span>
                                 @else
-                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/50">REVIEWED</span>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/50">REVIEWED</span>
                                 @endif
                             </td>
                             <td class="px-6 py-4 text-center text-sm">

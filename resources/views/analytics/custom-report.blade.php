@@ -12,7 +12,7 @@
                     </div>
                     {{ __('Custom Report Builder') }}
                 </h2>
-                <p class="text-xs text-gray-400 font-bold uppercase tracking-widest mt-1">Buat laporan metrik silang secara on-the-fly</p>
+                <p class="text-xs text-gray-400 font-bold tracking-normal mt-1">Buat laporan metrik silang secara on-the-fly</p>
             </div>
         </div>
     </x-slot>
@@ -24,7 +24,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <!-- Metrik Utama -->
                         <div>
-                            <label class="block text-sm font-black text-gray-700 dark:text-gray-300 mb-2 uppercase tracking-widest">Pilih Metrik</label>
+                            <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 tracking-normal">Pilih Metrik</label>
                             <select class="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:ring-slate-500 focus:border-slate-500">
                                 <option>Tingkat Kehadiran Harian</option>
                                 <option>Rata-rata Nilai Ujian</option>
@@ -34,7 +34,7 @@
                         </div>
                         <!-- Group By -->
                         <div>
-                            <label class="block text-sm font-black text-gray-700 dark:text-gray-300 mb-2 uppercase tracking-widest">Kelompokkan (Group By)</label>
+                            <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 tracking-normal">Kelompokkan (Group By)</label>
                             <select class="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:ring-slate-500 focus:border-slate-500">
                                 <option>Per Kelas</option>
                                 <option>Per Tingkatan (X, XI, XII)</option>
@@ -44,7 +44,7 @@
                         </div>
                         <!-- Date Range -->
                         <div>
-                            <label class="block text-sm font-black text-gray-700 dark:text-gray-300 mb-2 uppercase tracking-widest">Rentang Waktu</label>
+                            <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 tracking-normal">Rentang Waktu</label>
                             <select class="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:ring-slate-500 focus:border-slate-500">
                                 <option>Semester Ganjil 2026/2027</option>
                                 <option>Semester Genap 2026/2027</option>

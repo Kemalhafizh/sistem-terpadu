@@ -44,14 +44,14 @@
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-50">
                             <tr>
-                                <th class="px-4 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider w-12">No</th>
-                                <th class="px-4 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Nama Siswa</th>
-                                <th class="px-4 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider w-20">Tugas</th>
-                                <th class="px-4 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider w-20">UH</th>
-                                <th class="px-4 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider w-20">PTS</th>
-                                <th class="px-4 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider w-20">PAS</th>
-                                <th class="px-4 py-4 text-center text-xs font-black text-primary-600 uppercase tracking-wider w-24">Rata-rata</th>
-                                <th class="px-4 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider w-24">Predikat</th>
+                                <th class="px-4 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal w-12">No</th>
+                                <th class="px-4 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal">Nama Siswa</th>
+                                <th class="px-4 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal w-20">Tugas</th>
+                                <th class="px-4 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal w-20">UH</th>
+                                <th class="px-4 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal w-20">PTS</th>
+                                <th class="px-4 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal w-20">PAS</th>
+                                <th class="px-4 py-4 text-center text-xs font-semibold text-primary-600 tracking-normal w-24">Rata-rata</th>
+                                <th class="px-4 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal w-24">Predikat</th>
                             </tr>
                         </thead>
                         <tbody class="bg-white divide-y divide-gray-200">
@@ -87,7 +87,7 @@
                                     <td class="px-4 py-4 text-center text-sm {{ $pas !== null && $pas < $kkm ? 'text-red-600 font-bold' : 'text-gray-700' }}">{{ $pas !== null ? number_format($pas, 0) : '-' }}</td>
                                     <td class="px-4 py-4 text-center">
                                         @if($avg !== null)
-                                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-black {{ $passed ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800' }}">
+                                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold {{ $passed ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800' }}">
                                                 {{ $avg }}
                                             </span>
                                         @else

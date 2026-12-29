@@ -7,12 +7,12 @@
                     Kembali ke Dashboard Utama
                 </a>
                 <h2 class="font-bold text-2xl text-gray-800 leading-tight tracking-tight dark:text-white flex items-center gap-2">
-                    <div class="w-8 h-8 rounded-full bg-indigo-500 text-white flex items-center justify-center">
+                    <div class="w-8 h-8 rounded-full bg-primary-500 text-white flex items-center justify-center">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
                     </div>
                     {{ __('Analitik Komparasi (Year-over-Year)') }}
                 </h2>
-                <p class="text-xs text-gray-400 font-bold uppercase tracking-widest mt-1">Perbandingan Pendaftar SPMB & Pertumbuhan Historis</p>
+                <p class="text-xs text-gray-400 font-bold tracking-normal mt-1">Perbandingan Pendaftar SPMB & Pertumbuhan Historis</p>
             </div>
         </div>
     </x-slot>
@@ -22,7 +22,7 @@
     <div class="py-12">
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-8">
             <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
-                <h4 class="text-lg font-black text-gray-900 dark:text-white mb-2">Pertumbuhan SPMB Tahunan</h4>
+                <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Pertumbuhan SPMB Tahunan</h4>
                 <p class="text-xs text-gray-400 font-bold mb-6">Tren Pendaftaran Calon Siswa Baru Berdasarkan Tahun Akademik</p>
                 <div id="spmbComparisonChart" class="w-full h-[400px]"></div>
             </div>

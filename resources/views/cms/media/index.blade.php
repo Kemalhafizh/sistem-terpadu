@@ -2,8 +2,8 @@
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-teal-600">{{ mb_strtoupper(school_short_name()) }} • ASET DIGITAL</p>
-                <h2 class="font-extrabold text-xl text-gray-800 dark:text-gray-100 leading-tight mt-1">
+                <p class="text-[10px] font-semibold tracking-normal text-teal-600">{{ mb_strtoupper(school_short_name()) }} • ASET DIGITAL</p>
+                <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-100 leading-tight mt-1">
                     {{ __('Perpustakaan Media') }}
                 </h2>
             </div>
@@ -35,8 +35,8 @@
                             <svg class="w-4 h-4 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
                         </div>
                         <div>
-                            <h3 class="text-base font-extrabold text-gray-800 dark:text-gray-100">Upload File Baru</h3>
-                            <p class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500 mt-0.5">UNGGAH MEDIA</p>
+                            <h3 class="text-base font-semibold text-gray-800 dark:text-gray-100">Upload File Baru</h3>
+                            <p class="text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500 mt-0.5">UNGGAH MEDIA</p>
                         </div>
                     </div>
                     <span class="text-xs font-bold text-gray-400 dark:text-gray-500 bg-gray-50 dark:bg-gray-700 px-3 py-1.5 rounded-full">
@@ -50,7 +50,7 @@
                         {{-- File Input Area --}}
                         <div class="flex-1 w-full">
                             <label for="file" class="block mb-2">
-                                <span class="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400">Pilih File</span>
+                                <span class="text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-400">Pilih File</span>
                             </label>
                             <label class="w-full flex items-center justify-center px-6 py-6 bg-gray-50 dark:bg-gray-900 text-gray-400 rounded-2xl border-2 border-dashed border-gray-200 dark:border-gray-600 hover:border-teal-400 dark:hover:border-teal-500 hover:text-teal-500 hover:bg-teal-50/50 dark:hover:bg-teal-900/20 transition-all cursor-pointer group">
                                 <div class="flex flex-col items-center space-y-2">
@@ -83,8 +83,8 @@
                         <svg class="w-4 h-4 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
                     </div>
                     <div>
-                        <h3 class="text-base font-extrabold text-gray-800 dark:text-gray-100">Koleksi Media</h3>
-                        <p class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500 mt-0.5">GALERI FILE TERUNGGAH</p>
+                        <h3 class="text-base font-semibold text-gray-800 dark:text-gray-100">Koleksi Media</h3>
+                        <p class="text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500 mt-0.5">GALERI FILE TERUNGGAH</p>
                     </div>
                 </div>
 
@@ -107,7 +107,7 @@
                                                 <div class="w-10 h-10 bg-white dark:bg-gray-700 rounded-xl shadow-sm flex items-center justify-center mb-2">
                                                     <svg class="w-5 h-5 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                                                 </div>
-                                                <span class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">.{{ $ext }}</span>
+                                                <span class="text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">.{{ $ext }}</span>
                                             </div>
                                         @endif
 
@@ -125,7 +125,7 @@
                                     {{-- File Info --}}
                                     <div class="p-3">
                                         <p class="text-xs font-bold text-gray-700 dark:text-gray-300 truncate" title="{{ basename($file) }}">{{ basename($file) }}</p>
-                                        <p class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500 mt-1">.{{ $ext }}</p>
+                                        <p class="text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500 mt-1">.{{ $ext }}</p>
                                     </div>
                                 </div>
                             @endforeach
@@ -133,10 +133,10 @@
                     @else
                         {{-- Empty State --}}
                         <div class="text-center py-16">
-                            <div class="w-20 h-20 mx-auto bg-gray-50 dark:bg-gray-900 rounded-3xl flex items-center justify-center mb-5">
+                            <div class="w-20 h-20 mx-auto bg-gray-50 dark:bg-gray-900 rounded-2xl flex items-center justify-center mb-5">
                                 <svg class="w-10 h-10 text-gray-300 dark:text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                             </div>
-                            <h4 class="text-base font-extrabold text-gray-400 dark:text-gray-500">Belum Ada Media</h4>
+                            <h4 class="text-base font-semibold text-gray-400 dark:text-gray-500">Belum Ada Media</h4>
                             <p class="text-sm text-gray-400 dark:text-gray-500 mt-2 max-w-sm mx-auto">
                                 Perpustakaan media masih kosong. Upload file pertama Anda menggunakan form di atas.
                             </p>

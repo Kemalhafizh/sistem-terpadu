@@ -16,7 +16,7 @@
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
             </a>
             <div>
-                <h1 class="text-3xl font-black tracking-tight text-slate-800 dark:text-white">
+                <h1 class="text-3xl font-semibold tracking-tight text-slate-800 dark:text-white">
                     Buat Survei & Kuesioner Baru
                 </h1>
                 <p class="text-sm font-semibold text-slate-500 dark:text-slate-400 mt-1">
@@ -31,7 +31,7 @@
         @csrf
         
         <!-- Survey Meta & Configuration -->
-        <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-3xl p-6 shadow-xl space-y-6">
+        <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-2xl p-6 shadow-xl space-y-6">
             <div class="flex items-center space-x-3 pb-4 border-b border-slate-200/50 dark:border-slate-700/50">
                 <div class="p-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-xl">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
@@ -43,14 +43,14 @@
                 <!-- Title & Description -->
                 <div class="space-y-4">
                     <div>
-                        <label for="title" class="block text-sm font-black text-slate-700 dark:text-slate-300 mb-2">Judul Survei <span class="text-rose-500">*</span></label>
+                        <label for="title" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Judul Survei <span class="text-rose-500">*</span></label>
                         <input type="text" name="title" id="title" required value="{{ old('title') }}"
                                placeholder="Contoh: Survei Evaluasi Pembelajaran Semester Ganjil"
                                class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl text-slate-800 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all font-semibold placeholder-slate-400">
                     </div>
 
                     <div>
-                        <label for="description" class="block text-sm font-black text-slate-700 dark:text-slate-300 mb-2">Deskripsi / Petunjuk Pengisian</label>
+                        <label for="description" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Deskripsi / Petunjuk Pengisian</label>
                         <textarea name="description" id="description" rows="4"
                                   placeholder="Berikan petunjuk singkat pengisian kuesioner kepada responden..."
                                   class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl text-slate-800 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all font-semibold placeholder-slate-400">{{ old('description') }}</textarea>
@@ -60,7 +60,7 @@
                 <!-- Parameters -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <label for="target_role" class="block text-sm font-black text-slate-700 dark:text-slate-300 mb-2">Target Responden (Role)</label>
+                        <label for="target_role" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Target Responden (Role)</label>
                         <select name="target_role" id="target_role" x-model="targetRole"
                                 class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl text-slate-800 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all font-semibold">
                             <option value="">Semua Peran (Publik Internal)</option>
@@ -72,7 +72,7 @@
                     </div>
 
                     <div x-show="targetRole === 'student'" x-transition>
-                        <label for="target_classroom_id" class="block text-sm font-black text-slate-700 dark:text-slate-300 mb-2">Target Kelas Spesifik</label>
+                        <label for="target_classroom_id" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Target Kelas Spesifik</label>
                         <select name="target_classroom_id" id="target_classroom_id"
                                 class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl text-slate-800 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all font-semibold">
                             <option value="">Semua Kelas</option>
@@ -83,7 +83,7 @@
                     </div>
 
                     <div>
-                        <label for="is_anonymous" class="block text-sm font-black text-slate-700 dark:text-slate-300 mb-2">Sifat Identitas <span class="text-rose-500">*</span></label>
+                        <label for="is_anonymous" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Sifat Identitas <span class="text-rose-500">*</span></label>
                         <select name="is_anonymous" id="is_anonymous"
                                 class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl text-slate-800 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all font-semibold">
                             <option value="1" {{ old('is_anonymous', '1') == '1' ? 'selected' : '' }}>Anonim (Identitas Dirahasiakan - PDP Protected)</option>
@@ -92,20 +92,20 @@
                     </div>
 
                     <div>
-                        <label for="max_responses" class="block text-sm font-black text-slate-700 dark:text-slate-300 mb-2">Kuota Maksimum Respons</label>
+                        <label for="max_responses" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Kuota Maksimum Respons</label>
                         <input type="number" name="max_responses" id="max_responses" min="1" value="{{ old('max_responses') }}"
                                placeholder="Tak terbatas jika kosong"
                                class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl text-slate-800 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all font-semibold placeholder-slate-400">
                     </div>
 
                     <div>
-                        <label for="start_date" class="block text-sm font-black text-slate-700 dark:text-slate-300 mb-2">Tanggal Mulai Aktif</label>
+                        <label for="start_date" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Tanggal Mulai Aktif</label>
                         <input type="datetime-local" name="start_date" id="start_date" value="{{ old('start_date') }}"
                                class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl text-slate-800 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all font-semibold">
                     </div>
 
                     <div>
-                        <label for="end_date" class="block text-sm font-black text-slate-700 dark:text-slate-300 mb-2">Tanggal Batas Akhir (Deadline)</label>
+                        <label for="end_date" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Tanggal Batas Akhir (Deadline)</label>
                         <input type="datetime-local" name="end_date" id="end_date" value="{{ old('end_date') }}"
                                class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl text-slate-800 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all font-semibold">
                     </div>
@@ -125,7 +125,7 @@
         </div>
 
         <!-- Question Builder Section -->
-        <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-3xl p-6 shadow-xl space-y-6">
+        <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-2xl p-6 shadow-xl space-y-6">
             <div class="flex items-center justify-between pb-4 border-b border-slate-200/50 dark:border-slate-700/50">
                 <div class="flex items-center space-x-3">
                     <div class="p-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-xl">
@@ -159,8 +159,8 @@
                         
                         <!-- Question Header Controls -->
                         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-                            <span class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 flex items-center">
-                                <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-emerald-100 dark:bg-emerald-900/30 text-xs font-black mr-2" x-text="qIndex + 1"></span>
+                            <span class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 flex items-center">
+                                <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-emerald-100 dark:bg-emerald-900/30 text-xs font-semibold mr-2" x-text="qIndex + 1"></span>
                                 Pertanyaan
                             </span>
 
@@ -213,9 +213,9 @@
                         <!-- 1. Options Builder (Radio, Checkbox, Select) -->
                         <div x-show="['radio', 'checkbox', 'select'].includes(q.type)" x-transition class="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200/50 dark:border-slate-700/50 space-y-3">
                             <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-700">
-                                <span class="text-xs font-extrabold text-slate-700 dark:text-slate-300">Pilihan Opsi Respon</span>
+                                <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Pilihan Opsi Respon</span>
                                 <button type="button" @click="addOption(qIndex)"
-                                        class="inline-flex items-center text-[11px] font-black uppercase text-emerald-600 dark:text-emerald-400 hover:text-emerald-700">
+                                        class="inline-flex items-center text-[11px] font-semibold uppercase text-emerald-600 dark:text-emerald-400 hover:text-emerald-700">
                                     <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                                     Tambah Pilihan Opsi
                                 </button>
@@ -267,7 +267,7 @@
                                 <input type="hidden" :name="`questions[${qIndex}][is_required]`" value="0">
                                 <input type="checkbox" :name="`questions[${qIndex}][is_required]`" value="1" x-model="q.is_required"
                                        class="rounded text-emerald-600 focus:ring-emerald-500 border-slate-300 dark:border-slate-700 w-4.5 h-4.5">
-                                <span class="text-xs font-extrabold text-slate-600 dark:text-slate-400">Pertanyaan Wajib Dijawab</span>
+                                <span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Pertanyaan Wajib Dijawab</span>
                             </label>
                         </div>
 
@@ -277,13 +277,13 @@
         </div>
 
         <!-- Form Submission Button -->
-        <div class="flex items-center justify-end space-x-4 bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-3xl p-6 shadow-xl">
+        <div class="flex items-center justify-end space-x-4 bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-2xl p-6 shadow-xl">
             <a href="{{ route('surveys.index') }}" 
-               class="px-6 py-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-2xl text-sm font-extrabold hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-all">
+               class="px-6 py-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-2xl text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-all">
                 Batal
             </a>
             <button type="submit"
-                    class="px-8 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white rounded-2xl text-sm font-black shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 transition-all border border-emerald-400/20">
+                    class="px-8 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white rounded-2xl text-sm font-semibold shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 transition-all border border-emerald-400/20">
                 Simpan Sebagai Draft
             </button>
         </div>

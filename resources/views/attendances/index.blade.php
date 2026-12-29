@@ -53,20 +53,20 @@
             <!-- Summary Cards -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-center">
-                    <div class="text-3xl font-black text-emerald-600">{{ $summary->hadir }}</div>
-                    <div class="text-xs font-bold text-emerald-500 uppercase tracking-wider mt-1">Hadir</div>
+                    <div class="text-3xl font-semibold text-emerald-600">{{ $summary->hadir }}</div>
+                    <div class="text-xs font-bold text-emerald-500 tracking-normal mt-1">Hadir</div>
                 </div>
                 <div class="bg-blue-50 border border-blue-200 rounded-2xl p-5 text-center">
-                    <div class="text-3xl font-black text-blue-600">{{ $summary->sakit }}</div>
-                    <div class="text-xs font-bold text-blue-500 uppercase tracking-wider mt-1">Sakit</div>
+                    <div class="text-3xl font-semibold text-blue-600">{{ $summary->sakit }}</div>
+                    <div class="text-xs font-bold text-blue-500 tracking-normal mt-1">Sakit</div>
                 </div>
                 <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 text-center">
-                    <div class="text-3xl font-black text-amber-600">{{ $summary->izin }}</div>
-                    <div class="text-xs font-bold text-amber-500 uppercase tracking-wider mt-1">Izin</div>
+                    <div class="text-3xl font-semibold text-amber-600">{{ $summary->izin }}</div>
+                    <div class="text-xs font-bold text-amber-500 tracking-normal mt-1">Izin</div>
                 </div>
                 <div class="bg-red-50 border border-red-200 rounded-2xl p-5 text-center">
-                    <div class="text-3xl font-black text-red-600">{{ $summary->alpa }}</div>
-                    <div class="text-xs font-bold text-red-500 uppercase tracking-wider mt-1">Alpa</div>
+                    <div class="text-3xl font-semibold text-red-600">{{ $summary->alpa }}</div>
+                    <div class="text-xs font-bold text-red-500 tracking-normal mt-1">Alpa</div>
                 </div>
             </div>
 
@@ -76,13 +76,13 @@
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-50">
                             <tr>
-                                <th class="px-6 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider w-12">No</th>
-                                <th class="px-6 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Nama Siswa</th>
-                                <th class="px-6 py-4 text-center text-xs font-black text-emerald-600 uppercase tracking-wider w-16">H</th>
-                                <th class="px-6 py-4 text-center text-xs font-black text-blue-600 uppercase tracking-wider w-16">S</th>
-                                <th class="px-6 py-4 text-center text-xs font-black text-amber-600 uppercase tracking-wider w-16">I</th>
-                                <th class="px-6 py-4 text-center text-xs font-black text-red-600 uppercase tracking-wider w-16">A</th>
-                                <th class="px-6 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider w-20">% Hadir</th>
+                                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal w-12">No</th>
+                                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal">Nama Siswa</th>
+                                <th class="px-6 py-4 text-center text-xs font-semibold text-emerald-600 tracking-normal w-16">H</th>
+                                <th class="px-6 py-4 text-center text-xs font-semibold text-blue-600 tracking-normal w-16">S</th>
+                                <th class="px-6 py-4 text-center text-xs font-semibold text-amber-600 tracking-normal w-16">I</th>
+                                <th class="px-6 py-4 text-center text-xs font-semibold text-red-600 tracking-normal w-16">A</th>
+                                <th class="px-6 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal w-20">% Hadir</th>
                             </tr>
                         </thead>
                         <tbody class="bg-white divide-y divide-gray-200">

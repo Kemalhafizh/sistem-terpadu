@@ -10,7 +10,7 @@
         <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
             <form action="{{ route('admin.logs') }}" method="GET" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-1">Pengguna</label>
+                        <label class="block text-[10px] font-semibold text-gray-400 uppercase mb-1">Pengguna</label>
                         <select name="user_id" class="w-full rounded-xl border-gray-100 bg-gray-50 text-xs focus:ring-primary-500">
                             <option value="">-- Semua --</option>
                             @foreach($users as $u)
@@ -19,7 +19,7 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-1">Aktivitas</label>
+                        <label class="block text-[10px] font-semibold text-gray-400 uppercase mb-1">Aktivitas</label>
                         <select name="event" class="w-full rounded-xl border-gray-100 bg-gray-50 text-xs focus:ring-primary-500">
                             <option value="">-- Semua --</option>
                             @foreach($events as $e)
@@ -28,7 +28,7 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-1">Objek</label>
+                        <label class="block text-[10px] font-semibold text-gray-400 uppercase mb-1">Objek</label>
                         <select name="type" class="w-full rounded-xl border-gray-100 bg-gray-50 text-xs focus:ring-primary-500">
                             <option value="">-- Semua --</option>
                             @foreach($types as $t)
@@ -38,11 +38,11 @@
                     </div>
                     <div class="md:col-span-2 flex items-center space-x-2">
                         <div class="flex-1">
-                            <label class="block text-[10px] font-black text-gray-400 uppercase mb-1">Dari Tanggal</label>
+                            <label class="block text-[10px] font-semibold text-gray-400 uppercase mb-1">Dari Tanggal</label>
                             <input type="date" name="date_from" value="{{ request('date_from') }}" class="w-full rounded-xl border-gray-100 bg-gray-50 text-xs focus:ring-primary-500">
                         </div>
                         <div class="flex-1">
-                            <label class="block text-[10px] font-black text-gray-400 uppercase mb-1">Sampai Tanggal</label>
+                            <label class="block text-[10px] font-semibold text-gray-400 uppercase mb-1">Sampai Tanggal</label>
                             <input type="date" name="date_to" value="{{ request('date_to') }}" class="w-full rounded-xl border-gray-100 bg-gray-50 text-xs focus:ring-primary-500">
                         </div>
                         <div class="flex space-x-1 pl-2">
@@ -61,7 +61,7 @@
 
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-2xl border border-gray-100">
                 <div class="p-6 bg-gray-50 border-b border-gray-100">
-                    <h3 class="text-sm font-black text-gray-800 uppercase tracking-widest">Log Aktivitas Sistem</h3>
+                    <h3 class="text-sm font-semibold text-gray-800 tracking-normal">Log Aktivitas Sistem</h3>
                     <p class="text-xs text-gray-500 mt-1">Memantau setiap perubahan data untuk transparansi & akuntabilitas.</p>
                 </div>
 
@@ -69,12 +69,12 @@
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-50/50">
                             <tr>
-                                <th class="px-6 py-4 text-left text-[10px] font-black text-gray-500 uppercase tracking-wider">Waktu</th>
-                                <th class="px-6 py-4 text-left text-[10px] font-black text-gray-500 uppercase tracking-wider">Pengguna</th>
-                                <th class="px-6 py-4 text-left text-[10px] font-black text-gray-500 uppercase tracking-wider">Aktivitas</th>
-                                <th class="px-6 py-4 text-left text-[10px] font-black text-gray-500 uppercase tracking-wider">Objek</th>
-                                <th class="px-6 py-4 text-left text-[10px] font-black text-gray-500 uppercase tracking-wider">Detail Perubahan</th>
-                                <th class="px-6 py-4 text-left text-[10px] font-black text-gray-500 uppercase tracking-wider">IP & Browser</th>
+                                <th class="px-6 py-4 text-left text-[10px] font-semibold text-gray-500 tracking-normal">Waktu</th>
+                                <th class="px-6 py-4 text-left text-[10px] font-semibold text-gray-500 tracking-normal">Pengguna</th>
+                                <th class="px-6 py-4 text-left text-[10px] font-semibold text-gray-500 tracking-normal">Aktivitas</th>
+                                <th class="px-6 py-4 text-left text-[10px] font-semibold text-gray-500 tracking-normal">Objek</th>
+                                <th class="px-6 py-4 text-left text-[10px] font-semibold text-gray-500 tracking-normal">Detail Perubahan</th>
+                                <th class="px-6 py-4 text-left text-[10px] font-semibold text-gray-500 tracking-normal">IP & Browser</th>
                             </tr>
                         </thead>
                         <tbody class="bg-white divide-y divide-gray-100">
@@ -87,7 +87,7 @@
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         <div class="flex items-center">
-                                            <div class="w-7 h-7 bg-primary-100 text-primary-700 rounded-full flex items-center justify-center text-[10px] font-black mr-3">
+                                            <div class="w-7 h-7 bg-primary-100 text-primary-700 rounded-full flex items-center justify-center text-[10px] font-semibold mr-3">
                                                 {{ $log->user ? substr($log?->user?->name, 0, 1) : 'G' }}
                                             </div>
                                             <div class="text-xs font-bold text-gray-800">{{ $log?->user?->name ?? 'Guest/System' }}</div>
@@ -103,7 +103,7 @@
                                             ];
                                             $color = $eventColors[$log->event] ?? 'bg-gray-100 text-gray-700';
                                         @endphp
-                                        <span class="px-2.5 py-1 rounded-md text-[9px] font-black uppercase tracking-widest {{ $color }}">
+                                        <span class="px-2.5 py-1 rounded-md text-[9px] font-semibold tracking-normal {{ $color }}">
                                             {{ $log->event }}
                                         </span>
                                     </td>
@@ -119,7 +119,7 @@
                                                     @foreach($log->new_values ?? [] as $key => $value)
                                                         @if($count < 3)
                                                             <div class="text-[10px] flex items-center space-x-1 truncate">
-                                                                <span class="font-black text-gray-400">{{ $key }}:</span>
+                                                                <span class="font-semibold text-gray-400">{{ $key }}:</span>
                                                                 <span class="text-rose-500 line-through">{{ is_array($log->old_values[$key] ?? '') ? '...' : Str::limit($log->old_values[$key] ?? '-', 10) }}</span>
                                                                 <svg class="w-2 h-2 text-gray-300" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
                                                                 <span class="text-emerald-600 font-bold">{{ is_array($value) ? '...' : Str::limit($value, 10) }}</span>
@@ -128,7 +128,7 @@
                                                         @php $count++; @endphp
                                                     @endforeach
                                                     @if(count($log->new_values ?? []) > 3)
-                                                        <button onclick="showLogDetail({{ json_encode($log) }})" class="text-[9px] font-black text-primary-600 hover:underline uppercase mt-1">
+                                                        <button onclick="showLogDetail({{ json_encode($log) }})" class="text-[9px] font-semibold text-primary-600 hover:underline uppercase mt-1">
                                                             + {{ count($log->new_values) - 3 }} field lainnya
                                                         </button>
                                                     @endif
@@ -176,10 +176,10 @@
         <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
             <div class="fixed inset-0 transition-opacity bg-gray-900/60 backdrop-blur-sm" onclick="closeLogModal()" aria-hidden="true"></div>
             <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
-            <div class="inline-block align-bottom bg-white rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full animate-fade-in">
+            <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.08)] transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full animate-fade-in">
                 <div class="p-8">
                     <div class="flex justify-between items-center mb-6">
-                        <h3 class="text-xl font-black text-gray-800 uppercase tracking-tight" id="modal-title">Detail Aktivitas</h3>
+                        <h3 class="text-xl font-semibold text-gray-800 uppercase tracking-tight" id="modal-title">Detail Aktivitas</h3>
                         <button onclick="closeLogModal()" class="text-gray-400 hover:text-gray-600 transition-colors">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                         </button>
@@ -214,31 +214,31 @@
             let html = `
                 <div class="grid grid-cols-2 gap-4 mb-6 p-4 bg-gray-50 rounded-2xl border border-gray-100">
                     <div>
-                        <p class="text-[9px] font-black text-gray-400 uppercase">Waktu</p>
+                        <p class="text-[9px] font-semibold text-gray-400 uppercase">Waktu</p>
                         <p class="text-xs font-bold text-gray-700">${escapeLogHtml(log.created_at)}</p>
                     </div>
                     <div>
-                        <p class="text-[9px] font-black text-gray-400 uppercase">Pengguna</p>
+                        <p class="text-[9px] font-semibold text-gray-400 uppercase">Pengguna</p>
                         <p class="text-xs font-bold text-gray-700">${escapeLogHtml(log.user ? log.user.name : 'System')}</p>
                     </div>
                     <div>
-                        <p class="text-[9px] font-black text-gray-400 uppercase">Aktivitas</p>
-                        <span class="px-2 py-0.5 rounded text-[8px] font-black uppercase bg-primary-100 text-primary-700">${escapeLogHtml(log.event)}</span>
+                        <p class="text-[9px] font-semibold text-gray-400 uppercase">Aktivitas</p>
+                        <span class="px-2 py-0.5 rounded text-[8px] font-semibold uppercase bg-primary-100 text-primary-700">${escapeLogHtml(log.event)}</span>
                     </div>
                     <div>
-                        <p class="text-[9px] font-black text-gray-400 uppercase">Objek</p>
+                        <p class="text-[9px] font-semibold text-gray-400 uppercase">Objek</p>
                         <p class="text-xs font-bold text-gray-700">${escapeLogHtml(auditableShort)} (ID: ${escapeLogHtml(log.auditable_id)})</p>
                     </div>
                 </div>
                 
-                <h4 class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Perubahan Data</h4>
+                <h4 class="text-[10px] font-semibold text-gray-400 tracking-normal mb-2">Perubahan Data</h4>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs border-collapse">
                         <thead>
                             <tr class="border-b border-gray-100">
-                                <th class="py-2 font-black text-gray-400">Field</th>
-                                <th class="py-2 font-black text-gray-400">Nilai Lama</th>
-                                <th class="py-2 font-black text-gray-400">Nilai Baru</th>
+                                <th class="py-2 font-semibold text-gray-400">Field</th>
+                                <th class="py-2 font-semibold text-gray-400">Nilai Lama</th>
+                                <th class="py-2 font-semibold text-gray-400">Nilai Baru</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-50">

@@ -9,10 +9,10 @@
                 </span>
             </a>
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight">
                     {{ __('Input Hasil Screening: ' . $screening->title) }}
                 </h2>
-                <p class="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-1 uppercase tracking-wider">{{ mb_strtoupper(school_short_name()) }} • BATCH INPUT HASIL PEMERIKSAAN</p>
+                <p class="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-1 tracking-normal">{{ mb_strtoupper(school_short_name()) }} • BATCH INPUT HASIL PEMERIKSAAN</p>
             </div>
         </div>
     </x-slot>
@@ -27,18 +27,18 @@
                 <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
                     <div class="flex justify-between items-center flex-wrap gap-4">
                         <div>
-                            <h4 class="text-base font-black text-gray-900 dark:text-white flex items-center">
+                            <h4 class="text-base font-semibold text-gray-900 dark:text-white flex items-center">
                                 <span class="w-2 h-5 bg-teal-600 rounded-full mr-3"></span>
                                 Daftar Murid Sasaran Pemeriksaan
                             </h4>
-                            <p class="text-xs text-gray-500 dark:text-gray-500 uppercase tracking-widest mt-1">Harap isi tinggi, berat, penglihatan, dan dental siswa.</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-500 tracking-normal mt-1">Harap isi tinggi, berat, penglihatan, dan dental siswa.</p>
                         </div>
                     </div>
 
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse min-w-[900px]">
                             <thead>
-                                <tr class="border-b border-gray-100 dark:border-gray-700/50 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">
+                                <tr class="border-b border-gray-100 dark:border-gray-700/50 text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">
                                     <th class="pb-3 w-1/5">Siswa</th>
                                     <th class="pb-3 text-center w-[100px]">TB (cm)</th>
                                     <th class="pb-3 text-center w-[100px]">BB (kg)</th>
@@ -57,11 +57,11 @@
                                         <td class="py-4">
                                             <input type="hidden" name="results[{{ $index }}][student_id]" value="{{ $std->id }}">
                                             <div class="flex items-center">
-                                                <div class="w-8 h-8 bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 rounded-lg flex items-center justify-center shrink-0 font-extrabold text-xs mr-3">
+                                                <div class="w-8 h-8 bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 rounded-lg flex items-center justify-center shrink-0 font-semibold text-xs mr-3">
                                                     {{ substr($std->user->name ?? '-', 0, 1) }}
                                                 </div>
                                                 <div>
-                                                    <h5 class="text-sm font-extrabold text-gray-900 dark:text-white">
+                                                    <h5 class="text-sm font-semibold text-gray-900 dark:text-white">
                                                         {{ $std->user->name ?? '-' }}
                                                     </h5>
                                                     <p class="text-[10px] text-gray-400 dark:text-gray-500 font-semibold mt-0.5">
@@ -128,10 +128,10 @@
 
                 <!-- Form submission bar -->
                 <div class="flex justify-end gap-3 pt-4">
-                    <a href="{{ route('uks.screenings.index') }}" class="px-6 py-3 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-black uppercase tracking-wider transition-all">
+                    <a href="{{ route('uks.screenings.index') }}" class="px-6 py-3 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-semibold tracking-normal transition-all">
                         Kembali
                     </a>
-                    <button type="submit" class="px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-teal-600/15">
+                    <button type="submit" class="px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all shadow-md shadow-teal-600/15">
                         Simpan Hasil Screening
                     </button>
                 </div>

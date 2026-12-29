@@ -3,9 +3,9 @@
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
                 <div class="flex items-center gap-2">
-                    <a href="{{ route('ekskul.index') }}" class="text-xs font-black uppercase text-emerald-600 dark:text-emerald-400 hover:underline tracking-wider">← KEMBALI KE KATALOG</a>
+                    <a href="{{ route('ekskul.index') }}" class="text-xs font-semibold uppercase text-emerald-600 dark:text-emerald-400 hover:underline tracking-wider">← KEMBALI KE KATALOG</a>
                 </div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight flex items-center mt-2">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight flex items-center mt-2">
                     <span class="w-8 h-8 bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-lg flex items-center justify-center mr-3">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
@@ -13,7 +13,7 @@
                     </span>
                     {{ $extracurricular->name }}
                 </h2>
-                <p class="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-1 uppercase tracking-wider">{{ mb_strtoupper(school_short_name()) }} • PROFIL DETAIL EKSTRAKURIKULER</p>
+                <p class="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-1 tracking-normal">{{ mb_strtoupper(school_short_name()) }} • PROFIL DETAIL EKSTRAKURIKULER</p>
             </div>
             
             @if(auth()->user()->role === 'student' && !$isMember)
@@ -25,12 +25,12 @@
                     @endphp
                     <button type="submit" 
                         {{ ($isFull || $myCount >= 2) ? 'disabled' : '' }}
-                        class="inline-flex items-center px-5 py-2.5 {{ ($isFull || $myCount >= 2) ? 'bg-slate-300 dark:bg-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed border-transparent' : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/10 hover:shadow-emerald-600/20 active:scale-95 border border-emerald-500/20' }} rounded-xl text-xs font-black uppercase tracking-wider transition-all">
+                        class="inline-flex items-center px-5 py-2.5 {{ ($isFull || $myCount >= 2) ? 'bg-slate-300 dark:bg-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed border-transparent' : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/10 hover:shadow-emerald-600/20 active:scale-95 border border-emerald-500/20' }} rounded-xl text-xs font-semibold tracking-normal transition-all">
                         Daftar Ekskul Ini
                     </button>
                 </form>
             @elseif(auth()->user()->role === 'student' && $isMember)
-                <span class="inline-flex items-center px-4 py-2 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/30 rounded-xl text-xs font-black uppercase tracking-wider">
+                <span class="inline-flex items-center px-4 py-2 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/30 rounded-xl text-xs font-semibold tracking-normal">
                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
@@ -70,30 +70,30 @@
                     </div>
                     <div class="p-6 space-y-6">
                         <div class="space-y-2">
-                            <h3 class="text-xl font-extrabold text-gray-900 dark:text-white leading-tight tracking-tight">{{ $extracurricular->name }}</h3>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white leading-tight tracking-tight">{{ $extracurricular->name }}</h3>
                             <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">{{ $extracurricular->description ?? 'Tidak ada deskripsi tambahan.' }}</p>
                         </div>
                         
                         <div class="border-t border-gray-100 dark:border-gray-700/50 pt-4 space-y-3 text-xs font-semibold text-gray-500 dark:text-gray-400">
                             <div class="flex justify-between py-1 border-b border-gray-50 dark:border-gray-800">
                                 <span>Guru Pembina:</span>
-                                <span class="text-gray-900 dark:text-white font-extrabold">{{ $extracurricular->advisor->name }}</span>
+                                <span class="text-gray-900 dark:text-white font-semibold">{{ $extracurricular->advisor->name }}</span>
                             </div>
                             <div class="flex justify-between py-1 border-b border-gray-50 dark:border-gray-800">
                                 <span>Hari Latihan:</span>
-                                <span class="text-emerald-600 dark:text-emerald-400 font-extrabold">{{ $extracurricular->schedule_day }}</span>
+                                <span class="text-emerald-600 dark:text-emerald-400 font-semibold">{{ $extracurricular->schedule_day }}</span>
                             </div>
                             <div class="flex justify-between py-1 border-b border-gray-50 dark:border-gray-800">
                                 <span>Jam Latihan:</span>
-                                <span class="text-gray-900 dark:text-white font-extrabold">{{ $extracurricular->schedule_time }} WIB</span>
+                                <span class="text-gray-900 dark:text-white font-semibold">{{ $extracurricular->schedule_time }} WIB</span>
                             </div>
                             <div class="flex justify-between py-1 border-b border-gray-50 dark:border-gray-800">
                                 <span>Lokasi Latihan:</span>
-                                <span class="text-gray-900 dark:text-white font-extrabold">{{ $extracurricular->location }}</span>
+                                <span class="text-gray-900 dark:text-white font-semibold">{{ $extracurricular->location }}</span>
                             </div>
                             <div class="flex justify-between py-1">
                                 <span>Jumlah Anggota:</span>
-                                <span class="text-gray-900 dark:text-white font-extrabold">
+                                <span class="text-gray-900 dark:text-white font-semibold">
                                     {{ $extracurricular->activeMembers()->count() }} / {{ $extracurricular->max_members ?? 'Bebas' }}
                                 </span>
                             </div>
@@ -107,12 +107,12 @@
                     <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-[1.5rem] p-2 shadow-sm border border-gray-100 dark:border-gray-700/50 flex space-x-2">
                         <button @click="activeTab = 'profile'" 
                                 :class="activeTab === 'profile' ? 'bg-emerald-600 text-white shadow-md' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700/50'"
-                                class="flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-xl transition-all duration-300">
+                                class="flex-1 py-3 text-xs font-semibold tracking-normal rounded-xl transition-all duration-300">
                             Profil & Roster Anggota
                         </button>
                         <button @click="activeTab = 'gallery'" 
                                 :class="activeTab === 'gallery' ? 'bg-emerald-600 text-white shadow-md' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700/50'"
-                                class="flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-xl transition-all duration-300">
+                                class="flex-1 py-3 text-xs font-semibold tracking-normal rounded-xl transition-all duration-300">
                             Dokumentasi & Kegiatan
                         </button>
                     </div>
@@ -120,17 +120,17 @@
                     <!-- Tab Panel 1: Profile & Member Roster -->
                     <div x-show="activeTab === 'profile'" x-transition:enter="transition ease-out duration-300" class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-8">
                         <div>
-                            <h4 class="text-lg font-black text-gray-900 dark:text-white flex items-center">
+                            <h4 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center">
                                 <span class="w-2 h-6 bg-emerald-600 rounded-full mr-3"></span>
                                 Roster Pengurus & Anggota Aktif
                             </h4>
-                            <p class="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mt-1">Daftar siswa resmi yang tergabung secara aktif</p>
+                            <p class="text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal mt-1">Daftar siswa resmi yang tergabung secara aktif</p>
                         </div>
 
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse">
                                 <thead>
-                                    <tr class="border-b border-gray-100 dark:border-gray-700 text-[10px] font-black uppercase tracking-wider text-gray-400 dark:text-gray-500">
+                                    <tr class="border-b border-gray-100 dark:border-gray-700 text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">
                                         <th class="py-3 px-4">Nama Siswa</th>
                                         <th class="py-3 px-4">Kelas</th>
                                         <th class="py-3 px-4">Jabatan</th>
@@ -141,10 +141,10 @@
                                     @forelse($extracurricular->activeMembers as $member)
                                         <tr class="hover:bg-slate-50 dark:hover:bg-gray-900/50 transition-colors">
                                             <td class="py-3 px-4 flex items-center gap-3">
-                                                <div class="w-8 h-8 bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 rounded-lg flex items-center justify-center font-extrabold text-sm">
+                                                <div class="w-8 h-8 bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 rounded-lg flex items-center justify-center font-semibold text-sm">
                                                     {{ substr($member->student->user->name, 0, 1) }}
                                                 </div>
-                                                <span class="font-extrabold text-gray-900 dark:text-white">{{ $member->student->user->name }}</span>
+                                                <span class="font-semibold text-gray-900 dark:text-white">{{ $member->student->user->name }}</span>
                                             </td>
                                             <td class="py-3 px-4 text-gray-500 dark:text-gray-400">
                                                 {{ $member->student->classroom->name ?? '-' }}
@@ -160,7 +160,7 @@
                                                     ];
                                                     $rColor = $roleColors[$member->role] ?? $roleColors['anggota'];
                                                 @endphp
-                                                <span class="px-2.5 py-1 {{ $rColor }} rounded-lg text-[9px] font-black uppercase tracking-wider">
+                                                <span class="px-2.5 py-1 {{ $rColor }} rounded-lg text-[9px] font-semibold tracking-normal">
                                                     {{ str_replace('_', ' ', $member->role) }}
                                                 </span>
                                             </td>
@@ -184,11 +184,11 @@
                     <div x-show="activeTab === 'gallery'" x-transition:enter="transition ease-out duration-300" class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-8" style="display:none;">
                         <div class="flex justify-between items-center">
                             <div>
-                                <h4 class="text-lg font-black text-gray-900 dark:text-white flex items-center">
+                                <h4 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center">
                                     <span class="w-2 h-6 bg-emerald-600 rounded-full mr-3"></span>
                                     Galeri & Jurnal Latihan
                                 </h4>
-                                <p class="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mt-1">Laporan berkala program kerja dan dokumentasi pembina</p>
+                                <p class="text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal mt-1">Laporan berkala program kerja dan dokumentasi pembina</p>
                             </div>
                         </div>
 
@@ -201,15 +201,15 @@
                                         <div class="w-2 h-2 bg-emerald-500 rounded-full"></div>
                                     </div>
                                     
-                                    <div class="bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800 p-6 rounded-3xl space-y-4 hover:border-emerald-500/30 transition-all duration-300">
+                                    <div class="bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800 p-6 rounded-2xl space-y-4 hover:border-emerald-500/30 transition-all duration-300">
                                         <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
                                             <div>
-                                                <h5 class="text-base font-extrabold text-gray-900 dark:text-white tracking-tight">{{ $activity->title }}</h5>
-                                                <p class="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-widest font-black mt-0.5">
+                                                <h5 class="text-base font-semibold text-gray-900 dark:text-white tracking-tight">{{ $activity->title }}</h5>
+                                                <p class="text-[10px] text-gray-400 dark:text-gray-500 tracking-normal font-semibold mt-0.5">
                                                     {{ $activity->activity_date->translatedFormat('d F Y') }} • Jurnal Latihan
                                                 </p>
                                             </div>
-                                            <span class="self-start sm:self-center px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/30 rounded-lg text-[9px] font-black uppercase tracking-wider">
+                                            <span class="self-start sm:self-center px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/30 rounded-lg text-[9px] font-semibold tracking-normal">
                                                 Oleh: {{ $activity->creator->name }}
                                             </span>
                                         </div>

@@ -6,10 +6,10 @@
         >
             <x-slot name="actions">
                 <div class="flex flex-wrap items-center gap-2">
-                    <a href="{{ route('student-accounts.index') }}" class="inline-flex items-center px-3.5 py-2.5 bg-gray-800 hover:bg-gray-700 border border-transparent rounded-lg font-bold text-xs text-white uppercase tracking-wider transition-all shadow-xs">
+                    <a href="{{ route('student-accounts.index') }}" class="inline-flex items-center px-3.5 py-2.5 bg-gray-800 hover:bg-gray-700 border border-transparent rounded-lg font-bold text-xs text-white tracking-normal transition-all shadow-xs">
                         Akun Siswa per Rombel
                     </a>
-                    <a href="{{ route('users.create') }}" class="inline-flex items-center px-4 py-2.5 bg-primary-600 hover:bg-primary-700 border border-transparent rounded-lg font-bold text-xs text-white uppercase tracking-wider transition-all shadow-xs">
+                    <a href="{{ route('users.create') }}" class="inline-flex items-center px-4 py-2.5 bg-primary-600 hover:bg-primary-700 border border-transparent rounded-lg font-bold text-xs text-white tracking-normal transition-all shadow-xs">
                         + Tambah Pengguna
                     </a>
                 </div>
@@ -126,7 +126,7 @@
                             <option value="staf_tu" {{ request('role') == 'staf_tu' ? 'selected' : '' }}>Staf TU</option>
                         </select>
 
-                        <button type="submit" class="inline-flex items-center px-4 py-2 bg-gray-800 dark:bg-slate-700 hover:bg-gray-700 border border-transparent rounded-lg font-bold text-xs text-white uppercase tracking-wider transition-colors">
+                        <button type="submit" class="inline-flex items-center px-4 py-2 bg-gray-800 dark:bg-slate-700 hover:bg-gray-700 border border-transparent rounded-lg font-bold text-xs text-white tracking-normal transition-colors">
                             Filter
                         </button>
                         

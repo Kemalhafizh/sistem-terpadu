@@ -9,10 +9,10 @@
                 </span>
             </a>
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight">
                     {{ __('Rekam Medis Siswa') }}
                 </h2>
-                <p class="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-1 uppercase tracking-wider">{{ mb_strtoupper(school_short_name()) }} • DATABASE KESEHATAN</p>
+                <p class="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-1 tracking-normal">{{ mb_strtoupper(school_short_name()) }} • DATABASE KESEHATAN</p>
             </div>
         </div>
     </x-slot>
@@ -34,18 +34,18 @@
             <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 flex flex-col">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
                     <div>
-                        <h4 class="text-lg font-black text-gray-900 dark:text-white flex items-center">
+                        <h4 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center">
                             <span class="w-2 h-6 bg-teal-600 rounded-full mr-3"></span>
                             Daftar Rekam Medis Murid Aktif
                         </h4>
-                        <p class="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mt-1">Total Data: {{ $records->total() }}</p>
+                        <p class="text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal mt-1">Total Data: {{ $records->total() }}</p>
                     </div>
                 </div>
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="border-b border-gray-100 dark:border-gray-700/50 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">
+                            <tr class="border-b border-gray-100 dark:border-gray-700/50 text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">
                                 <th class="pb-3">Siswa</th>
                                 <th class="pb-3 text-center">Golongan Darah</th>
                                 <th class="pb-3">Riwayat Alergi</th>
@@ -59,11 +59,11 @@
                                 <tr class="group hover:bg-gray-50/55 dark:hover:bg-gray-900/10 transition-all">
                                     <td class="py-4">
                                         <div class="flex items-center">
-                                            <div class="w-10 h-10 bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 rounded-xl flex items-center justify-center shrink-0 font-extrabold text-sm mr-3">
+                                            <div class="w-10 h-10 bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 rounded-xl flex items-center justify-center shrink-0 font-semibold text-sm mr-3">
                                                 {{ substr($rec->student->user->name ?? '-', 0, 1) }}
                                             </div>
                                             <div>
-                                                <h5 class="text-sm font-extrabold text-gray-900 dark:text-white">
+                                                <h5 class="text-sm font-semibold text-gray-900 dark:text-white">
                                                     {{ $rec->student->user->name ?? 'N/A' }}
                                                 </h5>
                                                 <p class="text-xs text-gray-400 dark:text-gray-500 font-semibold mt-0.5">
@@ -73,7 +73,7 @@
                                         </div>
                                     </td>
                                     <td class="py-4 text-center">
-                                        <span class="px-3 py-1 bg-teal-50 dark:bg-teal-950/30 text-teal-700 dark:text-teal-400 border border-teal-200/50 dark:border-teal-900/30 rounded-xl text-xs font-black uppercase tracking-wider">
+                                        <span class="px-3 py-1 bg-teal-50 dark:bg-teal-950/30 text-teal-700 dark:text-teal-400 border border-teal-200/50 dark:border-teal-900/30 rounded-xl text-xs font-semibold tracking-normal">
                                             {{ $rec->blood_type === 'unknown' ? '?' : $rec->blood_type }}
                                         </span>
                                     </td>

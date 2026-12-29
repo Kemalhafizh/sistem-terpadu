@@ -12,7 +12,7 @@
             </div>
             
             <div class="flex items-center gap-2">
-                <a href="{{ route('admin.whatsapp.templates.create') }}" class="inline-flex items-center px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-teal-500/20 hover:-translate-y-0.5">
+                <a href="{{ route('admin.whatsapp.templates.create') }}" class="inline-flex items-center px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all shadow-md shadow-teal-500/20 hover:-translate-y-0.5">
                     <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                     Template Baru
                 </a>
@@ -39,31 +39,31 @@
 
             <!-- Navigation Tabs -->
             <div class="flex flex-wrap gap-2 bg-gray-100/50 dark:bg-gray-900/50 p-1.5 rounded-2xl border border-gray-100 dark:border-gray-800 max-w-max">
-                <a href="{{ route('admin.whatsapp.dashboard') }}" class="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all {{ request()->routeIs('admin.whatsapp.dashboard') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
+                <a href="{{ route('admin.whatsapp.dashboard') }}" class="px-4 py-2 rounded-xl text-xs font-semibold tracking-normal transition-all {{ request()->routeIs('admin.whatsapp.dashboard') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
                     Dashboard
                 </a>
-                <a href="{{ route('admin.whatsapp.templates.index') }}" class="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all {{ request()->routeIs('admin.whatsapp.templates.*') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
+                <a href="{{ route('admin.whatsapp.templates.index') }}" class="px-4 py-2 rounded-xl text-xs font-semibold tracking-normal transition-all {{ request()->routeIs('admin.whatsapp.templates.*') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
                     Templates
                 </a>
-                <a href="{{ route('admin.whatsapp.broadcasts.index') }}" class="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all {{ request()->routeIs('admin.whatsapp.broadcasts.*') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
+                <a href="{{ route('admin.whatsapp.broadcasts.index') }}" class="px-4 py-2 rounded-xl text-xs font-semibold tracking-normal transition-all {{ request()->routeIs('admin.whatsapp.broadcasts.*') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
                     Broadcasts
                 </a>
-                <a href="{{ route('admin.whatsapp.automations.index') }}" class="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all {{ request()->routeIs('admin.whatsapp.automations.*') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
+                <a href="{{ route('admin.whatsapp.automations.index') }}" class="px-4 py-2 rounded-xl text-xs font-semibold tracking-normal transition-all {{ request()->routeIs('admin.whatsapp.automations.*') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
                     Automations
                 </a>
-                <a href="{{ route('admin.whatsapp.index') }}" class="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all {{ request()->routeIs('admin.whatsapp.index') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
+                <a href="{{ route('admin.whatsapp.index') }}" class="px-4 py-2 rounded-xl text-xs font-semibold tracking-normal transition-all {{ request()->routeIs('admin.whatsapp.index') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
                     Settings & Simulator
                 </a>
-                <a href="{{ route('admin.whatsapp.logs') }}" class="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all {{ request()->routeIs('admin.whatsapp.logs') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
+                <a href="{{ route('admin.whatsapp.logs') }}" class="px-4 py-2 rounded-xl text-xs font-semibold tracking-normal transition-all {{ request()->routeIs('admin.whatsapp.logs') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
                     Logs
                 </a>
             </div>
 
             <!-- Templates List Card Panel -->
-            <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 shadow-sm overflow-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm overflow-hidden">
                 <div class="p-6 border-b border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/50 flex justify-between items-center">
                     <div>
-                        <h3 class="text-sm font-bold text-gray-800 dark:text-white uppercase tracking-wider">Daftar Template Pesan</h3>
+                        <h3 class="text-sm font-bold text-gray-800 dark:text-white tracking-normal">Daftar Template Pesan</h3>
                         <p class="text-[10px] text-gray-400 font-bold mt-0.5">Menyimpan format pesan instan terstruktur.</p>
                     </div>
                 </div>
@@ -71,7 +71,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-xs">
                         <thead>
-                            <tr class="border-b border-gray-100 dark:border-gray-700 bg-gray-50/30 dark:bg-gray-800/30 text-gray-400 uppercase tracking-widest font-black">
+                            <tr class="border-b border-gray-100 dark:border-gray-700 bg-gray-50/30 dark:bg-gray-800/30 text-gray-400 tracking-normal font-semibold">
                                 <th class="py-4 px-6">Nama & Kategori</th>
                                 <th class="py-4 px-6">Isi Template</th>
                                 <th class="py-4 px-6">Variabel Placeholders</th>
@@ -88,15 +88,15 @@
                                         </div>
                                         <div class="mt-1">
                                             @if($template->category === 'keuangan')
-                                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900/40">Keuangan</span>
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[9px] font-semibold tracking-normal bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900/40">Keuangan</span>
                                             @elseif($template->category === 'akademik')
-                                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-900/40">Akademik</span>
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[9px] font-semibold tracking-normal bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 border border-primary-200 dark:border-primary-900/40">Akademik</span>
                                             @elseif($template->category === 'keislaman')
-                                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900/40">Keislaman</span>
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[9px] font-semibold tracking-normal bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900/40">Keislaman</span>
                                             @elseif($template->category === 'kegiatan')
-                                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-900/40">Kegiatan</span>
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[9px] font-semibold tracking-normal bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-900/40">Kegiatan</span>
                                             @else
-                                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Umum</span>
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[9px] font-semibold tracking-normal bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Umum</span>
                                             @endif
                                         </div>
                                     </td>

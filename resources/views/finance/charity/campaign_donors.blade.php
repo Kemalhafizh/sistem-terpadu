@@ -10,14 +10,14 @@
                     </svg>
                 </a>
                 <div>
-                    <span class="text-[10px] font-black uppercase tracking-widest text-teal-600 dark:text-teal-400">Kelola Donasi</span>
-                    <h2 class="font-black text-2xl text-gray-800 dark:text-white leading-tight tracking-tight">
+                    <span class="text-[10px] font-semibold tracking-normal text-teal-600 dark:text-teal-400">Kelola Donasi</span>
+                    <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight">
                         Detail Donatur Kampanye
                     </h2>
                 </div>
             </div>
             <div class="px-4 py-2 bg-teal-50 dark:bg-teal-950/40 rounded-2xl border border-teal-100 dark:border-teal-900/50">
-                <span class="text-[10px] font-black uppercase tracking-widest text-teal-600 dark:text-teal-400 block">Tipe Kampanye</span>
+                <span class="text-[10px] font-semibold tracking-normal text-teal-600 dark:text-teal-400 block">Tipe Kampanye</span>
                 <span class="text-sm font-bold text-teal-800 dark:text-teal-300 capitalize">{{ $campaign->type }}</span>
             </div>
         </div>
@@ -47,10 +47,10 @@
         <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] border border-gray-100 dark:border-gray-700 p-8 shadow-sm">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div class="lg:col-span-2 space-y-4">
-                    <span class="inline-block px-3 py-1 bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 rounded-full text-[10px] font-black uppercase tracking-widest">
+                    <span class="inline-block px-3 py-1 bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 rounded-full text-[10px] font-semibold tracking-normal">
                         {{ $campaign->type }}
                     </span>
-                    <h3 class="font-black text-2xl text-gray-800 dark:text-white leading-tight">
+                    <h3 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
                         {{ $campaign->title }}
                     </h3>
                     <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
@@ -58,19 +58,19 @@
                     </p>
                 </div>
                 <div class="bg-gray-50 dark:bg-gray-900/40 rounded-[2rem] p-6 border border-gray-100 dark:border-gray-800 space-y-4">
-                    <h4 class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">
+                    <h4 class="text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">
                         Keuangan Kampanye
                     </h4>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <span class="text-[10px] font-bold text-gray-400 dark:text-gray-500 block">Terkumpul</span>
-                            <span class="text-lg font-black text-teal-600 dark:text-teal-400">
+                            <span class="text-lg font-semibold text-teal-600 dark:text-teal-400">
                                 Rp {{ number_format($campaign->collected_amount, 0, ',', '.') }}
                             </span>
                         </div>
                         <div>
                             <span class="text-[10px] font-bold text-gray-400 dark:text-gray-500 block">Target</span>
-                            <span class="text-lg font-black text-gray-700 dark:text-gray-300">
+                            <span class="text-lg font-semibold text-gray-700 dark:text-gray-300">
                                 @if($campaign->target_amount > 0)
                                     Rp {{ number_format($campaign->target_amount, 0, ',', '.') }}
                                 @else
@@ -93,7 +93,7 @@
                             </div>
                         </div>
                     @else
-                        <div class="flex items-center space-x-1.5 text-xs text-teal-600 dark:text-teal-400 font-bold uppercase tracking-widest">
+                        <div class="flex items-center space-x-1.5 text-xs text-teal-600 dark:text-teal-400 font-bold tracking-normal">
                             <span class="inline-block w-2.5 h-2.5 bg-teal-500 rounded-full animate-pulse"></span>
                             <span>Menerima Donasi Tanpa Batas</span>
                         </div>
@@ -106,19 +106,19 @@
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div class="bg-gray-100 dark:bg-gray-800 p-1.5 rounded-2xl flex items-center space-x-1 w-full md:w-auto border border-gray-200/50 dark:border-gray-700">
                 <a href="{{ route('admin.finance.charity.donors', $campaign->id) }}" 
-                   class="px-5 py-2 text-xs font-black uppercase tracking-wider rounded-xl transition-all {{ !$status ? 'bg-white dark:bg-gray-700 text-teal-600 dark:text-white shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200' }}">
+                   class="px-5 py-2 text-xs font-semibold tracking-normal rounded-xl transition-all {{ !$status ? 'bg-white dark:bg-gray-700 text-teal-600 dark:text-white shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200' }}">
                     Semua
                 </a>
                 <a href="{{ route('admin.finance.charity.donors', $campaign->id) }}?status=pending" 
-                   class="px-5 py-2 text-xs font-black uppercase tracking-wider rounded-xl transition-all {{ $status === 'pending' ? 'bg-white dark:bg-gray-700 text-teal-600 dark:text-white shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200' }}">
+                   class="px-5 py-2 text-xs font-semibold tracking-normal rounded-xl transition-all {{ $status === 'pending' ? 'bg-white dark:bg-gray-700 text-teal-600 dark:text-white shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200' }}">
                     Pending
                 </a>
                 <a href="{{ route('admin.finance.charity.donors', $campaign->id) }}?status=verified" 
-                   class="px-5 py-2 text-xs font-black uppercase tracking-wider rounded-xl transition-all {{ $status === 'verified' ? 'bg-white dark:bg-gray-700 text-teal-600 dark:text-white shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200' }}">
+                   class="px-5 py-2 text-xs font-semibold tracking-normal rounded-xl transition-all {{ $status === 'verified' ? 'bg-white dark:bg-gray-700 text-teal-600 dark:text-white shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200' }}">
                     Verified
                 </a>
                 <a href="{{ route('admin.finance.charity.donors', $campaign->id) }}?status=cancelled" 
-                   class="px-5 py-2 text-xs font-black uppercase tracking-wider rounded-xl transition-all {{ $status === 'cancelled' ? 'bg-white dark:bg-gray-700 text-teal-600 dark:text-white shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200' }}">
+                   class="px-5 py-2 text-xs font-semibold tracking-normal rounded-xl transition-all {{ $status === 'cancelled' ? 'bg-white dark:bg-gray-700 text-teal-600 dark:text-white shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200' }}">
                     Dibatalkan
                 </a>
             </div>
@@ -132,7 +132,7 @@
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-100 dark:divide-gray-700">
                     <thead>
-                        <tr class="bg-gray-50/50 dark:bg-gray-900/30 text-left text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest">
+                        <tr class="bg-gray-50/50 dark:bg-gray-900/30 text-left text-[10px] font-semibold text-gray-400 dark:text-gray-500 tracking-normal">
                             <th class="px-8 py-5">No. Resi</th>
                             <th class="px-6 py-5">Donatur</th>
                             <th class="px-6 py-5 text-right">Jumlah</th>
@@ -150,8 +150,8 @@
                                 </td>
                                 <td class="px-6 py-6">
                                     @if($donation->is_anonymous)
-                                        <p class="font-black text-gray-800 dark:text-white flex items-center">
-                                            <span class="inline-block px-2 py-0.5 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded text-[9px] font-black uppercase mr-1.5 tracking-wider">
+                                        <p class="font-semibold text-gray-800 dark:text-white flex items-center">
+                                            <span class="inline-block px-2 py-0.5 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded text-[9px] font-semibold uppercase mr-1.5 tracking-wider">
                                                 Anonim
                                             </span>
                                             Hamba Allah
@@ -160,7 +160,7 @@
                                             User: {{ $donation->user?->name ?? 'N/A' }}
                                         </p>
                                     @else
-                                        <p class="font-black text-gray-800 dark:text-white">
+                                        <p class="font-semibold text-gray-800 dark:text-white">
                                             {{ $donation->donor_name ?? $donation->user?->name }}
                                         </p>
                                         @if($donation->donor_name && $donation->user)
@@ -170,23 +170,23 @@
                                         @endif
                                     @endif
                                 </td>
-                                <td class="px-6 py-6 text-right font-black text-teal-600 dark:text-teal-400">
+                                <td class="px-6 py-6 text-right font-semibold text-teal-600 dark:text-teal-400">
                                     Rp {{ number_format($donation->amount, 0, ',', '.') }}
                                 </td>
                                 <td class="px-6 py-6 text-center">
                                     @switch($donation->payment_method)
                                         @case('transfer')
-                                            <span class="inline-block px-3 py-1 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-full text-[10px] font-black uppercase tracking-widest">
+                                            <span class="inline-block px-3 py-1 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-full text-[10px] font-semibold tracking-normal">
                                                 Transfer
                                             </span>
                                             @break
                                         @case('wadiah_wallet')
-                                            <span class="inline-block px-3 py-1 bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 rounded-full text-[10px] font-black uppercase tracking-widest">
+                                            <span class="inline-block px-3 py-1 bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 rounded-full text-[10px] font-semibold tracking-normal">
                                                 E-Wallet
                                             </span>
                                             @break
                                         @case('cash')
-                                            <span class="inline-block px-3 py-1 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 rounded-full text-[10px] font-black uppercase tracking-widest">
+                                            <span class="inline-block px-3 py-1 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 rounded-full text-[10px] font-semibold tracking-normal">
                                                 Tunai
                                             </span>
                                             @break
@@ -195,17 +195,17 @@
                                 <td class="px-6 py-6 text-center">
                                     @switch($donation->status)
                                         @case('pending')
-                                            <span class="inline-block px-3 py-1 bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400 rounded-full text-[10px] font-black tracking-widest uppercase">
+                                            <span class="inline-block px-3 py-1 bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400 rounded-full text-[10px] font-semibold tracking-normal">
                                                 Pending
                                             </span>
                                             @break
                                         @case('verified')
-                                            <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 rounded-full text-[10px] font-black tracking-widest uppercase">
+                                            <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 rounded-full text-[10px] font-semibold tracking-normal">
                                                 Verified
                                             </span>
                                             @break
                                         @case('cancelled')
-                                            <span class="inline-block px-3 py-1 bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-400 rounded-full text-[10px] font-black tracking-widest uppercase">
+                                            <span class="inline-block px-3 py-1 bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-400 rounded-full text-[10px] font-semibold tracking-normal">
                                                 Dibatalkan
                                             </span>
                                             @break
@@ -289,7 +289,7 @@
              style="display: none;"
              @keydown.escape.window="showEvidenceModal = false">
             
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] border border-gray-200 dark:border-gray-700 shadow-2xl max-w-lg w-full overflow-hidden transform transition-all"
+            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] border border-gray-200 dark:border-gray-700 shadow-[0_12px_32px_rgba(0,0,0,0.08)] max-w-lg w-full overflow-hidden transform transition-all"
                  @click.away="showEvidenceModal = false"
                  x-transition:enter="ease-out duration-300"
                  x-transition:enter-start="opacity-0 scale-95"
@@ -300,8 +300,8 @@
                 
                 <div class="p-6 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center bg-gray-50/50 dark:bg-gray-900/20">
                     <div>
-                        <h4 class="font-black text-gray-800 dark:text-white text-base">Bukti Transfer</h4>
-                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-0.5">Konfirmasi Pembayaran Transfer Bank</p>
+                        <h4 class="font-semibold text-gray-800 dark:text-white text-base">Bukti Transfer</h4>
+                        <p class="text-[10px] text-gray-400 font-bold tracking-normal mt-0.5">Konfirmasi Pembayaran Transfer Bank</p>
                     </div>
                     <button @click="showEvidenceModal = false" class="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-xl transition-all">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

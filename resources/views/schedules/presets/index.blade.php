@@ -54,12 +54,12 @@
 
                     @if($selectedPreset)
                         <div class="bg-white rounded-[2rem] p-8 shadow-sm border border-gray-100">
-                            <h3 class="text-xl font-extrabold text-gray-800 mb-6">Setup Sesi: {{ $selectedPreset->name }}</h3>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-6">Setup Sesi: {{ $selectedPreset->name }}</h3>
                             
                             <div class="overflow-x-auto">
                                 <table class="min-w-full">
                                     <thead>
-                                        <tr class="text-left text-xs font-bold text-gray-400 uppercase tracking-widest">
+                                        <tr class="text-left text-xs font-bold text-gray-400 tracking-normal">
                                             <th class="pb-4">Sesi Ke-</th>
                                             <th class="pb-4">Jam Mulai</th>
                                             <th class="pb-4">Jam Selesai</th>
@@ -104,7 +104,7 @@
 
     <!-- Modal Buat Preset -->
     <div id="modal-preset" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full shadow-[0_12px_32px_rgba(0,0,0,0.08)]">
             <h3 class="text-xl font-bold text-gray-800 mb-4">Buat Preset Baru</h3>
             <form action="{{ route('schedules.presets.store') }}" method="POST">
                 @csrf

@@ -27,14 +27,14 @@
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-gray-50">
                                 <tr>
-                                    <th class="px-6 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider w-16">No</th>
-                                    <th class="px-6 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Nama Siswa</th>
-                                    <th class="px-6 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Kelas</th>
-                                    <th class="px-6 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Mata Pelajaran</th>
-                                    <th class="px-6 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Penilaian</th>
-                                    <th class="px-6 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider w-20">KKM</th>
-                                    <th class="px-6 py-4 text-center text-xs font-black text-red-600 uppercase tracking-wider w-24">Skor Awal</th>
-                                    <th class="px-6 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider w-36">Aksi</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal w-16">No</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal">Nama Siswa</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal">Kelas</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal">Mata Pelajaran</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal">Penilaian</th>
+                                    <th class="px-6 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal w-20">KKM</th>
+                                    <th class="px-6 py-4 text-center text-xs font-semibold text-red-600 tracking-normal w-24">Skor Awal</th>
+                                    <th class="px-6 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal w-36">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody class="bg-white divide-y divide-gray-200">

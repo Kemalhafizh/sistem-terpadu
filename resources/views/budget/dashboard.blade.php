@@ -3,9 +3,9 @@
 @section('content')
 <div class="space-y-6">
     <!-- Header -->
-    <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700/80 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700/80 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-            <h1 class="text-2xl font-black text-gray-900 dark:text-white flex items-center gap-3">
+            <h1 class="text-2xl font-semibold text-gray-900 dark:text-white flex items-center gap-3">
                 <svg class="w-7 h-7 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                 {{ __('RKAS / RAPBS Sekolah') }}
             </h1>
@@ -30,23 +30,23 @@
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
             <span class="text-xs font-bold text-gray-400 uppercase">Total Pendapatan Direncanakan</span>
-            <p class="text-xl font-black text-emerald-600 mt-1">{{ $activePlan ? 'Rp '.number_format($activePlan->total_revenue_planned, 0, ',', '.') : '–' }}</p>
+            <p class="text-xl font-semibold text-emerald-600 mt-1">{{ $activePlan ? 'Rp '.number_format($activePlan->total_revenue_planned, 0, ',', '.') : '–' }}</p>
         </div>
         <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
             <span class="text-xs font-bold text-gray-400 uppercase">Total Belanja Direncanakan</span>
-            <p class="text-xl font-black text-red-500 mt-1">{{ $activePlan ? 'Rp '.number_format($activePlan->total_expense_planned, 0, ',', '.') : '–' }}</p>
+            <p class="text-xl font-semibold text-red-500 mt-1">{{ $activePlan ? 'Rp '.number_format($activePlan->total_expense_planned, 0, ',', '.') : '–' }}</p>
         </div>
         <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
             <span class="text-xs font-bold text-gray-400 uppercase">{{ __('Surplus / Defisit Rencana') }}</span>
             @php $net = $activePlan ? $activePlan->total_revenue_planned - $activePlan->total_expense_planned : null; @endphp
-            <p class="text-xl font-black {{ ($net ?? 0) >= 0 ? 'text-teal-600' : 'text-rose-600' }} mt-1">
+            <p class="text-xl font-semibold {{ ($net ?? 0) >= 0 ? 'text-teal-600' : 'text-rose-600' }} mt-1">
                 {{ $net === null ? '–' : 'Rp '.number_format($net, 0, ',', '.') }}
             </p>
         </div>
         <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
             <span class="text-xs font-bold text-gray-400 uppercase">Status RAPBS Aktif</span>
             <p class="text-sm font-bold mt-2">
-                <span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-black uppercase">
+                <span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-semibold uppercase">
                     {{ $activePlan ? __('budget.status.'.$activePlan->status) : '–' }}
                 </span>
             </p>
@@ -54,8 +54,8 @@
     </div>
 
     <!-- Active RAPBS List Table -->
-    <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700/80 shadow-sm overflow-hidden p-6 space-y-4">
-        <h3 class="text-base font-black text-gray-900 dark:text-white">Daftar Dokumen RAPBS Multi-Tahun</h3>
+    <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700/80 shadow-sm overflow-hidden p-6 space-y-4">
+        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Daftar Dokumen RAPBS Multi-Tahun</h3>
 
         <div class="overflow-x-auto">
             <table class="w-full text-left text-sm text-gray-600 dark:text-gray-300">

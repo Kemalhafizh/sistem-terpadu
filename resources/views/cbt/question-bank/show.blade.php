@@ -8,7 +8,7 @@
     <div class="max-w-4xl space-y-6">
         <x-page-header title="Detail Soal" :subtitle="($questionBank->subject?->name ?? '-').' · Kelas '.$questionBank->grade_level.' · '.$typeLabel.' · '.$difficultyLabel">
             <x-slot name="actions">
-                <a href="{{ route('cbt.question-banks.edit', $questionBank) }}" class="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl py-2.5 px-5 text-sm font-bold">Edit</a>
+                <a href="{{ route('cbt.question-banks.edit', $questionBank) }}" class="bg-primary-600 hover:bg-primary-700 text-white rounded-xl py-2.5 px-5 text-sm font-bold">Edit</a>
                 <a href="{{ route('cbt.question-banks.index') }}" class="text-sm font-bold text-gray-600 dark:text-gray-300">Kembali</a>
             </x-slot>
         </x-page-header>
@@ -26,14 +26,14 @@
                     @foreach ($questionBank->options ?? [] as $key => $option)
                         @php($correct = (string) $key === (string) $questionBank->correct_answer)
                         <li @class(['flex gap-3 items-start rounded-xl border p-3 text-sm', 'border-emerald-300 bg-emerald-50 dark:bg-emerald-900/20' => $correct, 'border-gray-200 dark:border-gray-700' => ! $correct])>
-                            <span class="font-black {{ $correct ? 'text-emerald-700 dark:text-emerald-400' : 'text-gray-500' }}">{{ $key }}.</span>
+                            <span class="font-semibold {{ $correct ? 'text-emerald-700 dark:text-emerald-400' : 'text-gray-500' }}">{{ $key }}.</span>
                             <span class="text-gray-800 dark:text-gray-200">{{ $option }}</span>
                             @if ($correct)<span class="ml-auto text-xs font-bold text-emerald-700 dark:text-emerald-400">Kunci</span>@endif
                         </li>
                     @endforeach
                 </ul>
             @elseif ($questionBank->type === 'true_false')
-                <p class="text-sm">Kunci: <span class="font-black text-emerald-700 dark:text-emerald-400">{{ $questionBank->correct_answer === 'true' ? 'Benar' : 'Salah' }}</span></p>
+                <p class="text-sm">Kunci: <span class="font-semibold text-emerald-700 dark:text-emerald-400">{{ $questionBank->correct_answer === 'true' ? 'Benar' : 'Salah' }}</span></p>
             @else
                 <p class="text-xs font-bold uppercase text-gray-500 mb-1">Rubrik / jawaban acuan</p>
                 <p class="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-line">{{ $questionBank->correct_answer ?: '—' }}</p>

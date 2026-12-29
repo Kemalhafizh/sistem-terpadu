@@ -12,7 +12,7 @@
                     </div>
                     {{ __('Analitik Kehadiran (12 Bulan)') }}
                 </h2>
-                <p class="text-xs text-gray-400 font-bold uppercase tracking-widest mt-1">Drill-Down Data Kehadiran Siswa</p>
+                <p class="text-xs text-gray-400 font-bold tracking-normal mt-1">Drill-Down Data Kehadiran Siswa</p>
             </div>
             <a href="{{ route('analytics.export.attendance') }}" class="px-4 py-2 bg-gray-800 hover:bg-gray-900 dark:bg-white dark:hover:bg-gray-100 dark:text-gray-900 text-white rounded-xl text-sm font-bold shadow-sm transition-all flex items-center gap-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
@@ -26,7 +26,7 @@
     <div class="py-12">
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-8">
             <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
-                <h4 class="text-lg font-black text-gray-900 dark:text-white mb-6">Tren Historis Kehadiran</h4>
+                <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-6">Tren Historis Kehadiran</h4>
                 <div id="attendanceLongTrendChart" class="w-full h-[400px]"></div>
             </div>
         </div>

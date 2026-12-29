@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex justify-between items-center">
-            <h2 class="font-black text-2xl text-gray-800 leading-tight">
+            <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
                 {{ __('Laporan Keterlambatan Pengembalian Buku (Overdue)') }}
             </h2>
             <div class="flex items-center gap-2">
@@ -37,14 +37,14 @@
             <!-- Overdue Table -->
             <div class="bg-white p-6 rounded-[2.5rem] border border-gray-100 shadow-sm space-y-4">
                 <div class="flex justify-between items-center border-b border-gray-50 pb-4">
-                    <h3 class="text-base font-black text-gray-800 uppercase tracking-wider">
+                    <h3 class="text-base font-semibold text-gray-800 tracking-normal">
                         Daftar Peminjaman Melewati Jatuh Tempo
                     </h3>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="border-b border-gray-100 text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                            <tr class="border-b border-gray-100 text-[10px] font-semibold text-gray-400 tracking-normal">
                                 <th class="pb-3 pl-4">SISWA & KELAS</th>
                                 <th class="pb-3">JUDUL BUKU</th>
                                 <th class="pb-3">TANGGAL PINJAM</th>
@@ -59,7 +59,7 @@
                                 <tr class="text-xs text-gray-700">
                                     <!-- Siswa -->
                                     <td class="py-4 pl-4">
-                                        <a href="{{ route('library.reading-history.detail', $loan->student) }}" class="font-black text-gray-900 hover:text-emerald-600 uppercase transition-all block">
+                                        <a href="{{ route('library.reading-history.detail', $loan->student) }}" class="font-semibold text-gray-900 hover:text-emerald-600 uppercase transition-all block">
                                             {{ $loan->student->user->name }}
                                         </a>
                                         <span class="text-[9px] font-bold text-gray-400 block mt-1 uppercase">NIS: {{ $loan->student->nis }} &bull; {{ $loan->student->classroom->name ?? 'Tanpa Kelas' }}</span>
@@ -75,12 +75,12 @@
                                     <td class="py-4 font-bold text-gray-400">{{ $loan->due_at->format('d M Y') }}</td>
                                     
                                     <!-- Hari Terlambat -->
-                                    <td class="py-4 text-center font-black text-red-600">
+                                    <td class="py-4 text-center font-semibold text-red-600">
                                         {{ $loan->daysOverdue() }} hari
                                     </td>
                                     
                                     <!-- Denda -->
-                                    <td class="py-4 text-center font-black text-sm text-red-600">
+                                    <td class="py-4 text-center font-semibold text-sm text-red-600">
                                         Rp {{ number_format($loan->calculateFine(), 0, ',', '.') }}
                                     </td>
                                     
@@ -88,7 +88,7 @@
                                     <td class="py-4 text-center pr-4">
                                         <form action="{{ route('library.loans.remind', $loan) }}" method="POST" class="inline">
                                             @csrf
-                                            <button type="submit" class="px-3.5 py-2 bg-emerald-50 text-emerald-600 border border-emerald-100 rounded-xl font-black text-[10px] hover:bg-emerald-600 hover:text-white transition-all inline-flex items-center gap-1.5 uppercase shadow-sm">
+                                            <button type="submit" class="px-3.5 py-2 bg-emerald-50 text-emerald-600 border border-emerald-100 rounded-xl font-semibold text-[10px] hover:bg-emerald-600 hover:text-white transition-all inline-flex items-center gap-1.5 uppercase shadow-sm">
                                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
                                                 KIRIM WA
                                             </button>

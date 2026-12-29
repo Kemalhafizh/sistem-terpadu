@@ -61,12 +61,12 @@
                             <table class="min-w-full divide-y divide-gray-200 border-b border-gray-200">
                                 <thead class="bg-gray-800 text-white">
                                     <tr>
-                                        <th scope="col" class="px-6 py-4 text-left text-xs font-black uppercase tracking-wider w-16 rounded-tl-xl border-r border-gray-700">No</th>
-                                        <th scope="col" class="px-6 py-4 text-left text-xs font-black uppercase tracking-wider border-r border-gray-700">Nama Siswa</th>
-                                        <th scope="col" class="px-6 py-4 text-center text-xs font-black text-amber-300 uppercase tracking-wider w-24 border-r border-gray-700">Nilai Tugas</th>
-                                        <th scope="col" class="px-6 py-4 text-center text-xs font-black text-blue-300 uppercase tracking-wider w-24 border-r border-gray-700">Nilai UH</th>
-                                        <th scope="col" class="px-6 py-4 text-center text-xs font-black text-emerald-300 uppercase tracking-wider w-24 border-r border-gray-700">Nilai PTS</th>
-                                        <th scope="col" class="px-6 py-4 text-center text-xs font-black text-purple-300 uppercase tracking-wider w-24 rounded-tr-xl">Nilai PAS</th>
+                                        <th scope="col" class="px-6 py-4 text-left text-xs font-semibold tracking-normal w-16 rounded-tl-xl border-r border-gray-700">No</th>
+                                        <th scope="col" class="px-6 py-4 text-left text-xs font-semibold tracking-normal border-r border-gray-700">Nama Siswa</th>
+                                        <th scope="col" class="px-6 py-4 text-center text-xs font-semibold text-amber-300 tracking-normal w-24 border-r border-gray-700">Nilai Tugas</th>
+                                        <th scope="col" class="px-6 py-4 text-center text-xs font-semibold text-blue-300 tracking-normal w-24 border-r border-gray-700">Nilai UH</th>
+                                        <th scope="col" class="px-6 py-4 text-center text-xs font-semibold text-emerald-300 tracking-normal w-24 border-r border-gray-700">Nilai PTS</th>
+                                        <th scope="col" class="px-6 py-4 text-center text-xs font-semibold text-purple-300 tracking-normal w-24 rounded-tr-xl">Nilai PAS</th>
                                     </tr>
                                 </thead>
                                 <tbody class="bg-white divide-y divide-gray-200">
@@ -117,7 +117,7 @@
 
                         <div class="p-6 bg-gray-100 border-t border-gray-200 flex justify-between items-center">
                             <p class="text-xs text-gray-500"><b class="text-gray-800">Tips:</b> Gunakan tombol <kbd class="px-2 py-1 bg-white border border-gray-300 rounded-md shadow-sm">Tab</kbd> pada keyboard untuk berpindah ke kotak nilai berikutnya dengan cepat.</p>
-                            <button type="submit" class="inline-flex items-center px-8 py-3 bg-gray-900 border border-transparent rounded-xl font-black text-sm text-white uppercase tracking-widest hover:bg-gray-800 active:bg-gray-900 focus:outline-none focus:ring ring-gray-300 transition ease-in-out duration-150 shadow-lg">
+                            <button type="submit" class="inline-flex items-center px-8 py-3 bg-gray-900 border border-transparent rounded-xl font-semibold text-sm text-white tracking-normal hover:bg-gray-800 active:bg-gray-900 focus:outline-none focus:ring ring-gray-300 transition ease-in-out duration-150 shadow-lg">
                                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
                                 Simpan Semua Nilai
                             </button>

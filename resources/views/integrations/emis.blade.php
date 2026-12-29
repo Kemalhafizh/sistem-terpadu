@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="font-extrabold text-2xl text-slate-900 dark:text-white tracking-tight leading-tight">
+            <h2 class="font-semibold text-2xl text-slate-900 dark:text-white tracking-tight leading-tight">
                 Sinkronisasi Ekspor EMIS Kemenag
             </h2>
             <a href="{{ route('admin.integrations.index') }}" class="inline-flex items-center px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
@@ -38,7 +38,7 @@
 
                         @if($type === 'students')
                             <div>
-                                <label for="classroom_id" class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">Filter Rombel Kelas</label>
+                                <label for="classroom_id" class="block text-xs font-bold text-slate-600 dark:text-slate-300 tracking-normal mb-2">Filter Rombel Kelas</label>
                                 <select name="classroom_id" id="classroom_id" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl py-2.5 px-3 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-cyan-500">
                                     <option value="">Semua Kelas</option>
                                     @foreach($classrooms as $cls)
@@ -77,7 +77,7 @@
                     <div class="overflow-x-auto">
                         <table class="w-full text-start border-collapse">
                             <thead>
-                                <tr class="border-b border-slate-200 dark:border-slate-700 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                <tr class="border-b border-slate-200 dark:border-slate-700 text-xs font-bold tracking-normal text-slate-500 dark:text-slate-400">
                                     @if($type === 'students')
                                         <th class="pb-3 text-start">NISN</th>
                                         <th class="pb-3 text-start">Nama Lengkap</th>

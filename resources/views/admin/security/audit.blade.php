@@ -48,7 +48,7 @@
                                     class="transition-all duration-1000 ease-out" />
                         </svg>
                         <div class="absolute text-center">
-                            <span class="text-4xl font-extrabold text-white" x-text="score + '%'"></span>
+                            <span class="text-4xl font-semibold text-white" x-text="score + '%'"></span>
                             <span class="block text-[10px] uppercase font-bold tracking-wider mt-0.5" 
                                   :class="score >= 90 ? 'text-emerald-400' : (score >= 70 ? 'text-amber-400' : 'text-rose-400')">
                                 <span x-show="score >= 90">Sangat Aman</span>
@@ -70,7 +70,7 @@
                             @elseif(!$report['rate_limiting']['login_throttled'])
                                 <i class="fa-solid fa-lock text-amber-400 mr-1.5"></i> Aktifkan rate limiting pada form login untuk mencegah serangan brute force.
                             @else
-                                <i class="fa-solid fa-circle-info text-indigo-400 mr-1.5"></i> Selesaikan sisa pemeriksaan parameter untuk mencapai kepatuhan 100%.
+                                <i class="fa-solid fa-circle-info text-primary-400 mr-1.5"></i> Selesaikan sisa pemeriksaan parameter untuk mencapai kepatuhan 100%.
                             @endif
                         </p>
                     </div>
@@ -80,13 +80,13 @@
                 <div class="lg:col-span-2 bg-slate-800/50 backdrop-blur-xl border border-slate-700/50 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
                     <div>
                         <h3 class="text-md font-semibold text-slate-200 mb-4 flex items-center">
-                            <i class="fa-solid fa-list-check text-indigo-400 mr-2"></i> Ringkasan Kategori Audit
+                            <i class="fa-solid fa-list-check text-primary-400 mr-2"></i> Ringkasan Kategori Audit
                         </h3>
                         <div class="space-y-4">
                             <!-- Environment Variables Security -->
                             <div class="flex items-center justify-between p-3.5 bg-slate-900/25 border border-slate-700/40 rounded-xl hover:bg-slate-900/40 transition-colors">
                                 <div class="flex items-center space-x-3">
-                                    <div class="p-2 rounded-lg bg-indigo-500/10 border border-indigo-500/25 text-indigo-400">
+                                    <div class="p-2 rounded-lg bg-primary-500/10 border border-primary-500/25 text-primary-400">
                                         <i class="fa-solid fa-cube text-sm"></i>
                                     </div>
                                     <div>
@@ -145,13 +145,13 @@
                     <div class="grid grid-cols-2 gap-4 mt-6 pt-4 border-t border-slate-700/30">
                         <div class="text-center p-3 bg-slate-900/30 rounded-xl border border-slate-700/20">
                             <span class="text-2xl font-bold text-white">{{ $report['routes']['total_routes'] }}</span>
-                            <span class="block text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Total Rute Terdaftar</span>
+                            <span class="block text-[10px] text-slate-400 tracking-normal mt-0.5">Total Rute Terdaftar</span>
                         </div>
                         <div class="text-center p-3 bg-slate-900/30 rounded-xl border border-slate-700/20">
                             <span class="text-2xl font-bold {{ $report['routes']['passed'] ? 'text-emerald-400' : 'text-rose-400' }}">
                                 {{ count($report['routes']['vulnerable']) }}
                             </span>
-                            <span class="block text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Rute Sensitif Terbuka</span>
+                            <span class="block text-[10px] text-slate-400 tracking-normal mt-0.5">Rute Sensitif Terbuka</span>
                         </div>
                     </div>
                 </div>
@@ -165,9 +165,9 @@
                 <div class="bg-slate-800/50 backdrop-blur-xl border border-slate-700/50 rounded-2xl overflow-hidden shadow-xl">
                     <div class="px-6 py-5 border-b border-slate-700/50 bg-slate-900/20 flex items-center justify-between">
                         <h3 class="text-md font-semibold text-white flex items-center">
-                            <i class="fa-solid fa-cube text-indigo-400 mr-2"></i> Environment & Konfigurasi
+                            <i class="fa-solid fa-cube text-primary-400 mr-2"></i> Environment & Konfigurasi
                         </h3>
-                        <span class="bg-indigo-500/10 text-indigo-400 text-[10px] px-2.5 py-1 rounded-full font-bold border border-indigo-500/20 uppercase">
+                        <span class="bg-primary-500/10 text-primary-400 text-[10px] px-2.5 py-1 rounded-full font-bold border border-primary-500/20 uppercase">
                             Config
                         </span>
                     </div>
@@ -337,10 +337,10 @@
                         <table class="min-w-full divide-y divide-slate-700/50">
                             <thead class="bg-slate-900/50">
                                 <tr>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">Method</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">URI / Path</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">Middleware Terdaftar</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider text-right">Rekomendasi Tindakan</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-400 tracking-normal">Method</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-400 tracking-normal">URI / Path</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-400 tracking-normal">Middleware Terdaftar</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-400 tracking-normal text-right">Rekomendasi Tindakan</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-700/50 bg-slate-800/20">

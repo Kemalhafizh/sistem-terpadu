@@ -26,10 +26,10 @@
             @endif
 
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm space-y-5">
-                <h3 class="text-sm font-black text-slate-800 dark:text-white tracking-tight">Informasi Soal</h3>
+                <h3 class="text-sm font-semibold text-slate-800 dark:text-white tracking-tight">Informasi Soal</h3>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                     <div class="space-y-1.5">
-                        <label class="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Mata Pelajaran *</label>
+                        <label class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Mata Pelajaran *</label>
                         <select name="subject_id" required class="w-full text-xs font-semibold rounded-xl border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-950/50 text-gray-800 dark:text-white py-2.5 focus:border-blue-500 transition-all">
                             @foreach($subjects as $s)
                                 <option value="{{ $s->id }}" {{ old('subject_id', $questionBank->subject_id) == $s->id ? 'selected' : '' }}>{{ $s->name }}</option>
@@ -37,7 +37,7 @@
                         </select>
                     </div>
                     <div class="space-y-1.5">
-                        <label class="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tingkat Kelas *</label>
+                        <label class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Tingkat Kelas *</label>
                         <select name="grade_level" required class="w-full text-xs font-semibold rounded-xl border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-950/50 text-gray-800 dark:text-white py-2.5 focus:border-blue-500 transition-all">
                             @foreach(['X','XI','XII'] as $g)
                                 <option value="{{ $g }}" {{ old('grade_level', $questionBank->grade_level) == $g ? 'selected' : '' }}>Kelas {{ $g }}</option>
@@ -45,7 +45,7 @@
                         </select>
                     </div>
                     <div class="space-y-1.5">
-                        <label class="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tipe Soal *</label>
+                        <label class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Tipe Soal *</label>
                         <select name="type" required x-model="questionType" class="w-full text-xs font-semibold rounded-xl border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-950/50 text-gray-800 dark:text-white py-2.5 focus:border-blue-500 transition-all">
                             <option value="multiple_choice">Pilihan Ganda</option>
                             <option value="true_false">Benar / Salah</option>
@@ -55,7 +55,7 @@
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div class="space-y-1.5">
-                        <label class="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tingkat Kesulitan *</label>
+                        <label class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Tingkat Kesulitan *</label>
                         <select name="difficulty" required class="w-full text-xs font-semibold rounded-xl border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-950/50 text-gray-800 dark:text-white py-2.5 focus:border-blue-500 transition-all">
                             @foreach(['easy' => 'Mudah', 'medium' => 'Sedang', 'hard' => 'Sulit'] as $k => $v)
                                 <option value="{{ $k }}" {{ old('difficulty', $questionBank->difficulty) == $k ? 'selected' : '' }}>{{ $v }}</option>
@@ -63,21 +63,21 @@
                         </select>
                     </div>
                     <div class="space-y-1.5">
-                        <label class="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Kode KD (Opsional)</label>
+                        <label class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Kode KD (Opsional)</label>
                         <input type="text" name="competency_code" value="{{ old('competency_code', $questionBank->competency_code) }}" class="w-full text-xs font-semibold rounded-xl border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-950/50 text-gray-800 dark:text-white py-2.5 focus:border-blue-500 transition-all">
                     </div>
                 </div>
             </div>
 
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm space-y-5">
-                <h3 class="text-sm font-black text-slate-800 dark:text-white tracking-tight">Konten Soal</h3>
+                <h3 class="text-sm font-semibold text-slate-800 dark:text-white tracking-tight">Konten Soal</h3>
                 <div class="space-y-1.5">
-                    <label class="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Teks Pertanyaan *</label>
+                    <label class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Teks Pertanyaan *</label>
                     <textarea name="question_text" id="question_text_edit" rows="4" required class="w-full text-xs font-semibold rounded-xl border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-950/50 text-gray-800 dark:text-white py-2.5 focus:border-blue-500 transition-all">{{ old('question_text', $questionBank->question_text) }}</textarea>
                     <x-latex-toolbar target-id="question_text_edit" />
                 </div>
                 <div class="space-y-1.5">
-                    <label class="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Gambar Soal (Opsional)</label>
+                    <label class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Gambar Soal (Opsional)</label>
                     @if($questionBank->question_image)
                         <div class="mb-2"><img src="{{ Storage::url($questionBank->question_image) }}" alt="Gambar soal" class="w-32 h-32 object-cover rounded-xl border border-slate-200 dark:border-slate-700"></div>
                     @endif
@@ -85,18 +85,18 @@
                 </div>
 
                 <div x-show="questionType === 'multiple_choice'" x-transition class="space-y-3">
-                    <label class="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Opsi Jawaban *</label>
+                    <label class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Opsi Jawaban *</label>
                     @php $opts = old('options', $questionBank->options ?? []); @endphp
                     @foreach(['A','B','C','D','E'] as $opt)
                         <div class="flex items-center gap-3">
-                            <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs font-black text-slate-600 dark:text-slate-300 shrink-0">{{ $opt }}</span>
+                            <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs font-semibold text-slate-600 dark:text-slate-300 shrink-0">{{ $opt }}</span>
                             <input type="text" name="options[{{ $opt }}]" value="{{ $opts[$opt] ?? '' }}" placeholder="Opsi {{ $opt }}" class="flex-1 text-xs font-semibold rounded-xl border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-950/50 text-gray-800 dark:text-white py-2.5 focus:border-blue-500 transition-all">
                         </div>
                     @endforeach
                 </div>
 
                 <div class="space-y-1.5">
-                    <label class="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Jawaban Benar *</label>
+                    <label class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Jawaban Benar *</label>
                     <template x-if="questionType === 'multiple_choice'">
                         <select name="correct_answer" required class="w-full text-xs font-semibold rounded-xl border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-950/50 text-gray-800 dark:text-white py-2.5 focus:border-blue-500 transition-all">
                             @foreach(['A','B','C','D','E'] as $opt)
@@ -116,13 +116,13 @@
                 </div>
 
                 <div class="space-y-1.5">
-                    <label class="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Pembahasan (Opsional)</label>
+                    <label class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Pembahasan (Opsional)</label>
                     <textarea name="explanation" rows="3" class="w-full text-xs font-semibold rounded-xl border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-950/50 text-gray-800 dark:text-white py-2.5 focus:border-blue-500 transition-all">{{ old('explanation', $questionBank->explanation) }}</textarea>
                 </div>
             </div>
 
             <div class="flex justify-end">
-                <button type="submit" class="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl text-sm font-extrabold shadow-lg shadow-blue-500/20 transition-all flex items-center gap-2 border border-blue-500/25">
+                <button type="submit" class="px-6 py-3 bg-gradient-to-r from-blue-600 to-primary-600 hover:from-blue-700 hover:to-primary-700 text-white rounded-xl text-sm font-semibold shadow-lg shadow-blue-500/20 transition-all flex items-center gap-2 border border-blue-500/25">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
                     Perbarui Soal
                 </button>

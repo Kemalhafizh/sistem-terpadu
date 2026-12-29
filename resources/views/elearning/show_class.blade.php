@@ -25,16 +25,16 @@
             <div class="bg-gradient-to-r {{ $elearningClass->is_archived ? 'from-slate-700 to-slate-900' : 'from-emerald-800 to-emerald-950' }} text-white rounded-[2rem] p-6 sm:p-10 shadow-lg relative overflow-hidden">
                 <div class="relative z-10 space-y-3">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="inline-flex px-2.5 py-1 bg-emerald-600/30 text-emerald-300 rounded text-[10px] font-black uppercase tracking-wider">
+                        <span class="inline-flex px-2.5 py-1 bg-emerald-600/30 text-emerald-300 rounded text-[10px] font-semibold tracking-normal">
                             {{ $elearningClass->subject?->name }}
                         </span>
                         @if($elearningClass->is_archived)
-                            <span class="inline-flex px-2.5 py-1 bg-red-600/30 text-red-300 rounded text-[10px] font-black uppercase tracking-wider">
+                            <span class="inline-flex px-2.5 py-1 bg-red-600/30 text-red-300 rounded text-[10px] font-semibold tracking-normal">
                                 Diarsipkan
                             </span>
                         @endif
                     </div>
-                    <h3 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">{{ $elearningClass->name }}</h3>
+                    <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight leading-tight">{{ $elearningClass->name }}</h3>
                     <p class="text-xs sm:text-sm text-emerald-200">
                         Kelas Fisik: <strong class="text-white">{{ $elearningClass->classroom?->name }}</strong>
                         <span class="mx-2">|</span>
@@ -50,13 +50,13 @@
 
             <!-- Tabbed Navigation -->
             <div class="flex p-1 bg-gray-100 dark:bg-slate-800 rounded-2xl max-w-md">
-                <button @click="activeTab = 'stream'" :class="activeTab === 'stream' ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm' : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'" class="flex-1 py-2.5 text-center text-xs font-black uppercase tracking-wider rounded-xl transition-all">
+                <button @click="activeTab = 'stream'" :class="activeTab === 'stream' ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm' : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'" class="flex-1 py-2.5 text-center text-xs font-semibold tracking-normal rounded-xl transition-all">
                     Aktivitas Kelas
                 </button>
-                <button @click="activeTab = 'materials'" :class="activeTab === 'materials' ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm' : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'" class="flex-1 py-2.5 text-center text-xs font-black uppercase tracking-wider rounded-xl transition-all">
+                <button @click="activeTab = 'materials'" :class="activeTab === 'materials' ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm' : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'" class="flex-1 py-2.5 text-center text-xs font-semibold tracking-normal rounded-xl transition-all">
                     Materi Belajar
                 </button>
-                <button @click="activeTab = 'assignments'" :class="activeTab === 'assignments' ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm' : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'" class="flex-1 py-2.5 text-center text-xs font-black uppercase tracking-wider rounded-xl transition-all">
+                <button @click="activeTab = 'assignments'" :class="activeTab === 'assignments' ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm' : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'" class="flex-1 py-2.5 text-center text-xs font-semibold tracking-normal rounded-xl transition-all">
                     Tugas & Ujian
                 </button>
             </div>
@@ -68,8 +68,8 @@
                     <div class="space-y-6">
                         @if($canManageClass)
                             <!-- Quick Action Panel for Teachers -->
-                            <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 shadow-sm border border-gray-100 dark:border-slate-700 space-y-4">
-                                <h4 class="text-sm font-black text-gray-900 dark:text-white uppercase tracking-wider">Aksi Pengajar</h4>
+                            <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-slate-700 space-y-4">
+                                <h4 class="text-sm font-semibold text-gray-900 dark:text-white tracking-normal">Aksi Pengajar</h4>
                                 <div class="grid grid-cols-1 gap-2">
                                     <button @click="activeTab = 'materials'" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold text-center transition-all flex items-center justify-center space-x-2">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
@@ -80,7 +80,7 @@
                                         <span>Terbitkan Tugas/Ujian</span>
                                     </button>
                                     
-                                    <a href="{{ route('elearning.class.progress', $elearningClass->uuid) }}" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold text-center transition-all flex items-center justify-center space-x-2 shadow-sm">
+                                    <a href="{{ route('elearning.class.progress', $elearningClass->uuid) }}" class="px-4 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-xs font-bold text-center transition-all flex items-center justify-center space-x-2 shadow-sm">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2"></path></svg>
                                         <span>Progress Kelas</span>
                                     </a>
@@ -116,12 +116,12 @@
 
                         @if($isElearningStudent && $studentProgress)
                             <!-- Student Progress Card -->
-                            <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 shadow-sm border border-gray-100 dark:border-slate-700 space-y-4">
-                                <h4 class="text-sm font-black text-gray-900 dark:text-white uppercase tracking-wider">Progres Belajar Anda</h4>
+                            <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-slate-700 space-y-4">
+                                <h4 class="text-sm font-semibold text-gray-900 dark:text-white tracking-normal">Progres Belajar Anda</h4>
                                 <div class="space-y-2">
                                     <div class="flex justify-between text-xs font-bold text-gray-700 dark:text-slate-300">
                                         <span>Ketuntasan Kelas</span>
-                                        <span class="text-emerald-600 dark:text-emerald-400 font-extrabold">{{ $studentProgress['completion_percentage'] }}%</span>
+                                        <span class="text-emerald-600 dark:text-emerald-400 font-semibold">{{ $studentProgress['completion_percentage'] }}%</span>
                                     </div>
                                     <div class="w-full h-2 bg-gray-100 dark:bg-slate-900 rounded-full overflow-hidden">
                                         <div class="h-full bg-emerald-500 rounded-full" style="width: {{ $studentProgress['completion_percentage'] }}%"></div>
@@ -140,8 +140,8 @@
                             </div>
                         @endif
 
-                        <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 shadow-sm border border-gray-100 dark:border-slate-700 space-y-4">
-                            <h4 class="text-sm font-black text-gray-900 dark:text-white uppercase tracking-wider">Mata Pelajaran</h4>
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-slate-700 space-y-4">
+                            <h4 class="text-sm font-semibold text-gray-900 dark:text-white tracking-normal">Mata Pelajaran</h4>
                             <div class="flex items-center space-x-3 bg-gray-50 dark:bg-slate-900 p-4 rounded-2xl">
                                 <div class="w-10 h-10 bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center font-bold">
                                     {{ substr($elearningClass->subject?->name ?? 'A', 0, 1) }}
@@ -159,9 +159,9 @@
 
                         <!-- Announcements Section -->
                         <div class="space-y-4">
-                            <h4 class="text-base font-extrabold text-gray-900 dark:text-white">Pengumuman Kelas</h4>
+                            <h4 class="text-base font-semibold text-gray-900 dark:text-white">Pengumuman Kelas</h4>
                             @if($canManageClass)
-                                <form action="{{ route('elearning.announcement.store', $elearningClass->uuid) }}" method="POST" class="bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-3xl p-4 shadow-sm flex gap-3 items-end">
+                                <form action="{{ route('elearning.announcement.store', $elearningClass->uuid) }}" method="POST" class="bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl p-4 shadow-sm flex gap-3 items-end">
                                     @csrf
                                     <div class="flex-1 space-y-1">
                                         <textarea name="content" required rows="2" placeholder="Tulis pengumuman baru untuk kelas..." class="w-full rounded-xl border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-900 text-xs px-4 py-3"></textarea>
@@ -173,20 +173,20 @@
                             @endif
 
                             @if($announcements->isEmpty())
-                                <div class="bg-white/50 dark:bg-slate-800/50 border border-dashed border-gray-200 dark:border-slate-700 rounded-3xl p-6 text-center text-gray-400">
+                                <div class="bg-white/50 dark:bg-slate-800/50 border border-dashed border-gray-200 dark:border-slate-700 rounded-2xl p-6 text-center text-gray-400">
                                     <p class="text-[11px] font-bold">Belum ada pengumuman kelas.</p>
                                 </div>
                             @else
                                 <div class="space-y-3">
                                     @foreach($announcements as $ann)
-                                        <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-gray-100 dark:border-slate-700 shadow-sm relative group">
+                                        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-gray-100 dark:border-slate-700 shadow-sm relative group">
                                             <div class="flex justify-between items-start gap-4">
                                                 <div class="flex items-center space-x-3">
                                                     <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 flex items-center justify-center font-bold text-xs uppercase">
                                                         {{ substr($ann->user?->name ?? 'G', 0, 1) }}
                                                     </div>
                                                     <div>
-                                                        <p class="text-xs font-black text-gray-800 dark:text-white">{{ $ann->user?->name }}</p>
+                                                        <p class="text-xs font-semibold text-gray-800 dark:text-white">{{ $ann->user?->name }}</p>
                                                         <p class="text-[9px] font-bold text-gray-400">{{ $ann->created_at->diffForHumans() }}</p>
                                                     </div>
                                                 </div>
@@ -209,7 +209,7 @@
 
                         <!-- Main Activity Timeline -->
                         <div class="space-y-4">
-                            <h4 class="text-base font-extrabold text-gray-900 dark:text-white">Aliran Aktivitas Terbaru</h4>
+                            <h4 class="text-base font-semibold text-gray-900 dark:text-white">Aliran Aktivitas Terbaru</h4>
 
                             @php
                                 $stream = collect()
@@ -219,34 +219,34 @@
                             @endphp
 
                             @if($stream->isEmpty())
-                                <div class="bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-3xl p-10 text-center text-gray-500">
+                                <div class="bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl p-10 text-center text-gray-500">
                                     <p class="text-xs font-bold">Belum ada aktivitas di kelas virtual ini.</p>
                                 </div>
                             @else
                                 @foreach($stream as $item)
                                     @if($item->type === 'material')
                                         <!-- Material Stream Card -->
-                                        <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-gray-100 dark:border-slate-700 shadow-sm space-y-4">
+                                        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-gray-100 dark:border-slate-700 shadow-sm space-y-4">
                                             <div class="flex items-start justify-between">
                                                 <div class="flex items-center space-x-3">
                                                     <div class="w-10 h-10 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center">
                                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                                                     </div>
                                                     <div>
-                                                        <h5 class="text-sm font-extrabold text-gray-900 dark:text-white leading-tight">Materi Baru Diterbitkan</h5>
-                                                        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">{{ $item->created_at->diffForHumans() }}</p>
+                                                        <h5 class="text-sm font-semibold text-gray-900 dark:text-white leading-tight">Materi Baru Diterbitkan</h5>
+                                                        <p class="text-[10px] font-bold text-gray-400 tracking-normal">{{ $item->created_at->diffForHumans() }}</p>
                                                     </div>
                                                 </div>
                                                 <div class="flex items-center gap-1.5">
                                                     @if($isElearningStudent && $elearningUser->student)
                                                         @php $isViewed = $item->isViewedBy($elearningUser->student); @endphp
                                                         @if($isViewed)
-                                                            <span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded text-[9px] font-black uppercase border border-emerald-500/20">Dibaca </span>
+                                                            <span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded text-[9px] font-semibold uppercase border border-emerald-500/20">Dibaca </span>
                                                         @else
-                                                            <span class="px-2 py-0.5 bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded text-[9px] font-black uppercase border border-amber-500/20">Belum Dibaca</span>
+                                                            <span class="px-2 py-0.5 bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded text-[9px] font-semibold uppercase border border-amber-500/20">Belum Dibaca</span>
                                                         @endif
                                                     @endif
-                                                    <span class="inline-flex px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 rounded text-[9px] font-black uppercase tracking-wider">Materi</span>
+                                                    <span class="inline-flex px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 rounded text-[9px] font-semibold tracking-normal">Materi</span>
                                                 </div>
                                             </div>
                                             <div class="space-y-2">
@@ -265,22 +265,22 @@
                                         </div>
                                     @else
                                         <!-- Assignment Stream Card -->
-                                        <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-gray-100 dark:border-slate-700 shadow-sm space-y-4">
+                                        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-gray-100 dark:border-slate-700 shadow-sm space-y-4">
                                             <div class="flex items-start justify-between">
                                                 <div class="flex items-center space-x-3">
                                                     <div class="w-10 h-10 bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 rounded-xl flex items-center justify-center">
                                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
                                                     </div>
                                                     <div>
-                                                        <h5 class="text-sm font-extrabold text-gray-900 dark:text-white leading-tight">Tugas / Ujian Baru Diterbitkan</h5>
-                                                        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">{{ $item->created_at->diffForHumans() }}</p>
+                                                        <h5 class="text-sm font-semibold text-gray-900 dark:text-white leading-tight">Tugas / Ujian Baru Diterbitkan</h5>
+                                                        <p class="text-[10px] font-bold text-gray-400 tracking-normal">{{ $item->created_at->diffForHumans() }}</p>
                                                     </div>
                                                 </div>
                                                 <div class="flex space-x-1">
                                                     @if($item->is_secure_mode)
-                                                        <span class="inline-flex px-2 py-0.5 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400 rounded text-[9px] font-black uppercase tracking-wider">Aman</span>
+                                                        <span class="inline-flex px-2 py-0.5 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400 rounded text-[9px] font-semibold tracking-normal">Aman</span>
                                                     @endif
-                                                    <span class="inline-flex px-2 py-0.5 bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-400 rounded text-[9px] font-black uppercase tracking-wider">Tugas</span>
+                                                    <span class="inline-flex px-2 py-0.5 bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-400 rounded text-[9px] font-semibold tracking-normal">Tugas</span>
                                                 </div>
                                             </div>
                                             <div class="space-y-2">
@@ -316,8 +316,8 @@
             <div x-show="activeTab === 'materials'" class="space-y-6">
                 <!-- Create Material Form for Teachers -->
                 @if($canManageClass)
-                    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 shadow-sm border border-gray-100 dark:border-slate-700">
-                        <h4 class="text-base font-black text-gray-900 dark:text-white mb-4">Bagikan Materi Belajar Baru</h4>
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-slate-700">
+                        <h4 class="text-base font-semibold text-gray-900 dark:text-white mb-4">Bagikan Materi Belajar Baru</h4>
                         <form action="{{ route('elearning.material.store', $elearningClass->uuid) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
                             @csrf
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -339,7 +339,7 @@
                                 <input type="file" name="file" accept=".pdf,.doc,.docx,.zip" class="w-full text-xs text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100">
                             </div>
                             <div class="pt-2">
-                                <button type="submit" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold shadow-md transition-all">
+                                <button type="submit" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold shadow-md transition-all">
                                     Terbitkan Materi
                                 </button>
                             </div>
@@ -349,15 +349,15 @@
 
                 <!-- List of Materials -->
                 <div class="space-y-4">
-                    <h4 class="text-base font-extrabold text-gray-900 dark:text-white">Materi Pembelajaran Tersedia</h4>
+                    <h4 class="text-base font-semibold text-gray-900 dark:text-white">Materi Pembelajaran Tersedia</h4>
                     @if($materials->isEmpty())
-                        <div class="bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-3xl p-10 text-center text-gray-500">
+                        <div class="bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl p-10 text-center text-gray-500">
                             <p class="text-xs font-bold">Belum ada materi pembelajaran yang dibagikan.</p>
                         </div>
                     @else
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             @foreach($materials as $material)
-                                <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-gray-100 dark:border-slate-700 shadow-sm space-y-4 hover:shadow-md transition-shadow flex flex-col justify-between">
+                                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-gray-100 dark:border-slate-700 shadow-sm space-y-4 hover:shadow-md transition-shadow flex flex-col justify-between">
                                     <div class="space-y-4">
                                         <div class="flex items-start justify-between gap-4">
                                             <div class="flex items-center space-x-3">
@@ -365,16 +365,16 @@
                                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                                                 </div>
                                                 <div>
-                                                    <h5 class="text-sm font-extrabold text-gray-900 dark:text-white leading-tight line-clamp-1">{{ $material->title }}</h5>
+                                                    <h5 class="text-sm font-semibold text-gray-900 dark:text-white leading-tight line-clamp-1">{{ $material->title }}</h5>
                                                     <p class="text-[10px] font-bold text-gray-400">Dibuat {{ $material->created_at->diffForHumans() }}</p>
                                                 </div>
                                             </div>
                                             @if($isElearningStudent && $elearningUser->student)
                                                 @php $isViewed = $material->isViewedBy($elearningUser->student); @endphp
                                                 @if($isViewed)
-                                                    <span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded text-[9px] font-black uppercase border border-emerald-500/20 shrink-0">Dibaca </span>
+                                                    <span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded text-[9px] font-semibold uppercase border border-emerald-500/20 shrink-0">Dibaca </span>
                                                 @else
-                                                    <span class="px-2 py-0.5 bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded text-[9px] font-black uppercase border border-amber-500/20 shrink-0">Baru</span>
+                                                    <span class="px-2 py-0.5 bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded text-[9px] font-semibold uppercase border border-amber-500/20 shrink-0">Baru</span>
                                                 @endif
                                             @endif
                                         </div>
@@ -402,8 +402,8 @@
             <div x-show="activeTab === 'assignments'" class="space-y-6">
                 <!-- Create Assignment Form for Teachers -->
                 @if($canManageClass)
-                    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 shadow-sm border border-gray-100 dark:border-slate-700">
-                        <h4 class="text-base font-black text-gray-900 dark:text-white mb-4">Terbitkan Tugas / Ujian Baru</h4>
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-slate-700">
+                        <h4 class="text-base font-semibold text-gray-900 dark:text-white mb-4">Terbitkan Tugas / Ujian Baru</h4>
                         <form action="{{ route('elearning.assignment.store', $elearningClass->uuid) }}" method="POST" class="space-y-4" x-data="{ isSecure: false }">
                             @csrf
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -440,13 +440,13 @@
                             </div>
 
                             <div x-show="isSecure" class="space-y-1 bg-red-50 dark:bg-red-950/20 border border-red-100 dark:border-red-900/30 p-4 rounded-2xl" style="display:none;">
-                                <label class="text-xs font-black text-red-800 dark:text-red-400 uppercase">Batas Maksimal Pelanggaran Toleransi (Switch Tab / App)</label>
+                                <label class="text-xs font-semibold text-red-800 dark:text-red-400 uppercase">Batas Maksimal Pelanggaran Toleransi (Switch Tab / App)</label>
                                 <input type="number" name="max_violations" value="3" min="1" max="10" class="w-32 rounded-xl border-red-200 dark:border-red-900 bg-white dark:bg-slate-950 text-xs font-bold text-red-700 px-4 py-3">
                                 <p class="text-[10px] text-red-500 mt-1">Apabila siswa keluar layar/pindah aplikasi melebihi batas ini, lembar ujian otomatis terkunci dengan status pelanggaran integritas (locked_cheated).</p>
                             </div>
 
                             <div class="pt-2">
-                                <button type="submit" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold shadow-md transition-all">
+                                <button type="submit" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold shadow-md transition-all">
                                     Terbitkan Tugas / Ujian
                                 </button>
                             </div>
@@ -456,26 +456,26 @@
 
                 <!-- List of Assignments -->
                 <div class="space-y-4">
-                    <h4 class="text-base font-extrabold text-gray-900 dark:text-white">Tugas & Ujian Terjadwal</h4>
+                    <h4 class="text-base font-semibold text-gray-900 dark:text-white">Tugas & Ujian Terjadwal</h4>
                     @if($assignments->isEmpty())
-                        <div class="bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-3xl p-10 text-center text-gray-500">
+                        <div class="bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl p-10 text-center text-gray-500">
                             <p class="text-xs font-bold">Belum ada tugas atau ujian yang diterbitkan.</p>
                         </div>
                     @else
                         <div class="grid grid-cols-1 gap-4">
                             @foreach($assignments as $assignment)
-                                <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-gray-100 dark:border-slate-700 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4 hover:shadow-md transition-all">
+                                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-gray-100 dark:border-slate-700 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4 hover:shadow-md transition-all">
                                     <div class="space-y-2">
                                         <div class="flex items-center space-x-2">
-                                            <h5 class="text-base font-extrabold text-gray-900 dark:text-white">{{ $assignment->title }}</h5>
+                                            <h5 class="text-base font-semibold text-gray-900 dark:text-white">{{ $assignment->title }}</h5>
                                             <div class="flex space-x-1">
                                                 @if($assignment->is_secure_mode)
-                                                    <span class="inline-flex px-2 py-0.5 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400 rounded text-[9px] font-black uppercase tracking-wider">Lock-Down</span>
+                                                    <span class="inline-flex px-2 py-0.5 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400 rounded text-[9px] font-semibold tracking-normal">Lock-Down</span>
                                                 @endif
                                                 @if($assignment->isOverdue())
-                                                    <span class="inline-flex px-2 py-0.5 bg-gray-100 dark:bg-slate-900 text-gray-500 rounded text-[9px] font-black uppercase tracking-wider">Berakhir</span>
+                                                    <span class="inline-flex px-2 py-0.5 bg-gray-100 dark:bg-slate-900 text-gray-500 rounded text-[9px] font-semibold tracking-normal">Berakhir</span>
                                                 @else
-                                                    <span class="inline-flex px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 rounded text-[9px] font-black uppercase tracking-wider">Aktif</span>
+                                                    <span class="inline-flex px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 rounded text-[9px] font-semibold tracking-normal">Aktif</span>
                                                 @endif
                                             </div>
                                         </div>

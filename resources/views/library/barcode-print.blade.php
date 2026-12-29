@@ -36,9 +36,9 @@
 <body class="p-6 sm:p-10">
 
     <!-- Top Action Bar (Hidden on print) -->
-    <div class="no-print max-w-6xl mx-auto mb-8 bg-white p-5 rounded-3xl shadow-lg border border-gray-200 flex items-center justify-between">
+    <div class="no-print max-w-6xl mx-auto mb-8 bg-white p-5 rounded-2xl shadow-lg border border-gray-200 flex items-center justify-between">
         <div>
-            <h1 class="text-xl font-black text-gray-900 tracking-tight">Lembar Cetak Stiker Barcode Buku Perpustakaan</h1>
+            <h1 class="text-xl font-semibold text-gray-900 tracking-tight">Lembar Cetak Stiker Barcode Buku Perpustakaan</h1>
             <p class="text-xs text-gray-500 mt-1">Format grid 3 kolom A4 siap cetak untuk pelabelan buku fisik perpustakaan.</p>
         </div>
         <div class="flex items-center gap-3">
@@ -62,7 +62,7 @@
                     <!-- Header -->
                     <div class="border-b border-gray-200 pb-2 flex items-center justify-between">
                         <div>
-                            <span class="text-[8px] font-black uppercase tracking-widest text-teal-700 block">{{ mb_strtoupper(school_short_name()) }}</span>
+                            <span class="text-[8px] font-semibold tracking-normal text-teal-700 block">{{ mb_strtoupper(school_short_name()) }}</span>
                             <span class="text-[9px] font-bold text-gray-500 uppercase">Perpustakaan Sulaone — SISTA</span>
                         </div>
                         <span class="px-2 py-0.5 bg-gray-100 text-gray-700 rounded text-[9px] font-mono font-bold">
@@ -72,7 +72,7 @@
 
                     <!-- Book Info -->
                     <div>
-                        <h3 class="font-black text-xs text-gray-900 line-clamp-2 leading-snug">{{ $book->title }}</h3>
+                        <h3 class="font-semibold text-xs text-gray-900 line-clamp-2 leading-snug">{{ $book->title }}</h3>
                         <p class="text-[10px] text-gray-500 font-medium mt-0.5 truncate">Penulis: {{ $book->author ?? 'Sekolah' }}</p>
                     </div>
 

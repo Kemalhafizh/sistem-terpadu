@@ -14,10 +14,10 @@
 
 <div class="{{ $class }}">
     @if($label)
-        <label for="{{ $id }}" class="block font-semibold text-sm text-gray-700 dark:text-slate-300 mb-1.5 flex items-center">
+        <label for="{{ $id }}" class="font-medium text-[13px] text-[#3A3A3C] dark:text-[#D1D1D6] mb-1.5 flex items-center">
             {{ $label }}
             @if($required)
-                <span class="text-red-500 ml-1 font-bold" title="Wajib diisi">*</span>
+                <span class="text-[#D70015] dark:text-[#FF6961] ms-1 font-semibold" title="Wajib diisi">*</span>
             @endif
         </label>
     @endif
@@ -29,15 +29,15 @@
 
     {{-- Helper/Description Text --}}
     @if($helperText)
-        <p class="mt-1.5 text-xs text-gray-400 dark:text-slate-400 leading-relaxed font-medium">
+        <p class="mt-1.5 text-xs text-[#636366] dark:text-[#8E8E93] leading-relaxed">
             {{ $helperText }}
         </p>
     @endif
 
     {{-- Validation Error Message --}}
     @error($name)
-        <p class="text-xs text-red-600 dark:text-red-400 mt-1.5 font-bold flex items-center animate-pulse">
-            <svg class="w-3.5 h-3.5 mr-1 text-red-500 dark:text-red-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+        <p class="text-xs text-[#D70015] dark:text-[#FF6961] mt-1.5 font-medium flex items-center">
+            <svg class="w-3.5 h-3.5 me-1 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                 <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
             </svg>
             {{ $message }}

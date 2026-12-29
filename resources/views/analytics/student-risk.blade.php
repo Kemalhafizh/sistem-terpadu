@@ -12,7 +12,7 @@
                     </div>
                     {{ __('Predictive Early Warning System') }}
                 </h2>
-                <p class="text-xs text-gray-400 font-bold uppercase tracking-widest mt-1">Identifikasi Siswa Berisiko Akademis & Perilaku (At-Risk)</p>
+                <p class="text-xs text-gray-400 font-bold tracking-normal mt-1">Identifikasi Siswa Berisiko Akademis & Perilaku (At-Risk)</p>
             </div>
             
             <form action="{{ route('analytics.student-risk') }}" method="GET" class="w-64">
@@ -39,7 +39,7 @@
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 </div>
                 <div>
-                    <h4 class="font-black text-rose-800 dark:text-rose-300 text-lg">Informasi Sistem Prediktif</h4>
+                    <h4 class="font-semibold text-rose-800 dark:text-rose-300 text-lg">Informasi Sistem Prediktif</h4>
                     <p class="text-sm text-rose-700 dark:text-rose-400 mt-1 leading-relaxed">
                         Sistem ini menggunakan algoritma agregasi multivariabel yang menganalisis <strong>3 pilar utama: Nilai Akademik (40%), Kehadiran (30%), dan Poin Pelanggaran (30%)</strong>. 
                         Siswa yang tampil di bawah ini memiliki Skor Risiko <strong>di atas 40%</strong> dan membutuhkan intervensi segera.
@@ -52,7 +52,7 @@
                     <div class="w-24 h-24 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-500 rounded-full flex items-center justify-center mb-6 shadow-sm">
                         <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
-                    <h3 class="text-2xl font-black text-gray-800 dark:text-white mb-2">Kondisi Aman</h3>
+                    <h3 class="text-2xl font-semibold text-gray-800 dark:text-white mb-2">Kondisi Aman</h3>
                     <p class="text-gray-500 max-w-md">Tidak ditemukan siswa dengan skor risiko di atas batas ambang batas waspada pada filter ini.</p>
                 </div>
             @else
@@ -62,10 +62,10 @@
                             <!-- Header Status -->
                             <div class="p-6 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center bg-gray-50 dark:bg-gray-800/50">
                                 <div>
-                                    <h4 class="font-black text-gray-900 dark:text-white text-lg">{{ $risk->student->user->name }}</h4>
-                                    <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">{{ $risk->student->nis }} • {{ $risk->student->classroom->name }}</p>
+                                    <h4 class="font-semibold text-gray-900 dark:text-white text-lg">{{ $risk->student->user->name }}</h4>
+                                    <p class="text-xs font-bold text-gray-500 tracking-normal">{{ $risk->student->nis }} • {{ $risk->student->classroom->name }}</p>
                                 </div>
-                                <div class="w-12 h-12 rounded-full border-4 {{ $risk->color === 'danger' ? 'border-rose-500 text-rose-500' : 'border-amber-500 text-amber-500' }} flex items-center justify-center font-black text-sm">
+                                <div class="w-12 h-12 rounded-full border-4 {{ $risk->color === 'danger' ? 'border-rose-500 text-rose-500' : 'border-amber-500 text-amber-500' }} flex items-center justify-center font-semibold text-sm">
                                     {{ $risk->total_risk_score }}
                                 </div>
                             </div>
@@ -74,7 +74,7 @@
                             <div class="p-6 flex-grow space-y-4">
                                 <div class="flex justify-between items-center">
                                     <span class="text-xs font-bold text-gray-500 uppercase">Risiko Akademik</span>
-                                    <span class="text-sm font-black {{ $risk->academic_risk > 50 ? 'text-rose-500' : 'text-gray-700 dark:text-gray-300' }}">{{ $risk->academic_risk }}%</span>
+                                    <span class="text-sm font-semibold {{ $risk->academic_risk > 50 ? 'text-rose-500' : 'text-gray-700 dark:text-gray-300' }}">{{ $risk->academic_risk }}%</span>
                                 </div>
                                 <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5">
                                     <div class="{{ $risk->academic_risk > 50 ? 'bg-rose-500' : 'bg-gray-400' }} h-1.5 rounded-full" style="width: {{ $risk->academic_risk }}%"></div>
@@ -82,7 +82,7 @@
 
                                 <div class="flex justify-between items-center">
                                     <span class="text-xs font-bold text-gray-500 uppercase">Risiko Kehadiran</span>
-                                    <span class="text-sm font-black {{ $risk->attendance_risk > 50 ? 'text-rose-500' : 'text-gray-700 dark:text-gray-300' }}">{{ $risk->attendance_risk }}%</span>
+                                    <span class="text-sm font-semibold {{ $risk->attendance_risk > 50 ? 'text-rose-500' : 'text-gray-700 dark:text-gray-300' }}">{{ $risk->attendance_risk }}%</span>
                                 </div>
                                 <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5">
                                     <div class="{{ $risk->attendance_risk > 50 ? 'bg-rose-500' : 'bg-gray-400' }} h-1.5 rounded-full" style="width: {{ $risk->attendance_risk }}%"></div>
@@ -90,7 +90,7 @@
 
                                 <div class="flex justify-between items-center">
                                     <span class="text-xs font-bold text-gray-500 uppercase">Risiko Perilaku/Poin</span>
-                                    <span class="text-sm font-black {{ $risk->behavior_risk > 50 ? 'text-rose-500' : 'text-gray-700 dark:text-gray-300' }}">{{ $risk->behavior_risk }}%</span>
+                                    <span class="text-sm font-semibold {{ $risk->behavior_risk > 50 ? 'text-rose-500' : 'text-gray-700 dark:text-gray-300' }}">{{ $risk->behavior_risk }}%</span>
                                 </div>
                                 <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5">
                                     <div class="{{ $risk->behavior_risk > 50 ? 'bg-rose-500' : 'bg-gray-400' }} h-1.5 rounded-full" style="width: {{ $risk->behavior_risk }}%"></div>
@@ -102,7 +102,7 @@
                                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                         </div>
                                         <div>
-                                            <p class="text-[10px] font-black uppercase text-gray-400 tracking-widest mb-1">Rekomendasi Sistem</p>
+                                            <p class="text-[10px] font-semibold uppercase text-gray-400 tracking-widest mb-1">Rekomendasi Sistem</p>
                                             <p class="text-sm font-bold text-gray-700 dark:text-gray-300">{{ $risk->recommendation }}</p>
                                         </div>
                                     </div>

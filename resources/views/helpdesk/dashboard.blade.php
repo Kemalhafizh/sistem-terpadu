@@ -27,8 +27,8 @@
             <!-- Total Laporan -->
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-4 shadow-xs flex items-center justify-between group hover:shadow-md transition-all">
                 <div class="space-y-1">
-                    <p class="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Total Tiket</p>
-                    <h3 class="text-xl font-black text-slate-900 dark:text-white">{{ $total }}</h3>
+                    <p class="text-[9px] font-semibold text-slate-400 dark:text-slate-500 tracking-normal">Total Tiket</p>
+                    <h3 class="text-xl font-semibold text-slate-900 dark:text-white">{{ $total }}</h3>
                 </div>
                 <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center shrink-0">
                     <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -40,8 +40,8 @@
             <!-- Tiket Open -->
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-4 shadow-xs flex items-center justify-between group hover:shadow-md transition-all">
                 <div class="space-y-1">
-                    <p class="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Status Open</p>
-                    <h3 class="text-xl font-black text-blue-600 dark:text-blue-400">{{ $open }}</h3>
+                    <p class="text-[9px] font-semibold text-slate-400 dark:text-slate-500 tracking-normal">Status Open</p>
+                    <h3 class="text-xl font-semibold text-blue-600 dark:text-blue-400">{{ $open }}</h3>
                 </div>
                 <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center shrink-0">
                     <svg class="w-4.5 h-4.5 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -53,8 +53,8 @@
             <!-- In Progress -->
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-4 shadow-xs flex items-center justify-between group hover:shadow-md transition-all">
                 <div class="space-y-1">
-                    <p class="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">In Progress</p>
-                    <h3 class="text-xl font-black text-purple-600 dark:text-purple-400">{{ $inProgress }}</h3>
+                    <p class="text-[9px] font-semibold text-slate-400 dark:text-slate-500 tracking-normal">In Progress</p>
+                    <h3 class="text-xl font-semibold text-purple-600 dark:text-purple-400">{{ $inProgress }}</h3>
                 </div>
                 <div class="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-500 flex items-center justify-center shrink-0">
                     <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -66,8 +66,8 @@
             <!-- Resolved & Closed -->
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-4 shadow-xs flex items-center justify-between group hover:shadow-md transition-all">
                 <div class="space-y-1">
-                    <p class="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Selesai (Resolved)</p>
-                    <h3 class="text-xl font-black text-emerald-600 dark:text-emerald-400">{{ $resolved + $closed }}</h3>
+                    <p class="text-[9px] font-semibold text-slate-400 dark:text-slate-500 tracking-normal">Selesai (Resolved)</p>
+                    <h3 class="text-xl font-semibold text-emerald-600 dark:text-emerald-400">{{ $resolved + $closed }}</h3>
                 </div>
                 <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
                     <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -79,11 +79,11 @@
             <!-- SLA Overdue -->
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-4 shadow-xs flex items-center justify-between group hover:shadow-md transition-all">
                 <div class="space-y-1">
-                    <p class="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">SLA Overdue</p>
-                    <h3 class="text-xl font-black text-rose-600 dark:text-rose-400">{{ $overdue }}</h3>
+                    <p class="text-[9px] font-semibold text-slate-400 dark:text-slate-500 tracking-normal">SLA Overdue</p>
+                    <h3 class="text-xl font-semibold text-rose-600 dark:text-rose-400">{{ $overdue }}</h3>
                 </div>
                 <div class="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0">
-                    <svg class="w-4.5 h-4.5 {{ $overdue > 0 ? 'animate-bounce text-rose-500' : '' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-4.5 h-4.5 {{ $overdue > 0 ? ' text-rose-500' : '' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
                     </svg>
                 </div>
@@ -92,10 +92,10 @@
             <!-- Avg Resolution Time -->
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-4 shadow-xs flex items-center justify-between group hover:shadow-md transition-all">
                 <div class="space-y-1">
-                    <p class="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Rata-rata SLA</p>
-                    <h3 class="text-xl font-black text-indigo-600 dark:text-indigo-400">{{ $avgResolutionHours }} Jam</h3>
+                    <p class="text-[9px] font-semibold text-slate-400 dark:text-slate-500 tracking-normal">Rata-rata SLA</p>
+                    <h3 class="text-xl font-semibold text-primary-600 dark:text-primary-400">{{ $avgResolutionHours }} Jam</h3>
                 </div>
-                <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-500 flex items-center justify-center shrink-0">
+                <div class="w-8 h-8 rounded-lg bg-primary-500/10 text-primary-500 flex items-center justify-center shrink-0">
                     <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                     </svg>
@@ -107,8 +107,8 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             
             <!-- Category Distribution Donut Chart -->
-            <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/20 dark:border-slate-800/80 rounded-3xl p-6 shadow-sm">
-                <h4 class="text-xs font-black text-slate-800 dark:text-white uppercase tracking-wider mb-4">Distribusi Laporan per Kategori</h4>
+            <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/20 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm">
+                <h4 class="text-xs font-semibold text-slate-800 dark:text-white tracking-normal mb-4">Distribusi Laporan per Kategori</h4>
                 
                 <div class="w-full flex items-center justify-center min-h-[300px]" id="categoriesChartContainer">
                     <div id="categoriesChart" class="w-full"></div>
@@ -116,8 +116,8 @@
             </div>
 
             <!-- Resolution Status Bar Chart -->
-            <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/20 dark:border-slate-800/80 rounded-3xl p-6 shadow-sm">
-                <h4 class="text-xs font-black text-slate-800 dark:text-white uppercase tracking-wider mb-4">Statistik Volume Laporan Pengaduan</h4>
+            <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/20 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm">
+                <h4 class="text-xs font-semibold text-slate-800 dark:text-white tracking-normal mb-4">Statistik Volume Laporan Pengaduan</h4>
                 
                 <div class="w-full min-h-[300px]" id="statusChartContainer">
                     <div id="statusChart" class="w-full"></div>
@@ -127,9 +127,9 @@
         </div>
 
         <!-- Critical & High Tickets Table -->
-        <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/20 dark:border-slate-800/80 rounded-3xl shadow-sm overflow-hidden">
+        <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/20 dark:border-slate-800/80 rounded-2xl shadow-sm overflow-hidden">
             <div class="px-6 py-5 border-b border-gray-100 dark:border-slate-800/80 bg-slate-50/40 dark:bg-slate-950/20 flex items-center justify-between">
-                <h4 class="text-xs font-black text-slate-800 dark:text-white uppercase tracking-wider flex items-center gap-2">
+                <h4 class="text-xs font-semibold text-slate-800 dark:text-white tracking-normal flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
                     Pengaduan Kritis Aktif (Prioritas High / Critical)
                 </h4>
@@ -139,7 +139,7 @@
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse min-w-[800px]">
                     <thead>
-                        <tr class="bg-slate-50/60 dark:bg-slate-950/40 border-b border-gray-100 dark:border-slate-800/80 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                        <tr class="bg-slate-50/60 dark:bg-slate-950/40 border-b border-gray-100 dark:border-slate-800/80 text-[10px] font-semibold tracking-normal text-slate-400">
                             <th class="px-6 py-4">No. Tiket</th>
                             <th class="px-6 py-4">Judul Masalah</th>
                             <th class="px-6 py-4 text-center">Kategori</th>
@@ -154,7 +154,7 @@
                         @forelse($criticalTickets as $ct)
                             <tr class="hover:bg-slate-50/30 dark:hover:bg-slate-950/10 transition-colors">
                                 <td class="px-6 py-4 whitespace-nowrap">
-                                    <span class="font-extrabold text-slate-900 dark:text-white uppercase">#{{ $ct->ticket_number }}</span>
+                                    <span class="font-semibold text-slate-900 dark:text-white uppercase">#{{ $ct->ticket_number }}</span>
                                 </td>
                                 <td class="px-6 py-4 max-w-xs">
                                     <div class="font-bold text-slate-900 dark:text-white truncate" title="{{ $ct->title }}">{{ $ct->title }}</div>
@@ -179,7 +179,7 @@
                                             default => 'bg-slate-500/10 text-slate-600 border-slate-500/20',
                                         };
                                     @endphp
-                                    <span class="px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border {{ $catColors }}">{{ $catLabel }}</span>
+                                    <span class="px-2 py-1 rounded-lg text-[10px] font-semibold tracking-normal border {{ $catColors }}">{{ $catLabel }}</span>
                                 </td>
                                 <td class="px-6 py-4 text-center whitespace-nowrap">
                                     @php
@@ -189,7 +189,7 @@
                                             default => 'bg-slate-500/10 border-slate-500/20 text-slate-500',
                                         };
                                     @endphp
-                                    <span class="px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border {{ $priColors }}">{{ strtoupper($ct->priority) }}</span>
+                                    <span class="px-2 py-1 rounded-lg text-[10px] font-semibold tracking-normal border {{ $priColors }}">{{ strtoupper($ct->priority) }}</span>
                                 </td>
                                 <td class="px-6 py-4 text-center whitespace-nowrap">
                                     @php
@@ -200,22 +200,22 @@
                                             default => 'bg-slate-500/10 border-slate-500/20 text-slate-500',
                                         };
                                     @endphp
-                                    <span class="px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border {{ $statColors }}">{{ strtoupper($ct->status) }}</span>
+                                    <span class="px-2 py-1 rounded-lg text-[10px] font-semibold tracking-normal border {{ $statColors }}">{{ strtoupper($ct->status) }}</span>
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="font-extrabold text-slate-900 dark:text-white">{{ $ct->reporter?->name }}</div>
+                                    <div class="font-semibold text-slate-900 dark:text-white">{{ $ct->reporter?->name }}</div>
                                     <span class="text-[10px] text-slate-400 capitalize">{{ $ct->reporter?->role }}</span>
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     @if($ct->isOverdue())
-                                        <span class="px-1.5 py-0.5 bg-red-500/10 border border-red-500/20 text-red-500 text-[9px] font-black uppercase tracking-widest rounded-md animate-pulse">SLA Overdue</span>
+                                        <span class="px-1.5 py-0.5 bg-red-500/10 border border-red-500/20 text-red-500 text-[9px] font-semibold tracking-normal rounded-md animate-pulse">SLA Overdue</span>
                                     @else
                                         <div class="font-bold text-slate-800 dark:text-slate-200">{{ $ct->due_date?->format('d M H:i') }}</div>
                                         <span class="block text-[9px] text-slate-400 mt-0.5">{{ $ct->due_date?->diffForHumans() }}</span>
                                     @endif
                                 </td>
                                 <td class="px-6 py-4 text-right whitespace-nowrap">
-                                    <a href="{{ route('helpdesk.tickets.show', $ct->uuid) }}" class="px-3 py-1.5 bg-slate-100 hover:bg-indigo-600 dark:bg-slate-800 dark:hover:bg-indigo-600 text-slate-700 hover:text-white dark:text-slate-300 dark:hover:text-white rounded-lg text-[10px] font-black uppercase tracking-wider transition-all border border-slate-200 dark:border-slate-700/60 hover:border-indigo-600">
+                                    <a href="{{ route('helpdesk.tickets.show', $ct->uuid) }}" class="px-3 py-1.5 bg-slate-100 hover:bg-primary-600 dark:bg-slate-800 dark:hover:bg-primary-600 text-slate-700 hover:text-white dark:text-slate-300 dark:hover:text-white rounded-lg text-[10px] font-semibold tracking-normal transition-all border border-slate-200 dark:border-slate-700/60 hover:border-primary-600">
                                         Tangani
                                     </a>
                                 </td>

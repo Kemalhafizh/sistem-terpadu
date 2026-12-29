@@ -9,17 +9,17 @@
 <div class="w-full px-6">
     <!-- Header Section -->
     <div class="text-center max-w-3xl mx-auto mb-16 animate-fade-in-up">
-        <h1 class="text-primary-600 font-black tracking-[0.2em] uppercase text-xs mb-4">Galeri Dokumentasi</h1>
-        <h2 class="text-4xl md:text-5xl font-black text-slate-900 tracking-tight mb-6">Potret Sarana & Kegiatan</h2>
+        <h1 class="text-primary-600 font-semibold tracking-[0.2em] uppercase text-xs mb-4">Galeri Dokumentasi</h1>
+        <h2 class="text-4xl md:text-5xl font-semibold text-slate-900 tracking-tight mb-6">Potret Sarana & Kegiatan</h2>
         <p class="text-slate-500 text-lg font-medium">Jelajahi potret-potret sarana prasarana modern, fasilitas unggul, dinamika kegiatan belajar mengajar, serta kebersamaan civitas akademika kami.</p>
     </div>
 
     <!-- Category Filter Tabs -->
     <div class="flex flex-wrap justify-center gap-3 mb-12 animate-fade-in-up delay-100">
-        <a href="{{ route('public.gallery') }}" class="px-6 py-3 rounded-full font-bold text-xs uppercase tracking-widest transition-all shadow-sm {{ !request('category') ? 'bg-primary-600 text-white shadow-primary-600/20' : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200' }}">Semua Foto</a>
+        <a href="{{ route('public.gallery') }}" class="px-6 py-3 rounded-full font-bold text-xs tracking-normal transition-all shadow-sm {{ !request('category') ? 'bg-primary-600 text-white shadow-primary-600/20' : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200' }}">Semua Foto</a>
         @if(isset($categories) && $categories->count() > 0)
             @foreach($categories as $category)
-                <a href="{{ route('public.gallery', ['category' => $category]) }}" class="px-6 py-3 rounded-full font-bold text-xs uppercase tracking-widest transition-all shadow-sm {{ request('category') === $category ? 'bg-primary-600 text-white shadow-primary-600/20' : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200' }}">{{ $category }}</a>
+                <a href="{{ route('public.gallery', ['category' => $category]) }}" class="px-6 py-3 rounded-full font-bold text-xs tracking-normal transition-all shadow-sm {{ request('category') === $category ? 'bg-primary-600 text-white shadow-primary-600/20' : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200' }}">{{ $category }}</a>
             @endforeach
         @endif
     </div>
@@ -31,7 +31,7 @@
                 <div class="group relative h-72 rounded-[2rem] overflow-hidden shadow-sm border border-slate-200/80 cursor-pointer glass">
                     <img src="{{ asset('storage/' . $gallery->image_path) }}" alt="{{ $gallery->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end">
-                        <span class="text-[9px] font-black text-primary-400 uppercase tracking-widest mb-1">{{ $gallery->category }}</span>
+                        <span class="text-[9px] font-semibold text-primary-400 tracking-normal mb-1">{{ $gallery->category }}</span>
                         <h4 class="text-white font-bold text-base mb-1 leading-snug">{{ $gallery->title }}</h4>
                         @if($gallery->caption)
                             <p class="text-slate-300 text-xs line-clamp-2">{{ $gallery->caption }}</p>

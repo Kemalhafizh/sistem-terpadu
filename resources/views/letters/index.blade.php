@@ -4,25 +4,25 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight flex items-center gap-2">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight flex items-center gap-2">
                     Manajemen Dokumen & Surat Keluar
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Penyusunan draf, persetujuan Kepala Sekolah, penerbitan nomor otomatis, dan verifikasi surat resmi sekolah.</p>
             </div>
             <div class="flex flex-wrap gap-2">
                 @canVisit('incoming-letters.index')
-                <a href="{{ route('incoming-letters.index') }}" class="inline-flex items-center justify-center bg-slate-100 dark:bg-gray-800 hover:bg-slate-200 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-100 rounded-xl py-2.5 px-4 text-sm font-black uppercase tracking-wider transition-all duration-300">
+                <a href="{{ route('incoming-letters.index') }}" class="inline-flex items-center justify-center bg-slate-100 dark:bg-gray-800 hover:bg-slate-200 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-100 rounded-xl py-2.5 px-4 text-sm font-semibold tracking-normal transition-all duration-300">
                     Surat Masuk
                 </a>
                 @endcanVisit
                 @if(\App\Http\Middleware\RoleMiddleware::allowsUser(auth()->user(), ['superadmin', 'admin', 'staf_tu']))
-                <a href="{{ route('letters.templates.index') }}" class="inline-flex items-center justify-center bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-xl py-2.5 px-4 text-sm font-black uppercase tracking-wider transition-all duration-300">
+                <a href="{{ route('letters.templates.index') }}" class="inline-flex items-center justify-center bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-xl py-2.5 px-4 text-sm font-semibold tracking-normal transition-all duration-300">
                     Kelola Template
                 </a>
-                <a href="{{ route('letters.bulk') }}" class="inline-flex items-center justify-center bg-teal-600 hover:bg-teal-700 text-white rounded-xl py-2.5 px-4 text-sm font-black uppercase tracking-wider transition-all duration-300 shadow-md">
+                <a href="{{ route('letters.bulk') }}" class="inline-flex items-center justify-center bg-teal-600 hover:bg-teal-700 text-white rounded-xl py-2.5 px-4 text-sm font-semibold tracking-normal transition-all duration-300 shadow-md">
                     Cetak Massal
                 </a>
-                <button @click="$dispatch('open-modal', 'create-letter-modal')" class="inline-flex items-center justify-center bg-primary-600 hover:bg-primary-700 text-white rounded-xl py-2.5 px-5 text-sm font-black uppercase tracking-wider shadow-lg shadow-primary-500/20 hover:shadow-primary-500/35 transition-all duration-300 transform hover:-translate-y-0.5">
+                <button @click="$dispatch('open-modal', 'create-letter-modal')" class="inline-flex items-center justify-center bg-primary-600 hover:bg-primary-700 text-white rounded-xl py-2.5 px-5 text-sm font-semibold tracking-normal shadow-lg shadow-primary-500/20 hover:shadow-primary-500/35 transition-all duration-300 transform hover:-translate-y-0.5">
                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4"></path></svg>
                     Buat Surat Baru
                 </button>
@@ -39,8 +39,8 @@
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 19v-8.93a2 2 0 01.89-1.664l8-5.333a2 2 0 012.22 0l8 5.333A2 2 0 0121 10.07V19M3 19a2 2 0 002 2h14a2 2 0 002-2M3 19l6.75-4.5M21 19l-6.75-4.5M3 10l6.75 4.5M21 10l-6.75 4.5m0 0l-2.25-1.5a2 2 0 00-2.22 0l-2.25 1.5"></path></svg>
                 </div>
                 <div>
-                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Total Surat Resmi</p>
-                    <h3 class="text-xl font-extrabold text-gray-800 dark:text-white mt-0.5">{{ $stats['total'] ?? $letters->total() }}</h3>
+                    <p class="text-xs font-bold text-gray-400 tracking-normal">Total Surat Resmi</p>
+                    <h3 class="text-xl font-semibold text-gray-800 dark:text-white mt-0.5">{{ $stats['total'] ?? $letters->total() }}</h3>
                 </div>
             </div>
 
@@ -49,18 +49,18 @@
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
                 </div>
                 <div>
-                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Draf / Revisi</p>
-                    <h3 class="text-xl font-extrabold text-gray-800 dark:text-white mt-0.5">{{ $stats['draft'] ?? 0 }}</h3>
+                    <p class="text-xs font-bold text-gray-400 tracking-normal">Draf / Revisi</p>
+                    <h3 class="text-xl font-semibold text-gray-800 dark:text-white mt-0.5">{{ $stats['draft'] ?? 0 }}</h3>
                 </div>
             </div>
 
             <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-5 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-lg flex items-center space-x-4">
-                <div class="p-3 bg-indigo-100 dark:bg-indigo-900/50 rounded-xl text-indigo-600 dark:text-indigo-400">
+                <div class="p-3 bg-primary-100 dark:bg-primary-900/50 rounded-xl text-primary-600 dark:text-primary-400">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 </div>
                 <div>
-                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Menunggu / Siap Terbit</p>
-                    <h3 class="text-xl font-extrabold text-gray-800 dark:text-white mt-0.5">{{ ($stats['pending'] ?? 0) + ($stats['approved'] ?? 0) }}</h3>
+                    <p class="text-xs font-bold text-gray-400 tracking-normal">Menunggu / Siap Terbit</p>
+                    <h3 class="text-xl font-semibold text-gray-800 dark:text-white mt-0.5">{{ ($stats['pending'] ?? 0) + ($stats['approved'] ?? 0) }}</h3>
                 </div>
             </div>
 
@@ -69,22 +69,22 @@
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 </div>
                 <div>
-                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Diterbitkan (Issued)</p>
-                    <h3 class="text-xl font-extrabold text-gray-800 dark:text-white mt-0.5">{{ $stats['issued'] ?? 0 }}</h3>
+                    <p class="text-xs font-bold text-gray-400 tracking-normal">Diterbitkan (Issued)</p>
+                    <h3 class="text-xl font-semibold text-gray-800 dark:text-white mt-0.5">{{ $stats['issued'] ?? 0 }}</h3>
                 </div>
             </div>
         </div>
 
         <!-- Filter & Search -->
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl space-y-4">
-            <h4 class="text-sm font-black text-gray-700 dark:text-gray-300 uppercase tracking-wider flex items-center gap-2">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl space-y-4">
+            <h4 class="text-sm font-semibold text-gray-700 dark:text-gray-300 tracking-normal flex items-center gap-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
                 Pencarian & Filter Surat
             </h4>
 
             <form action="{{ route('letters.index') }}" method="GET" class="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Tipe/Template Surat</label>
+                    <label class="block text-xs font-bold tracking-normal text-gray-400 mb-1.5">Tipe/Template Surat</label>
                     <select name="template_id" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2 text-sm text-gray-800 dark:text-gray-200 focus:ring-1 focus:ring-primary-500">
                         <option value="">Semua Tipe</option>
                         @foreach($templates as $t)
@@ -93,7 +93,7 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Status Persetujuan</label>
+                    <label class="block text-xs font-bold tracking-normal text-gray-400 mb-1.5">Status Persetujuan</label>
                     <select name="status" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2 text-sm text-gray-800 dark:text-gray-200 focus:ring-1 focus:ring-primary-500">
                         <option value="">Semua Status</option>
                         <option value="draft" {{ request('status') === 'draft' ? 'selected' : '' }}>Draft (Belum Diajukan)</option>
@@ -107,7 +107,7 @@
                 </div>
                 <div class="md:col-span-2 flex gap-2 items-end">
                     <div class="flex-grow">
-                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Pencarian Kata Kunci</label>
+                        <label class="block text-xs font-bold tracking-normal text-gray-400 mb-1.5">Pencarian Kata Kunci</label>
                         <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nomor surat atau nama penerima..." class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2 text-sm text-gray-800 dark:text-gray-200 focus:ring-1 focus:ring-primary-500">
                     </div>
                     <button type="submit" class="bg-gray-800 dark:bg-gray-200 hover:bg-gray-900 dark:hover:bg-white text-white dark:text-gray-950 font-bold py-2.5 px-6 rounded-xl text-sm transition-all text-center">
@@ -118,24 +118,24 @@
         </div>
 
         <!-- Tabel Data -->
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-gray-100/70 dark:bg-gray-700/30 border-b border-gray-200/50 dark:border-gray-700/50">
-                            <th class="px-6 py-4 text-xs font-black text-gray-400 uppercase tracking-wider">Nomor Surat</th>
-                            <th class="px-6 py-4 text-xs font-black text-gray-400 uppercase tracking-wider">Template / Tipe</th>
-                            <th class="px-6 py-4 text-xs font-black text-gray-400 uppercase tracking-wider">Penerima</th>
-                            <th class="px-6 py-4 text-xs font-black text-gray-400 uppercase tracking-wider">Tanggal Terbit</th>
-                            <th class="px-6 py-4 text-xs font-black text-gray-400 uppercase tracking-wider">Status</th>
-                            <th class="px-6 py-4 text-xs font-black text-gray-400 uppercase tracking-wider text-right">Aksi</th>
+                            <th class="px-6 py-4 text-xs font-semibold text-gray-400 tracking-normal">Nomor Surat</th>
+                            <th class="px-6 py-4 text-xs font-semibold text-gray-400 tracking-normal">Template / Tipe</th>
+                            <th class="px-6 py-4 text-xs font-semibold text-gray-400 tracking-normal">Penerima</th>
+                            <th class="px-6 py-4 text-xs font-semibold text-gray-400 tracking-normal">Tanggal Terbit</th>
+                            <th class="px-6 py-4 text-xs font-semibold text-gray-400 tracking-normal">Status</th>
+                            <th class="px-6 py-4 text-xs font-semibold text-gray-400 tracking-normal text-right">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-200/40 dark:divide-gray-700/40">
                         @forelse($letters as $letter)
                             <tr class="hover:bg-gray-50/50 dark:hover:bg-gray-900/30 transition-all">
                                 <td class="px-6 py-4">
-                                    <span class="font-extrabold text-sm text-gray-800 dark:text-white">
+                                    <span class="font-semibold text-sm text-gray-800 dark:text-white">
                                         {{ $letter->letter_number ?? 'Draf Surat' }}
                                     </span>
                                     <p class="text-[10px] text-gray-400 font-semibold mt-0.5">UUID: {{ substr($letter->uuid, 0, 8) }}...</p>
@@ -169,7 +169,7 @@
                                     @php
                                         $badge = match ($letter->status) {
                                             'draft' => ['bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 border-amber-100 dark:border-amber-900/30', 'DRAF'],
-                                            'pending' => ['bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 border-indigo-100 dark:border-indigo-900/30', 'MENUNGGU KEPSEK'],
+                                            'pending' => ['bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 border-primary-100 dark:border-primary-900/30', 'MENUNGGU KEPSEK'],
                                             'revision' => ['bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400 border-orange-100 dark:border-orange-900/30', 'PERLU REVISI'],
                                             'approved' => ['bg-cyan-50 dark:bg-cyan-900/20 text-cyan-700 dark:text-cyan-300 border-cyan-100 dark:border-cyan-900/30', 'SIAP TERBIT'],
                                             'issued' => ['bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/30', 'DITERBITKAN'],
@@ -187,7 +187,7 @@
                                     @can('submit', $letter)
                                         <form action="{{ route('letters.submit-approval', $letter->id) }}" method="POST" class="inline">
                                             @csrf
-                                            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg px-3 py-1.5 text-xs font-bold transition-all">
+                                            <button type="submit" class="bg-primary-600 hover:bg-primary-700 text-white rounded-lg px-3 py-1.5 text-xs font-bold transition-all">
                                                 Ajukan Kepsek
                                             </button>
                                         </form>
@@ -244,7 +244,7 @@
 
             <form action="{{ route('letters.create') }}" method="GET" class="mt-6 space-y-4">
                 <div>
-                    <label for="template_id" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Template Surat</label>
+                    <label for="template_id" class="block text-xs font-bold tracking-normal text-gray-400 mb-1.5">Template Surat</label>
                     <select name="template_id" id="template_id" required class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-gray-200 focus:ring-1 focus:ring-primary-500">
                         <option value="">-- Pilih Template --</option>
                         @foreach($templates as $t)

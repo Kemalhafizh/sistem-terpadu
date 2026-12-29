@@ -16,10 +16,10 @@
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
             </a>
             <div>
-                <span class="px-3 py-1 text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-200/30 rounded-full inline-block mb-1">
+                <span class="px-3 py-1 text-[10px] font-semibold tracking-normal bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-200/30 rounded-full inline-block mb-1">
                     {{ $survey->is_anonymous ? 'RESPON ANONIM (PDP Protected)' : 'IDENTITAS TERBUKA' }}
                 </span>
-                <h1 class="text-3xl font-black tracking-tight text-slate-800 dark:text-white leading-tight">
+                <h1 class="text-3xl font-semibold tracking-tight text-slate-800 dark:text-white leading-tight">
                     {{ $survey->title }}
                 </h1>
             </div>
@@ -37,7 +37,7 @@
          })">
         
         <!-- Welcome & Instructions Card -->
-        <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-3xl p-6 shadow-xl relative overflow-hidden">
+        <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-2xl p-6 shadow-xl relative overflow-hidden">
 
             <div class="space-y-4">
                 <h2 class="text-lg font-bold text-slate-800 dark:text-white">Petunjuk Pengisian:</h2>
@@ -55,7 +55,7 @@
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                         </div>
                         <div>
-                            <h4 class="text-xs font-black uppercase text-emerald-800 dark:text-emerald-300 tracking-wider">Perlindungan Data & Privasi Terjamin</h4>
+                            <h4 class="text-xs font-semibold uppercase text-emerald-800 dark:text-emerald-300 tracking-wider">Perlindungan Data & Privasi Terjamin</h4>
                             <p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-1">
                                 Survei ini berstatus <strong>ANONIM</strong>. Seluruh data identitas Anda (Nama, Email, User ID) dienkripsi dan diproteksi di tingkat database serta otomatis dihilangkan pada laporan analisis atau ekspor data.
                             </p>
@@ -66,8 +66,8 @@
         </div>
 
         <!-- Alpine Real-time Progress Bar -->
-        <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-3xl p-5 shadow-xl space-y-2 sticky top-4 z-40">
-            <div class="flex items-center justify-between text-xs font-extrabold text-slate-700 dark:text-slate-300">
+        <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-2xl p-5 shadow-xl space-y-2 sticky top-4 z-40">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
                 <span class="flex items-center">
                     <svg class="w-4.5 h-4.5 text-emerald-500 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     Progres Pengisian
@@ -85,8 +85,8 @@
             @csrf
 
             @if ($errors->any())
-                <div class="bg-rose-50 dark:bg-rose-950/20 border border-rose-200/50 dark:border-rose-800/50 rounded-3xl p-5 space-y-2">
-                    <h4 class="text-sm font-black text-rose-800 dark:text-rose-400 flex items-center">
+                <div class="bg-rose-50 dark:bg-rose-950/20 border border-rose-200/50 dark:border-rose-800/50 rounded-2xl p-5 space-y-2">
+                    <h4 class="text-sm font-semibold text-rose-800 dark:text-rose-400 flex items-center">
                         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                         Harap perbaiki beberapa kesalahan berikut:
                     </h4>
@@ -100,12 +100,12 @@
 
             <!-- Form Questions -->
             @foreach($survey->questions as $index => $question)
-                <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-3xl p-6 shadow-xl space-y-4 hover:shadow-2xl transition-all duration-300">
+                <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-2xl p-6 shadow-xl space-y-4 hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] transition-all duration-300">
                     
                     <!-- Question Header -->
                     <div class="flex items-start justify-between">
-                        <h3 class="text-base font-black text-slate-800 dark:text-white leading-tight">
-                            <span class="text-emerald-500 font-extrabold mr-1">{{ $index + 1 }}.</span>
+                        <h3 class="text-base font-semibold text-slate-800 dark:text-white leading-tight">
+                            <span class="text-emerald-500 font-semibold mr-1">{{ $index + 1 }}.</span>
                             {{ $question->question_text }}
                             @if($question->is_required)
                                 <span class="text-rose-500 font-bold" title="Wajib Diisi">*</span>
@@ -187,7 +187,7 @@
                         @elseif($question->type === 'scale')
                             <div class="space-y-4 py-2" x-data="{ currentVal: '{{ old('answers.' . $question->id) }}' }">
                                 @if($question->scale_min_label || $question->scale_max_label)
-                                    <div class="flex items-center justify-between text-xs font-black text-slate-500 dark:text-slate-400 px-1">
+                                    <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 px-1">
                                         <span>{{ $question->scale_min_label ?? $question->scale_min }}</span>
                                         <span>{{ $question->scale_max_label ?? $question->scale_max }}</span>
                                     </div>
@@ -203,7 +203,7 @@
                                                    x-model="currentVal"
                                                    x-on:change="updateAnswer({{ $question->id }}, $event.target.value)"
                                                    class="text-emerald-600 focus:ring-emerald-500 border-slate-300 dark:border-slate-700 w-4.5 h-4.5 mb-1.5 transition-all">
-                                            <span class="text-sm font-black" 
+                                            <span class="text-sm font-semibold" 
                                                   :class="currentVal == {{ $rating }} ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-300'">
                                                 {{ $rating }}
                                             </span>
@@ -227,13 +227,13 @@
             @endforeach
 
             <!-- Form Action Footer -->
-            <div class="flex items-center justify-between bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-3xl p-6 shadow-xl">
+            <div class="flex items-center justify-between bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-2xl p-6 shadow-xl">
                 <a href="{{ route('surveys.index') }}" 
-                   class="px-6 py-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-2xl text-sm font-extrabold hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-all">
+                   class="px-6 py-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-2xl text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-all">
                     Kembali
                 </a>
                 <button type="submit"
-                        class="px-8 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white rounded-2xl text-sm font-black shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 transition-all border border-emerald-400/20 flex items-center group">
+                        class="px-8 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white rounded-2xl text-sm font-semibold shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 transition-all border border-emerald-400/20 flex items-center group">
                     Kirim Jawaban Kuesioner
                     <svg class="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                 </button>

@@ -31,9 +31,9 @@
                     
                     <div class="bg-gray-900 p-6 rounded-2xl shadow-xl text-white overflow-hidden relative group">
                         <div class="relative z-10">
-                            <h4 class="text-xs font-black uppercase tracking-widest text-primary-400 mb-2">Pusat Bantuan</h4>
+                            <h4 class="text-xs font-semibold tracking-normal text-primary-400 mb-2">Pusat Bantuan</h4>
                             <p class="text-[11px] text-gray-400 leading-relaxed mb-4">Butuh bantuan konfigurasi tingkat lanjut? Hubungi tim teknis kami.</p>
-                            <a href="#" class="inline-flex items-center text-[10px] font-black bg-white/10 px-3 py-2 rounded-lg hover:bg-white/20 transition-all">
+                            <a href="#" class="inline-flex items-center text-[10px] font-semibold bg-white/10 px-3 py-2 rounded-lg hover:bg-white/20 transition-all">
                                 DOKUMENTASI SISTEM
                                 <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                             </a>
@@ -48,16 +48,16 @@
                         @method('PUT')
 
                         @foreach($settings as $group => $items)
-                            <div id="section-{{ $group }}" class="setting-section {{ $loop->first ? '' : 'hidden' }} bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden animate-fade-in">
+                            <div id="section-{{ $group }}" class="setting-section {{ $loop->first ? '' : 'hidden' }} bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden animate-fade-in">
                                 <div class="p-8 border-b border-gray-50">
-                                    <h3 class="text-xl font-black text-gray-800 capitalize tracking-tight">{{ $group }} Settings</h3>
+                                    <h3 class="text-xl font-semibold text-gray-800 capitalize tracking-tight">{{ $group }} Settings</h3>
                                     <p class="text-sm text-gray-400 mt-1">Kelola preferensi dan identitas untuk modul {{ $group }}.</p>
                                 </div>
 
                                 <div class="p-8 space-y-8">
                                     @foreach($items as $item)
                                         <div class="group relative">
-                                            <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 group-focus-within:text-primary-500 transition-colors">
+                                            <label class="block text-[10px] font-semibold text-gray-400 tracking-normal mb-2 group-focus-within:text-primary-500 transition-colors">
                                                 {{ str_replace('_', ' ', str_replace($group.'_', '', $item->key)) }}
                                             </label>
 
@@ -82,7 +82,7 @@
                                                         </div>
                                                     @endif
                                                     <div class="flex-1">
-                                                        <input type="file" name="{{ $item->key }}" class="block w-full text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[10px] file:font-black file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100 transition-all">
+                                                        <input type="file" name="{{ $item->key }}" class="block w-full text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[10px] file:font-semibold file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100 transition-all">
                                                         <p class="mt-2 text-[10px] text-gray-400 font-medium">Recommended: PNG or SVG, max 2MB.</p>
                                                     </div>
                                                 </div>
@@ -97,7 +97,7 @@
                             <button type="reset" class="px-8 py-3 rounded-2xl text-sm font-bold text-gray-500 hover:bg-gray-100 transition-all">
                                 RESET
                             </button>
-                            <button type="submit" class="px-10 py-4 bg-gray-900 text-white rounded-2xl text-sm font-black shadow-xl shadow-gray-200 hover:shadow-2xl hover:-translate-y-1 transition-all">
+                            <button type="submit" class="px-10 py-4 bg-gray-900 text-white rounded-2xl text-sm font-semibold shadow-xl shadow-gray-200 hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all">
                                 SIMPAN PERUBAHAN
                             </button>
                         </div>

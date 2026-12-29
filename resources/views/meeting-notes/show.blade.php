@@ -3,20 +3,20 @@
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
                 <div class="flex items-center gap-2">
-                    <h2 class="font-black text-2xl text-gray-800 leading-tight">
+                    <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
                         {{ $meetingNote->title }}
                     </h2>
                     @if($meetingNote->status === 'finalized')
-                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-600 border border-emerald-100 rounded-lg text-[9px] font-black uppercase tracking-wider">
+                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-600 border border-emerald-100 rounded-lg text-[9px] font-semibold tracking-normal">
                             Finalized
                         </span>
                     @else
-                        <span class="px-2 py-0.5 bg-yellow-50 text-yellow-600 border border-yellow-100 rounded-lg text-[9px] font-black uppercase tracking-wider">
+                        <span class="px-2 py-0.5 bg-yellow-50 text-yellow-600 border border-yellow-100 rounded-lg text-[9px] font-semibold tracking-normal">
                             Draft
                         </span>
                     @endif
                 </div>
-                <p class="text-xs text-gray-400 font-bold uppercase tracking-wider mt-1">Detail Rapat & Hasil Notulensi</p>
+                <p class="text-xs text-gray-400 font-bold tracking-normal mt-1">Detail Rapat & Hasil Notulensi</p>
             </div>
             
             <div class="flex flex-wrap items-center gap-2">
@@ -54,28 +54,28 @@
             <!-- Meta info cards -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
-                    <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Jenis Rapat</p>
-                    <span class="px-2.5 py-1 bg-indigo-50 text-indigo-700 border border-indigo-100 rounded-lg text-[10px] font-black uppercase tracking-wider inline-block">
+                    <p class="text-[9px] font-semibold text-gray-400 tracking-normal mb-1.5">Jenis Rapat</p>
+                    <span class="px-2.5 py-1 bg-primary-50 text-primary-700 border border-primary-100 rounded-lg text-[10px] font-semibold tracking-normal inline-block">
                         {{ str_replace('_', ' ', $meetingNote->type) }}
                     </span>
                 </div>
                 <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
-                    <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Waktu Rapat</p>
-                    <h3 class="text-sm font-black text-gray-800 uppercase leading-snug">
+                    <p class="text-[9px] font-semibold text-gray-400 tracking-normal mb-1.5">Waktu Rapat</p>
+                    <h3 class="text-sm font-semibold text-gray-800 uppercase leading-snug">
                         {{ $meetingNote->meeting_date->translatedFormat('d F Y') }}
                     </h3>
                     <p class="text-[10px] text-gray-400 font-bold mt-1">Pukul {{ date('H:i', strtotime($meetingNote->start_time)) }} WIB - Selesai</p>
                 </div>
                 <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
-                    <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Lokasi Tempat</p>
-                    <h3 class="text-sm font-black text-gray-800 uppercase leading-snug">
+                    <p class="text-[9px] font-semibold text-gray-400 tracking-normal mb-1.5">Lokasi Tempat</p>
+                    <h3 class="text-sm font-semibold text-gray-800 uppercase leading-snug">
                         {{ $meetingNote->location ?? 'Tidak Ditentukan' }}
                     </h3>
                     <p class="text-[10px] text-gray-400 font-bold mt-1">Fisik / Virtual Classroom</p>
                 </div>
                 <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
-                    <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Notulis Pembuat</p>
-                    <h3 class="text-sm font-black text-gray-800 uppercase leading-snug">
+                    <p class="text-[9px] font-semibold text-gray-400 tracking-normal mb-1.5">Notulis Pembuat</p>
+                    <h3 class="text-sm font-semibold text-gray-800 uppercase leading-snug">
                         {{ $meetingNote->creator->name ?? 'Staf Sekolah' }}
                     </h3>
                     <p class="text-[10px] text-gray-400 font-bold mt-1">Role: {{ ucfirst($meetingNote->creator->role ?? 'Staf') }}</p>
@@ -87,7 +87,7 @@
                 <div class="lg:col-span-2 space-y-8">
                     <!-- Agenda -->
                     <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100 space-y-4">
-                        <h4 class="text-sm font-black text-gray-800 uppercase tracking-widest flex items-center border-b border-gray-50 pb-3">
+                        <h4 class="text-sm font-semibold text-gray-800 tracking-normal flex items-center border-b border-gray-50 pb-3">
                             <span class="w-1.5 h-4 bg-primary-600 rounded-full mr-2"></span> Agenda Rapat
                         </h4>
                         <div class="prose max-w-none text-xs leading-relaxed text-gray-600 font-medium">
@@ -97,7 +97,7 @@
 
                     <!-- Pembahasan -->
                     <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100 space-y-4">
-                        <h4 class="text-sm font-black text-gray-800 uppercase tracking-widest flex items-center border-b border-gray-50 pb-3">
+                        <h4 class="text-sm font-semibold text-gray-800 tracking-normal flex items-center border-b border-gray-50 pb-3">
                             <span class="w-1.5 h-4 bg-primary-600 rounded-full mr-2"></span> Pembahasan & Diskusi
                         </h4>
                         <div class="prose max-w-none text-xs leading-relaxed text-gray-600 font-medium">
@@ -107,7 +107,7 @@
 
                     <!-- Keputusan -->
                     <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100 space-y-4">
-                        <h4 class="text-sm font-black text-gray-800 uppercase tracking-widest flex items-center border-b border-gray-50 pb-3">
+                        <h4 class="text-sm font-semibold text-gray-800 tracking-normal flex items-center border-b border-gray-50 pb-3">
                             <span class="w-1.5 h-4 bg-emerald-600 rounded-full mr-2"></span> Hasil Keputusan Rapat
                         </h4>
                         <div class="prose max-w-none text-xs leading-relaxed text-gray-600 font-medium p-4 bg-emerald-50/20 border border-emerald-100/50 rounded-2xl">
@@ -120,18 +120,18 @@
                 <div class="lg:col-span-1 space-y-8">
                     <!-- Attendees List -->
                     <div class="bg-white rounded-[2.5rem] p-6 shadow-sm border border-gray-100 space-y-4">
-                        <h4 class="text-sm font-black text-gray-800 uppercase tracking-widest flex items-center border-b border-gray-50 pb-3">
+                        <h4 class="text-sm font-semibold text-gray-800 tracking-normal flex items-center border-b border-gray-50 pb-3">
                             <span class="w-1.5 h-4 bg-primary-600 rounded-full mr-2"></span> Daftar Kehadiran ({{ $attendeeUsers->count() }})
                         </h4>
                         
                         <div class="space-y-2 max-h-60 overflow-y-auto pr-1">
                             @forelse($attendeeUsers as $user)
                                 <div class="flex items-center gap-3 p-2.5 rounded-xl border border-gray-50 bg-gray-50/20">
-                                    <div class="w-8 h-8 rounded-full bg-primary-50 text-primary-600 font-black text-xs flex items-center justify-center uppercase">
+                                    <div class="w-8 h-8 rounded-full bg-primary-50 text-primary-600 font-semibold text-xs flex items-center justify-center uppercase">
                                         {{ substr($user->name, 0, 2) }}
                                     </div>
                                     <div>
-                                        <div class="text-[11px] font-black text-gray-800 uppercase leading-none">{{ $user->name }}</div>
+                                        <div class="text-[11px] font-semibold text-gray-800 uppercase leading-none">{{ $user->name }}</div>
                                         <div class="text-[9px] text-gray-400 font-bold mt-1 uppercase">{{ $user->role }}</div>
                                     </div>
                                 </div>
@@ -168,8 +168,8 @@
                                  });
                              }
                          }">
-                        <h4 class="text-sm font-black text-gray-800 uppercase tracking-widest flex items-center border-b border-gray-50 pb-3">
-                            <span class="w-1.5 h-4 bg-indigo-600 rounded-full mr-2"></span> Tindak Lanjut Rapat
+                        <h4 class="text-sm font-semibold text-gray-800 tracking-normal flex items-center border-b border-gray-50 pb-3">
+                            <span class="w-1.5 h-4 bg-primary-600 rounded-full mr-2"></span> Tindak Lanjut Rapat
                         </h4>
 
                         <div class="space-y-3">
@@ -185,7 +185,7 @@
                                                 </div>
                                             </template>
                                             <template x-if="!item.is_completed">
-                                                <div class="w-4.5 h-4.5 rounded-md bg-white border border-gray-300 hover:border-indigo-500 transition-colors"></div>
+                                                <div class="w-4.5 h-4.5 rounded-md bg-white border border-gray-300 hover:border-primary-500 transition-colors"></div>
                                             </template>
                                         </button>
                                         
@@ -193,7 +193,7 @@
                                             <div class="text-[11px] font-bold text-gray-800 leading-snug"
                                                  :class="item.is_completed ? 'line-through text-gray-400' : ''"
                                                  x-text="item.task"></div>
-                                            <div class="flex flex-wrap justify-between items-center mt-2 text-[9px] font-black uppercase tracking-wider text-gray-400">
+                                            <div class="flex flex-wrap justify-between items-center mt-2 text-[9px] font-semibold tracking-normal text-gray-400">
                                                 <span>PIC: <span class="text-gray-600" x-text="item.pic"></span></span>
                                                 <span :class="new Date(item.deadline) < new Date() && !item.is_completed ? 'text-red-500' : ''"
                                                       x-text="'DL: ' + new Date(item.deadline).toLocaleDateString('id-ID', {day: 'numeric', month: 'short'})"></span>

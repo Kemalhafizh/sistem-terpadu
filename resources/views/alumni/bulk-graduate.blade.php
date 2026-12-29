@@ -4,7 +4,7 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
                      Kelulusan Massal (Bulk Graduate)
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -19,10 +19,10 @@
 
     <div class="space-y-6">
         <!-- Pemilihan Kelas -->
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl">
             <form method="GET" action="{{ route('alumni.bulk-graduate') }}" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
                 <div>
-                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Pilih Kelas XII</label>
+                    <label class="block text-xs font-bold text-gray-400 tracking-normal mb-2">Pilih Kelas XII</label>
                     <select name="classroom_id" required class="w-full bg-gray-50/50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-xs text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">-- Pilih Kelas --</option>
                         @foreach($classrooms as $c)
@@ -41,13 +41,13 @@
 
         @if($selectedClassroomId)
             <!-- Form Luluskan Massal -->
-            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl">
+            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl">
                 <form action="{{ route('alumni.bulk-graduate.store') }}" method="POST" class="space-y-6">
                     @csrf
 
                     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-gray-50 dark:bg-gray-900 p-4 rounded-2xl border border-gray-200 dark:border-gray-700">
                         <div>
-                            <h4 class="font-extrabold text-sm text-gray-800 dark:text-white"> Konfigurasi Kelulusan</h4>
+                            <h4 class="font-semibold text-sm text-gray-800 dark:text-white"> Konfigurasi Kelulusan</h4>
                             <p class="text-xs text-gray-400 mt-0.5">Tentukan tahun kelulusan untuk siswa yang dipilih di bawah ini.</p>
                         </div>
                         <div class="flex items-center gap-2">
@@ -60,12 +60,12 @@
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="bg-gray-50 dark:bg-gray-900/50 border-b border-gray-200 dark:border-gray-700/50">
-                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider w-12">
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal w-12">
                                         <input type="checkbox" id="select-all" onclick="toggleSelectAll(this)" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
                                     </th>
-                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Nama Lengkap</th>
-                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">NIS / NISN</th>
-                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Status Sekarang</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">Nama Lengkap</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">NIS / NISN</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">Status Sekarang</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-gray-100 dark:divide-gray-700/50 text-sm">

@@ -30,11 +30,11 @@
                             <table class="min-w-full divide-y divide-gray-200">
                                 <thead class="bg-gray-50">
                                     <tr>
-                                        <th scope="col" class="px-6 py-3 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Profil</th>
-                                        <th scope="col" class="px-6 py-3 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Testimoni</th>
-                                        <th scope="col" class="px-6 py-3 text-center text-xs font-black text-gray-500 uppercase tracking-wider">Urutan</th>
-                                        <th scope="col" class="px-6 py-3 text-center text-xs font-black text-gray-500 uppercase tracking-wider">Status</th>
-                                        <th scope="col" class="px-6 py-3 text-center text-xs font-black text-gray-500 uppercase tracking-wider">Aksi</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 tracking-normal">Profil</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 tracking-normal">Testimoni</th>
+                                        <th scope="col" class="px-6 py-3 text-center text-xs font-semibold text-gray-500 tracking-normal">Urutan</th>
+                                        <th scope="col" class="px-6 py-3 text-center text-xs font-semibold text-gray-500 tracking-normal">Status</th>
+                                        <th scope="col" class="px-6 py-3 text-center text-xs font-semibold text-gray-500 tracking-normal">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-gray-100 bg-white">

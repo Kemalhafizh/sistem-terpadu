@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-extrabold text-2xl text-slate-800 dark:text-slate-100 tracking-tight flex items-center gap-3">
+        <h2 class="font-semibold text-2xl text-slate-800 dark:text-slate-100 tracking-tight flex items-center gap-3">
             <span class="p-2 bg-emerald-100 text-emerald-700 rounded-xl dark:bg-emerald-950 dark:text-emerald-300"></span>
             Repositori LPJ & Sidang Kesiswaan
         </h2>
@@ -19,13 +19,13 @@
         
         <!-- Tab Navigation -->
         <div class="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-            <a href="{{ route('mpk.index') }}" class="px-4 py-2 bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700 rounded-xl text-xs font-black uppercase tracking-wider transition-all">
+            <a href="{{ route('mpk.index') }}" class="px-4 py-2 bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700 rounded-xl text-xs font-semibold tracking-normal transition-all">
                  Audit Keuangan
             </a>
-            <a href="{{ route('mpk.lpj.index') }}" class="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-sm transition-all">
+            <a href="{{ route('mpk.lpj.index') }}" class="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-semibold tracking-normal shadow-sm transition-all">
                  Repositori LPJ OSIS
             </a>
-            <a href="{{ route('mpk.aspirations.index') }}" class="px-4 py-2 bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700 rounded-xl text-xs font-black uppercase tracking-wider transition-all">
+            <a href="{{ route('mpk.aspirations.index') }}" class="px-4 py-2 bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700 rounded-xl text-xs font-semibold tracking-normal transition-all">
                  Kotak Suara Aspirasi
             </a>
         </div>
@@ -47,8 +47,8 @@
                     this.selectedLpj = lpj;
                 }
             }">
-                <div class="bg-white border border-slate-100 dark:bg-gray-800 dark:border-gray-700 p-6 rounded-3xl shadow-xl">
-                    <h3 class="text-base font-black text-slate-900 dark:text-white tracking-tight mb-1">Daftar Dokumen LPJ OSIS</h3>
+                <div class="bg-white border border-slate-100 dark:bg-gray-800 dark:border-gray-700 p-6 rounded-2xl shadow-xl">
+                    <h3 class="text-base font-semibold text-slate-900 dark:text-white tracking-tight mb-1">Daftar Dokumen LPJ OSIS</h3>
                     <p class="text-xs text-slate-400 font-medium mb-6">Berkas laporan kegiatan dan evaluasi organisasi siswa per semester</p>
 
                     <div class="space-y-4">
@@ -56,17 +56,17 @@
                             <div class="bg-slate-50/50 dark:bg-gray-700/20 border border-slate-200/40 p-5 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 relative overflow-hidden group">
                                 <div class="space-y-2">
                                     <div class="flex flex-wrap items-center gap-2">
-                                        <h4 class="text-sm font-black text-slate-900 dark:text-white">
+                                        <h4 class="text-sm font-semibold text-slate-900 dark:text-white">
                                             {{ $lpj->title }}
                                         </h4>
-                                        <span class="px-2.5 py-0.5 bg-slate-200/60 dark:bg-gray-700 text-slate-700 dark:text-gray-300 rounded-md text-[9px] font-bold uppercase tracking-wider">
+                                        <span class="px-2.5 py-0.5 bg-slate-200/60 dark:bg-gray-700 text-slate-700 dark:text-gray-300 rounded-md text-[9px] font-bold tracking-normal">
                                             TA {{ $lpj->academicYear->year }}
                                         </span>
                                     </div>
                                     <p class="text-xs text-slate-600 dark:text-slate-400 font-medium leading-relaxed max-w-lg">
                                         {{ $lpj->description ?? 'Tidak ada rincian keterangan.' }}
                                     </p>
-                                    <div class="flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-slate-400 font-bold uppercase tracking-wider">
+                                    <div class="flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-slate-400 font-bold tracking-normal">
                                         <span>Pengirim: {{ $lpj->submitter->name }}</span>
                                         <span>Tanggal: {{ $lpj->created_at->format('d M Y') }}</span>
                                         @if($lpj->reviewer)
@@ -76,7 +76,7 @@
 
                                     @if($lpj->reviewer_notes)
                                         <div class="mt-2 p-3 bg-white dark:bg-gray-800 rounded-xl border border-slate-200/50 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
-                                            <span class="font-extrabold text-slate-700 dark:text-white block uppercase text-[9px] tracking-wider mb-1">Nota Sidang MPK:</span>
+                                            <span class="font-semibold text-slate-700 dark:text-white block uppercase text-[9px] tracking-wider mb-1">Nota Sidang MPK:</span>
                                             "{{ $lpj->reviewer_notes }}"
                                         </div>
                                     @endif
@@ -86,19 +86,19 @@
                                     <!-- Status Badge -->
                                     <div class="text-center md:text-right">
                                         @if($lpj->status === 'submitted')
-                                            <span class="inline-flex px-3 py-1 bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 rounded-full text-[10px] font-extrabold uppercase tracking-wider border border-amber-200/30">
+                                            <span class="inline-flex px-3 py-1 bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 rounded-full text-[10px] font-semibold tracking-normal border border-amber-200/30">
                                                 Menunggu Sidang
                                             </span>
                                         @elseif($lpj->status === 'approved')
-                                            <span class="inline-flex px-3 py-1 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 rounded-full text-[10px] font-extrabold uppercase tracking-wider border border-emerald-200/30">
+                                            <span class="inline-flex px-3 py-1 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 rounded-full text-[10px] font-semibold tracking-normal border border-emerald-200/30">
                                                 Disetujui
                                             </span>
                                         @elseif($lpj->status === 'approved_with_notes')
-                                            <span class="inline-flex px-3 py-1 bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300 rounded-full text-[10px] font-extrabold uppercase tracking-wider border border-teal-200/30">
+                                            <span class="inline-flex px-3 py-1 bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300 rounded-full text-[10px] font-semibold tracking-normal border border-teal-200/30">
                                                 Disetujui dengan Catatan
                                             </span>
                                         @else
-                                            <span class="inline-flex px-3 py-1 bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 rounded-full text-[10px] font-extrabold uppercase tracking-wider border border-rose-200/30">
+                                            <span class="inline-flex px-3 py-1 bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 rounded-full text-[10px] font-semibold tracking-normal border border-rose-200/30">
                                                 Revisi / Ditolak
                                             </span>
                                         @endif
@@ -106,13 +106,13 @@
 
                                     <!-- Actions -->
                                     <div class="flex gap-2 justify-end mt-2 sm:mt-0">
-                                        <a href="{{ asset('storage/' . $lpj->file_path) }}" target="_blank" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-slate-800 dark:text-gray-200 rounded-xl text-xs font-black uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5" title="Buka Dokumen PDF">
+                                        <a href="{{ asset('storage/' . $lpj->file_path) }}" target="_blank" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-slate-800 dark:text-gray-200 rounded-xl text-xs font-semibold tracking-normal transition-colors flex items-center justify-center gap-1.5" title="Buka Dokumen PDF">
                                              Dokumen
                                         </a>
                                         @if($canReview && $lpj->status === 'submitted')
                                             <button 
                                                 @click="openReviewModal({{ json_encode($lpj) }})" 
-                                                class="px-3 py-2 bg-emerald-700 hover:bg-emerald-700 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-sm transition-all"
+                                                class="px-3 py-2 bg-emerald-700 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold tracking-normal shadow-sm transition-all"
                                             >
                                                  Keputusan
                                             </button>
@@ -141,15 +141,15 @@
                     style="display: none;"
                 >
                     <div 
-                        class="bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 w-full max-w-md rounded-3xl shadow-2xl p-6 relative overflow-hidden"
+                        class="bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 w-full max-w-md rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.08)] p-6 relative overflow-hidden"
                         @click.away="selectedLpj = null"
                     >
                         <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 to-teal-500"></div>
                         
-                        <h4 class="text-base font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2 mb-1">
+                        <h4 class="text-base font-semibold text-slate-900 dark:text-white tracking-tight flex items-center gap-2 mb-1">
                             Sidang Putusan LPJ
                         </h4>
-                        <p class="text-[10px] text-slate-400 font-extrabold uppercase tracking-widest mb-6">Persetujuan Hasil Evaluasi Kesiswaan</p>
+                        <p class="text-[10px] text-slate-400 font-semibold tracking-normal mb-6">Persetujuan Hasil Evaluasi Kesiswaan</p>
 
                         <template x-if="selectedLpj">
                             <form method="POST" :action="'/admin/mpk/lpj/' + selectedLpj.uuid + '/review'" class="space-y-5">
@@ -159,17 +159,17 @@
                                 <div class="bg-slate-50 dark:bg-gray-700/30 p-4 rounded-2xl border border-slate-200/40 text-xs">
                                     <div class="flex justify-between mb-1">
                                         <span class="text-slate-400 font-bold">Judul LPJ:</span>
-                                        <span class="font-extrabold text-slate-800 dark:text-slate-200" x-text="selectedLpj.title"></span>
+                                        <span class="font-semibold text-slate-800 dark:text-slate-200" x-text="selectedLpj.title"></span>
                                     </div>
                                     <div class="flex justify-between">
                                         <span class="text-slate-400 font-bold">Tahun Ajaran:</span>
-                                        <span class="font-extrabold text-slate-900 dark:text-slate-200" x-text="selectedLpj.academic_year.year"></span>
+                                        <span class="font-semibold text-slate-900 dark:text-slate-200" x-text="selectedLpj.academic_year.year"></span>
                                     </div>
                                 </div>
 
                                 <!-- Review Decision -->
                                 <div class="space-y-2">
-                                    <label class="block text-[10px] font-black text-emerald-900 uppercase tracking-widest">Putusan Sidang</label>
+                                    <label class="block text-[10px] font-semibold text-emerald-900 tracking-normal">Putusan Sidang</label>
                                     <div class="grid grid-cols-1 gap-2">
                                         <label class="flex items-center gap-3 p-3 bg-white border border-slate-200 dark:bg-gray-800 dark:border-gray-700 rounded-xl cursor-pointer hover:bg-slate-50/50 transition-colors">
                                             <input type="radio" name="status" value="approved" class="w-4 h-4 text-emerald-600 focus:ring-emerald-500/10" required>
@@ -188,7 +188,7 @@
 
                                 <!-- Reviewer Notes -->
                                 <div class="space-y-2">
-                                    <label for="reviewer_notes" class="block text-[10px] font-black text-emerald-900 uppercase tracking-widest">Nota/Catatan Evaluasi Sidang</label>
+                                    <label for="reviewer_notes" class="block text-[10px] font-semibold text-emerald-900 tracking-normal">Nota/Catatan Evaluasi Sidang</label>
                                     <textarea 
                                         id="reviewer_notes" 
                                         name="reviewer_notes" 
@@ -200,10 +200,10 @@
 
                                 <!-- Actions -->
                                 <div class="flex justify-end gap-3 pt-2">
-                                    <button type="button" @click="selectedLpj = null" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-black uppercase tracking-wider transition-colors">
+                                    <button type="button" @click="selectedLpj = null" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold tracking-normal transition-colors">
                                         Batal
                                     </button>
-                                    <button type="submit" class="px-5 py-2 bg-emerald-700 hover:bg-emerald-700 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-md shadow-emerald-700/10 transition-colors">
+                                    <button type="submit" class="px-5 py-2 bg-emerald-700 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold tracking-normal shadow-md shadow-emerald-700/10 transition-colors">
                                         Ketuk Putusan
                                     </button>
                                 </div>
@@ -216,8 +216,8 @@
 
             <!-- Right Side: Submit LPJ Form (1 Column Wide) -->
             <div class="space-y-6">
-                <div class="bg-white border border-slate-100 dark:bg-gray-800 dark:border-gray-700 p-6 rounded-3xl shadow-xl">
-                    <h3 class="text-base font-black text-slate-900 dark:text-white tracking-tight mb-1">Ajukan Berkas LPJ</h3>
+                <div class="bg-white border border-slate-100 dark:bg-gray-800 dark:border-gray-700 p-6 rounded-2xl shadow-xl">
+                    <h3 class="text-base font-semibold text-slate-900 dark:text-white tracking-tight mb-1">Ajukan Berkas LPJ</h3>
                     <p class="text-xs text-slate-400 font-medium mb-6">Unggah dokumen laporan resmi untuk ditinjau oleh pimpinan MPK</p>
 
                     <form method="POST" action="{{ route('mpk.lpj.store') }}" enctype="multipart/form-data" class="space-y-4">
@@ -225,7 +225,7 @@
 
                         <!-- Academic Year -->
                         <div class="space-y-2">
-                            <label for="academic_year_id" class="block text-[10px] font-black text-emerald-900 uppercase tracking-widest">Tahun Ajaran Aktif</label>
+                            <label for="academic_year_id" class="block text-[10px] font-semibold text-emerald-900 tracking-normal">Tahun Ajaran Aktif</label>
                             <select 
                                 id="academic_year_id" 
                                 name="academic_year_id" 
@@ -242,7 +242,7 @@
 
                         <!-- Title -->
                         <div class="space-y-2">
-                            <label for="title" class="block text-[10px] font-black text-emerald-900 uppercase tracking-widest">Judul Laporan</label>
+                            <label for="title" class="block text-[10px] font-semibold text-emerald-900 tracking-normal">Judul Laporan</label>
                             <input 
                                 id="title" 
                                 type="text" 
@@ -255,7 +255,7 @@
 
                         <!-- Description -->
                         <div class="space-y-2">
-                            <label for="description" class="block text-[10px] font-black text-emerald-900 uppercase tracking-widest">Rincian Laporan (Deskripsi)</label>
+                            <label for="description" class="block text-[10px] font-semibold text-emerald-900 tracking-normal">Rincian Laporan (Deskripsi)</label>
                             <textarea 
                                 id="description" 
                                 name="description" 
@@ -267,7 +267,7 @@
 
                         <!-- PDF Upload Area -->
                         <div class="space-y-2">
-                            <label class="block text-[10px] font-black text-emerald-900 uppercase tracking-widest">Dokumen LPJ Resmi (Format PDF)</label>
+                            <label class="block text-[10px] font-semibold text-emerald-900 tracking-normal">Dokumen LPJ Resmi (Format PDF)</label>
                             <input 
                                 id="file" 
                                 type="file" 
@@ -276,11 +276,11 @@
                                 class="block w-full border border-slate-200 rounded-2xl text-xs text-slate-800 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 focus:outline-none p-3.5"
                                 required 
                             />
-                            <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest">Format file wajib PDF, ukuran maksimal berkas 10MB.</p>
+                            <p class="text-[9px] text-slate-400 font-bold tracking-normal">Format file wajib PDF, ukuran maksimal berkas 10MB.</p>
                         </div>
 
                         <div class="pt-2">
-                            <button type="submit" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 py-4.5 rounded-[1.25rem] text-xs font-black text-white uppercase tracking-[0.2em] shadow-lg shadow-emerald-500/10 hover:shadow-emerald-500/25 hover:scale-[1.015] transition-all transform cursor-pointer">
+                            <button type="submit" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 py-4.5 rounded-[1.25rem] text-xs font-semibold text-white uppercase tracking-[0.2em] shadow-lg shadow-emerald-500/10 hover:shadow-emerald-500/25 hover:scale-[1.015] transition-all transform cursor-pointer">
                                 Kirim Berkas LPJ
                             </button>
                         </div>

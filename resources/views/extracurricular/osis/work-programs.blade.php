@@ -4,7 +4,7 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
                      Program Kerja OSIS (Proker)
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -19,18 +19,18 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Form Tambah Program Kerja -->
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl self-start">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl self-start">
             <h3 class="font-bold text-gray-800 dark:text-white text-sm mb-4"> Rencana Proker Baru</h3>
             
             <form action="{{ route('osis.work-programs.store') }}" method="POST" class="space-y-4">
                 @csrf
                 <div>
-                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Nama Program Kerja</label>
+                    <label class="block text-xs font-bold text-gray-400 tracking-normal mb-2">Nama Program Kerja</label>
                     <input type="text" name="title" required placeholder="LDKMS Pengurus OSIS..." class="w-full bg-gray-50/50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-xs text-gray-800 dark:text-white focus:outline-none">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Bidang / Sekbid Penanggungjawab</label>
+                    <label class="block text-xs font-bold text-gray-400 tracking-normal mb-2">Bidang / Sekbid Penanggungjawab</label>
                     <select name="sekbid" required class="w-full bg-gray-50/50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-xs text-gray-800 dark:text-white focus:outline-none">
                         <option value="Sekbid 1: Keimanan & Ketaqwaan YME">Sekbid 1: Keimanan & Ketaqwaan YME</option>
                         <option value="Sekbid 2: Budi Pekerti & Akhlak Mulia">Sekbid 2: Budi Pekerti & Akhlak Mulia</option>
@@ -45,17 +45,17 @@
 
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Anggaran Rencana (Rp)</label>
+                        <label class="block text-xs font-bold text-gray-400 tracking-normal mb-2">Anggaran Rencana (Rp)</label>
                         <input type="number" name="budget_plan" min="0" required placeholder="e.g. 1500000" class="w-full bg-gray-50/50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2 text-xs text-gray-800 dark:text-white">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Tanggal Rencana</label>
+                        <label class="block text-xs font-bold text-gray-400 tracking-normal mb-2">Tanggal Rencana</label>
                         <input type="date" name="planned_date" class="w-full bg-gray-50/50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2 text-xs text-gray-800 dark:text-white">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Deskripsi Rencana Kegiatan</label>
+                    <label class="block text-xs font-bold text-gray-400 tracking-normal mb-2">Deskripsi Rencana Kegiatan</label>
                     <textarea name="description" rows="3" required placeholder="Jelaskan maksud dan tujuan kegiatan..." class="w-full bg-gray-50/50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl p-4 text-xs text-gray-800 dark:text-white focus:outline-none"></textarea>
                 </div>
 
@@ -68,15 +68,15 @@
         <!-- Daftar Program Kerja & Form LPJ -->
         <div class="space-y-6 lg:col-span-2">
             @forelse($programs as $index => $prog)
-                <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl space-y-4">
+                <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl space-y-4">
                     <div class="flex justify-between items-start flex-wrap gap-2">
                         <div>
-                            <span class="px-2 py-0.5 bg-blue-50 dark:bg-blue-950/20 text-blue-700 dark:text-blue-400 font-extrabold text-[9px] rounded-lg">
+                            <span class="px-2 py-0.5 bg-blue-50 dark:bg-blue-950/20 text-blue-700 dark:text-blue-400 font-semibold text-[9px] rounded-lg">
                                 {{ strtoupper($prog->sekbid) }}
                             </span>
-                            <h3 class="font-extrabold text-gray-800 dark:text-white text-base mt-1.5">{{ $prog->title }}</h3>
+                            <h3 class="font-semibold text-gray-800 dark:text-white text-base mt-1.5">{{ $prog->title }}</h3>
                         </div>
-                        <span class="px-2.5 py-1 rounded-xl text-[10px] font-black {{ $prog->status === 'completed' ? 'bg-emerald-50 text-emerald-700' : ($prog->status === 'in_progress' ? 'bg-indigo-50 text-indigo-700' : 'bg-amber-50 text-amber-700') }}">
+                        <span class="px-2.5 py-1 rounded-xl text-[10px] font-semibold {{ $prog->status === 'completed' ? 'bg-emerald-50 text-emerald-700' : ($prog->status === 'in_progress' ? 'bg-primary-50 text-primary-700' : 'bg-amber-50 text-amber-700') }}">
                             {{ strtoupper($prog->status) }}
                         </span>
                     </div>
@@ -86,19 +86,19 @@
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
                         <div class="p-2 bg-gray-50/50 dark:bg-gray-900/50 rounded-xl">
                             <span class="block text-[8px] text-gray-400 font-bold uppercase">Anggaran Rencana</span>
-                            <p class="font-extrabold text-gray-800 dark:text-white mt-0.5">Rp {{ number_format($prog->budget_plan, 0, ',', '.') }}</p>
+                            <p class="font-semibold text-gray-800 dark:text-white mt-0.5">Rp {{ number_format($prog->budget_plan, 0, ',', '.') }}</p>
                         </div>
                         <div class="p-2 bg-gray-50/50 dark:bg-gray-900/50 rounded-xl">
                             <span class="block text-[8px] text-gray-400 font-bold uppercase">Realisasi Dana</span>
-                            <p class="font-extrabold text-teal-700 mt-0.5">Rp {{ number_format($prog->budget_actual, 0, ',', '.') }}</p>
+                            <p class="font-semibold text-teal-700 mt-0.5">Rp {{ number_format($prog->budget_actual, 0, ',', '.') }}</p>
                         </div>
                         <div class="p-2 bg-gray-50/50 dark:bg-gray-900/50 rounded-xl">
                             <span class="block text-[8px] text-gray-400 font-bold uppercase">Tanggal Rencana</span>
-                            <p class="font-extrabold text-gray-800 dark:text-white mt-0.5">{{ $prog->planned_date ? $prog->planned_date->format('d M Y') : '-' }}</p>
+                            <p class="font-semibold text-gray-800 dark:text-white mt-0.5">{{ $prog->planned_date ? $prog->planned_date->format('d M Y') : '-' }}</p>
                         </div>
                         <div class="p-2 bg-gray-50/50 dark:bg-gray-900/50 rounded-xl">
                             <span class="block text-[8px] text-gray-400 font-bold uppercase">Tanggal Realisasi</span>
-                            <p class="font-extrabold text-gray-800 dark:text-white mt-0.5">{{ $prog->actual_date ? $prog->actual_date->format('d M Y') : '-' }}</p>
+                            <p class="font-semibold text-gray-800 dark:text-white mt-0.5">{{ $prog->actual_date ? $prog->actual_date->format('d M Y') : '-' }}</p>
                         </div>
                     </div>
 

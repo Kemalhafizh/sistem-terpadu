@@ -2,32 +2,32 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row md:items-center justify-between space-y-4 md:space-y-0">
             <div>
-                <h2 class="font-black text-2xl text-gray-800 tracking-tighter">
+                <h2 class="font-semibold text-2xl text-gray-800 tracking-tighter">
                     {{ __('Mutaba\'ah Yaumiyah') }}
                 </h2>
-                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">
+                <p class="text-xs font-bold text-gray-400 tracking-normal mt-1">
                     Jurnal Ibadah Harian: {{ $student->user->name }} ({{ $student->classroom->name ?? '-' }})
                 </p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
                 @if(auth()->user()->role === 'student')
                     <a href="{{ route('mutabaah.input-harian', ['date' => $date]) }}" 
-                       class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider shadow-md shadow-emerald-900/10 transition-all flex items-center gap-1.5">
+                       class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold tracking-normal shadow-md shadow-emerald-900/10 transition-all flex items-center gap-1.5">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                         Isi Jurnal Hari Ini
                     </a>
                 @endif
                 <a href="{{ route('mutabaah.rekap-mingguan', ['student_id' => $student->id]) }}" 
-                   class="px-4 py-2 bg-white hover:bg-gray-50 text-gray-700 rounded-xl text-xs font-bold uppercase tracking-wider border border-gray-200 shadow-sm transition-all">
+                   class="px-4 py-2 bg-white hover:bg-gray-50 text-gray-700 rounded-xl text-xs font-bold tracking-normal border border-gray-200 shadow-sm transition-all">
                     Rekap Mingguan
                 </a>
                 <a href="{{ route('mutabaah.statistik', ['student_id' => $student->id]) }}" 
-                   class="px-4 py-2 bg-white hover:bg-gray-50 text-gray-700 rounded-xl text-xs font-bold uppercase tracking-wider border border-gray-200 shadow-sm transition-all">
+                   class="px-4 py-2 bg-white hover:bg-gray-50 text-gray-700 rounded-xl text-xs font-bold tracking-normal border border-gray-200 shadow-sm transition-all">
                     Statistik
                 </a>
                 @if(in_array(auth()->user()->role, ['admin', 'superadmin', 'kepala_sekolah', 'guru']) && $student->classroom_id)
                     <a href="{{ route('mutabaah.rekap-kelas', ['classroom' => $student->classroom_id]) }}" 
-                       class="px-4 py-2 bg-primary-600 hover:bg-primary-800 text-white rounded-xl text-xs font-bold uppercase tracking-wider shadow-md shadow-primary-900/10 transition-all">
+                       class="px-4 py-2 bg-primary-600 hover:bg-primary-800 text-white rounded-xl text-xs font-bold tracking-normal shadow-md shadow-primary-900/10 transition-all">
                         Rekap Kelas
                     </a>
                 @endif
@@ -54,7 +54,7 @@
                         @endphp
                         
                         <div class="flex items-center justify-between mb-6">
-                            <h3 class="text-lg font-black text-gray-800 tracking-tight">{{ $monthName }}</h3>
+                            <h3 class="text-lg font-semibold text-gray-800 tracking-tight">{{ $monthName }}</h3>
                             <div class="flex items-center space-x-2">
                                 <a href="{{ route('mutabaah.index', ['date' => $prevMonth, 'student_id' => $student->id]) }}" 
                                    class="p-2 bg-gray-50 hover:bg-gray-100 rounded-xl text-gray-600 transition-colors">
@@ -72,7 +72,7 @@
                         </div>
 
                         {{-- Calendar Grid --}}
-                        <div class="grid grid-cols-7 gap-2 text-center text-xs font-black text-gray-400 uppercase tracking-wider mb-2">
+                        <div class="grid grid-cols-7 gap-2 text-center text-xs font-semibold text-gray-400 tracking-normal mb-2">
                             <div>Ahd</div>
                             <div>Sen</div>
                             <div>Sel</div>
@@ -118,9 +118,9 @@
                                 @endphp
                                 <a href="{{ route('mutabaah.index', ['date' => $currentDayStr, 'student_id' => $student->id]) }}" 
                                    class="aspect-square flex flex-col justify-between p-2 rounded-2xl border {{ $borderColor }} {{ $bgColor }} transition-all relative group">
-                                    <span class="font-black text-sm">{{ $day }}</span>
+                                    <span class="font-semibold text-sm">{{ $day }}</span>
                                     @if($dayScore !== null)
-                                        <span class="text-[9px] font-extrabold tracking-tight px-1.5 py-0.5 rounded-full bg-white/80 backdrop-blur-sm shadow-sm self-end">
+                                        <span class="text-[9px] font-semibold tracking-tight px-1.5 py-0.5 rounded-full bg-white/80 backdrop-blur-sm shadow-sm self-end">
                                             {{ $dayScore }}
                                         </span>
                                     @else
@@ -157,15 +157,15 @@
                     <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
                         <div class="px-6 py-4 bg-gray-50/50 border-b border-gray-100 flex items-center justify-between">
                             <div>
-                                <h3 class="text-xs font-black text-gray-400 uppercase tracking-widest">Detail Amalan</h3>
-                                <p class="text-sm font-black text-gray-700 mt-0.5">
+                                <h3 class="text-xs font-semibold text-gray-400 tracking-normal">Detail Amalan</h3>
+                                <p class="text-sm font-semibold text-gray-700 mt-0.5">
                                     {{ \Carbon\Carbon::parse($date)->translatedFormat('d F Y') }}
                                 </p>
                             </div>
                             @if($log && $log->score !== null)
                                 <div class="px-3 py-1.5 rounded-xl text-center bg-primary-50 text-primary-700 border border-primary-100">
-                                    <div class="text-[10px] font-bold uppercase tracking-wider leading-none">Skor</div>
-                                    <div class="text-xl font-black mt-0.5 leading-none">{{ $log->score }}</div>
+                                    <div class="text-[10px] font-bold tracking-normal leading-none">Skor</div>
+                                    <div class="text-xl font-semibold mt-0.5 leading-none">{{ $log->score }}</div>
                                 </div>
                             @endif
                         </div>
@@ -179,7 +179,7 @@
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                                         </div>
                                         <div>
-                                            <p class="text-xs font-black text-emerald-950">Terverifikasi</p>
+                                            <p class="text-xs font-semibold text-emerald-950">Terverifikasi</p>
                                             <p class="text-[10px] font-bold text-emerald-600 uppercase tracking-wide">
                                                 Oleh: {{ $log->verifier->name ?? 'Wali Murid' }}
                                             </p>
@@ -193,14 +193,14 @@
                                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                                                 </div>
                                                 <div>
-                                                    <p class="text-xs font-black text-amber-950">Belum Diverifikasi</p>
+                                                    <p class="text-xs font-semibold text-amber-950">Belum Diverifikasi</p>
                                                     <p class="text-[10px] font-bold text-amber-600">Tekan tombol di bawah untuk verifikasi</p>
                                                 </div>
                                             </div>
                                             <form action="{{ route('mutabaah.verify', $student) }}" method="POST">
                                                 @csrf
                                                 <input type="hidden" name="date" value="{{ $date }}">
-                                                <button type="submit" class="w-full py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-[10px] font-black uppercase tracking-wider transition-all">
+                                                <button type="submit" class="w-full py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-[10px] font-semibold tracking-normal transition-all">
                                                     Verifikasi Amalan Hari Ini
                                                 </button>
                                             </form>
@@ -210,13 +210,13 @@
 
                                 {{-- Daily Logs breakdown --}}
                                 <div class="space-y-3">
-                                    <div class="text-xs font-black text-gray-400 uppercase tracking-widest">Daftar Amalan</div>
+                                    <div class="text-xs font-semibold text-gray-400 tracking-normal">Daftar Amalan</div>
                                     
                                     {{-- Wajib Sholat --}}
                                     <div class="bg-gray-50/50 border border-gray-100 rounded-2xl p-4 space-y-3">
-                                        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider flex justify-between items-center">
+                                        <div class="text-[10px] font-bold text-gray-400 tracking-normal flex justify-between items-center">
                                             <span>Shalat 5 Waktu Wajib</span>
-                                            <span class="text-primary-600 font-extrabold">Skor Max 75</span>
+                                            <span class="text-primary-600 font-semibold">Skor Max 75</span>
                                         </div>
                                         <div class="grid grid-cols-5 gap-1.5 text-center">
                                             @foreach(['subuh' => 'Sub', 'dzuhur' => 'Dzu', 'ashar' => 'Ash', 'maghrib' => 'Mag', 'isya' => 'Isy'] as $field => $label)
@@ -224,13 +224,13 @@
                                                     $val = $log->{"sholat_{$field}"};
                                                     $cellBg = 'bg-gray-100 text-gray-400';
                                                     if ($val === 2) {
-                                                        $cellBg = 'bg-emerald-500 text-white font-extrabold';
+                                                        $cellBg = 'bg-emerald-500 text-white font-semibold';
                                                     } elseif ($val === 1) {
-                                                        $cellBg = 'bg-primary-500 text-white font-extrabold';
+                                                        $cellBg = 'bg-primary-500 text-white font-semibold';
                                                     }
                                                 @endphp
                                                 <div class="p-2 rounded-xl text-[10px] leading-tight {{ $cellBg }}">
-                                                    <div class="font-extrabold">{{ $label }}</div>
+                                                    <div class="font-semibold">{{ $label }}</div>
                                                     <div class="text-[9px] mt-0.5 opacity-90 uppercase">
                                                         {{ $val === 2 ? 'Jam' : ($val === 1 ? 'Mun' : 'Tdk') }}
                                                     </div>
@@ -260,11 +260,11 @@
                                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
                                                         </span>
                                                     @else
-                                                        <span class="w-5 h-5 rounded-full bg-gray-200 text-gray-400 flex items-center justify-center text-[10px] font-black">×</span>
+                                                        <span class="w-5 h-5 rounded-full bg-gray-200 text-gray-400 flex items-center justify-center text-[10px] font-semibold">×</span>
                                                     @endif
                                                     <span class="text-xs font-bold text-gray-700">{{ $item['label'] }}</span>
                                                     @if(isset($item['info']) && $item['done'])
-                                                        <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[9px] font-black">{{ $item['info'] }}</span>
+                                                        <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[9px] font-semibold">{{ $item['info'] }}</span>
                                                     @endif
                                                 </div>
                                                 <span class="text-[9px] font-bold text-gray-400">{{ $item['xp'] }}</span>
@@ -275,7 +275,7 @@
                                     {{-- Catatan Harian --}}
                                     @if($log->catatan_harian)
                                         <div class="mt-4 p-4 bg-primary-50/30 border border-primary-100/30 rounded-2xl">
-                                            <div class="text-[10px] font-bold text-primary-500 uppercase tracking-widest">Catatan Refleksi</div>
+                                            <div class="text-[10px] font-bold text-primary-500 tracking-normal">Catatan Refleksi</div>
                                             <p class="text-xs text-gray-600 mt-1 italic">"{{ $log->catatan_harian }}"</p>
                                         </div>
                                     @endif
@@ -288,7 +288,7 @@
                                     <p class="text-sm font-bold text-gray-500">Belum ada data amalan harian.</p>
                                     @if(auth()->user()->role === 'student')
                                         <a href="{{ route('mutabaah.input-harian', ['date' => $date]) }}" 
-                                           class="mt-4 inline-block px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all">
+                                           class="mt-4 inline-block px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all">
                                             Isi Jurnal Sekarang
                                         </a>
                                     @endif

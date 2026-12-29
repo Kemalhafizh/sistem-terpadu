@@ -23,25 +23,25 @@
             <!-- Child Profile Summary -->
             <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-200/60 flex flex-col md:flex-row justify-between gap-6">
                 <div class="flex items-center gap-5">
-                    <div class="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center font-black text-2xl">
+                    <div class="w-14 h-14 bg-primary-50 text-primary-600 rounded-2xl flex items-center justify-center font-semibold text-2xl">
                         {{ substr($student->user->name, 0, 1) }}
                     </div>
                     <div>
-                        <h3 class="text-xl font-black text-gray-800">{{ $student->user->name }}</h3>
-                        <p class="text-xs text-gray-400 font-bold uppercase tracking-wider mt-0.5">
+                        <h3 class="text-xl font-semibold text-gray-800">{{ $student->user->name }}</h3>
+                        <p class="text-xs text-gray-400 font-bold tracking-normal mt-0.5">
                             Kelas: {{ $student->classroom->name }} • NIS: {{ $student->nis }}
                         </p>
                     </div>
                 </div>
                 
                 <div class="flex gap-4 items-center">
-                    <div class="bg-indigo-50/50 px-4 py-3 rounded-2xl border border-indigo-100/50 text-center">
+                    <div class="bg-primary-50/50 px-4 py-3 rounded-2xl border border-primary-100/50 text-center">
                         <span class="text-gray-400 font-semibold uppercase text-[9px] block">Rata-Rata</span>
-                        <strong class="text-indigo-700 font-black text-xl block mt-0.5">{{ round($student->grades()->avg('score') ?? 0, 1) }}</strong>
+                        <strong class="text-primary-700 font-semibold text-xl block mt-0.5">{{ round($student->grades()->avg('score') ?? 0, 1) }}</strong>
                     </div>
-                    <div class="bg-indigo-50/50 px-4 py-3 rounded-2xl border border-indigo-100/50 text-center">
+                    <div class="bg-primary-50/50 px-4 py-3 rounded-2xl border border-primary-100/50 text-center">
                         <span class="text-gray-400 font-semibold uppercase text-[9px] block">Peringkat</span>
-                        <strong class="text-indigo-700 font-black text-xl block mt-0.5">{{ $rank }} <span class="text-xs font-normal">dari {{ $totalClassStudents }}</span></strong>
+                        <strong class="text-primary-700 font-semibold text-xl block mt-0.5">{{ $rank }} <span class="text-xs font-normal">dari {{ $totalClassStudents }}</span></strong>
                     </div>
                 </div>
             </div>
@@ -49,8 +49,8 @@
             <!-- Subject Grades Ledger -->
             <div class="bg-white rounded-[2rem] shadow-sm border border-gray-200/60 overflow-hidden">
                 <div class="p-6 border-b border-gray-100 flex justify-between items-center">
-                    <h4 class="text-sm font-black text-gray-800 uppercase tracking-wider">Ledger Nilai Mata Pelajaran</h4>
-                    <span class="px-2.5 py-1 bg-emerald-50 text-emerald-600 rounded-lg text-xs font-black uppercase tracking-wider">
+                    <h4 class="text-sm font-semibold text-gray-800 tracking-normal">Ledger Nilai Mata Pelajaran</h4>
+                    <span class="px-2.5 py-1 bg-emerald-50 text-emerald-600 rounded-lg text-xs font-semibold tracking-normal">
                         Semester Aktif
                     </span>
                 </div>
@@ -58,7 +58,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-gray-50 border-b border-gray-100 text-[10px] font-black uppercase tracking-wider text-gray-400">
+                            <tr class="bg-gray-50 border-b border-gray-100 text-[10px] font-semibold tracking-normal text-gray-400">
                                 <th class="py-4 px-6">Mata Pelajaran</th>
                                 <th class="py-4 px-6 text-center">KKM</th>
                                 <th class="py-4 px-6 text-center">Tugas / Harian</th>
@@ -99,7 +99,7 @@
                                     };
                                 @endphp
                                 <tr class="hover:bg-gray-50/50 transition-colors">
-                                    <td class="py-4 px-6 font-extrabold text-gray-900">{{ $subject->name }}</td>
+                                    <td class="py-4 px-6 font-semibold text-gray-900">{{ $subject->name }}</td>
                                     <td class="py-4 px-6 text-center text-gray-500">{{ $kkm }}</td>
                                     <td class="py-4 px-6 text-center">
                                         {{ $tugas !== null ? round($tugas, 1) : '-' }}
@@ -110,19 +110,19 @@
                                     <td class="py-4 px-6 text-center">
                                         {{ $uas !== null ? round($uas, 1) : '-' }}
                                     </td>
-                                    <td class="py-4 px-6 text-center font-black text-indigo-600">
+                                    <td class="py-4 px-6 text-center font-semibold text-primary-600">
                                         {{ $finalScore }}
                                     </td>
-                                    <td class="py-4 px-6 text-center text-xs font-black">
+                                    <td class="py-4 px-6 text-center text-xs font-semibold">
                                         {{ $predikat }}
                                     </td>
                                     <td class="py-4 px-6 text-center">
                                         @if($isPassed)
-                                            <span class="inline-flex items-center px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-lg text-xs font-black uppercase tracking-wider">
+                                            <span class="inline-flex items-center px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-lg text-xs font-semibold tracking-normal">
                                                 Lulus KKM
                                             </span>
                                         @else
-                                            <span class="inline-flex items-center px-2.5 py-1 bg-red-50 text-red-600 rounded-lg text-xs font-black uppercase tracking-wider">
+                                            <span class="inline-flex items-center px-2.5 py-1 bg-red-50 text-red-600 rounded-lg text-xs font-semibold tracking-normal">
                                                 Di Bawah KKM
                                             </span>
                                         @endif
@@ -145,11 +145,11 @@
                 
                 <!-- Homeroom Notes Widget (2/3 Columns) -->
                 <div class="lg:col-span-2 bg-white rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-200/60">
-                    <h4 class="text-sm font-black text-gray-800 uppercase tracking-wider mb-6">Catatan & Masukan Wali Kelas</h4>
+                    <h4 class="text-sm font-semibold text-gray-800 tracking-normal mb-6">Catatan & Masukan Wali Kelas</h4>
                     @if($reportCard)
                         <div class="space-y-6">
                             <div class="bg-gray-50/50 p-6 rounded-2xl border border-gray-100 relative">
-                                <span class="absolute top-4 right-4 text-xs font-black text-gray-300 uppercase tracking-widest">
+                                <span class="absolute top-4 right-4 text-xs font-semibold text-gray-300 tracking-normal">
                                     Catatan Umum
                                 </span>
                                 <p class="text-sm font-semibold text-gray-700 leading-relaxed italic">
@@ -159,7 +159,7 @@
                             
                             @if($reportCard->extracurricular_notes)
                                 <div class="bg-gray-50/50 p-6 rounded-2xl border border-gray-100 relative">
-                                    <span class="absolute top-4 right-4 text-xs font-black text-gray-300 uppercase tracking-widest">
+                                    <span class="absolute top-4 right-4 text-xs font-semibold text-gray-300 tracking-normal">
                                         Ekstrakurikuler
                                     </span>
                                     <p class="text-sm font-semibold text-gray-700 leading-relaxed italic">
@@ -178,29 +178,29 @@
                 <!-- PDF Print Widget (1/3 Column) -->
                 <div class="lg:col-span-1 bg-white rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-200/60 flex flex-col justify-between">
                     <div>
-                        <h4 class="text-sm font-black text-gray-800 uppercase tracking-wider mb-4">Unduh Dokumen Rapor</h4>
+                        <h4 class="text-sm font-semibold text-gray-800 tracking-normal mb-4">Unduh Dokumen Rapor</h4>
                         <p class="text-xs text-gray-400 font-semibold leading-relaxed">
                             Unduh dokumen cetak rapor digital resmi yang diterbitkan oleh sekolah untuk disalin atau dicetak secara mandiri.
                         </p>
                         
-                        <div class="bg-indigo-50/40 border border-indigo-100/50 rounded-2xl p-4 mt-6 flex items-center gap-3">
-                            <div class="w-10 h-10 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <div class="bg-primary-50/40 border border-primary-100/50 rounded-2xl p-4 mt-6 flex items-center gap-3">
+                            <div class="w-10 h-10 bg-primary-100 text-primary-600 rounded-xl flex items-center justify-center flex-shrink-0">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                             </div>
                             <div>
-                                <span class="text-[10px] font-black text-gray-400 uppercase tracking-wider block">Format File</span>
-                                <strong class="text-gray-800 font-black text-xs block">E-Rapor Resmi.PDF</strong>
+                                <span class="text-[10px] font-semibold text-gray-400 tracking-normal block">Format File</span>
+                                <strong class="text-gray-800 font-semibold text-xs block">E-Rapor Resmi.PDF</strong>
                             </div>
                         </div>
                     </div>
 
                     <div class="mt-8">
                         @if($reportCard)
-                            <a href="{{ route('report-cards.pdf', $student) }}" target="_blank" class="w-full text-center py-4 bg-primary-600 hover:bg-primary-500 text-white rounded-2xl text-xs font-black uppercase tracking-wider shadow-lg shadow-primary-900/10 transition-all flex items-center justify-center gap-2">
+                            <a href="{{ route('report-cards.pdf', $student) }}" target="_blank" class="w-full text-center py-4 bg-primary-600 hover:bg-primary-500 text-white rounded-2xl text-xs font-semibold tracking-normal shadow-lg shadow-primary-900/10 transition-all flex items-center justify-center gap-2">
                                  Cetak Rapor Digital PDF
                             </a>
                         @else
-                            <button disabled class="w-full py-4 bg-gray-100 text-gray-400 rounded-2xl text-xs font-black uppercase tracking-wider cursor-not-allowed">
+                            <button disabled class="w-full py-4 bg-gray-100 text-gray-400 rounded-2xl text-xs font-semibold tracking-normal cursor-not-allowed">
                                 Rapor Belum Diterbitkan
                             </button>
                         @endif

@@ -6,41 +6,41 @@
 <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
     @include('treasury.partials.nav')
     <div class="mb-6 flex flex-wrap justify-between items-center gap-4">
-        <h1 class="text-2xl font-black text-gray-900 dark:text-white">{{ school_name() }} - {{ $fund->fund_name }}</h1>
+        <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">{{ school_name() }} - {{ $fund->fund_name }}</h1>
         @if($fund->is_active)
-            <a href="{{ route('treasury.petty-cash.create', ['fund_id' => $fund->id]) }}" class="bg-indigo-600 text-white px-4 py-2 rounded-md font-bold">Catat Transaksi</a>
+            <a href="{{ route('treasury.petty-cash.create', ['fund_id' => $fund->id]) }}" class="bg-primary-600 text-white px-4 py-2 rounded-md font-bold">Catat Transaksi</a>
         @endif
     </div>
     @include('treasury.partials.alerts')
     <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
-        <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm p-6">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6">
             <p class="text-sm text-gray-500">Saldo saat ini</p>
-            <div class="mt-2 text-2xl font-black text-gray-900 dark:text-white">Rp {{ number_format($fund->current_balance, 0, ',', '.') }}</div>
+            <div class="mt-2 text-2xl font-semibold text-gray-900 dark:text-white">Rp {{ number_format($fund->current_balance, 0, ',', '.') }}</div>
             <p class="text-xs text-gray-500 mt-1">Imprest Rp {{ number_format($fund->imprest_amount, 0, ',', '.') }} &middot; pemegang {{ $fund->custodian?->name ?? '-' }}</p>
         </div>
-        <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm p-6">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6">
             <p class="text-sm text-gray-500">Total pengeluaran disetujui</p>
-            <div class="mt-2 text-2xl font-black text-rose-700">Rp {{ number_format($totals['spent'], 0, ',', '.') }}</div>
+            <div class="mt-2 text-2xl font-semibold text-rose-700">Rp {{ number_format($totals['spent'], 0, ',', '.') }}</div>
         </div>
-        <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm p-6">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6">
             <p class="text-sm text-gray-500">Total pengisian ulang disetujui</p>
-            <div class="mt-2 text-2xl font-black text-emerald-700">Rp {{ number_format($totals['replenished'], 0, ',', '.') }}</div>
+            <div class="mt-2 text-2xl font-semibold text-emerald-700">Rp {{ number_format($totals['replenished'], 0, ',', '.') }}</div>
         </div>
-        <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm p-6">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6">
             <p class="text-sm text-gray-500">Pengeluaran menunggu persetujuan</p>
-            <div class="mt-2 text-2xl font-black text-amber-700">Rp {{ number_format($totals['pending'], 0, ',', '.') }}</div>
+            <div class="mt-2 text-2xl font-semibold text-amber-700">Rp {{ number_format($totals['pending'], 0, ',', '.') }}</div>
         </div>
     </div>
-    <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-x-auto">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-x-auto">
         <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
             <thead class="bg-gray-50 dark:bg-gray-900">
                 <tr>
-                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Tanggal</th>
-                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Keterangan</th>
-                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Kategori</th>
-                    <th class="px-6 py-3 text-right text-xs font-bold text-gray-500 uppercase tracking-wider">Jumlah</th>
-                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Status</th>
-                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Aksi</th>
+                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 tracking-normal">Tanggal</th>
+                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 tracking-normal">Keterangan</th>
+                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 tracking-normal">Kategori</th>
+                    <th class="px-6 py-3 text-right text-xs font-bold text-gray-500 tracking-normal">Jumlah</th>
+                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 tracking-normal">Status</th>
+                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 tracking-normal">Aksi</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-200 dark:divide-gray-700 text-sm text-gray-600 dark:text-gray-300">

@@ -2,8 +2,8 @@
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <h2 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight flex items-center gap-3">
-                    <span class="p-2 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-2xl border border-indigo-500/20">
+                <h2 class="text-2xl font-semibold text-gray-900 dark:text-white tracking-tight flex items-center gap-3">
+                    <span class="p-2 bg-primary-500/10 text-primary-600 dark:text-primary-400 rounded-2xl border border-primary-500/20">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
                         </svg>
@@ -25,9 +25,9 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-6">
 
             <!-- Resource Reservation Form Card -->
-            <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700/80 shadow-sm space-y-4">
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700/80 shadow-sm space-y-4">
                 <div class="border-b border-gray-100 dark:border-gray-700 pb-3">
-                    <h3 class="text-base font-black text-gray-900 dark:text-white">Formulir Pengajuan Booking Ruangan / Aset</h3>
+                    <h3 class="text-base font-semibold text-gray-900 dark:text-white">Formulir Pengajuan Booking Ruangan / Aset</h3>
                     <p class="text-xs text-gray-500 dark:text-gray-400">Sistem otomatis memverifikasi ketersediaan dan mencegah bentrok waktu secara real-time.</p>
                 </div>
 
@@ -58,7 +58,7 @@
                     </div>
 
                     <div class="md:col-span-4 flex justify-end">
-                        <button type="submit" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-lg shadow-indigo-600/30 transition-all">
+                        <button type="submit" class="px-6 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-xs font-bold shadow-lg shadow-primary-600/30 transition-all">
                             Kirim Permohonan Reservasi
                         </button>
                     </div>
@@ -66,10 +66,10 @@
             </div>
 
             <!-- Recent Booking Log Table -->
-            <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700/80 shadow-sm overflow-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700/80 shadow-sm overflow-hidden">
                 <div class="p-6 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center">
                     <div>
-                        <h3 class="text-base font-black text-gray-900 dark:text-white">Daftar Pengajuan Reservasi Terbaru</h3>
+                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Daftar Pengajuan Reservasi Terbaru</h3>
                         <p class="text-xs text-gray-500 dark:text-gray-400">Riwayat reservasi ruangan dan persetujuan otorisasi admin.</p>
                     </div>
                 </div>

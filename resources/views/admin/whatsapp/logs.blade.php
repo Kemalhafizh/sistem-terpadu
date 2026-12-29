@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-                <h2 class="font-black text-2xl text-gray-800 dark:text-white leading-tight tracking-tight uppercase">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight uppercase">
                     {{ __('WhatsApp Gateway Logs') }}
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Riwayat lengkap aktivitas pengiriman pesan WhatsApp beserta status detail.</p>
@@ -14,23 +14,23 @@
         <div class="w-full sm:px-6 lg:px-8 space-y-6">
             
             <!-- Navigation Tabs -->
-            <div class="bg-white dark:bg-gray-800 rounded-3xl p-2 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-wrap gap-2">
-                <a href="{{ route('admin.whatsapp.dashboard') }}" class="px-4 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-2 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-wrap gap-2">
+                <a href="{{ route('admin.whatsapp.dashboard') }}" class="px-4 py-2 rounded-2xl text-xs font-bold tracking-normal transition-all text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50">
                     Dashboard
                 </a>
-                <a href="{{ route('admin.whatsapp.templates.index') }}" class="px-4 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                <a href="{{ route('admin.whatsapp.templates.index') }}" class="px-4 py-2 rounded-2xl text-xs font-bold tracking-normal transition-all text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50">
                     Templates
                 </a>
-                <a href="{{ route('admin.whatsapp.broadcasts.index') }}" class="px-4 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                <a href="{{ route('admin.whatsapp.broadcasts.index') }}" class="px-4 py-2 rounded-2xl text-xs font-bold tracking-normal transition-all text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50">
                     Broadcasts
                 </a>
-                <a href="{{ route('admin.whatsapp.automations.index') }}" class="px-4 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                <a href="{{ route('admin.whatsapp.automations.index') }}" class="px-4 py-2 rounded-2xl text-xs font-bold tracking-normal transition-all text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50">
                     Automations
                 </a>
-                <a href="{{ route('admin.whatsapp.index') }}" class="px-4 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                <a href="{{ route('admin.whatsapp.index') }}" class="px-4 py-2 rounded-2xl text-xs font-bold tracking-normal transition-all text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50">
                     Settings
                 </a>
-                <a href="{{ route('admin.whatsapp.logs') }}" class="px-4 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all bg-teal-600 text-white shadow-sm hover:scale-102">
+                <a href="{{ route('admin.whatsapp.logs') }}" class="px-4 py-2 rounded-2xl text-xs font-bold tracking-normal transition-all bg-teal-600 text-white shadow-sm hover:scale-102">
                     Logs
                 </a>
             </div>
@@ -51,12 +51,12 @@
             @endif
 
             <!-- Filter Panel -->
-            <div class="bg-white dark:bg-gray-800 rounded-3xl p-6 border border-gray-100 dark:border-gray-700 shadow-sm">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 shadow-sm">
                 <form action="{{ route('admin.whatsapp.logs') }}" method="GET" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
                     
                     <!-- Search Input -->
                     <div class="sm:col-span-2 lg:col-span-1 font-bold">
-                        <label for="search" class="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2">Pencarian</label>
+                        <label for="search" class="block text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal mb-2">Pencarian</label>
                         <div class="relative">
                             <input type="text" name="search" id="search" value="{{ request('search') }}" placeholder="Cari nomor/pesan..." class="w-full text-xs bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl pl-9 pr-3 py-2.5 text-gray-900 dark:text-white focus:ring-teal-500 focus:border-teal-500 font-medium">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
@@ -67,7 +67,7 @@
 
                     <!-- Status Select -->
                     <div>
-                        <label for="status" class="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2">Status</label>
+                        <label for="status" class="block text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal mb-2">Status</label>
                         <select name="status" id="status" class="w-full text-xs bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2.5 text-gray-800 dark:text-white focus:ring-teal-500 focus:border-teal-500 font-medium">
                             <option value="">Semua Status</option>
                             <option value="sent" {{ request('status') === 'sent' ? 'selected' : '' }}>Terkirim</option>
@@ -78,7 +78,7 @@
 
                     <!-- Type Select/Input -->
                     <div>
-                        <label for="type" class="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2">Tipe/Kategori</label>
+                        <label for="type" class="block text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal mb-2">Tipe/Kategori</label>
                         <select name="type" id="type" class="w-full text-xs bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2.5 text-gray-800 dark:text-white focus:ring-teal-500 focus:border-teal-500 font-medium">
                             <option value="">Semua Kategori</option>
                             <option value="manual_test" {{ request('type') === 'manual_test' ? 'selected' : '' }}>Simulator Test</option>
@@ -95,13 +95,13 @@
 
                     <!-- Date Input -->
                     <div>
-                        <label for="date" class="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2">Tanggal</label>
+                        <label for="date" class="block text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal mb-2">Tanggal</label>
                         <input type="date" name="date" id="date" value="{{ request('date') }}" class="w-full text-xs bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 text-gray-800 dark:text-white focus:ring-teal-500 focus:border-teal-500 font-medium">
                     </div>
 
                     <!-- Actions -->
                     <div class="flex gap-2">
-                        <button type="submit" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-sm focus:outline-none hover:-translate-y-0.5">
+                        <button type="submit" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold tracking-normal rounded-xl transition-all shadow-sm focus:outline-none hover:-translate-y-0.5">
                             Filter
                         </button>
                         <a href="{{ route('admin.whatsapp.logs') }}" class="inline-flex items-center justify-center p-2.5 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400 rounded-xl transition-all focus:outline-none" title="Reset Filters">
@@ -112,10 +112,10 @@
             </div>
 
             <!-- Table of logs -->
-            <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 shadow-sm overflow-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm overflow-hidden">
                 <div class="p-6 border-b border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/50 flex justify-between items-center">
-                    <h3 class="text-sm font-bold text-gray-800 dark:text-white uppercase tracking-wider">Log Audit Gateway</h3>
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
+                    <h3 class="text-sm font-bold text-gray-800 dark:text-white tracking-normal">Log Audit Gateway</h3>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-normal bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
                         Total: {{ $logs->total() }} Log
                     </span>
                 </div>
@@ -123,7 +123,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-xs">
                         <thead>
-                            <tr class="border-b border-gray-100 dark:border-gray-700 bg-gray-50/30 dark:bg-gray-800/30 text-gray-400 uppercase tracking-widest font-black">
+                            <tr class="border-b border-gray-100 dark:border-gray-700 bg-gray-50/30 dark:bg-gray-800/30 text-gray-400 tracking-normal font-semibold">
                                 <th class="py-4 px-6">Penerima (Nomor)</th>
                                 <th class="py-4 px-6">Isi Pesan</th>
                                 <th class="py-4 px-6">Tipe/Kategori</th>
@@ -143,17 +143,17 @@
                                         {{ $log->message }}
                                     </td>
                                     <td class="py-4 px-6">
-                                        <span class="inline-block px-2 py-0.5 rounded text-[9px] font-bold tracking-wider uppercase bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
+                                        <span class="inline-block px-2 py-0.5 rounded text-[9px] font-bold tracking-normal bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
                                             {{ str_replace('Notification', '', $log->type ?? 'Manual') }}
                                         </span>
                                     </td>
                                     <td class="py-4 px-6">
                                         @if($log->status === 'sent')
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-green-50 dark:bg-green-950/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800/30">Terkirim</span>
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold tracking-normal bg-green-50 dark:bg-green-950/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800/30">Terkirim</span>
                                         @elseif($log->status === 'failed')
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800/30">Gagal</span>
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold tracking-normal bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800/30">Gagal</span>
                                         @else
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/30 font-medium">Tertunda</span>
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold tracking-normal bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/30 font-medium">Tertunda</span>
                                         @endif
                                     </td>
                                     <td class="py-4 px-6 max-w-[150px] truncate text-red-500 font-medium" title="{{ $log->error_message }}">

@@ -10,14 +10,14 @@
                     </span>
                 </a>
                 <div>
-                    <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight">
+                    <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight">
                         {{ __('Log Restock Obat') }}
                     </h2>
-                    <p class="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-1 uppercase tracking-wider">{{ mb_strtoupper(school_short_name()) }} • PENERIMAAN & PEMBELIAN OBAT</p>
+                    <p class="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-1 tracking-normal">{{ mb_strtoupper(school_short_name()) }} • PENERIMAAN & PEMBELIAN OBAT</p>
                 </div>
             </div>
 
-            <button type="button" @click="$dispatch('open-modal', 'add-restock-modal')" class="inline-flex items-center px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-teal-600/10">
+            <button type="button" @click="$dispatch('open-modal', 'add-restock-modal')" class="inline-flex items-center px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all shadow-md shadow-teal-600/10">
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                 </svg>
@@ -41,7 +41,7 @@
 
             <!-- Main Table Card -->
             <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 flex flex-col">
-                <h4 class="text-lg font-black text-gray-900 dark:text-white flex items-center mb-6">
+                <h4 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center mb-6">
                     <span class="w-2 h-6 bg-teal-600 rounded-full mr-3"></span>
                     Riwayat Penambahan Inventaris Obat UKS
                 </h4>
@@ -49,7 +49,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="border-b border-gray-100 dark:border-gray-700/50 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">
+                            <tr class="border-b border-gray-100 dark:border-gray-700/50 text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">
                                 <th class="pb-3">Tanggal / Waktu</th>
                                 <th class="pb-3">Nama Obat</th>
                                 <th class="pb-3 text-center">Jumlah Ditambahkan</th>
@@ -63,10 +63,10 @@
                                     <td class="py-4 text-xs font-semibold text-gray-600 dark:text-gray-400">
                                         {{ $log->created_at->translatedFormat('d M Y • H:i') }} WIB
                                     </td>
-                                    <td class="py-4 text-sm font-extrabold text-gray-900 dark:text-white">
+                                    <td class="py-4 text-sm font-semibold text-gray-900 dark:text-white">
                                         {{ $log->medicine->name ?? 'N/A' }}
                                     </td>
-                                    <td class="py-4 text-center text-xs font-extrabold text-emerald-600 dark:text-emerald-400">
+                                    <td class="py-4 text-center text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                                         +{{ $log->quantity }} Pcs
                                     </td>
                                     <td class="py-4 text-xs font-semibold text-gray-700 dark:text-gray-400">
@@ -97,12 +97,12 @@
     <x-modal name="add-restock-modal" focusable>
         <form method="POST" action="{{ route('uks.medicines.restock.store') }}" class="p-6">
             @csrf
-            <h3 class="text-lg font-black text-gray-900 dark:text-white mb-4">Input Restock Obat UKS</h3>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Input Restock Obat UKS</h3>
             
             <div class="space-y-4">
                 <!-- Medicine Selection -->
                 <div class="space-y-1">
-                    <x-input-label for="uks_medicine_id" value="Pilih Obat *" class="text-xs font-black uppercase text-gray-400 dark:text-gray-500" />
+                    <x-input-label for="uks_medicine_id" value="Pilih Obat *" class="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500" />
                     <select name="uks_medicine_id" id="uks_medicine_id" required
                             class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 text-sm focus:border-teal-500 focus:ring-teal-500 dark:text-gray-300">
                         <option value="">-- Pilih Obat --</option>
@@ -114,22 +114,22 @@
 
                 <!-- Quantity -->
                 <div class="space-y-1">
-                    <x-input-label for="quantity" value="Jumlah Ditambahkan *" class="text-xs font-black uppercase text-gray-400 dark:text-gray-500" />
+                    <x-input-label for="quantity" value="Jumlah Ditambahkan *" class="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500" />
                     <x-text-input name="quantity" id="quantity" type="number" min="1" placeholder="Contoh: 50" required class="w-full" />
                 </div>
 
                 <!-- Notes -->
                 <div class="space-y-1">
-                    <x-input-label for="notes" value="Keterangan / Catatan" class="text-xs font-black uppercase text-gray-400 dark:text-gray-500" />
+                    <x-input-label for="notes" value="Keterangan / Catatan" class="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500" />
                     <x-text-input name="notes" id="notes" type="text" placeholder="Contoh: Pembelian rutin apotek, Donasi komite sekolah" class="w-full" />
                 </div>
             </div>
 
             <div class="flex justify-end gap-3 mt-6">
-                <button type="button" @click="$dispatch('close-modal', 'add-restock-modal')" class="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-xl text-xs font-black uppercase hover:bg-gray-50 dark:hover:bg-gray-700 transition-all text-gray-700 dark:text-gray-300">
+                <button type="button" @click="$dispatch('close-modal', 'add-restock-modal')" class="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-xl text-xs font-semibold uppercase hover:bg-gray-50 dark:hover:bg-gray-700 transition-all text-gray-700 dark:text-gray-300">
                     Batal
                 </button>
-                <button type="submit" class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-black uppercase transition-all shadow-md shadow-teal-600/10">
+                <button type="submit" class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-semibold uppercase transition-all shadow-md shadow-teal-600/10">
                     Simpan Restock
                 </button>
             </div>

@@ -5,11 +5,11 @@
                 {{ __('Biodata Siswa') }}
             </h2>
             <div class="flex space-x-2">
-                <button onclick="document.getElementById('modal-import').classList.remove('hidden')" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-lg font-bold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none transition ease-in-out duration-150">
+                <button onclick="document.getElementById('modal-import').classList.remove('hidden')" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-lg font-bold text-xs text-gray-700 tracking-normal shadow-sm hover:bg-gray-50 focus:outline-none transition ease-in-out duration-150">
                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
                     Import Masal
                 </button>
-                <a href="{{ route('students.create') }}" class="inline-flex items-center px-4 py-2 bg-primary-600 border border-transparent rounded-lg font-bold text-xs text-white uppercase tracking-widest hover:bg-primary-700 shadow-sm transition ease-in-out duration-150">
+                <a href="{{ route('students.create') }}" class="inline-flex items-center px-4 py-2 bg-primary-600 border border-transparent rounded-lg font-bold text-xs text-white tracking-normal hover:bg-primary-700 shadow-sm transition ease-in-out duration-150">
                     + Tambah Biodata
                 </a>
             </div>
@@ -17,18 +17,18 @@
 
         <!-- Modal Import -->
         <div id="modal-import" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-            <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 max-w-md w-full shadow-2xl relative">
-                <h3 class="text-lg font-black text-gray-800 dark:text-gray-100 mb-4 uppercase tracking-widest">Import Data Siswa</h3>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 max-w-md w-full shadow-[0_12px_32px_rgba(0,0,0,0.08)] relative">
+                <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4 tracking-normal">Import Data Siswa</h3>
                 <p class="text-xs text-gray-500 mb-6 italic">* Format Excel: Kolom [nama, email, nis, gender, classroom_id]. Password otomatis diset sesuai NIS.</p>
                 <form action="{{ route('students.import') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="mb-6">
-                        <label class="block text-xs font-black text-gray-400 uppercase mb-2">Pilih File Excel (.xlsx)</label>
-                        <input type="file" name="file" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-black file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100" required>
+                        <label class="block text-xs font-semibold text-gray-400 uppercase mb-2">Pilih File Excel (.xlsx)</label>
+                        <input type="file" name="file" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100" required>
                     </div>
                     <div class="flex space-x-3">
                         <button type="button" onclick="document.getElementById('modal-import').classList.add('hidden')" class="flex-1 py-3 bg-gray-100 text-gray-500 font-bold rounded-xl text-xs uppercase">Batal</button>
-                        <button type="submit" class="flex-1 py-3 bg-primary-600 text-white font-black rounded-xl text-xs uppercase shadow-lg shadow-primary-900/20">Eksekusi Import</button>
+                        <button type="submit" class="flex-1 py-3 bg-primary-600 text-white font-semibold rounded-xl text-xs uppercase shadow-lg shadow-primary-900/20">Eksekusi Import</button>
                     </div>
                 </form>
             </div>
@@ -63,7 +63,7 @@
                             <option value="P" {{ request('gender') == 'P' ? 'selected' : '' }}>Perempuan</option>
                         </select>
 
-                        <button type="submit" class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-lg font-bold text-xs text-white uppercase tracking-widest hover:bg-gray-700 active:bg-gray-900 focus:outline-none focus:border-gray-900 focus:ring ring-gray-300 disabled:opacity-25 transition ease-in-out duration-150">
+                        <button type="submit" class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-lg font-bold text-xs text-white tracking-normal hover:bg-gray-700 active:bg-gray-900 focus:outline-none focus:border-gray-900 focus:ring ring-gray-300 disabled:opacity-25 transition ease-in-out duration-150">
                             Filter
                         </button>
                         
@@ -110,7 +110,7 @@
                                     {{ $student->gender == 'L' ? 'Laki-laki' : 'Perempuan' }}
                                 </td>
                                 <td class="py-4 px-6 text-sm font-medium text-right flex items-center justify-end space-x-2">
-                                    <a href="{{ route('students.ledger', $student) }}" class="text-indigo-600 hover:text-indigo-900 bg-indigo-50 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all" title="Buku Induk Siswa">
+                                    <a href="{{ route('students.ledger', $student) }}" class="text-primary-600 hover:text-primary-900 bg-primary-50 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all" title="Buku Induk Siswa">
                                         Buku Induk
                                     </a>
                                     <a href="{{ route('students.pdf', $student->id) }}" target="_blank" class="text-emerald-600 hover:text-emerald-900 bg-emerald-50 p-1.5 rounded-lg transition-all" title="Cetak Biodata PDF">

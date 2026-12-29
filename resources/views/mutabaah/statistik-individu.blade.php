@@ -2,15 +2,15 @@
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <div>
-                <h2 class="font-black text-2xl text-gray-800 tracking-tighter">
+                <h2 class="font-semibold text-2xl text-gray-800 tracking-tighter">
                     {{ __('Analisis Mutaba\'ah Pribadi') }}
                 </h2>
-                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">
+                <p class="text-xs font-bold text-gray-400 tracking-normal mt-1">
                     Progress Grafik Ibadah Harian: {{ $student->user->name }}
                 </p>
             </div>
             <a href="{{ route('mutabaah.index', ['student_id' => $student->id]) }}" 
-               class="px-4 py-2 bg-white hover:bg-gray-50 text-gray-700 rounded-xl text-xs font-bold uppercase tracking-wider border border-gray-200 shadow-sm transition-all flex items-center gap-1">
+               class="px-4 py-2 bg-white hover:bg-gray-50 text-gray-700 rounded-xl text-xs font-bold tracking-normal border border-gray-200 shadow-sm transition-all flex items-center gap-1">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                 Kembali ke Jurnal
             </a>
@@ -28,23 +28,23 @@
 
             {{-- Summary Metrics --}}
             <div class="grid grid-cols-3 gap-4">
-                <div class="bg-white rounded-3xl border border-gray-100 p-6 shadow-sm text-center">
-                    <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest block leading-none">Rata-rata Skor</span>
-                    <span class="text-2xl font-black text-emerald-600 mt-2 block leading-none">{{ round($avgScore, 1) }}</span>
+                <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm text-center">
+                    <span class="text-[9px] font-semibold text-gray-400 tracking-normal block leading-none">Rata-rata Skor</span>
+                    <span class="text-2xl font-semibold text-emerald-600 mt-2 block leading-none">{{ round($avgScore, 1) }}</span>
                 </div>
-                <div class="bg-white rounded-3xl border border-gray-100 p-6 shadow-sm text-center">
-                    <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest block leading-none">Skor Tertinggi</span>
-                    <span class="text-2xl font-black text-primary-700 mt-2 block leading-none">{{ $maxScore }}</span>
+                <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm text-center">
+                    <span class="text-[9px] font-semibold text-gray-400 tracking-normal block leading-none">Skor Tertinggi</span>
+                    <span class="text-2xl font-semibold text-primary-700 mt-2 block leading-none">{{ $maxScore }}</span>
                 </div>
-                <div class="bg-white rounded-3xl border border-gray-100 p-6 shadow-sm text-center">
-                    <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest block leading-none">Skor Terendah</span>
-                    <span class="text-2xl font-black text-rose-600 mt-2 block leading-none">{{ $minScore }}</span>
+                <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm text-center">
+                    <span class="text-[9px] font-semibold text-gray-400 tracking-normal block leading-none">Skor Terendah</span>
+                    <span class="text-2xl font-semibold text-rose-600 mt-2 block leading-none">{{ $minScore }}</span>
                 </div>
             </div>
 
             {{-- Line Chart Card --}}
             <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-6">
-                <h3 class="text-sm font-black text-gray-800 uppercase tracking-wider mb-6 flex items-center gap-2">
+                <h3 class="text-sm font-semibold text-gray-800 tracking-normal mb-6 flex items-center gap-2">
                     <span class="p-1.5 bg-emerald-50 text-emerald-600 rounded-lg"></span>
                     Tren Grafik Skor Harian (15 Input Terakhir)
                 </h3>
@@ -61,8 +61,8 @@
             </div>
 
             {{-- Spiritual Encouragement Message --}}
-            <div class="bg-emerald-50/50 border border-emerald-100 rounded-3xl p-6 shadow-sm">
-                <h4 class="text-sm font-black text-emerald-950 flex items-center gap-1.5">
+            <div class="bg-emerald-50/50 border border-emerald-100 rounded-2xl p-6 shadow-sm">
+                <h4 class="text-sm font-semibold text-emerald-950 flex items-center gap-1.5">
                     <span></span> Pesan Motivasi Ruhiyah
                 </h4>
                 @if($avgScore >= 85)

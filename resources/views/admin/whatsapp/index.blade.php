@@ -9,7 +9,7 @@
             </div>
             
             <div class="flex items-center gap-2">
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider {{ $settings['sandbox_mode'] === '1' ? 'bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 border border-amber-200' : 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 border border-green-200' }}">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-normal {{ $settings['sandbox_mode'] === '1' ? 'bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 border border-amber-200' : 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 border border-green-200' }}">
                     <span class="w-2 h-2 mr-1.5 rounded-full {{ $settings['sandbox_mode'] === '1' ? 'bg-amber-500 animate-pulse' : 'bg-green-500 animate-pulse' }}"></span>
                     {{ $settings['sandbox_mode'] === '1' ? 'Sandbox Active' : 'Production Active' }}
                 </span>
@@ -27,8 +27,8 @@
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
                     </div>
                     <div>
-                        <span class="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Total Logs</span>
-                        <span class="text-xl font-black text-gray-900 dark:text-white">{{ number_format($stats['total']) }}</span>
+                        <span class="block text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal">Total Logs</span>
+                        <span class="text-xl font-semibold text-gray-900 dark:text-white">{{ number_format($stats['total']) }}</span>
                     </div>
                 </div>
 
@@ -37,8 +37,8 @@
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
                     <div>
-                        <span class="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Terkirim</span>
-                        <span class="text-xl font-black text-green-600 dark:text-green-400">{{ number_format($stats['sent']) }}</span>
+                        <span class="block text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal">Terkirim</span>
+                        <span class="text-xl font-semibold text-green-600 dark:text-green-400">{{ number_format($stats['sent']) }}</span>
                     </div>
                 </div>
 
@@ -47,8 +47,8 @@
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
                     <div>
-                        <span class="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Gagal</span>
-                        <span class="text-xl font-black text-red-600 dark:text-red-400">{{ number_format($stats['failed']) }}</span>
+                        <span class="block text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal">Gagal</span>
+                        <span class="text-xl font-semibold text-red-600 dark:text-red-400">{{ number_format($stats['failed']) }}</span>
                     </div>
                 </div>
 
@@ -57,8 +57,8 @@
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
                     <div>
-                        <span class="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Pending</span>
-                        <span class="text-xl font-black text-amber-600 dark:text-amber-400">{{ number_format($stats['pending']) }}</span>
+                        <span class="block text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal">Pending</span>
+                        <span class="text-xl font-semibold text-amber-600 dark:text-amber-400">{{ number_format($stats['pending']) }}</span>
                     </div>
                 </div>
             </div>
@@ -68,7 +68,7 @@
                 <div class="space-y-6">
                     <!-- Config Panel -->
                     <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
-                        <h3 class="font-bold text-sm text-gray-800 dark:text-white uppercase tracking-wider border-b border-gray-50 dark:border-gray-700 pb-3 mb-4">Pengaturan Gateway</h3>
+                        <h3 class="font-bold text-sm text-gray-800 dark:text-white tracking-normal border-b border-gray-50 dark:border-gray-700 pb-3 mb-4">Pengaturan Gateway</h3>
                         
                         <form action="{{ route('admin.whatsapp.settings-update') }}" method="POST" class="space-y-4">
                             @csrf
@@ -100,7 +100,7 @@
                             <hr class="border-gray-50 dark:border-gray-700 my-2">
 
                             <!-- Feature Toggles -->
-                            <h4 class="text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest my-2">Otomatisasi Pemicu</h4>
+                            <h4 class="text-[10px] font-semibold text-gray-400 dark:text-gray-500 tracking-normal my-2">Otomatisasi Pemicu</h4>
 
                             <!-- Attendance Toggle -->
                             <div class="flex items-center justify-between">
@@ -138,7 +138,7 @@
                                 </label>
                             </div>
 
-                            <button type="submit" class="w-full mt-2 inline-flex items-center justify-center px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-sm focus:outline-none">
+                            <button type="submit" class="w-full mt-2 inline-flex items-center justify-center px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold tracking-normal rounded-xl transition-all shadow-sm focus:outline-none">
                                 Simpan Konfigurasi
                             </button>
                         </form>
@@ -146,7 +146,7 @@
 
                     <!-- Test Form -->
                     <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
-                        <h3 class="font-bold text-sm text-gray-800 dark:text-white uppercase tracking-wider border-b border-gray-50 dark:border-gray-700 pb-3 mb-4">Uji Coba Simulator</h3>
+                        <h3 class="font-bold text-sm text-gray-800 dark:text-white tracking-normal border-b border-gray-50 dark:border-gray-700 pb-3 mb-4">Uji Coba Simulator</h3>
                         
                         <form action="{{ route('admin.whatsapp.send-test') }}" method="POST" class="space-y-4">
                             @csrf
@@ -162,7 +162,7 @@
                                 <textarea id="message" name="message" rows="3" required placeholder="Tulis pesan pengujian..." class="w-full text-xs bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 text-gray-800 dark:text-white focus:ring-primary-500 focus:border-primary-500"></textarea>
                             </div>
 
-                            <button type="submit" class="w-full inline-flex items-center justify-center px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-sm focus:outline-none">
+                            <button type="submit" class="w-full inline-flex items-center justify-center px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold tracking-normal rounded-xl transition-all shadow-sm focus:outline-none">
                                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
                                 Kirim Pesan Simulasi
                             </button>
@@ -174,13 +174,13 @@
                 <div class="lg:col-span-2">
                     <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
                         <div class="p-6 border-b border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/50 flex justify-between items-center">
-                            <h3 class="text-sm font-bold text-gray-800 dark:text-white uppercase tracking-wider">Log Audit Aktivitas Komunikasi</h3>
+                            <h3 class="text-sm font-bold text-gray-800 dark:text-white tracking-normal">Log Audit Aktivitas Komunikasi</h3>
                         </div>
 
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse text-xs">
                                 <thead>
-                                    <tr class="border-b border-gray-100 dark:border-gray-700 bg-gray-50/30 dark:bg-gray-800/30 text-gray-400 uppercase tracking-widest font-black">
+                                    <tr class="border-b border-gray-100 dark:border-gray-700 bg-gray-50/30 dark:bg-gray-800/30 text-gray-400 tracking-normal font-semibold">
                                         <th class="py-4 px-6">Tujuan</th>
                                         <th class="py-4 px-6">Tipe</th>
                                         <th class="py-4 px-6">Pesan</th>
@@ -196,7 +196,7 @@
                                                 <span class="block text-[10px] text-gray-400 font-medium mt-0.5">{{ $log->created_at->diffForHumans() }}</span>
                                             </td>
                                             <td class="py-4 px-6">
-                                                <span class="inline-block px-2 py-0.5 rounded text-[9px] font-bold tracking-wider uppercase bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
+                                                <span class="inline-block px-2 py-0.5 rounded text-[9px] font-bold tracking-normal bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
                                                     {{ str_replace('Notification', '', $log->type ?? 'Manual') }}
                                                 </span>
                                             </td>
@@ -205,11 +205,11 @@
                                             </td>
                                             <td class="py-4 px-6">
                                                 @if($log->status === 'sent')
-                                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-green-50 dark:bg-green-950/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800/30">Terkirim</span>
+                                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold tracking-normal bg-green-50 dark:bg-green-950/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800/30">Terkirim</span>
                                                 @elseif($log->status === 'failed')
-                                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800/30" title="{{ $log->error_message }}">Gagal</span>
+                                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold tracking-normal bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800/30" title="{{ $log->error_message }}">Gagal</span>
                                                 @else
-                                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/30">Tertunda</span>
+                                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold tracking-normal bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/30">Tertunda</span>
                                                 @endif
                                             </td>
                                             <td class="py-4 px-6 text-right">

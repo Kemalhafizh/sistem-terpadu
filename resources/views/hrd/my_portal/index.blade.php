@@ -2,12 +2,12 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between">
             <div>
-                <h2 class="font-black text-3xl text-gray-900 tracking-tight">Portal Kepegawaian</h2>
+                <h2 class="font-semibold text-3xl text-gray-900 tracking-tight">Portal Kepegawaian</h2>
                 <p class="text-sm text-gray-500 font-medium mt-1">{{ __('Presensi dari mesin sidik jari, pengajuan izin/cuti, dan slip gaji bulanan Anda.') }}</p>
             </div>
             <div class="mt-4 md:mt-0 bg-primary-50 border border-primary-100 rounded-2xl px-6 py-3 flex items-center">
                 <div class="w-2.5 h-2.5 bg-primary-500 rounded-full mr-2.5 animate-pulse"></div>
-                <span class="text-xs font-black text-primary-800 uppercase tracking-widest">{{ $employee->employee_number }}</span>
+                <span class="text-xs font-semibold text-primary-800 tracking-normal">{{ $employee->employee_number }}</span>
             </div>
         </div>
     </x-slot>
@@ -35,11 +35,11 @@
                 <div class="lg:col-span-1">
                     <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-8 text-center sticky top-8 space-y-6">
                         <div>
-                            <div class="w-20 h-20 mx-auto bg-gray-900 text-white rounded-3xl flex items-center justify-center font-black text-3xl mb-4 shadow-md">
+                            <div class="w-20 h-20 mx-auto bg-gray-900 text-white rounded-2xl flex items-center justify-center font-semibold text-3xl mb-4 shadow-md">
                                 {{ substr(auth()->user()->name, 0, 1) }}
                             </div>
-                            <h3 class="font-black text-xl text-gray-900 mb-0.5">{{ auth()->user()->name }}</h3>
-                            <p class="text-xs font-bold text-primary-600 uppercase tracking-widest">{{ $employee->position }}</p>
+                            <h3 class="font-semibold text-xl text-gray-900 mb-0.5">{{ auth()->user()->name }}</h3>
+                            <p class="text-xs font-bold text-primary-600 tracking-normal">{{ $employee->position }}</p>
                         </div>
 
                         <div class="border-t border-gray-100 pt-6 space-y-4">
@@ -47,7 +47,7 @@
                             {{-- Staff sign in on the fingerprint machine; TU imports its log. --}}
                             @if($todayAttendance)
                                 <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4 space-y-1">
-                                    <p class="text-[10px] font-black text-gray-500 uppercase tracking-widest">{{ __('Presensi hari ini') }}</p>
+                                    <p class="text-[10px] font-semibold text-gray-500 tracking-normal">{{ __('Presensi hari ini') }}</p>
                                     <p class="text-sm font-bold text-gray-800">{{ __('Jam masuk') }}: {{ $todayAttendance->check_in_time ?? '–' }} | {{ __('Jam pulang') }}: {{ $todayAttendance->check_out_time ?? '–' }}</p>
                                 </div>
                             @else
@@ -63,7 +63,7 @@
                     <!-- Form Pengajuan Cuti -->
                     <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
                         <div class="p-6 border-b border-gray-100 bg-gray-50/50">
-                            <h3 class="font-black text-lg text-gray-900">Pengajuan Izin / Cuti</h3>
+                            <h3 class="font-semibold text-lg text-gray-900">Pengajuan Izin / Cuti</h3>
                             <p class="text-xs text-gray-500 mt-1">Kirimkan permohonan ketidakhadiran secara terencana di sini.</p>
                         </div>
                         <div class="p-6">
@@ -71,7 +71,7 @@
                                 @csrf
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
-                                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1.5">Jenis Ketidakhadiran</label>
+                                        <label class="block text-xs font-bold text-gray-500 tracking-normal mb-1.5">Jenis Ketidakhadiran</label>
                                         <select name="type" required class="w-full rounded-xl border-gray-200 bg-gray-50 p-3 focus:ring-primary-500 font-medium text-sm">
                                             @foreach(\App\Models\LeaveRequest::TYPES as $value => $label)
                                                 <option value="{{ $value }}" @selected(old('type') === $value)>{{ __($label) }}</option>
@@ -79,19 +79,19 @@
                                         </select>
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1.5">Lampiran Bukti (Opsional)</label>
+                                        <label class="block text-xs font-bold text-gray-500 tracking-normal mb-1.5">Lampiran Bukti (Opsional)</label>
                                         <input type="file" name="attachment" accept=".pdf,.jpg,.png" class="w-full text-sm text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100 border border-gray-200 rounded-xl">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1.5">Tanggal Mulai</label>
+                                        <label class="block text-xs font-bold text-gray-500 tracking-normal mb-1.5">Tanggal Mulai</label>
                                         <input type="date" name="start_date" required min="{{ date('Y-m-d') }}" class="w-full rounded-xl border-gray-200 bg-gray-50 p-3 focus:ring-primary-500 font-medium text-sm text-gray-600">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1.5">Tanggal Berakhir</label>
+                                        <label class="block text-xs font-bold text-gray-500 tracking-normal mb-1.5">Tanggal Berakhir</label>
                                         <input type="date" name="end_date" required min="{{ date('Y-m-d') }}" class="w-full rounded-xl border-gray-200 bg-gray-50 p-3 focus:ring-primary-500 font-medium text-sm text-gray-600">
                                     </div>
                                     <div class="md:col-span-2">
-                                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1.5">Alasan Detail</label>
+                                        <label class="block text-xs font-bold text-gray-500 tracking-normal mb-1.5">Alasan Detail</label>
                                         <textarea name="reason" rows="2" required placeholder="Jelaskan secara singkat alasan ketidakhadiran Anda..." class="w-full rounded-xl border-gray-200 bg-gray-50 p-3 focus:ring-primary-500 font-medium text-sm"></textarea>
                                     </div>
                                 </div>
@@ -107,7 +107,7 @@
                         <!-- List Absensi -->
                         <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
                             <div class="p-5 border-b border-gray-100 bg-gray-50/20">
-                                <h3 class="font-black text-gray-900 text-base">Histori Absen (5 Hari Terakhir)</h3>
+                                <h3 class="font-semibold text-gray-900 text-base">Histori Absen (5 Hari Terakhir)</h3>
                             </div>
                             <div class="divide-y divide-gray-100">
                                 @forelse($recentAttendances ?? [] as $att)
@@ -118,7 +118,7 @@
                                                 Masuk: {{ $att->check_in_time ?? '--:--' }} 
                                             </p>
                                         </div>
-                                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-semibold tracking-normal
                                             @if($att->status == 'hadir') bg-emerald-50 text-emerald-700 border border-emerald-100
                                             @elseif($att->status == 'terlambat') bg-amber-50 text-amber-700 border border-amber-100
                                             @elseif($att->status == 'alfa') bg-red-50 text-red-700 border border-red-100
@@ -135,14 +135,14 @@
                         <!-- List Cuti -->
                         <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
                             <div class="p-5 border-b border-gray-100 bg-gray-50/20">
-                                <h3 class="font-black text-gray-900 text-base">Pengajuan Cuti Saya</h3>
+                                <h3 class="font-semibold text-gray-900 text-base">Pengajuan Cuti Saya</h3>
                             </div>
                             <div class="divide-y divide-gray-100">
                                 @forelse($recentLeaves ?? [] as $leave)
                                     <div class="p-4 hover:bg-gray-50 transition-colors">
                                         <div class="flex justify-between items-center mb-1">
                                             <p class="font-bold text-gray-900 text-sm">{{ $leave->type_label }}</p>
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold tracking-normal
                                                 @if($leave->status == 'approved') bg-emerald-100 text-emerald-700
                                                 @elseif($leave->status == 'rejected') bg-red-100 text-red-700
                                                 @else bg-amber-100 text-amber-700 @endif">
@@ -171,13 +171,13 @@
                     <!-- Slip Gaji Bulanan Karyawan -->
                     <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
                         <div class="p-6 border-b border-gray-100 bg-gray-50/50">
-                            <h3 class="font-black text-lg text-gray-900">Histori Slip Gaji Saya</h3>
+                            <h3 class="font-semibold text-lg text-gray-900">Histori Slip Gaji Saya</h3>
                             <p class="text-xs text-gray-500 mt-1">Unduh slip gaji resmi bulanan yang telah diterbitkan oleh bendahara sekolah.</p>
                         </div>
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse">
                                 <thead>
-                                    <tr class="bg-gray-50/50 text-[10px] font-black text-gray-400 uppercase tracking-widest border-b border-gray-100">
+                                    <tr class="bg-gray-50/50 text-[10px] font-semibold text-gray-400 tracking-normal border-b border-gray-100">
                                         <th class="p-4 pl-6">Periode</th>
                                         <th class="p-4">Gaji Pokok</th>
                                         <th class="p-4">Tunjangan</th>
@@ -198,7 +198,7 @@
                                             <td class="p-4 font-mono text-xs text-red-500">-{{ $pay->deductions_formatted }}</td>
                                             <td class="p-4 font-bold text-gray-900 font-mono text-xs">{{ $pay->net_salary_formatted }}</td>
                                             <td class="p-4">
-                                                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold tracking-normal
                                                     @if($pay->status == 'paid') bg-emerald-50 text-emerald-700 border border-emerald-100
                                                     @else bg-blue-50 text-blue-700 border border-blue-100 @endif">
                                                     {{ $pay->status }}

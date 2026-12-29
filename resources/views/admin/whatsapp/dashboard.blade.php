@@ -32,22 +32,22 @@
 
             <!-- Navigation Tabs -->
             <div class="flex flex-wrap gap-2 bg-gray-100/50 dark:bg-gray-900/50 p-1.5 rounded-2xl border border-gray-100 dark:border-gray-800 max-w-max">
-                <a href="{{ route('admin.whatsapp.dashboard') }}" class="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all {{ request()->routeIs('admin.whatsapp.dashboard') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
+                <a href="{{ route('admin.whatsapp.dashboard') }}" class="px-4 py-2 rounded-xl text-xs font-semibold tracking-normal transition-all {{ request()->routeIs('admin.whatsapp.dashboard') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
                     Dashboard
                 </a>
-                <a href="{{ route('admin.whatsapp.templates.index') }}" class="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all {{ request()->routeIs('admin.whatsapp.templates.*') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
+                <a href="{{ route('admin.whatsapp.templates.index') }}" class="px-4 py-2 rounded-xl text-xs font-semibold tracking-normal transition-all {{ request()->routeIs('admin.whatsapp.templates.*') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
                     Templates
                 </a>
-                <a href="{{ route('admin.whatsapp.broadcasts.index') }}" class="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all {{ request()->routeIs('admin.whatsapp.broadcasts.*') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
+                <a href="{{ route('admin.whatsapp.broadcasts.index') }}" class="px-4 py-2 rounded-xl text-xs font-semibold tracking-normal transition-all {{ request()->routeIs('admin.whatsapp.broadcasts.*') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
                     Broadcasts
                 </a>
-                <a href="{{ route('admin.whatsapp.automations.index') }}" class="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all {{ request()->routeIs('admin.whatsapp.automations.*') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
+                <a href="{{ route('admin.whatsapp.automations.index') }}" class="px-4 py-2 rounded-xl text-xs font-semibold tracking-normal transition-all {{ request()->routeIs('admin.whatsapp.automations.*') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
                     Automations
                 </a>
-                <a href="{{ route('admin.whatsapp.index') }}" class="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all {{ request()->routeIs('admin.whatsapp.index') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
+                <a href="{{ route('admin.whatsapp.index') }}" class="px-4 py-2 rounded-xl text-xs font-semibold tracking-normal transition-all {{ request()->routeIs('admin.whatsapp.index') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
                     Settings & Simulator
                 </a>
-                <a href="{{ route('admin.whatsapp.logs') }}" class="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all {{ request()->routeIs('admin.whatsapp.logs') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
+                <a href="{{ route('admin.whatsapp.logs') }}" class="px-4 py-2 rounded-xl text-xs font-semibold tracking-normal transition-all {{ request()->routeIs('admin.whatsapp.logs') ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/10' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-gray-800' }}">
                     Logs
                 </a>
             </div>
@@ -55,68 +55,68 @@
             <!-- Statistics Grid (6 Cards) -->
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                 <!-- Total Logs -->
-                <div class="bg-white dark:bg-gray-800 rounded-3xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
                     <div class="w-10 h-10 bg-slate-50 dark:bg-slate-900 rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-400 mb-4">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
                     </div>
                     <div>
-                        <span class="block text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest leading-none">Total Logs</span>
-                        <span class="text-xl font-black text-slate-800 dark:text-white mt-1.5 block">{{ number_format($stats['total']) }}</span>
+                        <span class="block text-[10px] font-semibold text-gray-400 dark:text-gray-500 tracking-normal leading-none">Total Logs</span>
+                        <span class="text-xl font-semibold text-slate-800 dark:text-white mt-1.5 block">{{ number_format($stats['total']) }}</span>
                     </div>
                 </div>
 
                 <!-- Sukses -->
-                <div class="bg-white dark:bg-gray-800 rounded-3xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
                     <div class="w-10 h-10 bg-emerald-50 dark:bg-emerald-950/30 rounded-xl flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-4">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
                     <div>
-                        <span class="block text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest leading-none">Sukses</span>
-                        <span class="text-xl font-black text-emerald-600 dark:text-emerald-400 mt-1.5 block">{{ number_format($stats['sent']) }}</span>
+                        <span class="block text-[10px] font-semibold text-gray-400 dark:text-gray-500 tracking-normal leading-none">Sukses</span>
+                        <span class="text-xl font-semibold text-emerald-600 dark:text-emerald-400 mt-1.5 block">{{ number_format($stats['sent']) }}</span>
                     </div>
                 </div>
 
                 <!-- Gagal -->
-                <div class="bg-white dark:bg-gray-800 rounded-3xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
                     <div class="w-10 h-10 bg-rose-50 dark:bg-rose-950/30 rounded-xl flex items-center justify-center text-rose-600 dark:text-rose-400 mb-4">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
                     <div>
-                        <span class="block text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest leading-none">Gagal</span>
-                        <span class="text-xl font-black text-rose-600 dark:text-rose-400 mt-1.5 block">{{ number_format($stats['failed']) }}</span>
+                        <span class="block text-[10px] font-semibold text-gray-400 dark:text-gray-500 tracking-normal leading-none">Gagal</span>
+                        <span class="text-xl font-semibold text-rose-600 dark:text-rose-400 mt-1.5 block">{{ number_format($stats['failed']) }}</span>
                     </div>
                 </div>
 
                 <!-- Rasio Sukses -->
-                <div class="bg-white dark:bg-gray-800 rounded-3xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
                     <div class="w-10 h-10 bg-teal-50 dark:bg-teal-950/30 rounded-xl flex items-center justify-center text-teal-600 dark:text-teal-400 mb-4">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                     </div>
                     <div>
-                        <span class="block text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest leading-none">Rasio Sukses</span>
-                        <span class="text-xl font-black text-teal-600 dark:text-teal-400 mt-1.5 block">{{ $stats['success_rate'] }}%</span>
+                        <span class="block text-[10px] font-semibold text-gray-400 dark:text-gray-500 tracking-normal leading-none">Rasio Sukses</span>
+                        <span class="text-xl font-semibold text-teal-600 dark:text-teal-400 mt-1.5 block">{{ $stats['success_rate'] }}%</span>
                     </div>
                 </div>
 
                 <!-- Terkirim Hari Ini -->
-                <div class="bg-white dark:bg-gray-800 rounded-3xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
                     <div class="w-10 h-10 bg-amber-50 dark:bg-amber-900/30 rounded-xl flex items-center justify-center text-amber-600 dark:text-amber-400 mb-4">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
                     <div>
-                        <span class="block text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest leading-none">Hari Ini</span>
-                        <span class="text-xl font-black text-slate-800 dark:text-white mt-1.5 block">{{ number_format($stats['sent_today']) }}</span>
+                        <span class="block text-[10px] font-semibold text-gray-400 dark:text-gray-500 tracking-normal leading-none">Hari Ini</span>
+                        <span class="text-xl font-semibold text-slate-800 dark:text-white mt-1.5 block">{{ number_format($stats['sent_today']) }}</span>
                     </div>
                 </div>
 
                 <!-- Terkirim Bulan Ini -->
-                <div class="bg-white dark:bg-gray-800 rounded-3xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
-                    <div class="w-10 h-10 bg-indigo-50 dark:bg-indigo-950/30 rounded-xl flex items-center justify-center text-indigo-600 dark:text-indigo-400 mb-4">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
+                    <div class="w-10 h-10 bg-primary-50 dark:bg-primary-950/30 rounded-xl flex items-center justify-center text-primary-600 dark:text-primary-400 mb-4">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                     </div>
                     <div>
-                        <span class="block text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest leading-none">Bulan Ini</span>
-                        <span class="text-xl font-black text-slate-800 dark:text-white mt-1.5 block">{{ number_format($stats['sent_this_month']) }}</span>
+                        <span class="block text-[10px] font-semibold text-gray-400 dark:text-gray-500 tracking-normal leading-none">Bulan Ini</span>
+                        <span class="text-xl font-semibold text-slate-800 dark:text-white mt-1.5 block">{{ number_format($stats['sent_this_month']) }}</span>
                     </div>
                 </div>
             </div>
@@ -125,11 +125,11 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 
                 <!-- Chart Area (2 Columns) -->
-                <div class="lg:col-span-2 bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 shadow-sm p-6 flex flex-col justify-between">
+                <div class="lg:col-span-2 bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex justify-between items-center mb-6">
                             <div>
-                                <h3 class="text-lg font-black text-gray-900 dark:text-white uppercase tracking-wider">Tren Pengiriman</h3>
+                                <h3 class="text-lg font-semibold text-gray-900 dark:text-white tracking-normal">Tren Pengiriman</h3>
                                 <p class="text-xs text-gray-400 font-bold">7 Hari Terakhir</p>
                             </div>
                             <div class="flex items-center gap-4 text-xs font-bold">
@@ -157,10 +157,10 @@
 
                         <div class="h-64 flex items-end justify-between gap-2 pt-6 border-b border-gray-100 dark:border-gray-700 relative">
                             <!-- Y-axis Guidelines -->
-                            <div class="absolute inset-x-0 top-0 border-t border-dashed border-gray-100 dark:border-gray-800/40 text-[9px] text-gray-400 font-black tracking-wider pt-1">
+                            <div class="absolute inset-x-0 top-0 border-t border-dashed border-gray-100 dark:border-gray-800/40 text-[9px] text-gray-400 font-semibold tracking-wider pt-1">
                                 {{ number_format($maxVal) }} (Maks)
                             </div>
-                            <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-gray-100 dark:border-gray-800/40 text-[9px] text-gray-400 font-black tracking-wider pt-1">
+                            <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-gray-100 dark:border-gray-800/40 text-[9px] text-gray-400 font-semibold tracking-wider pt-1">
                                 {{ number_format($maxVal / 2) }}
                             </div>
 
@@ -175,7 +175,7 @@
                                 @endphp
                                 <div class="flex-1 flex flex-col items-center group relative z-10">
                                     <!-- Tooltip -->
-                                    <div class="absolute bottom-full mb-2 bg-slate-900 text-white text-[10px] font-black rounded-lg p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-xl pointer-events-none text-center min-w-[80px]">
+                                    <div class="absolute bottom-full mb-2 bg-slate-900 text-white text-[10px] font-semibold rounded-lg p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-xl pointer-events-none text-center min-w-[80px]">
                                         <p class="text-teal-400">Sukses: {{ $sentCount }}</p>
                                         <p class="text-rose-400">Gagal: {{ $failedCount }}</p>
                                         <hr class="border-gray-700 my-1">
@@ -193,7 +193,7 @@
                                     </div>
 
                                     <!-- Label -->
-                                    <span class="text-[10px] font-black text-gray-400 mt-2 uppercase tracking-wider block">{{ $label }}</span>
+                                    <span class="text-[10px] font-semibold text-gray-400 mt-2 tracking-normal block">{{ $label }}</span>
                                 </div>
                             @endforeach
                         </div>
@@ -201,14 +201,14 @@
 
                     <div class="mt-4 flex items-center justify-between text-xs text-gray-400 font-medium">
                         <span>Grafik di atas dirender dinamis berdasarkan data log riil.</span>
-                        <a href="{{ route('admin.whatsapp.logs') }}" class="text-teal-600 hover:text-teal-700 font-bold uppercase tracking-wider">Lihat Semua Log &rarr;</a>
+                        <a href="{{ route('admin.whatsapp.logs') }}" class="text-teal-600 hover:text-teal-700 font-bold tracking-normal">Lihat Semua Log &rarr;</a>
                     </div>
                 </div>
 
                 <!-- Quick Action Card (1 Column) -->
-                <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 shadow-sm p-6 flex flex-col justify-between">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm p-6 flex flex-col justify-between">
                     <div>
-                        <h3 class="text-lg font-black text-gray-900 dark:text-white uppercase tracking-wider mb-6">Pintasan Aksi</h3>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white tracking-normal mb-6">Pintasan Aksi</h3>
                         
                         <div class="space-y-4">
                             <!-- Siaran Baru -->
@@ -217,18 +217,18 @@
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
                                 </div>
                                 <div class="ml-4">
-                                    <h4 class="text-xs font-black text-teal-800 dark:text-teal-300 uppercase tracking-wider">Buat Siaran Baru</h4>
+                                    <h4 class="text-xs font-semibold text-teal-800 dark:text-teal-300 tracking-normal">Buat Siaran Baru</h4>
                                     <p class="text-[10px] text-gray-400 dark:text-gray-500 font-medium mt-0.5">Kirim pesan massal ke wali kelas, guru, dsb.</p>
                                 </div>
                             </a>
 
                             <!-- Kelola Template -->
-                            <a href="{{ route('admin.whatsapp.templates.index') }}" class="group flex items-center p-4 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100/50 dark:border-indigo-900/30 hover:scale-[1.01] hover:-translate-y-0.5 transition-all duration-300">
-                                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center group-hover:scale-110 transition-transform shadow-md shadow-indigo-500/20">
+                            <a href="{{ route('admin.whatsapp.templates.index') }}" class="group flex items-center p-4 rounded-2xl bg-primary-50/50 dark:bg-primary-950/20 border border-primary-100/50 dark:border-primary-900/30 hover:scale-[1.01] hover:-translate-y-0.5 transition-all duration-300">
+                                <div class="w-10 h-10 rounded-xl bg-primary-600 text-white flex items-center justify-center group-hover:scale-110 transition-transform shadow-md shadow-primary-500/20">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                                 </div>
                                 <div class="ml-4">
-                                    <h4 class="text-xs font-black text-indigo-800 dark:text-indigo-300 uppercase tracking-wider">Kelola Template</h4>
+                                    <h4 class="text-xs font-semibold text-primary-800 dark:text-primary-300 tracking-normal">Kelola Template</h4>
                                     <p class="text-[10px] text-gray-400 dark:text-gray-500 font-medium mt-0.5">Buat, edit, dan atur penampung pesan dinamis.</p>
                                 </div>
                             </a>
@@ -239,7 +239,7 @@
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
                                 </div>
                                 <div class="ml-4">
-                                    <h4 class="text-xs font-black text-amber-800 dark:text-amber-300 uppercase tracking-wider font-semibold">Aturan Otomasi</h4>
+                                    <h4 class="text-xs font-semibold text-amber-800 dark:text-amber-300 tracking-normal font-semibold">Aturan Otomasi</h4>
                                     <p class="text-[10px] text-gray-400 dark:text-gray-500 font-medium mt-0.5">Konfigurasi pemicu SPP overdue, alpa, UKS.</p>
                                 </div>
                             </a>

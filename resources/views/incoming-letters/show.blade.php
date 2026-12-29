@@ -4,7 +4,7 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
                     Agenda {{ $incomingLetter->agenda_number }}
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -41,14 +41,14 @@
         @endif
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="bg-white/80 dark:bg-gray-800/80 rounded-3xl p-6 border border-gray-200/60 dark:border-gray-700/50 space-y-4 shadow-sm">
-                <h3 class="text-sm font-black uppercase tracking-wider text-gray-600 dark:text-gray-300 border-b border-gray-100 dark:border-gray-700 pb-2">
+            <div class="bg-white/80 dark:bg-gray-800/80 rounded-2xl p-6 border border-gray-200/60 dark:border-gray-700/50 space-y-4 shadow-sm">
+                <h3 class="text-sm font-semibold tracking-normal text-gray-600 dark:text-gray-300 border-b border-gray-100 dark:border-gray-700 pb-2">
                     Identitas Surat
                 </h3>
                 <dl class="space-y-3 text-sm">
                     <div>
                         <dt class="text-[11px] font-bold uppercase text-gray-400">Status</dt>
-                        <dd class="font-bold text-indigo-700 dark:text-indigo-400 mt-0.5">{{ $incomingLetter->statusLabel() }}</dd>
+                        <dd class="font-bold text-primary-700 dark:text-primary-400 mt-0.5">{{ $incomingLetter->statusLabel() }}</dd>
                     </div>
                     <div>
                         <dt class="text-[11px] font-bold uppercase text-gray-400">Nomor Surat Asal</dt>
@@ -93,8 +93,8 @@
 
             <div class="lg:col-span-2 space-y-6">
                 @if($canDispose && $incomingLetter->status !== \App\Models\IncomingLetter::STATUS_COMPLETED)
-                    <div class="bg-white/80 dark:bg-gray-800/80 rounded-3xl p-6 border border-gray-200/60 dark:border-gray-700/50 shadow-sm space-y-4">
-                        <h3 class="text-sm font-black uppercase tracking-wider text-gray-600 dark:text-gray-300">
+                    <div class="bg-white/80 dark:bg-gray-800/80 rounded-2xl p-6 border border-gray-200/60 dark:border-gray-700/50 shadow-sm space-y-4">
+                        <h3 class="text-sm font-semibold tracking-normal text-gray-600 dark:text-gray-300">
                             Kirim Disposisi Pimpinan
                         </h3>
                         <form action="{{ route('incoming-letters.dispose', $incomingLetter) }}" method="POST" class="space-y-4">
@@ -128,7 +128,7 @@
                                 <textarea name="instruction" rows="2" required class="w-full rounded-xl border-gray-300 dark:border-gray-700 dark:bg-gray-900 text-sm" placeholder="Mohon ditindaklanjuti dan koordinasikan perwakilan sekolah..."></textarea>
                             </div>
                             <div class="flex justify-end">
-                                <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+                                <button type="submit" class="px-5 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold">
                                     Kirim Disposisi
                                 </button>
                             </div>
@@ -136,8 +136,8 @@
                     </div>
                 @endif
 
-                <div class="bg-white/80 dark:bg-gray-800/80 rounded-3xl p-6 border border-gray-200/60 dark:border-gray-700/50 shadow-sm space-y-4">
-                    <h3 class="text-sm font-black uppercase tracking-wider text-gray-600 dark:text-gray-300">
+                <div class="bg-white/80 dark:bg-gray-800/80 rounded-2xl p-6 border border-gray-200/60 dark:border-gray-700/50 shadow-sm space-y-4">
+                    <h3 class="text-sm font-semibold tracking-normal text-gray-600 dark:text-gray-300">
                         Riwayat Disposisi &amp; Tindak Lanjut
                     </h3>
 
@@ -149,7 +149,7 @@
                                     <span class="text-xs text-gray-500">dari {{ $disposition->fromUser?->name ?? '-' }}</span>
                                 </div>
                                 <div class="flex items-center gap-2 text-[11px] font-bold">
-                                    <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 uppercase">{{ $disposition->priority }}</span>
+                                    <span class="px-2 py-0.5 rounded bg-primary-50 text-primary-700 uppercase">{{ $disposition->priority }}</span>
                                     <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 uppercase">{{ $disposition->status }}</span>
                                     @if($disposition->due_at)
                                         <span class="text-gray-500">Tenggat: {{ $disposition->due_at->translatedFormat('d M Y') }}</span>

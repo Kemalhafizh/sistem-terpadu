@@ -7,7 +7,7 @@
                 </span>
                 {{ __('Detail Pengumuman') }}
             </h2>
-            <a href="{{ url()->previous() == route('announcements.index') ? route('announcements.index') : route('dashboard') }}" class="inline-flex items-center px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 rounded-xl text-xs font-black uppercase tracking-wider hover:bg-gray-50 dark:hover:bg-gray-700 transition-all">
+            <a href="{{ url()->previous() == route('announcements.index') ? route('announcements.index') : route('dashboard') }}" class="inline-flex items-center px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 rounded-xl text-xs font-semibold tracking-normal hover:bg-gray-50 dark:hover:bg-gray-700 transition-all">
                 ← Kembali
             </a>
         </div>
@@ -21,12 +21,12 @@
                 </div>
             @endif
 
-            <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-md border border-gray-100 dark:border-gray-700 overflow-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 overflow-hidden">
                 <!-- Top Header banner -->
                 <div class="px-8 py-6 border-b border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-700 flex flex-wrap items-center justify-between gap-4">
                     <div class="flex flex-wrap items-center gap-2">
                         <!-- Category -->
-                        <span class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider {{ 
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold tracking-normal {{ 
                             $announcement->category === 'akademik' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300' : (
                             $announcement->category === 'keuangan' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' : (
                             $announcement->category === 'kegiatan' ? 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300' : (
@@ -36,14 +36,14 @@
                         </span>
                         
                         <!-- Priority -->
-                        <span class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider {{
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold tracking-normal {{
                             $announcement->priority === 'urgent' ? 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300 animate-pulse' : 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300'
                         }}">
                              {{ $announcement->priority }}
                         </span>
 
                         @if($announcement->is_pinned)
-                            <span class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 border border-amber-200/20">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold tracking-normal bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 border border-amber-200/20">
                                  Pinned
                             </span>
                         @endif
@@ -57,7 +57,7 @@
                 <div class="p-8 sm:p-10 space-y-8">
                     <!-- Title -->
                     <div>
-                        <h1 class="text-3xl font-black text-gray-900 dark:text-white tracking-tight leading-tight">
+                        <h1 class="text-3xl font-semibold text-gray-900 dark:text-white tracking-tight leading-tight">
                             {{ $announcement->title }}
                         </h1>
                         <div class="mt-3 flex items-center text-sm font-bold text-gray-500 dark:text-gray-400">
@@ -80,9 +80,9 @@
 
                     <!-- File Attachment -->
                     @if($announcement->attachment_path)
-                        <div class="p-5 bg-indigo-50/50 dark:bg-indigo-950/10 border border-indigo-100 dark:border-indigo-900/30 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="p-5 bg-primary-50/50 dark:bg-primary-950/10 border border-primary-100 dark:border-primary-900/30 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div class="flex items-center space-x-3">
-                                <div class="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl">
+                                <div class="w-12 h-12 rounded-xl bg-primary-100 dark:bg-primary-900/50 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xl">
                                     
                                 </div>
                                 <div>
@@ -90,7 +90,7 @@
                                     <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Silakan unduh berkas pendukung di bawah ini.</p>
                                 </div>
                             </div>
-                            <a href="{{ Storage::url($announcement->attachment_path) }}" target="_blank" download class="inline-flex items-center justify-center px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-indigo-600/10">
+                            <a href="{{ Storage::url($announcement->attachment_path) }}" target="_blank" download class="inline-flex items-center justify-center px-4 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all shadow-md shadow-primary-600/10">
                                 Unduh Lampiran
                             </a>
                         </div>
@@ -121,7 +121,7 @@
                                             
                                         </div>
                                         <div>
-                                            <h4 class="text-sm font-black text-rose-900 dark:text-rose-300">Konfirmasi Pembacaan Wajib</h4>
+                                            <h4 class="text-sm font-semibold text-rose-900 dark:text-rose-300">Konfirmasi Pembacaan Wajib</h4>
                                             <p class="text-xs text-rose-700 dark:text-rose-400 mt-1 leading-relaxed">
                                                 Pengirim meminta konfirmasi resmi bahwa Anda telah membaca dan memahami informasi dalam pengumuman ini. Silakan klik tombol di bawah untuk memberikan tanda konfirmasi.
                                             </p>
@@ -129,7 +129,7 @@
                                     </div>
                                     <form action="{{ route('announcements.acknowledge', $announcement) }}" method="POST" class="pt-2">
                                         @csrf
-                                        <button type="submit" class="w-full sm:w-auto px-6 py-3 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-md shadow-rose-600/10">
+                                        <button type="submit" class="w-full sm:w-auto px-6 py-3 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all shadow-md shadow-rose-600/10">
                                             Saya Telah Membaca & Memahami Pengumuman Ini
                                         </button>
                                     </form>

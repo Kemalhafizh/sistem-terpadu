@@ -2,20 +2,20 @@
     <x-slot name="title">Kalender Akademik</x-slot>
 
     <x-slot name="header">
-        <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">
+        <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
              Kalender & Agenda Akademik Terpadu
         </h2>
     </x-slot>
 
     <div class="grid grid-cols-1 xl:grid-cols-4 gap-8" x-data="calendarApp()">
         <!-- Sidebar Filter & Legenda -->
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl flex flex-col justify-between">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl flex flex-col justify-between">
             <div>
                 <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Opsi Filter</h3>
                 
                 <div class="space-y-4">
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Tipe Acara</label>
+                        <label class="block text-xs font-bold tracking-normal text-gray-500 mb-2">Tipe Acara</label>
                         <select @change="filterType = $event.target.value; reloadEvents()" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-xl px-4 py-2 text-sm text-gray-800 dark:text-gray-200 focus:ring-primary-500 focus:border-primary-500">
                             <option value="">Semua Tipe</option>
                             <option value="exam">Ujian / Evaluasi</option>
@@ -30,7 +30,7 @@
 
                     @if(auth()->user()->isAdmin())
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Kelas Target</label>
+                        <label class="block text-xs font-bold tracking-normal text-gray-500 mb-2">Kelas Target</label>
                         <select @change="filterClass = $event.target.value; reloadEvents()" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-xl px-4 py-2 text-sm text-gray-800 dark:text-gray-200 focus:ring-primary-500 focus:border-primary-500">
                             <option value="">Semua Kelas</option>
                             @foreach($classrooms as $classroom)
@@ -42,7 +42,7 @@
                 </div>
 
                 <div class="mt-8">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">Legenda Warna</h4>
+                    <h4 class="text-xs font-bold tracking-normal text-gray-500 mb-3">Legenda Warna</h4>
                     <div class="space-y-2">
                         <div class="flex items-center text-xs font-semibold text-gray-700 dark:text-gray-300">
                             <span class="w-3.5 h-3.5 rounded-md bg-[#ef4444] mr-3 shrink-0"></span> Ujian / Evaluasi
@@ -71,7 +71,7 @@
 
             @if(auth()->user()->isAdmin())
             <div class="mt-8 pt-6 border-t border-gray-200/50 dark:border-gray-700/50">
-                <button @click="openCreateModal()" class="w-full bg-primary-600 hover:bg-primary-700 text-white rounded-xl py-3 px-4 text-sm font-black uppercase tracking-wider shadow-lg shadow-primary-500/20 transition-all flex items-center justify-center space-x-2">
+                <button @click="openCreateModal()" class="w-full bg-primary-600 hover:bg-primary-700 text-white rounded-xl py-3 px-4 text-sm font-semibold tracking-normal shadow-lg shadow-primary-500/20 transition-all flex items-center justify-center space-x-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                     <span>Buat Agenda</span>
                 </button>
@@ -80,29 +80,29 @@
         </div>
 
         <!-- Kalender Interaktif -->
-        <div class="xl:col-span-3 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl min-h-[600px]">
+        <div class="xl:col-span-3 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl min-h-[600px]">
             <div id="calendar-el" class="h-full"></div>
         </div>
 
         <!-- Create & Edit Modal -->
         <div x-show="modalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-gray-950/50 backdrop-blur-sm" style="display: none;" @keydown.escape.window="modalOpen = false">
-            <div class="bg-white dark:bg-gray-800 w-full max-w-lg rounded-3xl border border-gray-200 dark:border-gray-700 shadow-2xl p-8 transform transition-all" @click.away="modalOpen = false">
-                <h3 class="text-xl font-extrabold text-gray-900 dark:text-white mb-6" x-text="editMode ? 'Edit Agenda Akademik' : 'Buat Agenda Akademik Baru'"></h3>
+            <div class="bg-white dark:bg-gray-800 w-full max-w-lg rounded-2xl border border-gray-200 dark:border-gray-700 shadow-[0_12px_32px_rgba(0,0,0,0.08)] p-8 transform transition-all" @click.away="modalOpen = false">
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-6" x-text="editMode ? 'Edit Agenda Akademik' : 'Buat Agenda Akademik Baru'"></h3>
                 
                 <form @submit.prevent="saveEvent()" class="space-y-4">
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Judul Agenda</label>
+                        <label class="block text-xs font-bold tracking-normal text-gray-500 mb-1.5">Judul Agenda</label>
                         <input type="text" x-model="formData.title" required class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-gray-200 focus:ring-primary-500 focus:border-primary-500" placeholder="Contoh: Penilaian Akhir Semester (PAS)">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Deskripsi / Detail Acara</label>
+                        <label class="block text-xs font-bold tracking-normal text-gray-500 mb-1.5">Deskripsi / Detail Acara</label>
                         <textarea x-model="formData.description" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-gray-200 focus:ring-primary-500 focus:border-primary-500" rows="3" placeholder="Tambahkan rincian/keterangan acara..."></textarea>
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Tipe Acara</label>
+                            <label class="block text-xs font-bold tracking-normal text-gray-500 mb-1.5">Tipe Acara</label>
                             <select x-model="formData.event_type" required @change="updateDefaultColor()" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-xl px-4 py-2 text-sm text-gray-800 dark:text-gray-200 focus:ring-primary-500 focus:border-primary-500">
                                 <option value="exam">Ujian / Evaluasi</option>
                                 <option value="holiday">Hari Libur</option>
@@ -114,7 +114,7 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Warna Acara</label>
+                            <label class="block text-xs font-bold tracking-normal text-gray-500 mb-1.5">Warna Acara</label>
                             <div class="flex items-center space-x-2">
                                 <input type="color" x-model="formData.color" class="w-12 h-10 bg-transparent border-0 cursor-pointer rounded-xl">
                                 <span class="text-xs text-gray-500 uppercase font-mono font-bold" x-text="formData.color"></span>
@@ -124,22 +124,22 @@
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Mulai Tanggal</label>
+                            <label class="block text-xs font-bold tracking-normal text-gray-500 mb-1.5">Mulai Tanggal</label>
                             <input type="datetime-local" x-model="formData.start_date" required class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-gray-200 focus:ring-primary-500 focus:border-primary-500">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Selesai Tanggal</label>
+                            <label class="block text-xs font-bold tracking-normal text-gray-500 mb-1.5">Selesai Tanggal</label>
                             <input type="datetime-local" x-model="formData.end_date" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-gray-200 focus:ring-primary-500 focus:border-primary-500">
                         </div>
                     </div>
 
                     <div class="flex items-center space-x-4 py-2 border-y border-gray-100 dark:border-gray-700">
-                        <label class="flex items-center text-xs font-bold uppercase tracking-wider text-gray-500 cursor-pointer">
+                        <label class="flex items-center text-xs font-bold tracking-normal text-gray-500 cursor-pointer">
                             <input type="checkbox" x-model="formData.is_all_day" class="rounded text-primary-600 focus:ring-primary-500 mr-2">
                             Sepanjang Hari (All Day)
                         </label>
                         
-                        <label class="flex items-center text-xs font-bold uppercase tracking-wider text-gray-500 cursor-pointer" x-show="!editMode">
+                        <label class="flex items-center text-xs font-bold tracking-normal text-gray-500 cursor-pointer" x-show="!editMode">
                             <input type="checkbox" x-model="formData.send_notification" class="rounded text-primary-600 focus:ring-primary-500 mr-2">
                             Kirim Notifikasi WA (H-1)
                         </label>
@@ -147,7 +147,7 @@
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Target Peran (Role)</label>
+                            <label class="block text-xs font-bold tracking-normal text-gray-500 mb-1.5">Target Peran (Role)</label>
                             <select x-model="formData.target_role" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-xl px-4 py-2 text-sm text-gray-800 dark:text-gray-200 focus:ring-primary-500 focus:border-primary-500">
                                 <option value="">Semua Role (Publik)</option>
                                 <option value="student">Siswa</option>
@@ -157,7 +157,7 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Khusus Kelas</label>
+                            <label class="block text-xs font-bold tracking-normal text-gray-500 mb-1.5">Khusus Kelas</label>
                             <select x-model="formData.target_classroom_id" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-xl px-4 py-2 text-sm text-gray-800 dark:text-gray-200 focus:ring-primary-500 focus:border-primary-500">
                                 <option value="">Semua Kelas</option>
                                 @foreach($classrooms as $classroom)
@@ -169,15 +169,15 @@
 
                     <div class="flex items-center justify-between space-x-3 pt-6">
                         <div>
-                            <button type="button" x-show="editMode" @click="deleteEvent()" class="bg-red-100 hover:bg-red-200 text-red-600 dark:bg-red-950/30 dark:text-red-400 border border-red-200 dark:border-red-900/50 px-4 py-2.5 rounded-xl text-sm font-bold uppercase tracking-wider transition-all">
+                            <button type="button" x-show="editMode" @click="deleteEvent()" class="bg-red-100 hover:bg-red-200 text-red-600 dark:bg-red-950/30 dark:text-red-400 border border-red-200 dark:border-red-900/50 px-4 py-2.5 rounded-xl text-sm font-bold tracking-normal transition-all">
                                 Hapus
                             </button>
                         </div>
                         <div class="flex items-center space-x-3">
-                            <button type="button" @click="modalOpen = false" class="bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 px-5 py-2.5 rounded-xl text-sm font-bold uppercase tracking-wider transition-all">
+                            <button type="button" @click="modalOpen = false" class="bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 px-5 py-2.5 rounded-xl text-sm font-bold tracking-normal transition-all">
                                 Batal
                             </button>
-                            <button type="submit" class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-2.5 rounded-xl text-sm font-black uppercase tracking-wider shadow-lg shadow-primary-500/20 transition-all">
+                            <button type="submit" class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-2.5 rounded-xl text-sm font-semibold tracking-normal shadow-lg shadow-primary-500/20 transition-all">
                                 Simpan
                             </button>
                         </div>
@@ -188,15 +188,15 @@
 
         <!-- Detail Viewer Modal -->
         <div x-show="detailOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-gray-950/50 backdrop-blur-sm" style="display: none;" @keydown.escape.window="detailOpen = false">
-            <div class="bg-white dark:bg-gray-800 w-full max-w-md rounded-3xl border border-gray-200 dark:border-gray-700 shadow-2xl p-8 transform transition-all" @click.away="detailOpen = false">
+            <div class="bg-white dark:bg-gray-800 w-full max-w-md rounded-2xl border border-gray-200 dark:border-gray-700 shadow-[0_12px_32px_rgba(0,0,0,0.08)] p-8 transform transition-all" @click.away="detailOpen = false">
                 <div class="flex items-center justify-between mb-4">
-                    <span class="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider" :style="{ backgroundColor: activeEvent.color + '20', color: activeEvent.color }" x-text="formatType(activeEvent.extendedProps?.event_type)"></span>
+                    <span class="px-3.5 py-1 rounded-full text-xs font-bold tracking-normal" :style="{ backgroundColor: activeEvent.color + '20', color: activeEvent.color }" x-text="formatType(activeEvent.extendedProps?.event_type)"></span>
                     <button @click="detailOpen = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                     </button>
                 </div>
 
-                <h3 class="text-xl font-extrabold text-gray-900 dark:text-white mb-2" x-text="activeEvent.title"></h3>
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2" x-text="activeEvent.title"></h3>
                 
                 <div class="flex items-center text-xs font-bold text-gray-500 mb-6">
                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -205,17 +205,17 @@
 
                 <div class="space-y-4 text-sm text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-900/50 p-5 rounded-2xl border border-gray-100 dark:border-gray-700/50 mb-6">
                     <div>
-                        <span class="block text-[10px] font-black uppercase tracking-wider text-gray-400">Deskripsi</span>
+                        <span class="block text-[10px] font-semibold tracking-normal text-gray-400">Deskripsi</span>
                         <p class="font-medium mt-1 whitespace-pre-line" x-text="activeEvent.extendedProps?.description || 'Tidak ada deskripsi.'"></p>
                     </div>
 
                     <div class="grid grid-cols-2 gap-4 pt-3 border-t border-gray-200/50 dark:border-gray-700/50">
                         <div>
-                            <span class="block text-[10px] font-black uppercase tracking-wider text-gray-400">Kelas Sasaran</span>
+                            <span class="block text-[10px] font-semibold tracking-normal text-gray-400">Kelas Sasaran</span>
                             <span class="font-bold text-gray-900 dark:text-white mt-1 block" x-text="activeEvent.extendedProps?.classroom"></span>
                         </div>
                         <div>
-                            <span class="block text-[10px] font-black uppercase tracking-wider text-gray-400">Penerbit Agenda</span>
+                            <span class="block text-[10px] font-semibold tracking-normal text-gray-400">Penerbit Agenda</span>
                             <span class="font-bold text-gray-900 dark:text-white mt-1 block" x-text="activeEvent.extendedProps?.creator"></span>
                         </div>
                     </div>
@@ -223,7 +223,7 @@
 
                 @if(auth()->user()->isAdmin())
                 <div class="flex space-x-3">
-                    <button @click="openEditModal()" class="w-full bg-primary-600 hover:bg-primary-700 text-white rounded-xl py-3 px-4 text-xs font-black uppercase tracking-wider shadow-lg shadow-primary-500/20 transition-all">
+                    <button @click="openEditModal()" class="w-full bg-primary-600 hover:bg-primary-700 text-white rounded-xl py-3 px-4 text-xs font-semibold tracking-normal shadow-lg shadow-primary-500/20 transition-all">
                         Ubah Agenda
                     </button>
                 </div>

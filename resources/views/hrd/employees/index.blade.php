@@ -2,10 +2,10 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <div>
-                <h2 class="font-black text-2xl text-gray-900 tracking-tight">Manajemen Pegawai & Guru</h2>
+                <h2 class="font-semibold text-2xl text-gray-900 tracking-tight">Manajemen Pegawai & Guru</h2>
                 <p class="text-sm text-gray-500 font-medium">Direktori seluruh SDM {{ school_short_name() }}.</p>
             </div>
-            <a href="{{ route('hrd.employees.create') }}" class="inline-flex items-center px-4 py-2 bg-primary-600 border border-transparent rounded-xl font-bold text-xs text-white uppercase tracking-widest hover:bg-primary-700 active:bg-primary-800 focus:outline-none focus:border-primary-800 focus:ring ring-primary-300 disabled:opacity-25 transition ease-in-out duration-150 shadow-lg shadow-primary-500/30">
+            <a href="{{ route('hrd.employees.create') }}" class="inline-flex items-center px-4 py-2 bg-primary-600 border border-transparent rounded-xl font-bold text-xs text-white tracking-normal hover:bg-primary-700 active:bg-primary-800 focus:outline-none focus:border-primary-800 focus:ring ring-primary-300 disabled:opacity-25 transition ease-in-out duration-150 shadow-lg shadow-primary-500/30">
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                 Tambah Pegawai Baru
             </a>
@@ -47,13 +47,13 @@
             <div class="bg-white overflow-hidden shadow-sm rounded-[2rem] border border-gray-100">
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm text-left">
-                        <thead class="text-xs text-gray-400 uppercase tracking-widest bg-gray-50/50 border-b border-gray-100">
+                        <thead class="text-xs text-gray-400 tracking-normal bg-gray-50/50 border-b border-gray-100">
                             <tr>
-                                <th scope="col" class="px-6 py-4 font-black">NIY</th>
-                                <th scope="col" class="px-6 py-4 font-black">Nama Pegawai / Email</th>
-                                <th scope="col" class="px-6 py-4 font-black">Jabatan</th>
-                                <th scope="col" class="px-6 py-4 font-black">Status</th>
-                                <th scope="col" class="px-6 py-4 font-black text-right">Aksi</th>
+                                <th scope="col" class="px-6 py-4 font-semibold">NIY</th>
+                                <th scope="col" class="px-6 py-4 font-semibold">Nama Pegawai / Email</th>
+                                <th scope="col" class="px-6 py-4 font-semibold">Jabatan</th>
+                                <th scope="col" class="px-6 py-4 font-semibold">Status</th>
+                                <th scope="col" class="px-6 py-4 font-semibold text-right">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100">
@@ -63,7 +63,7 @@
                                         <span class="font-bold text-gray-900">{{ $employee->employee_number }}</span>
                                     </td>
                                     <td class="px-6 py-4">
-                                        <div class="font-black text-gray-900">{{ $employee?->user?->name }}</div>
+                                        <div class="font-semibold text-gray-900">{{ $employee?->user?->name }}</div>
                                         <div class="text-xs text-gray-500">{{ $employee?->user?->email }}</div>
                                     </td>
                                     <td class="px-6 py-4">

@@ -13,7 +13,7 @@
                 
                 <form action="{{ route('spmb.admin.selection.run', $wave) }}" method="POST">
                     @csrf
-                    <button type="submit" class="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-black uppercase tracking-wider rounded-xl shadow-md transition-all flex items-center gap-1.5">
+                    <button type="submit" class="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold tracking-normal rounded-xl shadow-md transition-all flex items-center gap-1.5">
                          Jalankan Perangkingan & Umumkan Kelulusan
                     </button>
                 </form>
@@ -27,14 +27,14 @@
 
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div class="p-5 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
-                    <h3 class="font-black text-slate-800 text-sm">Preview Peringkat Pendaftar</h3>
+                    <h3 class="font-semibold text-slate-800 text-sm">Preview Peringkat Pendaftar</h3>
                     <span class="text-xs text-slate-400 font-semibold font-inter">Urut berdasarkan Skor Akhir Tertinggi</span>
                 </div>
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-black text-slate-400 uppercase tracking-wider">
+                            <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-semibold text-slate-400 tracking-normal">
                                 <th class="p-4">Rank</th>
                                 <th class="p-4">No. Pendaftaran</th>
                                 <th class="p-4">Nama Lengkap</th>
@@ -50,13 +50,13 @@
                                 <tr class="hover:bg-slate-50 transition-colors">
                                     <td class="p-4">
                                         @if($app->rank)
-                                            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full font-black {{ $app->rank <= ($app->spmbTrack->quota ?? 30) ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700' }}">#{{ $app->rank }}</span>
+                                            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full font-semibold {{ $app->rank <= ($app->spmbTrack->quota ?? 30) ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700' }}">#{{ $app->rank }}</span>
                                         @else
                                             <span class="text-slate-300">-</span>
                                         @endif
                                     </td>
                                     <td class="p-4 font-bold text-slate-500">{{ $app->registration_number }}</td>
-                                    <td class="p-4 font-black text-slate-900">{{ $app->full_name }}</td>
+                                    <td class="p-4 font-semibold text-slate-900">{{ $app->full_name }}</td>
                                     <td class="p-4 font-semibold text-slate-700">{{ $app->spmbTrack->name ?? 'Reguler' }}</td>
                                     <td class="p-4 text-center font-inter font-semibold text-slate-600">
                                         @php
@@ -71,14 +71,14 @@
                                         {{ round($raporAvg, 2) }}
                                     </td>
                                     <td class="p-4 text-center font-inter font-semibold text-slate-600">{{ $app->entrance_test_score ?: '-' }}</td>
-                                    <td class="p-4 text-center font-inter font-black text-slate-800">{{ $app->total_score ?: '-' }}</td>
+                                    <td class="p-4 text-center font-inter font-semibold text-slate-800">{{ $app->total_score ?: '-' }}</td>
                                     <td class="p-4">
                                         @if($app->status === 'accepted')
-                                            <span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-black rounded-lg border border-emerald-200">DITERIMA</span>
+                                            <span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-semibold rounded-lg border border-emerald-200">DITERIMA</span>
                                         @elseif($app->status === 'rejected')
-                                            <span class="px-2.5 py-1 bg-red-50 text-red-700 text-[10px] font-black rounded-lg border border-red-200">TIDAK LOLOS</span>
+                                            <span class="px-2.5 py-1 bg-red-50 text-red-700 text-[10px] font-semibold rounded-lg border border-red-200">TIDAK LOLOS</span>
                                         @else
-                                            <span class="px-2.5 py-1 bg-amber-50 text-amber-700 text-[10px] font-black rounded-lg border border-amber-200">PENDING</span>
+                                            <span class="px-2.5 py-1 bg-amber-50 text-amber-700 text-[10px] font-semibold rounded-lg border border-amber-200">PENDING</span>
                                         @endif
                                     </td>
                                 </tr>

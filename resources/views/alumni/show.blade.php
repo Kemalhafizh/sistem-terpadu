@@ -4,7 +4,7 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 no-print">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
                      Profil Detail Alumni
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -26,20 +26,20 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         <!-- Kolom Kiri: Ringkasan & Kontak -->
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl space-y-6">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl space-y-6">
             <div class="text-center space-y-3 pb-6 border-b border-gray-100 dark:border-gray-700/50">
-                <div class="w-24 h-24 mx-auto rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-2xl shadow-inner">
+                <div class="w-24 h-24 mx-auto rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 flex items-center justify-center font-bold text-2xl shadow-inner">
                     {{ strtoupper(substr($alumni->student->name, 0, 2)) }}
                 </div>
                 <div>
-                    <h3 class="font-black text-lg text-gray-800 dark:text-white">{{ $alumni->student->name }}</h3>
+                    <h3 class="font-semibold text-lg text-gray-800 dark:text-white">{{ $alumni->student->name }}</h3>
                     <p class="text-xs text-gray-400 mt-1">Angkatan Lulus: {{ $alumni->graduation_year }}</p>
                 </div>
             </div>
 
             <!-- Detail Kontak -->
             <div class="space-y-4">
-                <h4 class="text-xs font-black text-gray-400 uppercase tracking-wider"> Informasi Kontak</h4>
+                <h4 class="text-xs font-semibold text-gray-400 tracking-normal"> Informasi Kontak</h4>
                 
                 <div class="space-y-3 text-sm">
                     <div>
@@ -69,7 +69,7 @@
 
             <!-- Media Sosial -->
             <div class="space-y-4 pt-4 border-t border-gray-100 dark:border-gray-700/50">
-                <h4 class="text-xs font-black text-gray-400 uppercase tracking-wider"> Media Sosial</h4>
+                <h4 class="text-xs font-semibold text-gray-400 tracking-normal"> Media Sosial</h4>
                 <div class="space-y-2">
                     @if($alumni->linkedin_url)
                         <a href="{{ $alumni->linkedin_url }}" target="_blank" class="flex items-center gap-2 p-2.5 bg-blue-50 dark:bg-blue-950/20 text-blue-700 dark:text-blue-400 rounded-xl text-xs font-bold border border-blue-100 dark:border-blue-900/30 hover:bg-blue-100/50 dark:hover:bg-blue-900/40 transition-all">
@@ -93,8 +93,8 @@
         <!-- Kolom Kanan: Detail Pendidikan SMA & Tracer Study -->
         <div class="lg:col-span-2 space-y-6">
             <!-- Pendidikan SMA ISA 1 -->
-            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl space-y-4">
-                <h3 class="font-extrabold text-gray-800 dark:text-white text-base"> Riwayat Akademik Sekolah</h3>
+            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl space-y-4">
+                <h3 class="font-semibold text-gray-800 dark:text-white text-base"> Riwayat Akademik Sekolah</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                     <div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-200/50 dark:border-gray-700/50">
                         <span class="block text-[10px] font-bold text-gray-400 uppercase">Nomor Induk Siswa (NIS)</span>
@@ -116,13 +116,13 @@
             </div>
 
             <!-- Aktivitas & Tracer Study Karier -->
-            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl space-y-4">
-                <h3 class="font-extrabold text-gray-800 dark:text-white text-base"> Status & Aktivitas Pascakelulusan</h3>
+            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl space-y-4">
+                <h3 class="font-semibold text-gray-800 dark:text-white text-base"> Status & Aktivitas Pascakelulusan</h3>
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                     <div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-200/50 dark:border-gray-700/50">
                         <span class="block text-[10px] font-bold text-gray-400 uppercase">Aktivitas Utama</span>
-                        <p class="font-extrabold text-gray-800 dark:text-gray-200 mt-1">
+                        <p class="font-semibold text-gray-800 dark:text-gray-200 mt-1">
                             @if($alumni->current_activity === 'study')
                                  Melanjutkan Studi (Kuliah)
                             @elseif($alumni->current_activity === 'work')
@@ -139,44 +139,44 @@
 
                     <div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-200/50 dark:border-gray-700/50">
                         <span class="block text-[10px] font-bold text-gray-400 uppercase">Nama Institusi / Universitas</span>
-                        <p class="font-extrabold text-gray-800 dark:text-gray-200 mt-1">{{ $alumni->institution_name ?? '-' }}</p>
+                        <p class="font-semibold text-gray-800 dark:text-gray-200 mt-1">{{ $alumni->institution_name ?? '-' }}</p>
                     </div>
 
                     @if($alumni->current_position)
                     <div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 md:col-span-2">
                         <span class="block text-[10px] font-bold text-gray-400 uppercase">Jabatan Pekerjaan / Program Studi</span>
-                        <p class="font-extrabold text-gray-900 dark:text-gray-100 mt-1">{{ $alumni->current_position }}</p>
+                        <p class="font-semibold text-gray-900 dark:text-gray-100 mt-1">{{ $alumni->current_position }}</p>
                     </div>
                     @endif
                 </div>
 
                 @if($alumni->tracerResponse)
                     <div class="pt-4 border-t border-gray-100 dark:border-gray-700/50 space-y-4">
-                        <h4 class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-wider"> Hasil Kuesioner Tracer Study</h4>
+                        <h4 class="text-xs font-semibold text-primary-600 dark:text-primary-400 tracking-normal"> Hasil Kuesioner Tracer Study</h4>
                         
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                            <div class="p-3 bg-indigo-50/50 dark:bg-indigo-950/10 rounded-2xl border border-indigo-100/50 dark:border-indigo-900/20">
+                            <div class="p-3 bg-primary-50/50 dark:bg-primary-950/10 rounded-2xl border border-primary-100/50 dark:border-primary-900/20">
                                 <span class="block text-[10px] font-bold text-gray-400 uppercase">Nama Tempat Kerja</span>
-                                <p class="font-bold text-indigo-950 dark:text-indigo-300 mt-1">{{ $alumni->tracerResponse->employer_name ?? '-' }}</p>
+                                <p class="font-bold text-primary-950 dark:text-primary-300 mt-1">{{ $alumni->tracerResponse->employer_name ?? '-' }}</p>
                             </div>
-                            <div class="p-3 bg-indigo-50/50 dark:bg-indigo-950/10 rounded-2xl border border-indigo-100/50 dark:border-indigo-900/20">
+                            <div class="p-3 bg-primary-50/50 dark:bg-primary-950/10 rounded-2xl border border-primary-100/50 dark:border-primary-900/20">
                                 <span class="block text-[10px] font-bold text-gray-400 uppercase">Kisaran Pendapatan</span>
-                                <p class="font-bold text-indigo-950 dark:text-indigo-300 mt-1">{{ $alumni->tracerResponse->salary_range ?? '-' }}</p>
+                                <p class="font-bold text-primary-950 dark:text-primary-300 mt-1">{{ $alumni->tracerResponse->salary_range ?? '-' }}</p>
                             </div>
-                            <div class="p-3 bg-indigo-50/50 dark:bg-indigo-950/10 rounded-2xl border border-indigo-100/50 dark:border-indigo-900/20">
+                            <div class="p-3 bg-primary-50/50 dark:bg-primary-950/10 rounded-2xl border border-primary-100/50 dark:border-primary-900/20">
                                 <span class="block text-[10px] font-bold text-gray-400 uppercase">Tahun Mulai Kegiatan</span>
-                                <p class="font-bold text-indigo-950 dark:text-indigo-300 mt-1">{{ $alumni->tracerResponse->entry_year ?? '-' }}</p>
+                                <p class="font-bold text-primary-950 dark:text-primary-300 mt-1">{{ $alumni->tracerResponse->entry_year ?? '-' }}</p>
                             </div>
-                            <div class="p-3 bg-indigo-50/50 dark:bg-indigo-950/10 rounded-2xl border border-indigo-100/50 dark:border-indigo-900/20">
+                            <div class="p-3 bg-primary-50/50 dark:bg-primary-950/10 rounded-2xl border border-primary-100/50 dark:border-primary-900/20">
                                 <span class="block text-[10px] font-bold text-gray-400 uppercase">Skor Keselarasan Kurikulum</span>
-                                <div class="flex items-center gap-1 mt-1 font-bold text-indigo-950 dark:text-indigo-300">
+                                <div class="flex items-center gap-1 mt-1 font-bold text-primary-950 dark:text-primary-300">
                                     <span>{{ $alumni->tracerResponse->relevance_score }} / 5</span>
                                     <span class="text-amber-500"></span>
                                 </div>
                             </div>
-                            <div class="p-3 bg-indigo-50/50 dark:bg-indigo-950/10 rounded-2xl border border-indigo-100/50 dark:border-indigo-900/20">
+                            <div class="p-3 bg-primary-50/50 dark:bg-primary-950/10 rounded-2xl border border-primary-100/50 dark:border-primary-900/20">
                                 <span class="block text-[10px] font-bold text-gray-400 uppercase">Skor Kepuasan Lulusan</span>
-                                <div class="flex items-center gap-1 mt-1 font-bold text-indigo-950 dark:text-indigo-300">
+                                <div class="flex items-center gap-1 mt-1 font-bold text-primary-950 dark:text-primary-300">
                                     <span>{{ $alumni->tracerResponse->satisfaction_score }} / 5</span>
                                     <span class="text-amber-500"></span>
                                 </div>

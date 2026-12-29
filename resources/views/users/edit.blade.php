@@ -74,7 +74,7 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                                 @foreach($subjects ?? [] as $category => $categorySubjects)
                                     <div>
-                                        <h4 class="text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest border-b border-gray-200 dark:border-slate-700 pb-2 mb-3">{{ $category }}</h4>
+                                        <h4 class="text-[10px] font-semibold text-gray-400 dark:text-slate-400 tracking-normal border-b border-gray-200 dark:border-slate-700 pb-2 mb-3">{{ $category }}</h4>
                                         <div class="space-y-2.5">
                                             @foreach($categorySubjects ?? [] as $subject)
                                                 <label class="flex items-start group cursor-pointer">
@@ -108,7 +108,7 @@
                         <a href="{{ route('users.index') }}" class="text-sm font-semibold text-gray-500 hover:text-gray-700 dark:text-slate-400 dark:hover:text-slate-200 mr-4">
                             Batal
                         </a>
-                        <button type="submit" class="inline-flex items-center px-6 py-2.5 bg-primary-600 border border-transparent rounded-lg font-bold text-xs text-white uppercase tracking-wider hover:bg-primary-700 active:bg-primary-900 transition ease-in-out duration-150 shadow-sm">
+                        <button type="submit" class="inline-flex items-center px-6 py-2.5 bg-primary-600 border border-transparent rounded-lg font-bold text-xs text-white tracking-normal hover:bg-primary-700 active:bg-primary-900 transition ease-in-out duration-150 shadow-sm">
                             Update Pengguna
                         </button>
                     </div>

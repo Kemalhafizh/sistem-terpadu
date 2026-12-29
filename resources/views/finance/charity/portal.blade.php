@@ -2,12 +2,12 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-                <span class="text-[10px] font-black uppercase tracking-widest text-teal-600 dark:text-teal-400">Portal Siswa & Orang Tua</span>
-                <h2 class="font-black text-3xl text-gray-800 dark:text-white leading-tight tracking-tight">
+                <span class="text-[10px] font-semibold tracking-normal text-teal-600 dark:text-teal-400">Portal Siswa & Orang Tua</span>
+                <h2 class="font-semibold text-3xl text-gray-800 dark:text-white leading-tight tracking-tight">
                     ZIS & Wakaf Portal
                 </h2>
             </div>
-            <div class="text-xs text-gray-400 dark:text-gray-500 font-bold uppercase tracking-widest">
+            <div class="text-xs text-gray-400 dark:text-gray-500 font-bold tracking-normal">
                 Layanan Sosial Kemasyarakatan YBWSA
             </div>
         </div>
@@ -28,12 +28,12 @@
         <div class="border-b border-gray-200 dark:border-gray-700">
             <nav class="-mb-px flex space-x-8" aria-label="Tabs">
                 <a href="{{ route('portal.charity.portal') }}" 
-                   class="border-b-2 border-teal-600 py-4 px-1 text-sm font-black uppercase tracking-widest text-teal-600 dark:text-teal-400"
+                   class="border-b-2 border-teal-600 py-4 px-1 text-sm font-semibold tracking-normal text-teal-600 dark:text-teal-400"
                    aria-current="page">
                     Katalog Donasi
                 </a>
                 <a href="{{ route('portal.charity.history') }}" 
-                   class="border-b-2 border-transparent py-4 px-1 text-sm font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+                   class="border-b-2 border-transparent py-4 px-1 text-sm font-bold tracking-normal text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
                     Riwayat Donasi
                 </a>
             </nav>
@@ -50,7 +50,7 @@
             <div class="relative z-10 flex flex-col justify-between h-full space-y-6">
                 <div class="flex justify-between items-center">
                     <div>
-                        <span class="text-[9px] font-black uppercase tracking-[0.2em] text-teal-100/80 block">Kartu E-Wallet Siswa</span>
+                        <span class="text-[9px] font-semibold uppercase tracking-[0.2em] text-teal-100/80 block">Kartu E-Wallet Siswa</span>
                         <h4 class="text-xs font-bold text-white mt-0.5">Wadiah Smart Card</h4>
                     </div>
                     <svg class="w-10 h-10 text-teal-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -59,13 +59,13 @@
                 </div>
                 
                 <div>
-                    <span class="text-[10px] font-black uppercase tracking-widest text-teal-100/90 block">{{ __('Saldo Tabungan Wadiah') }}</span>
-                    <h3 class="text-3xl font-black mt-1 leading-none tracking-tight">
+                    <span class="text-[10px] font-semibold tracking-normal text-teal-100/90 block">{{ __('Saldo Tabungan Wadiah') }}</span>
+                    <h3 class="text-3xl font-semibold mt-1 leading-none tracking-tight">
                         {{ $wallet['balance'] === null ? __('Belum punya tabungan') : 'Rp '.number_format($wallet['balance'], 0, ',', '.') }}
                     </h3>
                 </div>
 
-                <div class="flex justify-between items-center text-[10px] text-teal-100/80 font-bold uppercase tracking-wider">
+                <div class="flex justify-between items-center text-[10px] text-teal-100/80 font-bold tracking-normal">
                     <span>{{ $wallet['student']->user?->name }}</span>
                     <span>SISTA Cashless</span>
                 </div>
@@ -75,7 +75,7 @@
 
         <!-- Section Heading -->
         <div>
-            <h3 class="font-black text-xl text-gray-800 dark:text-white uppercase tracking-widest text-[13px]">Program Donasi Aktif</h3>
+            <h3 class="font-semibold text-xl text-gray-800 dark:text-white tracking-normal text-[13px]">Program Donasi Aktif</h3>
             <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">Salurkan kepedulian Anda untuk memajukan dakwah dan sarana pendidikan Islam.</p>
         </div>
 
@@ -87,22 +87,22 @@
                         <div class="flex justify-between items-center">
                             @switch($campaign->type)
                                 @case('zakat')
-                                    <span class="inline-block px-3 py-1 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-full text-[9px] font-black uppercase tracking-widest">
+                                    <span class="inline-block px-3 py-1 bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 rounded-full text-[9px] font-semibold tracking-normal">
                                         Zakat
                                     </span>
                                     @break
                                 @case('infaq')
-                                    <span class="inline-block px-3 py-1 bg-cyan-50 dark:bg-cyan-950/40 text-cyan-600 dark:text-cyan-400 rounded-full text-[9px] font-black uppercase tracking-widest">
+                                    <span class="inline-block px-3 py-1 bg-cyan-50 dark:bg-cyan-950/40 text-cyan-600 dark:text-cyan-400 rounded-full text-[9px] font-semibold tracking-normal">
                                         Infaq
                                     </span>
                                     @break
                                 @case('shodaqoh')
-                                    <span class="inline-block px-3 py-1 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 rounded-full text-[9px] font-black uppercase tracking-widest">
+                                    <span class="inline-block px-3 py-1 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 rounded-full text-[9px] font-semibold tracking-normal">
                                         Shodaqoh
                                     </span>
                                     @break
                                 @case('wakaf')
-                                    <span class="inline-block px-3 py-1 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 rounded-full text-[9px] font-black uppercase tracking-widest">
+                                    <span class="inline-block px-3 py-1 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 rounded-full text-[9px] font-semibold tracking-normal">
                                         Wakaf
                                     </span>
                                     @break
@@ -120,7 +120,7 @@
                         </div>
 
                         <div>
-                            <h4 class="font-black text-gray-800 dark:text-white text-base leading-snug line-clamp-1">
+                            <h4 class="font-semibold text-gray-800 dark:text-white text-base leading-snug line-clamp-1">
                                 {{ $campaign->title }}
                             </h4>
                             <p class="text-xs text-gray-500 dark:text-gray-400 mt-2 line-clamp-3 leading-relaxed">
@@ -162,7 +162,7 @@
                     <!-- Card Footer Button -->
                     <div class="p-6 pt-0 border-t border-gray-50 dark:border-gray-800/80">
                         <a href="{{ route('portal.charity.donate', $campaign->id) }}" 
-                           class="w-full inline-flex items-center justify-center px-4 py-3 bg-teal-600 hover:bg-teal-700 text-white text-xs font-black uppercase tracking-widest rounded-xl shadow-md shadow-teal-600/10 transition-all hover:shadow-lg hover:-translate-y-0.5 mt-4">
+                           class="w-full inline-flex items-center justify-center px-4 py-3 bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold tracking-normal rounded-xl shadow-md shadow-teal-600/10 transition-all hover:shadow-lg hover:-translate-y-0.5 mt-4">
                             Berdonasi
                             <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />

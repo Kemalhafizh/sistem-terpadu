@@ -12,7 +12,7 @@
         </div>
     @else
         <div class="border-b border-slate-200 dark:border-slate-700 pb-5 mb-5">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-3">
+            <h3 class="text-xs font-bold tracking-normal text-slate-700 dark:text-slate-200 mb-3">
                 {{ __('Langkah 1: Kirim Kode OTP ke WhatsApp') }}
             </h3>
             <form method="POST" action="{{ route('password.whatsapp.send') }}" class="space-y-4">
@@ -32,7 +32,7 @@
         </div>
 
         <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-3">
+            <h3 class="text-xs font-bold tracking-normal text-slate-700 dark:text-slate-200 mb-3">
                 {{ __('Langkah 2: Verifikasi OTP & Buat Kata Sandi Baru') }}
             </h3>
             <form method="POST" action="{{ route('password.whatsapp.reset') }}" class="space-y-4">

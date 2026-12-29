@@ -3,7 +3,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div>
         <div class="flex items-center space-x-2">
-          <a href="{{ url()->previous() ?? route('workflows.my-requests') }}" class="text-xs font-black uppercase tracking-wider text-indigo-500 hover:text-indigo-600 transition flex items-center space-x-1">
+          <a href="{{ url()->previous() ?? route('workflows.my-requests') }}" class="text-xs font-semibold tracking-normal text-primary-500 hover:text-primary-600 transition flex items-center space-x-1">
             <span>&larr; Kembali</span>
           </a>
         </div>
@@ -73,7 +73,7 @@
         <div class="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-2xl p-6 md:p-8 shadow-xs">
           <div class="border-b border-gray-100 dark:border-slate-800 pb-5 mb-6 flex items-center justify-between">
             <div>
-              <span class="text-xs font-medium text-indigo-600 dark:text-indigo-400 block">Dokumen Pengajuan</span>
+              <span class="text-xs font-medium text-primary-600 dark:text-primary-400 block">Dokumen Pengajuan</span>
               <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mt-1">
                 {{ $request->definition->name }}
               </h3>
@@ -109,7 +109,7 @@
               </div>
               @if($request->requestable?->attachment)
                 <div class="sm:col-span-2">
-                  <a href="{{ route('workflows.attachment', $request) }}" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">{{ __('Lihat lampiran (surat dokter, undangan, dll.)') }}</a>
+                  <a href="{{ route('workflows.attachment', $request) }}" class="text-xs font-semibold text-primary-600 dark:text-primary-400 hover:underline">{{ __('Lihat lampiran (surat dokter, undangan, dll.)') }}</a>
                 </div>
               @endif
             </div>
@@ -192,7 +192,7 @@
               @endif
               @canVisit('academic.cycle.index')
                 <div class="sm:col-span-2">
-                  <a href="{{ route('academic.cycle.index') }}" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                  <a href="{{ route('academic.cycle.index') }}" class="text-xs font-semibold text-primary-600 dark:text-primary-400 hover:underline">
                     {{ __('Buka rincian keputusan siswa di Siklus Akademik') }} &rarr;
                   </a>
                 </div>
@@ -266,7 +266,7 @@
               </div>
               <div class="sm:col-span-2 flex flex-wrap items-center gap-4">
                 @if($mutation->document_path && \App\Support\Access\RouteAccess::allowsRoute(auth()->user(), 'mutations.document'))
-                  <a href="{{ route('mutations.document', $mutation) }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                  <a href="{{ route('mutations.document', $mutation) }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-600 dark:text-primary-400 hover:underline">
                     {{ __('Unduh berkas surat mutasi') }}
                   </a>
                 @endif
@@ -289,7 +289,7 @@
 
           @if($request->notes)
             <div class="mt-6 pt-6 border-t border-gray-100 dark:border-slate-800">
-              <span class="block text-[8px] font-black uppercase tracking-widest text-gray-400">Catatan Awal Pengaju:</span>
+              <span class="block text-[8px] font-semibold tracking-normal text-gray-400">Catatan Awal Pengaju:</span>
               <p class="text-xs text-gray-600 dark:text-gray-300 font-medium italic mt-1 leading-relaxed">
                 "{{ $request->notes }}"
               </p>
@@ -302,8 +302,8 @@
       <div class="space-y-6">
         
         {{-- Audit Trail Timeline --}}
-        <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-3xl p-6 shadow-sm">
-          <span class="text-[9px] font-black text-indigo-500 uppercase tracking-widest block mb-4">Audit Trail Logs</span>
+        <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm">
+          <span class="text-[9px] font-semibold text-primary-500 tracking-normal block mb-4">Audit Trail Logs</span>
           
           <div class="relative pl-6 border-l-2 border-gray-200 dark:border-slate-800 space-y-6">
             @foreach($request->approvals as $approval)
@@ -317,7 +317,7 @@
 
               <div class="relative">
                 {{-- Timeline Icon node --}}
-                <div class="absolute -left-[35px] w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black shadow transition-all duration-300
+                <div class="absolute -left-[35px] w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-semibold shadow transition-all duration-300
                    {{ $isCompleted ? 'bg-emerald-500 text-white ring-4 ring-emerald-50 dark:ring-emerald-950/20' : '' }}
                    {{ $isRejected ? 'bg-rose-500 text-white ring-4 ring-rose-50 dark:ring-rose-950/20' : '' }}
                    {{ $isRevision ? 'bg-amber-500 text-white ring-4 ring-amber-50 dark:ring-amber-950/20 animate-pulse' : '' }}
@@ -336,7 +336,7 @@
 
                 {{-- Details --}}
                 <div class="space-y-1">
-                  <h4 class="text-xs font-black uppercase tracking-wider text-gray-800 dark:text-gray-200">
+                  <h4 class="text-xs font-semibold tracking-normal text-gray-800 dark:text-gray-200">
                     Step {{ $approval->step_order }}: {{ str_replace('_', ' ', $approval->role) }}
                   </h4>
                   
@@ -419,13 +419,13 @@
         @endphp
 
         @if($isAuthorizedApprover)
-          <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-indigo-100 dark:border-indigo-950/50 rounded-3xl p-6 shadow-xl relative overflow-hidden"
+          <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-primary-100 dark:border-primary-950/50 rounded-2xl p-6 shadow-xl relative overflow-hidden"
              x-data="{ activeAction: 'approve', remarks: '', delegatee_id: '' }">
             
-            <div class="absolute -right-10 -top-10 w-24 h-24 bg-indigo-500/10 rounded-full blur-xl pointer-events-none"></div>
+            <div class="absolute -right-10 -top-10 w-24 h-24 bg-primary-500/10 rounded-full blur-xl pointer-events-none"></div>
 
-            <span class="text-[9px] font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest block mb-1">Tinjauan Anda Diperlukan</span>
-            <h4 class="text-sm font-black text-gray-900 dark:text-gray-100 mb-4">Ulas & Berikan Keputusan</h4>
+            <span class="text-[9px] font-semibold text-primary-600 dark:text-primary-400 tracking-normal block mb-1">Tinjauan Anda Diperlukan</span>
+            <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-4">Ulas & Berikan Keputusan</h4>
 
             <div class="grid grid-cols-2 gap-2 bg-gray-50 dark:bg-slate-800 p-1.5 rounded-2xl mb-4 border border-gray-100 dark:border-slate-800">
               <button type="button" @click="activeAction = 'approve'"
@@ -457,7 +457,7 @@
               
               {{-- Dropdown Pilihan Delegasi --}}
               <div class="space-y-1.5" x-show="activeAction === 'delegate'">
-                <label class="block text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400">
+                <label class="block text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-400">
                   Pilih User Penerima Delegasi <span class="text-rose-500">*</span>
                 </label>
                 <select name="delegatee_id" x-model="delegatee_id" :required="activeAction === 'delegate'"
@@ -470,7 +470,7 @@
               </div>
 
               <div class="space-y-1.5">
-                <label class="block text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400">
+                <label class="block text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-400">
                   Catatan / Alasan Tindakan <span x-show="activeAction === 'reject' || activeAction === 'revise'" class="text-rose-500">*</span>
                 </label>
                 <textarea name="remarks" :required="activeAction === 'reject' || activeAction === 'revise'" rows="3" x-model="remarks"
@@ -482,7 +482,7 @@
               <button type="submit"
                   :disabled="(activeAction === 'reject' || activeAction === 'revise') && remarks.trim().length < 5 || (activeAction === 'delegate' && !delegatee_id)"
                   :class="activeAction === 'approve' ? 'bg-emerald-600 hover:bg-emerald-700' : (activeAction === 'delegate' ? 'bg-blue-600 hover:bg-blue-700' : (activeAction === 'revise' ? 'bg-amber-600 hover:bg-amber-700' : 'bg-rose-600 hover:bg-rose-700'))"
-                  class="w-full py-2.5 disabled:opacity-50 text-white rounded-xl text-xs font-black uppercase tracking-widest transition shadow-lg active:scale-95">
+                  class="w-full py-2.5 disabled:opacity-50 text-white rounded-xl text-xs font-semibold tracking-normal transition shadow-lg active:scale-95">
                 <span x-text="activeAction === 'approve' ? 'Kirim Persetujuan' : (activeAction === 'delegate' ? 'Kirim Delegasi' : (activeAction === 'revise' ? 'Minta Revisi' : 'Kirim Penolakan'))"></span>
               </button>
             </form>
@@ -491,21 +491,21 @@
 
         {{-- Resubmit Form (If revision and current user is requester) --}}
         @if($request->status === 'revision' && $request->requester_id === auth()->id())
-          <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-amber-200 dark:border-amber-950/50 rounded-3xl p-6 shadow-xl relative overflow-hidden">
-            <span class="text-[9px] font-black text-amber-600 dark:text-amber-400 uppercase tracking-widest block mb-1">Pengajuan Perlu Diperbaiki</span>
-            <h4 class="text-sm font-black text-gray-900 dark:text-gray-100 mb-4">Kirim Ulang Setelah Revisi</h4>
+          <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-amber-200 dark:border-amber-950/50 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+            <span class="text-[9px] font-semibold text-amber-600 dark:text-amber-400 tracking-normal block mb-1">Pengajuan Perlu Diperbaiki</span>
+            <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-4">Kirim Ulang Setelah Revisi</h4>
 
             <form action="{{ route('workflows.resubmit', $request) }}" method="POST" class="space-y-4">
               @csrf
               <div class="space-y-1.5">
-                <label class="block text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400">
+                <label class="block text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-400">
                   Catatan Tambahan untuk Revisi (Opsional)
                 </label>
                 <textarea name="notes" rows="3" placeholder="Tuliskan catatan perbaikan yang telah dilakukan..."
                      class="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:ring-1 focus:border-amber-500 focus:ring-amber-500 transition-all"></textarea>
               </div>
 
-              <button type="submit" class="w-full py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-black uppercase tracking-widest transition shadow-lg active:scale-95">
+              <button type="submit" class="w-full py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-semibold tracking-normal transition shadow-lg active:scale-95">
                 Kirim Ulang Pengajuan
               </button>
             </form>

@@ -2,8 +2,8 @@
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <h2 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight flex items-center gap-3">
-                    <span class="p-2 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-2xl border border-indigo-500/20">
+                <h2 class="text-2xl font-semibold text-gray-900 dark:text-white tracking-tight flex items-center gap-3">
+                    <span class="p-2 bg-primary-500/10 text-primary-600 dark:text-primary-400 rounded-2xl border border-primary-500/20">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
                         </svg>
@@ -21,8 +21,8 @@
             <!-- Status Overview Cards -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <!-- 2FA Status -->
-                <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700/80 shadow-sm">
-                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wider block">Status TOTP 2FA</span>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700/80 shadow-sm">
+                    <span class="text-xs font-bold text-gray-400 tracking-normal block">Status TOTP 2FA</span>
                     <div class="mt-3">
                         @if($is2faEnabled)
                             <span class="px-3.5 py-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 rounded-xl text-xs font-bold uppercase inline-flex items-center gap-2">
@@ -39,19 +39,19 @@
                 </div>
 
                 <!-- Session Binding Status -->
-                <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700/80 shadow-sm">
-                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wider block">Session Fingerprint Safeguard</span>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700/80 shadow-sm">
+                    <span class="text-xs font-bold text-gray-400 tracking-normal block">Session Fingerprint Safeguard</span>
                     <div class="mt-3">
-                        <span class="px-3.5 py-1.5 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 rounded-xl text-xs font-bold uppercase inline-flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse"></span>
+                        <span class="px-3.5 py-1.5 bg-primary-500/10 text-primary-600 dark:text-primary-400 border border-primary-500/20 rounded-xl text-xs font-bold uppercase inline-flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-primary-500 animate-pulse"></span>
                             SUBNET IP BINDING ACTIVE
                         </span>
                     </div>
                 </div>
 
                 <!-- Step-Up Elevation Status -->
-                <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700/80 shadow-sm">
-                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wider block">Status Step-Up Elevation</span>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700/80 shadow-sm">
+                    <span class="text-xs font-bold text-gray-400 tracking-normal block">Status Step-Up Elevation</span>
                     <div class="mt-3">
                         @if($isElevated)
                             <span class="px-3.5 py-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 rounded-xl text-xs font-bold uppercase inline-flex items-center gap-2">
@@ -68,9 +68,9 @@
 
             @if(! $is2faEnabled)
                 <!-- 2FA Activation Setup Wizard -->
-                <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700/80 shadow-sm space-y-6">
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700/80 shadow-sm space-y-6">
                     <div class="border-b border-gray-100 dark:border-gray-700 pb-4">
-                        <h3 class="text-base font-black text-gray-900 dark:text-white">Aktivasi Autentikasi Dua Faktor (TOTP 2FA)</h3>
+                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Aktivasi Autentikasi Dua Faktor (TOTP 2FA)</h3>
                         <p class="text-xs text-gray-500 dark:text-gray-400">Pindai kode QR atau salin kunci rahasia ke aplikasi Authenticator (Google Authenticator, Authy, Microsoft Authenticator).</p>
                     </div>
 
@@ -79,7 +79,7 @@
                             <div>
                                 <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Kunci Rahasia (Secret Key)</label>
                                 <div class="flex items-center gap-2">
-                                    <input type="text" readonly value="{{ $secret }}" class="w-full bg-slate-100 dark:bg-gray-900 text-indigo-600 dark:text-indigo-400 font-mono text-sm font-black px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+                                    <input type="text" readonly value="{{ $secret }}" class="w-full bg-slate-100 dark:bg-gray-900 text-primary-600 dark:text-primary-400 font-mono text-sm font-semibold px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
                                 </div>
                             </div>
 
@@ -98,10 +98,10 @@
                                 @csrf
                                 <div>
                                     <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase mb-1.5">Masukkan 6-Digit Kode Authenticator</label>
-                                    <input type="text" name="code" maxlength="6" required placeholder="123456" class="w-full text-center font-mono text-2xl font-black tracking-[0.5em] bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white rounded-xl border border-gray-300 dark:border-gray-700 py-3 focus:ring-2 focus:ring-indigo-500">
+                                    <input type="text" name="code" maxlength="6" required placeholder="123456" class="w-full text-center font-mono text-2xl font-semibold tracking-[0.5em] bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white rounded-xl border border-gray-300 dark:border-gray-700 py-3 focus:ring-2 focus:ring-primary-500">
                                 </div>
 
-                                <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-lg shadow-indigo-600/30 transition-all">
+                                <button type="submit" class="w-full py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-xs font-semibold tracking-normal shadow-lg shadow-primary-600/30 transition-all">
                                     Aktifkan Verifikasi 2FA
                                 </button>
                             </form>
@@ -110,10 +110,10 @@
                 </div>
             @else
                 <!-- Active 2FA Enabled State & Recovery Codes -->
-                <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700/80 shadow-sm space-y-6">
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700/80 shadow-sm space-y-6">
                     <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-700 pb-4">
                         <div>
-                            <h3 class="text-base font-black text-gray-900 dark:text-white">Kode Pemulihan Darurat (Emergency Recovery Codes)</h3>
+                            <h3 class="text-base font-semibold text-gray-900 dark:text-white">Kode Pemulihan Darurat (Emergency Recovery Codes)</h3>
                             <p class="text-xs text-gray-500 dark:text-gray-400">Simpan kode pemulihan ini di tempat aman. Kode ini dapat digunakan jika smartphone Anda hilang.</p>
                         </div>
 
@@ -137,9 +137,9 @@
             @endif
 
             <!-- Active Session & Fingerprint Safeguard Info -->
-            <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700/80 shadow-sm space-y-4">
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700/80 shadow-sm space-y-4">
                 <div class="border-b border-gray-100 dark:border-gray-700 pb-4">
-                    <h3 class="text-base font-black text-gray-900 dark:text-white">Informasi Sesi Aktif & Fingerprint Safeguard</h3>
+                    <h3 class="text-base font-semibold text-gray-900 dark:text-white">Informasi Sesi Aktif & Fingerprint Safeguard</h3>
                     <p class="text-xs text-gray-500 dark:text-gray-400">Sistem mengikat sesi Anda dengan kombinasi Subnet IP dan Perangkat User-Agent untuk mencegah Session Hijacking.</p>
                 </div>
 
@@ -151,7 +151,7 @@
 
                     <div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 space-y-1">
                         <span class="text-gray-400 block text-[10px] uppercase font-bold">SHA-256 Session Fingerprint</span>
-                        <span class="font-bold text-indigo-600 dark:text-indigo-400 truncate block" title="{{ $activeSession['fingerprint'] }}">
+                        <span class="font-bold text-primary-600 dark:text-primary-400 truncate block" title="{{ $activeSession['fingerprint'] }}">
                             {{ Str::limit($activeSession['fingerprint'], 32) }}
                         </span>
                     </div>

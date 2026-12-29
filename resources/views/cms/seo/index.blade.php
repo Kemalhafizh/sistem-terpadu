@@ -2,8 +2,8 @@
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-teal-600">{{ mb_strtoupper(school_short_name()) }} • OPTIMASI MESIN PENCARI</p>
-                <h2 class="font-extrabold text-xl text-gray-800 dark:text-gray-100 leading-tight mt-1">
+                <p class="text-[10px] font-semibold tracking-normal text-teal-600">{{ mb_strtoupper(school_short_name()) }} • OPTIMASI MESIN PENCARI</p>
+                <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-100 leading-tight mt-1">
                     {{ __('Pengaturan SEO Global') }}
                 </h2>
             </div>
@@ -38,8 +38,8 @@
                         <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                     </div>
                     <div>
-                        <p class="text-[10px] font-black uppercase tracking-widest text-teal-600 dark:text-teal-400 mb-1">SEARCH ENGINE OPTIMIZATION</p>
-                        <h3 class="text-lg font-extrabold text-gray-900 dark:text-gray-100">Konfigurasi SEO Website</h3>
+                        <p class="text-[10px] font-semibold tracking-normal text-teal-600 dark:text-teal-400 mb-1">SEARCH ENGINE OPTIMIZATION</p>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Konfigurasi SEO Website</h3>
                         <p class="text-sm text-gray-500 dark:text-gray-400 mt-2 leading-relaxed">
                             Atur meta tag default untuk seluruh halaman website sekolah. Pengaturan ini mempengaruhi bagaimana
                             website tampil di hasil pencarian Google dan saat dibagikan di media sosial.
@@ -56,8 +56,8 @@
                         <svg class="w-4 h-4 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                     </div>
                     <div>
-                        <h3 class="text-base font-extrabold text-gray-800 dark:text-gray-100">Pengaturan Meta Tag</h3>
-                        <p class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500 mt-0.5">KONFIGURASI GLOBAL</p>
+                        <h3 class="text-base font-semibold text-gray-800 dark:text-gray-100">Pengaturan Meta Tag</h3>
+                        <p class="text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500 mt-0.5">KONFIGURASI GLOBAL</p>
                     </div>
                 </div>
 
@@ -69,13 +69,13 @@
                     <div class="space-y-6">
                         <div class="flex items-center space-x-2 pb-3 border-b border-gray-100 dark:border-gray-700">
                             <div class="w-1.5 h-5 bg-teal-500 rounded-full"></div>
-                            <p class="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400">PENGATURAN DASAR</p>
+                            <p class="text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-400">PENGATURAN DASAR</p>
                         </div>
 
                         {{-- SEO Title Template --}}
                         <div class="space-y-2">
                             <label for="seo_title_template" class="block">
-                                <span class="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400">Template Judul Halaman</span>
+                                <span class="text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-400">Template Judul Halaman</span>
                             </label>
                             <input
                                 type="text"
@@ -97,7 +97,7 @@
                         {{-- Meta Description --}}
                         <div class="space-y-2">
                             <label for="seo_meta_description" class="block">
-                                <span class="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400">Meta Deskripsi Default</span>
+                                <span class="text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-400">Meta Deskripsi Default</span>
                             </label>
                             <textarea
                                 id="seo_meta_description"
@@ -123,13 +123,13 @@
                     <div class="space-y-6">
                         <div class="flex items-center space-x-2 pb-3 border-b border-gray-100 dark:border-gray-700">
                             <div class="w-1.5 h-5 bg-blue-500 rounded-full"></div>
-                            <p class="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400">OPEN GRAPH / MEDIA SOSIAL</p>
+                            <p class="text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-400">OPEN GRAPH / MEDIA SOSIAL</p>
                         </div>
 
                         {{-- OG Title --}}
                         <div class="space-y-2">
                             <label for="seo_og_title" class="block">
-                                <span class="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400">Open Graph Title</span>
+                                <span class="text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-400">Open Graph Title</span>
                             </label>
                             <input
                                 type="text"
@@ -150,7 +150,7 @@
 
                         {{-- OG Preview --}}
                         <div class="bg-gray-50 dark:bg-gray-900 rounded-2xl p-5 border border-gray-100 dark:border-gray-700">
-                            <p class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3">PREVIEW TAMPILAN DI SOSIAL MEDIA</p>
+                            <p class="text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500 mb-3">PREVIEW TAMPILAN DI SOSIAL MEDIA</p>
                             <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-600 overflow-hidden max-w-md shadow-sm">
                                 {{-- Preview Image Area --}}
                                 <div class="h-32 bg-gradient-to-br from-teal-400 via-teal-500 to-blue-600 flex items-center justify-center">

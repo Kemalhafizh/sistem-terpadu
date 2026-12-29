@@ -99,10 +99,10 @@
                     </div>
 
                     <div class="border-t border-gray-200 pt-6 flex justify-end gap-3">
-                        <a href="{{ route('daily-assessments.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150">
+                        <a href="{{ route('daily-assessments.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md font-semibold text-xs text-gray-700 tracking-normal shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150">
                             Batal
                         </a>
-                        <button type="submit" class="inline-flex items-center px-6 py-2.5 bg-gray-900 border border-transparent rounded-xl font-bold text-xs text-white uppercase tracking-widest hover:bg-gray-800 active:bg-gray-900 focus:outline-none focus:ring ring-gray-300 transition duration-150 shadow-md">
+                        <button type="submit" class="inline-flex items-center px-6 py-2.5 bg-gray-900 border border-transparent rounded-xl font-bold text-xs text-white tracking-normal hover:bg-gray-800 active:bg-gray-900 focus:outline-none focus:ring ring-gray-300 transition duration-150 shadow-md">
                             Simpan & Masukkan Nilai
                         </button>
                     </div>

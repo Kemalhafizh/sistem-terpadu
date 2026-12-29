@@ -9,8 +9,8 @@
                 </svg>
             </a>
             <div>
-                <span class="text-[10px] font-black uppercase tracking-widest text-teal-600 dark:text-teal-400">Pembayaran Donasi</span>
-                <h2 class="font-black text-2xl text-gray-800 dark:text-white leading-tight tracking-tight">
+                <span class="text-[10px] font-semibold tracking-normal text-teal-600 dark:text-teal-400">Pembayaran Donasi</span>
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight">
                     Konfirmasi Berdonasi
                 </h2>
             </div>
@@ -38,10 +38,10 @@
             <!-- Campaign Summary Details (Left/Top) -->
             <div class="lg:col-span-1 space-y-6">
                 <div class="bg-white dark:bg-gray-800 p-6 rounded-[2rem] border border-gray-100 dark:border-gray-700 shadow-sm space-y-4">
-                    <span class="inline-block px-3 py-1 bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 rounded-full text-[9px] font-black uppercase tracking-widest">
+                    <span class="inline-block px-3 py-1 bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 rounded-full text-[9px] font-semibold tracking-normal">
                         {{ $campaign->type }}
                     </span>
-                    <h3 class="font-black text-lg text-gray-800 dark:text-white leading-tight">
+                    <h3 class="font-semibold text-lg text-gray-800 dark:text-white leading-tight">
                         {{ $campaign->title }}
                     </h3>
                     <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed line-clamp-4">
@@ -78,7 +78,7 @@
             <div class="lg:col-span-2">
                 <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] border border-gray-100 dark:border-gray-700 shadow-sm overflow-hidden">
                     <div class="p-8 border-b border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-900/20">
-                        <h3 class="font-black text-lg text-gray-800 dark:text-white">Formulir Donasi</h3>
+                        <h3 class="font-semibold text-lg text-gray-800 dark:text-white">Formulir Donasi</h3>
                         <p class="text-xs text-gray-400 mt-1">Lengkapi detail pembayaran donasi di bawah ini secara teliti.</p>
                     </div>
 
@@ -88,11 +88,11 @@
 
                         <!-- Nominal Amount -->
                         <div class="space-y-2">
-                            <label for="amount" class="block text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">
+                            <label for="amount" class="block text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">
                                 Jumlah Donasi (Minimal Rp 1.000) <span class="text-red-500">*</span>
                             </label>
                             <div class="relative">
-                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400 font-black text-sm pointer-events-none">Rp</span>
+                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400 font-semibold text-sm pointer-events-none">Rp</span>
                                 <input type="number" name="amount" id="amount" x-model.number="amount" required min="1000" step="1000"
                                        class="block w-full pl-10 pr-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900/50 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent dark:text-white font-bold text-sm transition-all"
                                        placeholder="Contoh: 10000">
@@ -115,7 +115,7 @@
 
                         <!-- Donor Name -->
                         <div class="space-y-2" x-show="!isAnonymous">
-                            <label for="donor_name" class="block text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">
+                            <label for="donor_name" class="block text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">
                                 Nama Donatur (Opsional)
                             </label>
                             <input type="text" name="donor_name" id="donor_name" :disabled="isAnonymous"
@@ -129,7 +129,7 @@
 
                         <!-- Payment Method -->
                         <div class="space-y-3">
-                            <label for="payment_method" class="block text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">
+                            <label for="payment_method" class="block text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">
                                 Metode Pembayaran <span class="text-red-500">*</span>
                             </label>
                             <select name="payment_method" id="payment_method" x-model="paymentMethod" required
@@ -160,7 +160,7 @@
                                 <input type="hidden" name="student_id" value="{{ $wallet['student']->id }}">
                                 <div class="flex justify-between items-center">
                                     <span class="text-xs font-bold text-teal-800 dark:text-teal-300">{{ __('Saldo Tabungan Wadiah') }}</span>
-                                    <span class="text-xs font-black text-teal-600 dark:text-teal-400">
+                                    <span class="text-xs font-semibold text-teal-600 dark:text-teal-400">
                                         {{ $wallet['balance'] === null ? __('Belum punya tabungan') : 'Rp '.number_format($wallet['balance'], 0, ',', '.') }}
                                     </span>
                                 </div>
@@ -187,19 +187,19 @@
                         <div class="p-5 rounded-2xl bg-blue-50/50 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900/50 space-y-4"
                              x-show="paymentMethod === 'transfer'">
                             <div class="text-xs font-semibold text-blue-800 dark:text-blue-300 space-y-1">
-                                <p class="font-black uppercase tracking-wider text-[9px] text-blue-400">Rekening Tujuan</p>
+                                <p class="font-semibold tracking-normal text-[9px] text-blue-400">Rekening Tujuan</p>
                                 <p class="text-sm font-bold text-gray-800 dark:text-white">Bank Syariah Indonesia (BSI)</p>
                                 <p>{{ school_foundation_name() }}</p>
-                                <p class="font-black text-gray-800 dark:text-white mt-1">No. Rekening: 123-456-7890</p>
+                                <p class="font-semibold text-gray-800 dark:text-white mt-1">No. Rekening: 123-456-7890</p>
                             </div>
 
                             <!-- File Evidence Upload -->
                             <div class="space-y-2">
-                                <label for="evidence" class="block text-[10px] font-black uppercase tracking-widest text-blue-500">
+                                <label for="evidence" class="block text-[10px] font-semibold tracking-normal text-blue-500">
                                     Unggah Bukti Transfer (Gambar, maks 2MB) <span class="text-red-500">*</span>
                                 </label>
                                 <input type="file" name="evidence" id="evidence" accept="image/*" :required="paymentMethod === 'transfer'"
-                                       class="block w-full text-xs text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:uppercase file:tracking-wider file:bg-blue-100 file:text-blue-700 hover:file:bg-blue-200 transition-all">
+                                       class="block w-full text-xs text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:uppercase file:tracking-wider file:bg-blue-100 file:text-blue-700 hover:file:bg-blue-200 transition-all">
                                 @error('evidence')
                                     <p class="text-xs text-red-500 font-bold mt-1">{{ $message }}</p>
                                 @enderror
@@ -209,7 +209,7 @@
                         <!-- Cash Box details -->
                         <div class="p-5 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/50 text-xs font-semibold text-amber-800 dark:text-amber-300 space-y-1"
                              x-show="paymentMethod === 'cash'">
-                            <p class="font-black uppercase tracking-wider text-[9px] text-amber-500">Instruksi Pembayaran Tunai</p>
+                            <p class="font-semibold tracking-normal text-[9px] text-amber-500">Instruksi Pembayaran Tunai</p>
                             <p class="text-sm font-bold text-gray-800 dark:text-white">Melalui Staf Tata Usaha (TU)</p>
                             <p class="font-medium text-gray-600 dark:text-gray-400 mt-1 leading-relaxed">
                                 Silakan kunjungi ruang TU {{ school_name() }} dan temui petugas administrasi keuangan untuk menyerahkan donasi tunai Anda dengan menunjukkan nomor resi setelah menekan tombol simpan.

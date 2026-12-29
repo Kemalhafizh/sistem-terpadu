@@ -4,7 +4,7 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
                      Hasil Real-Count E-Voting
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -19,14 +19,14 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Visual Donut Chart ApexCharts -->
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl lg:col-span-1 flex flex-col justify-between">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl lg:col-span-1 flex flex-col justify-between">
             <h3 class="font-bold text-gray-800 dark:text-white text-sm mb-4"> Distribusi Persentase Suara</h3>
             
             <div id="voteDistributionChart" class="w-full h-64"></div>
         </div>
 
         <!-- Rincian Suara per Kandidat -->
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl lg:col-span-2 overflow-hidden">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl lg:col-span-2 overflow-hidden">
             <div class="p-6 border-b border-gray-100 dark:border-gray-700/50">
                 <h3 class="font-bold text-gray-800 dark:text-white text-sm"> Rekapitulasi Perolehan Suara Calon</h3>
             </div>
@@ -35,21 +35,21 @@
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-gray-50 dark:bg-gray-900/50 border-b border-gray-200/50 dark:border-gray-700/50">
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">No Urut</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Nama Calon</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-right">Total Perolehan</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">No Urut</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">Nama Calon</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal text-right">Total Perolehan</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100 dark:divide-gray-700/50 text-sm">
                         @forelse($election->candidates as $cand)
                             <tr class="hover:bg-gray-50/50 dark:hover:bg-gray-700/10 transition-all">
-                                <td class="px-6 py-4 font-black text-gray-800 dark:text-white text-center w-20">
+                                <td class="px-6 py-4 font-semibold text-gray-800 dark:text-white text-center w-20">
                                     {{ $cand->candidate_number }}
                                 </td>
                                 <td class="px-6 py-4 font-bold text-gray-800 dark:text-white">
                                     {{ $cand->student->name }}
                                 </td>
-                                <td class="px-6 py-4 text-right font-black text-indigo-600 dark:text-indigo-400">
+                                <td class="px-6 py-4 text-right font-semibold text-primary-600 dark:text-primary-400">
                                     {{ $cand->vote_count }} Suara
                                 </td>
                             </tr>

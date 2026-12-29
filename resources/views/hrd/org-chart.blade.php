@@ -4,7 +4,7 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
                      Struktur Organisasi Sekolah (Organogram)
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -68,14 +68,14 @@
             <!-- 1. Kepala Sekolah (Top Level) -->
             <div class="org-row">
                 <div class="org-card border-t-4 border-t-indigo-600">
-                    <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 rounded-full flex items-center justify-center font-black mx-auto mb-2 text-sm shadow-sm">
+                    <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 rounded-full flex items-center justify-center font-semibold mx-auto mb-2 text-sm shadow-sm">
                         
                     </div>
-                    <h4 class="font-extrabold text-xs text-gray-800 dark:text-white leading-tight">
+                    <h4 class="font-semibold text-xs text-gray-800 dark:text-white leading-tight">
                         {{ $kepsek->user->name ?? (school_principal_name() ?: 'Kepala sekolah belum ditetapkan') }}
                     </h4>
                     <span class="block text-[9px] text-gray-400 font-bold uppercase mt-1">Kepala Sekolah</span>
-                    <p class="text-[9px] text-indigo-500 font-bold mt-0.5">{{ $kepsek->employee_number ?? 'ADM-2026-0001' }}</p>
+                    <p class="text-[9px] text-primary-500 font-bold mt-0.5">{{ $kepsek->employee_number ?? 'ADM-2026-0001' }}</p>
                 </div>
             </div>
 
@@ -85,10 +85,10 @@
             <div class="org-row">
                 @forelse($wakas as $wk)
                     <div class="org-card border-t-4 border-t-blue-500">
-                        <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-full flex items-center justify-center font-black mx-auto mb-2 text-xs">
+                        <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-full flex items-center justify-center font-semibold mx-auto mb-2 text-xs">
                             
                         </div>
-                        <h4 class="font-extrabold text-[11px] text-gray-800 dark:text-white leading-tight">
+                        <h4 class="font-semibold text-[11px] text-gray-800 dark:text-white leading-tight">
                             {{ $wk->user->name }}
                         </h4>
                         <span class="block text-[8px] text-gray-400 font-bold uppercase mt-1">{{ $wk->position }}</span>
@@ -104,10 +104,10 @@
             <div class="org-row">
                 @forelse($staffAndBk as $st)
                     <div class="org-card border-t-4 border-t-purple-500">
-                        <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 rounded-full flex items-center justify-center font-black mx-auto mb-2 text-xs">
+                        <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 rounded-full flex items-center justify-center font-semibold mx-auto mb-2 text-xs">
                             
                         </div>
-                        <h4 class="font-extrabold text-[11px] text-gray-800 dark:text-white leading-tight">
+                        <h4 class="font-semibold text-[11px] text-gray-800 dark:text-white leading-tight">
                             {{ $st->user->name }}
                         </h4>
                         <span class="block text-[8px] text-gray-400 font-bold uppercase mt-1">{{ $st->position }}</span>
@@ -123,10 +123,10 @@
             <div class="org-row">
                 @forelse($gurus as $gr)
                     <div class="org-card border-t-4 border-t-emerald-500">
-                        <div class="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 rounded-full flex items-center justify-center font-black mx-auto mb-2 text-xs">
+                        <div class="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 rounded-full flex items-center justify-center font-semibold mx-auto mb-2 text-xs">
                             
                         </div>
-                        <h4 class="font-extrabold text-[11px] text-gray-800 dark:text-white leading-tight">
+                        <h4 class="font-semibold text-[11px] text-gray-800 dark:text-white leading-tight">
                             {{ $gr->user->name }}
                         </h4>
                         <span class="block text-[8px] text-gray-400 font-bold uppercase mt-1">Guru / Tenaga Pengajar</span>

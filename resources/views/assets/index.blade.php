@@ -1,13 +1,13 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex justify-between items-center">
-            <h2 class="font-black text-2xl text-gray-800 leading-tight">
+            <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
                 {{ __('Inventaris Aset & Sarpras') }}
             </h2>
             <div class="flex space-x-2">
                 <a href="{{ route('asset-categories.index') }}" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl font-bold text-xs hover:bg-gray-200 transition-all">Kelola Kategori</a>
                 <a href="{{ route('rooms.index') }}" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl font-bold text-xs hover:bg-gray-200 transition-all">Daftar Ruangan</a>
-                <a href="{{ route('assets.create') }}" class="px-6 py-2 bg-primary-600 text-white rounded-xl font-black text-xs shadow-lg shadow-primary-200 hover:bg-primary-700 transition-all">+ Register Aset Baru</a>
+                <a href="{{ route('assets.create') }}" class="px-6 py-2 bg-primary-600 text-white rounded-xl font-semibold text-xs shadow-lg shadow-primary-200 hover:bg-primary-700 transition-all">+ Register Aset Baru</a>
             </div>
         </div>
     </x-slot>
@@ -16,14 +16,14 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-6">
             
             <!-- Filter Section -->
-            <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
                 <form action="{{ route('assets.index') }}" method="GET" class="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-1">Cari Nama/Kode</label>
+                        <label class="block text-[10px] font-semibold text-gray-400 uppercase mb-1">Cari Nama/Kode</label>
                         <input type="text" name="search" value="{{ request('search') }}" class="w-full rounded-xl border-gray-100 text-sm focus:border-primary-500 focus:ring-primary-500" placeholder="Ketik pencarian...">
                     </div>
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-1">Kategori</label>
+                        <label class="block text-[10px] font-semibold text-gray-400 uppercase mb-1">Kategori</label>
                         <select name="category" class="w-full rounded-xl border-gray-100 text-sm focus:border-primary-500 focus:ring-primary-500">
                             <option value="">Semua Kategori</option>
                             @foreach($categories ?? [] as $cat)
@@ -32,7 +32,7 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-1">Lokasi Ruangan</label>
+                        <label class="block text-[10px] font-semibold text-gray-400 uppercase mb-1">Lokasi Ruangan</label>
                         <select name="room" class="w-full rounded-xl border-gray-100 text-sm focus:border-primary-500 focus:ring-primary-500">
                             <option value="">Semua Ruangan</option>
                             @foreach($rooms ?? [] as $room)
@@ -47,27 +47,27 @@
             </div>
 
             <!-- Asset Table -->
-            <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                 <table class="w-full text-left border-collapse">
                     <thead class="bg-gray-50 border-b border-gray-100">
                         <tr>
-                            <th class="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Kode & Nama Aset</th>
-                            <th class="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Kategori</th>
-                            <th class="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Lokasi</th>
-                            <th class="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Kondisi</th>
-                            <th class="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest">Status</th>
-                            <th class="px-6 py-4 text-[11px] font-black text-gray-400 uppercase tracking-widest text-right">Aksi</th>
+                            <th class="px-6 py-4 text-[11px] font-semibold text-gray-400 tracking-normal">Kode & Nama Aset</th>
+                            <th class="px-6 py-4 text-[11px] font-semibold text-gray-400 tracking-normal">Kategori</th>
+                            <th class="px-6 py-4 text-[11px] font-semibold text-gray-400 tracking-normal">Lokasi</th>
+                            <th class="px-6 py-4 text-[11px] font-semibold text-gray-400 tracking-normal">Kondisi</th>
+                            <th class="px-6 py-4 text-[11px] font-semibold text-gray-400 tracking-normal">Status</th>
+                            <th class="px-6 py-4 text-[11px] font-semibold text-gray-400 tracking-normal text-right">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-50">
                         @forelse($assets ?? [] as $asset)
                             <tr class="hover:bg-gray-50/50 transition-colors">
                                 <td class="px-6 py-5">
-                                    <div class="font-black text-gray-900">{{ $asset->name }}</div>
+                                    <div class="font-semibold text-gray-900">{{ $asset->name }}</div>
                                     <div class="text-[10px] font-bold text-primary-600 font-mono tracking-tighter">{{ $asset->asset_code }}</div>
                                 </td>
                                 <td class="px-6 py-5">
-                                    <span class="px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-[10px] font-black uppercase">{{ $asset?->category?->name }}</span>
+                                    <span class="px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-[10px] font-semibold uppercase">{{ $asset?->category?->name }}</span>
                                 </td>
                                 <td class="px-6 py-5">
                                     <div class="text-sm font-bold text-gray-700">{{ $asset?->room?->name }}</div>

@@ -14,7 +14,7 @@
                     <h3 class="font-bold text-gray-700 text-lg">Hasil Belajar Harian: {{ $student->name }}</h3>
                     <p class="text-sm text-gray-500">Mata Pelajaran: Kelas <b class="text-gray-800">{{ $student->classroom->name ?? '-' }}</b> | NIS: <b class="text-gray-800">{{ $student->nis }}</b></p>
                 </div>
-                <a href="{{ route('parent-portal.dashboard') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-xl font-semibold text-xs text-gray-700 uppercase tracking-widest bg-white hover:bg-gray-50 shadow-sm transition">
+                <a href="{{ route('parent-portal.dashboard') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-xl font-semibold text-xs text-gray-700 tracking-normal bg-white hover:bg-gray-50 shadow-sm transition">
                     Kembali ke Dashboard
                 </a>
             </div>
@@ -26,16 +26,16 @@
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-gray-50">
                                 <tr>
-                                    <th class="px-6 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider w-16">No</th>
-                                    <th class="px-6 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Mata Pelajaran</th>
-                                    <th class="px-6 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Penilaian</th>
-                                    <th class="px-6 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider w-24">Tipe</th>
-                                    <th class="px-6 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider w-28">Tanggal</th>
-                                    <th class="px-6 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider w-20">KKM</th>
-                                    <th class="px-6 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider w-24">Skor Awal</th>
-                                    <th class="px-6 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider w-36">Status Remedial</th>
-                                    <th class="px-6 py-4 text-center text-xs font-black text-primary-600 uppercase tracking-wider w-28">Nilai Akhir</th>
-                                    <th class="px-6 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Guru</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal w-16">No</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal">Mata Pelajaran</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal">Penilaian</th>
+                                    <th class="px-6 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal w-24">Tipe</th>
+                                    <th class="px-6 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal w-28">Tanggal</th>
+                                    <th class="px-6 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal w-20">KKM</th>
+                                    <th class="px-6 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal w-24">Skor Awal</th>
+                                    <th class="px-6 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal w-36">Status Remedial</th>
+                                    <th class="px-6 py-4 text-center text-xs font-semibold text-primary-600 tracking-normal w-28">Nilai Akhir</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal">Guru</th>
                                 </tr>
                             </thead>
                             <tbody class="bg-white divide-y divide-gray-200">
@@ -90,7 +90,7 @@
                                         </td>
                                         <td class="px-6 py-4 whitespace-nowrap text-center">
                                             @if($final !== null)
-                                                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-black {{ $passed ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800' }}">
+                                                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold {{ $passed ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800' }}">
                                                     {{ number_format($final, 0) }}
                                                 </span>
                                             @else

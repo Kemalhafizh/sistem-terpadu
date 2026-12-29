@@ -4,7 +4,7 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
                      Penilaian Batch Rapor Anggota
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -17,7 +17,7 @@
         </div>
     </x-slot>
 
-    <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
+    <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
         <form action="{{ route('ekskul.grading.store', $extracurricular->id) }}" method="POST">
             @csrf
 
@@ -32,10 +32,10 @@
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-gray-50 dark:bg-gray-900/50 border-b border-gray-200/50 dark:border-gray-700/50">
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider" style="width: 25%;">Nama Siswa / NISN</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider" style="width: 15%;">Kelas</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider" style="width: 15%;">Nilai Predikat</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider" style="width: 45%;">Deskripsi Capaian Kualitatif</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal" style="width: 25%;">Nama Siswa / NISN</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal" style="width: 15%;">Kelas</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal" style="width: 15%;">Nilai Predikat</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal" style="width: 45%;">Deskripsi Capaian Kualitatif</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100 dark:divide-gray-700/50 text-sm">

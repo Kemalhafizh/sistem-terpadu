@@ -11,10 +11,10 @@
 <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
     @include('treasury.partials.nav')
     <div class="mb-6 flex flex-wrap justify-between items-center gap-4">
-        <h1 class="text-2xl font-black text-gray-900 dark:text-white">{{ school_name() }} - Review Rekonsiliasi</h1>
+        <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">{{ school_name() }} - Review Rekonsiliasi</h1>
         <form method="POST" action="{{ route('treasury.reconciliation.autoReconcile', $statement->id) }}">
             @csrf
-            <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded-md font-bold">Jalankan Rekonsiliasi Otomatis</button>
+            <button type="submit" class="bg-primary-600 text-white px-4 py-2 rounded-md font-bold">Jalankan Rekonsiliasi Otomatis</button>
         </form>
     </div>
     @if(session('success'))
@@ -28,16 +28,16 @@
         Periode {{ $statement->period_start->format('d/m/Y') }} s.d. {{ $statement->period_end->format('d/m/Y') }} &middot;
         {{ $statement->total_transactions }} transaksi, {{ $statement->matched_count }} cocok, {{ $statement->unmatched_count }} belum cocok
     </p>
-    <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm">
         <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
             <thead class="bg-gray-50 dark:bg-gray-900">
                 <tr>
-                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Tanggal</th>
-                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Deskripsi</th>
-                    <th class="px-6 py-3 text-right text-xs font-bold text-gray-500 uppercase tracking-wider">Debit</th>
-                    <th class="px-6 py-3 text-right text-xs font-bold text-gray-500 uppercase tracking-wider">Kredit</th>
-                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Status</th>
-                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Keterangan</th>
+                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 tracking-normal">Tanggal</th>
+                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 tracking-normal">Deskripsi</th>
+                    <th class="px-6 py-3 text-right text-xs font-bold text-gray-500 tracking-normal">Debit</th>
+                    <th class="px-6 py-3 text-right text-xs font-bold text-gray-500 tracking-normal">Kredit</th>
+                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 tracking-normal">Status</th>
+                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 tracking-normal">Keterangan</th>
                 </tr>
             </thead>
             <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700 text-sm text-gray-600 dark:text-gray-300">
@@ -68,7 +68,7 @@
                             @csrf
                             <input type="hidden" name="transaction_id" value="{{ $tx->id }}">
                             <input type="number" name="billing_id" min="1" placeholder="ID tagihan" class="w-28 rounded-md border-gray-300 shadow-sm text-xs">
-                            <button type="submit" class="text-indigo-600 font-bold text-xs hover:text-indigo-900">Cocokkan</button>
+                            <button type="submit" class="text-primary-600 font-bold text-xs hover:text-primary-900">Cocokkan</button>
                         </form>
                         @endif
                     </td>

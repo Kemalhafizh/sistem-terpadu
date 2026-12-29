@@ -22,7 +22,7 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
                     {{ $isEdit ? 'Edit Draf' : 'Buat Draf' }}: {{ $template->name }}
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Gunakan formulir di kiri untuk mengisi data secara asinkron. Tinjauan surat fisik akan ter-update secara real-time di kanan.</p>
@@ -84,12 +84,12 @@
                          body = body.replace(/\{\{tanggal_lahir\}\}/g, this.escapeHtml(s.birth_date ? new Date(s.birth_date).toLocaleDateString('id-ID', {day:'numeric', month:'numeric', year:'numeric'}) : '-'));
                      }
                  } else {
-                     body = body.replace(/\{\{nama_siswa\}\}/g, '<span class=\"text-amber-500 font-extrabold underline\">[Nama Siswa]</span>');
-                     body = body.replace(/\{\{nis\}\}/g, '<span class=\"text-amber-500 font-extrabold underline\">[NIS]</span>');
-                     body = body.replace(/\{\{nisn\}\}/g, '<span class=\"text-amber-500 font-extrabold underline\">[NISN]</span>');
-                     body = body.replace(/\{\{kelas\}\}/g, '<span class=\"text-amber-500 font-extrabold underline\">[Kelas]</span>');
-                     body = body.replace(/\{\{tempat_lahir\}\}/g, '<span class=\"text-amber-500 font-extrabold underline\">[Tempat Lahir]</span>');
-                     body = body.replace(/\{\{tanggal_lahir\}\}/g, '<span class=\"text-amber-500 font-extrabold underline\">[Tanggal Lahir]</span>');
+                     body = body.replace(/\{\{nama_siswa\}\}/g, '<span class=\"text-amber-500 font-semibold underline\">[Nama Siswa]</span>');
+                     body = body.replace(/\{\{nis\}\}/g, '<span class=\"text-amber-500 font-semibold underline\">[NIS]</span>');
+                     body = body.replace(/\{\{nisn\}\}/g, '<span class=\"text-amber-500 font-semibold underline\">[NISN]</span>');
+                     body = body.replace(/\{\{kelas\}\}/g, '<span class=\"text-amber-500 font-semibold underline\">[Kelas]</span>');
+                     body = body.replace(/\{\{tempat_lahir\}\}/g, '<span class=\"text-amber-500 font-semibold underline\">[Tempat Lahir]</span>');
+                     body = body.replace(/\{\{tanggal_lahir\}\}/g, '<span class=\"text-amber-500 font-semibold underline\">[Tanggal Lahir]</span>');
                  }
 
                  if (this.employee_id) {
@@ -100,15 +100,15 @@
                          body = body.replace(/\{\{jabatan\}\}/g, this.escapeHtml(e.position || '-'));
                      }
                  } else {
-                     body = body.replace(/\{\{nama_pegawai\}\}/g, '<span class=\"text-amber-500 font-extrabold underline\">[Nama Pegawai]</span>');
-                     body = body.replace(/\{\{nip\}\}/g, '<span class=\"text-amber-500 font-extrabold underline\">[NIP]</span>');
-                     body = body.replace(/\{\{jabatan\}\}/g, '<span class=\"text-amber-500 font-extrabold underline\">[Jabatan]</span>');
+                     body = body.replace(/\{\{nama_pegawai\}\}/g, '<span class=\"text-amber-500 font-semibold underline\">[Nama Pegawai]</span>');
+                     body = body.replace(/\{\{nip\}\}/g, '<span class=\"text-amber-500 font-semibold underline\">[NIP]</span>');
+                     body = body.replace(/\{\{jabatan\}\}/g, '<span class=\"text-amber-500 font-semibold underline\">[Jabatan]</span>');
                  }
 
                  for (let key in this.field_values) {
                      let val = this.field_values[key];
                      let safeKey = this.escapeHtml(key);
-                     let replacement = val ? this.escapeHtml(val) : `<span class=\"text-amber-500 font-extrabold underline\">[${safeKey}]</span>`;
+                     let replacement = val ? this.escapeHtml(val) : `<span class=\"text-amber-500 font-semibold underline\">[${safeKey}]</span>`;
                      let regexKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
                      let re = new RegExp(`\\{\\{${regexKey}\\}\\}`, 'g');
                      body = body.replace(re, () => replacement);
@@ -119,8 +119,8 @@
          }"
     >
         <!-- PANEL KIRI: FORM ENTRI (40%) -->
-        <div class="w-full lg:w-[40%] bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-y-auto max-h-[85vh]">
-            <h4 class="text-sm font-black text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-4 border-b border-gray-100 dark:border-gray-700/50 pb-2">
+        <div class="w-full lg:w-[40%] bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-y-auto max-h-[85vh]">
+            <h4 class="text-sm font-semibold text-gray-700 dark:text-gray-300 tracking-normal mb-4 border-b border-gray-100 dark:border-gray-700/50 pb-2">
                 Pengisian Data Surat
             </h4>
 
@@ -133,13 +133,13 @@
                 @endif
 
                 <div>
-                    <label for="issue_date" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Tanggal Surat</label>
+                    <label for="issue_date" class="block text-xs font-bold tracking-normal text-gray-400 mb-1.5">Tanggal Surat</label>
                     <input type="date" name="issue_date" id="issue_date" x-model="issue_date" required class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-gray-200 focus:ring-1 focus:ring-primary-500">
                 </div>
 
                 @if(in_array('student_id', $template->required_fields))
                 <div>
-                    <label for="student_id" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Pilih Siswa</label>
+                    <label for="student_id" class="block text-xs font-bold tracking-normal text-gray-400 mb-1.5">Pilih Siswa</label>
                     <select name="student_id" id="student_id" x-model="student_id" required class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-gray-200 focus:ring-1 focus:ring-primary-500">
                         <option value="">-- Pilih Siswa --</option>
                         @foreach($students as $s)
@@ -151,7 +151,7 @@
 
                 @if(in_array('employee_id', $template->required_fields))
                 <div>
-                    <label for="employee_id" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Pilih Pegawai / Guru</label>
+                    <label for="employee_id" class="block text-xs font-bold tracking-normal text-gray-400 mb-1.5">Pilih Pegawai / Guru</label>
                     <select name="employee_id" id="employee_id" x-model="employee_id" required class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-gray-200 focus:ring-1 focus:ring-primary-500">
                         <option value="">-- Pilih Pegawai --</option>
                         @foreach($employees as $e)
@@ -164,7 +164,7 @@
                 @foreach($template->required_fields as $field)
                     @if($field !== 'student_id' && $field !== 'employee_id')
                         <div>
-                            <label for="field_{{ $field }}" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">{{ ucwords(str_replace('_', ' ', $field)) }}</label>
+                            <label for="field_{{ $field }}" class="block text-xs font-bold tracking-normal text-gray-400 mb-1.5">{{ ucwords(str_replace('_', ' ', $field)) }}</label>
                             @if(str_contains($field, 'date') || str_contains($field, 'tanggal'))
                                 <input type="date" name="field_values[{{ $field }}]" id="field_{{ $field }}" x-model="field_values['{{ $field }}']" required class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-gray-200 focus:ring-1 focus:ring-primary-500">
                             @else
@@ -175,15 +175,15 @@
                 @endforeach
 
                 <div>
-                    <label for="notes" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Catatan Internal (Opsional)</label>
+                    <label for="notes" class="block text-xs font-bold tracking-normal text-gray-400 mb-1.5">Catatan Internal (Opsional)</label>
                     <textarea name="notes" id="notes" x-model="notes" rows="3" placeholder="Misal: Draf dibuat atas permohonan wali kelas..." class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-gray-200 focus:ring-1 focus:ring-primary-500"></textarea>
                 </div>
 
                 <div class="pt-4 border-t border-gray-100 dark:border-gray-700/50 flex gap-2">
-                    <a href="{{ route('letters.index') }}" class="w-1/2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-800 dark:text-white font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider text-center transition-all">
+                    <a href="{{ route('letters.index') }}" class="w-1/2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-800 dark:text-white font-bold py-3 px-4 rounded-xl text-xs tracking-normal text-center transition-all">
                         Batal
                     </a>
-                    <button type="submit" class="w-1/2 bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider text-center transition-all shadow-md shadow-primary-500/20">
+                    <button type="submit" class="w-1/2 bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 px-4 rounded-xl text-xs tracking-normal text-center transition-all shadow-md shadow-primary-500/20">
                         {{ $isEdit ? 'Perbarui Draf' : 'Simpan Draf' }}
                     </button>
                 </div>
@@ -193,12 +193,12 @@
         <!-- PANEL KANAN: LIVE PREVIEW (60%) -->
         <div class="w-full lg:w-[60%] flex flex-col h-[85vh]">
             <div class="flex justify-between items-center mb-2 px-2">
-                <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Tinjauan Cetak (A4 Live Preview)</span>
-                <span class="text-[10px] font-black uppercase tracking-widest text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded">Asinkron & Aktif</span>
+                <span class="text-xs font-bold tracking-normal text-gray-400">Tinjauan Cetak (A4 Live Preview)</span>
+                <span class="text-[10px] font-semibold tracking-normal text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded">Asinkron & Aktif</span>
             </div>
 
-            <div class="flex-grow bg-gray-200 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-3xl shadow-inner overflow-y-auto p-8 flex justify-center items-start">
-                <div class="w-[21cm] min-h-[29.7cm] bg-white text-black p-[2cm] shadow-2xl border border-gray-300 rounded font-serif text-[12pt] leading-relaxed relative flex flex-col justify-between">
+            <div class="flex-grow bg-gray-200 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-2xl shadow-inner overflow-y-auto p-8 flex justify-center items-start">
+                <div class="w-[21cm] min-h-[29.7cm] bg-white text-black p-[2cm] shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-gray-300 rounded font-serif text-[12pt] leading-relaxed relative flex flex-col justify-between">
                     <div>
                         @if($template->header_html)
                             {!! \App\Support\SafeHtmlSanitizer::clean($template->header_html) !!}
@@ -233,7 +233,7 @@
                             <div class="h-[90px] relative my-2">
                                 @if($template->signature_path)
                                     <div class="absolute inset-0 flex items-center justify-start opacity-70">
-                                        <span class="text-[10px] font-sans bg-emerald-500/20 text-emerald-700 px-2 py-1 rounded font-bold border border-emerald-500/30 uppercase tracking-widest">TTD DIGITAL TERSEMAT</span>
+                                        <span class="text-[10px] font-sans bg-emerald-500/20 text-emerald-700 px-2 py-1 rounded font-bold border border-emerald-500/30 tracking-normal">TTD DIGITAL TERSEMAT</span>
                                     </div>
                                 @else
                                     <div class="absolute inset-0 flex items-center justify-start text-xs italic text-gray-400 font-sans">

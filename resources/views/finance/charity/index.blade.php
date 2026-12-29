@@ -2,8 +2,8 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-                <span class="text-[10px] font-black uppercase tracking-widest text-teal-600 dark:text-teal-400">Direktorat Keuangan</span>
-                <h2 class="font-black text-3xl text-gray-800 dark:text-white leading-tight tracking-tight">
+                <span class="text-[10px] font-semibold tracking-normal text-teal-600 dark:text-teal-400">Direktorat Keuangan</span>
+                <h2 class="font-semibold text-3xl text-gray-800 dark:text-white leading-tight tracking-tight">
                     ZIS & Wakaf YBWSA
                 </h2>
             </div>
@@ -46,8 +46,8 @@
                 </div>
                 <div class="relative z-10 flex flex-col justify-between h-full">
                     <div>
-                        <span class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">Total Kampanye</span>
-                        <h3 class="font-black text-4xl text-gray-800 dark:text-white mt-2">{{ $totalCampaigns }}</h3>
+                        <span class="text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">Total Kampanye</span>
+                        <h3 class="font-semibold text-4xl text-gray-800 dark:text-white mt-2">{{ $totalCampaigns }}</h3>
                     </div>
                     <span class="text-xs text-gray-500 dark:text-gray-400 mt-4 font-medium">Keseluruhan program ZIS & Wakaf</span>
                 </div>
@@ -62,8 +62,8 @@
                 </div>
                 <div class="relative z-10 flex flex-col justify-between h-full">
                     <div>
-                        <span class="text-[10px] font-black uppercase tracking-widest text-teal-600 dark:text-teal-400">Kampanye Aktif</span>
-                        <h3 class="font-black text-4xl text-teal-800 dark:text-teal-300 mt-2">{{ $activeCount }}</h3>
+                        <span class="text-[10px] font-semibold tracking-normal text-teal-600 dark:text-teal-400">Kampanye Aktif</span>
+                        <h3 class="font-semibold text-4xl text-teal-800 dark:text-teal-300 mt-2">{{ $activeCount }}</h3>
                     </div>
                     <span class="text-xs text-teal-600 dark:text-teal-400 mt-4 font-medium">Program yang sedang menggalang dana</span>
                 </div>
@@ -78,8 +78,8 @@
                 </div>
                 <div class="relative z-10 flex flex-col justify-between h-full">
                     <div>
-                        <span class="text-[10px] font-black uppercase tracking-widest text-teal-100">Donasi Terkumpul</span>
-                        <h3 class="font-black text-3xl mt-2 leading-none">Rp {{ number_format($totalCollected, 0, ',', '.') }}</h3>
+                        <span class="text-[10px] font-semibold tracking-normal text-teal-100">Donasi Terkumpul</span>
+                        <h3 class="font-semibold text-3xl mt-2 leading-none">Rp {{ number_format($totalCollected, 0, ',', '.') }}</h3>
                     </div>
                     <span class="text-xs text-teal-100 mt-4 font-medium">Total dana disalurkan donatur</span>
                 </div>
@@ -90,7 +90,7 @@
         <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
             <div class="p-8 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center flex-wrap gap-4">
                 <div>
-                    <h3 class="font-black text-lg text-gray-800 dark:text-white">Daftar Kampanye Donasi</h3>
+                    <h3 class="font-semibold text-lg text-gray-800 dark:text-white">Daftar Kampanye Donasi</h3>
                     <p class="text-xs text-gray-400 mt-1">Kelola status, target, dan verifikasi donatur kampanye ZIS & Wakaf.</p>
                 </div>
             </div>
@@ -98,11 +98,11 @@
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-100 dark:divide-gray-700">
                     <thead>
-                        <tr class="bg-gray-50/50 dark:bg-gray-900/30 text-left text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest">
+                        <tr class="bg-gray-50/50 dark:bg-gray-900/30 text-left text-[10px] font-semibold text-gray-400 dark:text-gray-500 tracking-normal">
                             <th class="px-8 py-5">Nama Kampanye</th>
                             <th class="px-6 py-5">Tipe</th>
                             <th class="px-6 py-5 text-right">Target Dana</th>
-                            <th class="px-6 py-5 text-right font-black">Terkumpul</th>
+                            <th class="px-6 py-5 text-right font-semibold">Terkumpul</th>
                             <th class="px-8 py-5">Progress Capaian</th>
                             <th class="px-6 py-5 text-center">Status</th>
                             <th class="px-8 py-5 text-right">Aksi</th>
@@ -113,7 +113,7 @@
                             <tr class="hover:bg-gray-50/50 dark:hover:bg-gray-900/20 transition-colors">
                                 <td class="px-8 py-6">
                                     <div class="max-w-xs md:max-w-sm">
-                                        <p class="font-black text-gray-800 dark:text-white text-sm hover:text-teal-600 transition-colors">{{ $campaign->title }}</p>
+                                        <p class="font-semibold text-gray-800 dark:text-white text-sm hover:text-teal-600 transition-colors">{{ $campaign->title }}</p>
                                         @if($campaign->end_date)
                                             <p class="text-[10px] text-gray-400 mt-1 flex items-center font-bold uppercase tracking-tighter">
                                                 <svg class="w-3.5 h-3.5 mr-1 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -134,22 +134,22 @@
                                 <td class="px-6 py-6">
                                     @switch($campaign->type)
                                         @case('zakat')
-                                            <span class="inline-block px-3 py-1 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-full text-[10px] font-black uppercase tracking-widest">
+                                            <span class="inline-block px-3 py-1 bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 rounded-full text-[10px] font-semibold tracking-normal">
                                                 Zakat
                                             </span>
                                             @break
                                         @case('infaq')
-                                            <span class="inline-block px-3 py-1 bg-cyan-50 dark:bg-cyan-950/40 text-cyan-600 dark:text-cyan-400 rounded-full text-[10px] font-black uppercase tracking-widest">
+                                            <span class="inline-block px-3 py-1 bg-cyan-50 dark:bg-cyan-950/40 text-cyan-600 dark:text-cyan-400 rounded-full text-[10px] font-semibold tracking-normal">
                                                 Infaq
                                             </span>
                                             @break
                                         @case('shodaqoh')
-                                            <span class="inline-block px-3 py-1 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 rounded-full text-[10px] font-black uppercase tracking-widest">
+                                            <span class="inline-block px-3 py-1 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 rounded-full text-[10px] font-semibold tracking-normal">
                                                 Shodaqoh
                                             </span>
                                             @break
                                         @case('wakaf')
-                                            <span class="inline-block px-3 py-1 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 rounded-full text-[10px] font-black uppercase tracking-widest">
+                                            <span class="inline-block px-3 py-1 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 rounded-full text-[10px] font-semibold tracking-normal">
                                                 Wakaf
                                             </span>
                                             @break
@@ -162,7 +162,7 @@
                                         <span class="text-gray-400 dark:text-gray-500 font-semibold italic text-xs">Tanpa Batas</span>
                                     @endif
                                 </td>
-                                <td class="px-6 py-6 text-right font-black text-teal-600 dark:text-teal-400">
+                                <td class="px-6 py-6 text-right font-semibold text-teal-600 dark:text-teal-400">
                                     Rp {{ number_format($campaign->collected_amount, 0, ',', '.') }}
                                 </td>
                                 <td class="px-8 py-6">
@@ -188,11 +188,11 @@
                                 </td>
                                 <td class="px-6 py-6 text-center">
                                     @if($campaign->is_active)
-                                        <span class="px-3 py-1 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-full text-[10px] font-black tracking-widest uppercase">
+                                        <span class="px-3 py-1 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-full text-[10px] font-semibold tracking-normal">
                                             Aktif
                                         </span>
                                     @else
-                                        <span class="px-3 py-1 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 rounded-full text-[10px] font-black tracking-widest uppercase">
+                                        <span class="px-3 py-1 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 rounded-full text-[10px] font-semibold tracking-normal">
                                             Nonaktif
                                         </span>
                                     @endif

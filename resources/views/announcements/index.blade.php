@@ -5,7 +5,7 @@
             subtitle="Publikasikan pengumuman sekolah, jadwal kegiatan, dan edaran untuk siswa, guru, maupun wali murid."
         >
             <x-slot name="actions">
-                <a href="{{ route('announcements.create') }}" class="inline-flex items-center px-4 py-2.5 bg-primary-600 hover:bg-primary-700 border border-transparent rounded-lg font-bold text-xs text-white uppercase tracking-wider transition-all shadow-xs">
+                <a href="{{ route('announcements.create') }}" class="inline-flex items-center px-4 py-2.5 bg-primary-600 hover:bg-primary-700 border border-transparent rounded-lg font-bold text-xs text-white tracking-normal transition-all shadow-xs">
                     + Buat Pengumuman Baru
                 </a>
             </x-slot>
@@ -48,13 +48,13 @@
                             <div class="flex items-center gap-1.5 flex-wrap mb-1">
                                 <!-- Pinned indicator -->
                                 @if($announcement->is_pinned)
-                                    <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 dark:bg-amber-950/45 dark:text-amber-300 text-[9px] font-extrabold uppercase tracking-wider border border-amber-200 dark:border-amber-900/30 shadow-xs">
+                                    <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 dark:bg-amber-950/45 dark:text-amber-300 text-[9px] font-semibold tracking-normal border border-amber-200 dark:border-amber-900/30 shadow-xs">
                                          PINNED
                                     </span>
                                 @endif
 
                                 <!-- Category Badge -->
-                                <span class="px-2 py-0.5 rounded-md text-[9px] font-extrabold uppercase tracking-wider border {{ 
+                                <span class="px-2 py-0.5 rounded-md text-[9px] font-semibold tracking-normal border {{ 
                                     $announcement->category === 'akademik' ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border-blue-200 dark:border-blue-900/40' : (
                                     $announcement->category === 'keuangan' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900/40' : (
                                     $announcement->category === 'kegiatan' ? 'bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300 border-purple-200 dark:border-purple-900/40' : (
@@ -65,7 +65,7 @@
 
                                 <!-- Priority level -->
                                 @if($announcement->priority === 'urgent')
-                                    <span class="px-2 py-0.5 rounded-md text-[9px] font-extrabold bg-red-50 text-red-700 dark:bg-red-950/45 dark:text-red-300 border border-red-200 dark:border-red-900/40 uppercase tracking-wider animate-pulse">
+                                    <span class="px-2 py-0.5 rounded-md text-[9px] font-semibold bg-red-50 text-red-700 dark:bg-red-950/45 dark:text-red-300 border border-red-200 dark:border-red-900/40 tracking-normal animate-pulse">
                                          URGENT
                                     </span>
                                 @endif
@@ -94,10 +94,10 @@
 
                         <!-- Pembaca -->
                         <td class="py-4 px-6 whitespace-nowrap">
-                            <div class="text-sm font-black text-gray-800 dark:text-slate-200">
+                            <div class="text-sm font-semibold text-gray-800 dark:text-slate-200">
                                  {{ $announcement->read_count }}
                             </div>
-                            <div class="text-[10px] text-gray-400 dark:text-slate-400 font-bold uppercase tracking-wider mt-0.5">
+                            <div class="text-[10px] text-gray-400 dark:text-slate-400 font-bold tracking-normal mt-0.5">
                                 Pembaca Unik
                             </div>
                         </td>
@@ -128,7 +128,7 @@
                                     </button>
                                 </form>
 
-                                <a href="{{ route('announcements.receipts', $announcement) }}" class="px-2.5 py-1.5 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors shadow-xs">
+                                <a href="{{ route('announcements.receipts', $announcement) }}" class="px-2.5 py-1.5 bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-400 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-900/50 transition-colors shadow-xs">
                                     Penerima
                                 </a>
 

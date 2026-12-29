@@ -2,13 +2,13 @@
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-                <span class="text-[10px] font-black uppercase tracking-widest text-teal-700 dark:text-teal-400">Log & Audit Trace</span>
-                <h2 class="font-black text-3xl text-gray-800 dark:text-white leading-tight tracking-tight mt-1">
+                <span class="text-[10px] font-semibold tracking-normal text-teal-700 dark:text-teal-400">Log & Audit Trace</span>
+                <h2 class="font-semibold text-3xl text-gray-800 dark:text-white leading-tight tracking-tight mt-1">
                     Riwayat Sinkronisasi Eksternal
                 </h2>
             </div>
             <a href="{{ route('admin.integration.sync.dashboard') }}" 
-               class="px-5 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-150 flex items-center gap-1.5 shadow-sm">
+               class="px-5 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-2xl text-xs font-semibold tracking-normal hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-150 flex items-center gap-1.5 shadow-sm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                 <span>Dashboard Integrasi</span>
             </a>
@@ -21,24 +21,24 @@
             {{-- History Logs Table Card --}}
             <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
                 <div class="pb-6 border-b border-gray-100 dark:border-gray-700 mb-6">
-                    <h3 class="text-xl font-black text-gray-900 dark:text-white">Log Aktivitas Sinkronisasi</h3>
-                    <p class="text-xs text-gray-400 dark:text-gray-500 mt-1 uppercase tracking-widest font-black">Riwayat lengkap audit ekspor kementerian</p>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Log Aktivitas Sinkronisasi</h3>
+                    <p class="text-xs text-gray-400 dark:text-gray-500 mt-1 tracking-normal font-semibold">Riwayat lengkap audit ekspor kementerian</p>
                 </div>
 
                 <div class="overflow-x-auto -mx-8 sm:-mx-8">
                     <div class="inline-block min-w-full align-middle px-8">
-                        <div class="overflow-hidden border border-gray-100 dark:border-gray-700 rounded-3xl">
+                        <div class="overflow-hidden border border-gray-100 dark:border-gray-700 rounded-2xl">
                             <table class="min-w-full divide-y divide-gray-100 dark:divide-gray-700">
                                 <thead class="bg-gray-50 dark:bg-gray-900/50">
                                     <tr>
-                                        <th scope="col" class="px-6 py-4 text-left text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-500">Sistem Target</th>
-                                        <th scope="col" class="px-6 py-4 text-left text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-500">Tabel Lokal</th>
-                                        <th scope="col" class="px-6 py-4 text-left text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-500">Waktu Eksekusi</th>
-                                        <th scope="col" class="px-6 py-4 text-center text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-500">Total Diproses</th>
-                                        <th scope="col" class="px-6 py-4 text-center text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-500">Sukses</th>
-                                        <th scope="col" class="px-6 py-4 text-center text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-500">Gagal</th>
-                                        <th scope="col" class="px-6 py-4 text-left text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-500">Operator</th>
-                                        <th scope="col" class="px-6 py-4 text-right text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-500">Log Audit</th>
+                                        <th scope="col" class="px-6 py-4 text-left text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-500">Sistem Target</th>
+                                        <th scope="col" class="px-6 py-4 text-left text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-500">Tabel Lokal</th>
+                                        <th scope="col" class="px-6 py-4 text-left text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-500">Waktu Eksekusi</th>
+                                        <th scope="col" class="px-6 py-4 text-center text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-500">Total Diproses</th>
+                                        <th scope="col" class="px-6 py-4 text-center text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-500">Sukses</th>
+                                        <th scope="col" class="px-6 py-4 text-center text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-500">Gagal</th>
+                                        <th scope="col" class="px-6 py-4 text-left text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-500">Operator</th>
+                                        <th scope="col" class="px-6 py-4 text-right text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-500">Log Audit</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-gray-100 dark:divide-gray-700 bg-white dark:bg-gray-800">
@@ -139,8 +139,8 @@
             <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-xl border border-gray-100 dark:border-gray-700 max-w-3xl w-full relative z-10 max-h-[85vh] flex flex-col">
                 <div class="flex justify-between items-center pb-4 border-b border-gray-100 dark:border-gray-700 mb-4">
                     <div>
-                        <span class="text-[9px] font-black uppercase tracking-widest text-teal-600 dark:text-teal-400">Audit Trace Log</span>
-                        <h3 class="text-xl font-black text-gray-900 dark:text-white mt-0.5">
+                        <span class="text-[9px] font-semibold tracking-normal text-teal-600 dark:text-teal-400">Audit Trace Log</span>
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mt-0.5">
                             Detail Log Audit: <span class="capitalize" x-text="activeTarget"></span> (<span x-text="activeTable === 'students' ? 'Siswa' : 'Guru'"></span>)
                         </h3>
                     </div>
@@ -159,14 +159,14 @@
                     <template x-if="activeLog && activeLog.length > 0">
                         <div class="space-y-3">
                             <template x-for="(item, index) in activeLog" :key="index">
-                                <div class="p-4 bg-slate-50 dark:bg-gray-900/50 border border-slate-100 dark:border-gray-800 rounded-3xl">
+                                <div class="p-4 bg-slate-50 dark:bg-gray-900/50 border border-slate-100 dark:border-gray-800 rounded-2xl">
                                     <div class="flex justify-between items-start gap-3">
                                         <div>
                                             <p class="text-sm font-bold text-gray-900 dark:text-white" x-text="item.name"></p>
                                             <p class="text-xs text-gray-500 mt-0.5 font-semibold" x-text="item.identifier"></p>
                                         </div>
                                         <span :class="item.severity === 'error' ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border-rose-100 dark:border-rose-900/30' : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-100 dark:border-amber-900/30'"
-                                              class="px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider rounded-md border"
+                                              class="px-2.5 py-0.5 text-[9px] font-semibold tracking-normal rounded-md border"
                                               x-text="item.severity">
                                         </span>
                                     </div>
@@ -187,7 +187,7 @@
                 </div>
                 
                 <div class="pt-4 border-t border-gray-100 dark:border-gray-700 mt-4 flex justify-end">
-                    <button @click="showModal = false" class="px-6 py-2.5 bg-teal-700 hover:bg-teal-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all">
+                    <button @click="showModal = false" class="px-6 py-2.5 bg-teal-700 hover:bg-teal-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all">
                         Tutup Log
                     </button>
                 </div>

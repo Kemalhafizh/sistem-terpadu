@@ -1,11 +1,11 @@
 @props(['name', 'label', 'value' => null, 'rows' => 4, 'hint' => null])
 @php($id = $attributes->get('id', str_replace(['[', ']', '.'], '_', $name)))
 <div>
-    <label for="{{ $id }}" class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">{{ $label }}</label>
+    <label for="{{ $id }}" class="block text-[13px] font-medium text-[#3A3A3C] dark:text-[#D1D1D6] mb-1.5">{{ $label }}</label>
     <textarea id="{{ $id }}" name="{{ $name }}" rows="{{ $rows }}"
-        {{ $attributes->except('id')->class(['w-full rounded-xl border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-white text-sm focus:border-indigo-500 focus:ring-indigo-500']) }}>{{ old(str_replace(['[', ']'], ['.', ''], $name), $value) }}</textarea>
+        {{ $attributes->except('id')->class(['w-full rounded-xl bg-[#EFEFF4] dark:bg-[#2C2C2E] border-transparent dark:border-white/[0.08] text-[#0B0B0F] dark:text-white placeholder-[#8E8E93] text-sm focus:bg-white dark:focus:bg-[#1C1C1E] focus:border-[#006B4F] dark:focus:border-[#30D18D] focus:ring-2 focus:ring-[#006B4F]/15 dark:focus:ring-[#30D18D]/20 transition-colors']) }}>{{ old(str_replace(['[', ']'], ['.', ''], $name), $value) }}</textarea>
     @if ($hint)
-        <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ $hint }}</p>
+        <p class="mt-1.5 text-xs text-[#636366] dark:text-[#8E8E93]">{{ $hint }}</p>
     @endif
     <x-input-error :messages="$errors->get(str_replace(['[', ']'], ['.', ''], $name))" class="mt-1" />
 </div>

@@ -73,10 +73,10 @@
                     </div>
 
                     <div class="border-t border-gray-200 pt-6 flex justify-end gap-3">
-                        <a href="{{ route('daily-assessments.remedial') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none transition">
+                        <a href="{{ route('daily-assessments.remedial') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md font-semibold text-xs text-gray-700 tracking-normal shadow-sm hover:bg-gray-50 focus:outline-none transition">
                             Batal
                         </a>
-                        <button type="submit" class="inline-flex items-center px-6 py-2.5 bg-gray-900 border border-transparent rounded-xl font-bold text-xs text-white uppercase tracking-widest hover:bg-gray-800 active:bg-gray-900 focus:outline-none transition shadow-md">
+                        <button type="submit" class="inline-flex items-center px-6 py-2.5 bg-gray-900 border border-transparent rounded-xl font-bold text-xs text-white tracking-normal hover:bg-gray-800 active:bg-gray-900 focus:outline-none transition shadow-md">
                             Simpan Perbaikan Nilai
                         </button>
                     </div>

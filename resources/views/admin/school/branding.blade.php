@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <h2 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight flex items-center gap-3">
+                <h2 class="text-2xl font-semibold text-gray-900 dark:text-white tracking-tight flex items-center gap-3">
                     <span class="p-2 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-2xl border border-emerald-500/20">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0h4m-4 0a2 2 0 002-2V7a2 2 0 00-2-2H9a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
@@ -21,19 +21,19 @@
 
 
             @if(!empty($profile['missing_official_fields']))
-                <div class="p-5 rounded-3xl border border-amber-300 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-700 text-amber-800 dark:text-amber-200 space-y-1">
-                    <p class="text-sm font-black">Data resmi belum lengkap: {{ implode(', ', $profile['missing_official_fields']) }}.</p>
+                <div class="p-5 rounded-2xl border border-amber-300 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-700 text-amber-800 dark:text-amber-200 space-y-1">
+                    <p class="text-sm font-semibold">Data resmi belum lengkap: {{ implode(', ', $profile['missing_official_fields']) }}.</p>
                     <p class="text-xs">Kop surat, rapor, dan kuitansi tidak akan mencetak bagian ini sampai diisi. Sistem sengaja tidak memakai nilai contoh untuk data resmi.</p>
                 </div>
             @endif
 
             <!-- Kop Surat Preview Card -->
-            <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700/80 shadow-sm space-y-4">
-                <h3 class="text-xs font-black uppercase text-gray-400 tracking-wider">Pratinjau Kop Surat Resmi Sekolah (PDF & Dokumen)</h3>
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700/80 shadow-sm space-y-4">
+                <h3 class="text-xs font-semibold uppercase text-gray-400 tracking-wider">Pratinjau Kop Surat Resmi Sekolah (PDF & Dokumen)</h3>
                 
                 <div class="p-6 bg-slate-50 dark:bg-gray-900 rounded-2xl border-2 border-slate-900 dark:border-gray-700 text-center space-y-1 font-serif">
-                    <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-widest block">{{ $headerData['line_1'] }}</span>
-                    <h2 class="text-xl font-black text-slate-900 dark:text-white tracking-tight">{{ $headerData['line_2'] }}</h2>
+                    <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400 tracking-normal block">{{ $headerData['line_1'] }}</span>
+                    <h2 class="text-xl font-semibold text-slate-900 dark:text-white tracking-tight">{{ $headerData['line_2'] }}</h2>
                     @if($headerData['line_3'])
                         <p class="text-xs text-slate-600 dark:text-gray-300 font-sans font-bold">{{ $headerData['line_3'] }}</p>
                     @endif
@@ -47,9 +47,9 @@
             </div>
 
             <!-- Profile Settings Form -->
-            <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700/80 shadow-sm space-y-6">
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700/80 shadow-sm space-y-6">
                 <div class="border-b border-gray-100 dark:border-gray-700 pb-4">
-                    <h3 class="text-base font-black text-gray-900 dark:text-white">Identitas Lembaga & Kepala Sekolah</h3>
+                    <h3 class="text-base font-semibold text-gray-900 dark:text-white">Identitas Lembaga & Kepala Sekolah</h3>
                     <p class="text-xs text-gray-500 dark:text-gray-400">Pengaturan ini menjadi sumber rujukan tunggal (Single Source of Truth) seluruh modul aplikasi.</p>
                 </div>
 
@@ -155,7 +155,7 @@
                     </div>
 
                     <div class="flex items-center justify-end pt-4 border-t border-gray-100 dark:border-gray-700">
-                        <button type="submit" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-lg shadow-emerald-600/30 transition-all">
+                        <button type="submit" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold tracking-normal shadow-lg shadow-emerald-600/30 transition-all">
                             Simpan Konfigurasi Enterprise
                         </button>
                     </div>

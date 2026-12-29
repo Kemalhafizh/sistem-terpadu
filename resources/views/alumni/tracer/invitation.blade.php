@@ -4,7 +4,7 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
                      Undangan Pengisian Tracer Study
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -21,10 +21,10 @@
         <!-- Filter & Progress Card -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <!-- Filter -->
-            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl flex flex-col justify-center">
+            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl flex flex-col justify-center">
                 <form method="GET" action="{{ route('alumni.tracer-study.invitation') }}" class="space-y-3">
                     <div>
-                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Pilih Angkatan Alumni</label>
+                        <label class="block text-xs font-bold text-gray-400 tracking-normal mb-2">Pilih Angkatan Alumni</label>
                         <select name="year" onchange="this.form.submit()" class="w-full bg-gray-50/50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-xs text-gray-800 dark:text-white focus:outline-none">
                             @foreach($graduationYears as $yr)
                                 <option value="{{ $yr }}" {{ $selectedYear == $yr ? 'selected' : '' }}>Angkatan {{ $yr }}</option>
@@ -35,17 +35,17 @@
             </div>
 
             <!-- Progress Rate Card -->
-            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl lg:col-span-2 space-y-4 flex flex-col justify-center">
+            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl lg:col-span-2 space-y-4 flex flex-col justify-center">
                 <div class="flex justify-between items-center text-xs">
                     <div>
-                        <h4 class="font-extrabold text-gray-800 dark:text-white text-sm"> Angka Partisipasi Angkatan {{ $selectedYear }}</h4>
+                        <h4 class="font-semibold text-gray-800 dark:text-white text-sm"> Angka Partisipasi Angkatan {{ $selectedYear }}</h4>
                         <p class="text-gray-400 mt-0.5">Rasio pengisian kuesioner tracer study.</p>
                     </div>
-                    <span class="font-black text-blue-600 dark:text-blue-400 text-lg">{{ $responseRate['percentage'] }}%</span>
+                    <span class="font-semibold text-blue-600 dark:text-blue-400 text-lg">{{ $responseRate['percentage'] }}%</span>
                 </div>
                 <div class="space-y-1">
                     <div class="w-full bg-gray-200 dark:bg-gray-700 h-3 rounded-full overflow-hidden">
-                        <div class="bg-gradient-to-r from-blue-500 to-indigo-600 h-full rounded-full" style="width: {{ $responseRate['percentage'] }}%"></div>
+                        <div class="bg-gradient-to-r from-blue-500 to-primary-600 h-full rounded-full" style="width: {{ $responseRate['percentage'] }}%"></div>
                     </div>
                     <div class="flex justify-between text-[10px] text-gray-400 font-bold">
                         <span>{{ $responseRate['total_responses'] }} Mengisi</span>
@@ -56,7 +56,7 @@
         </div>
 
         <!-- Tabel Daftar Alumni Belum Mengisi -->
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
             <div class="p-6 border-b border-gray-100 dark:border-gray-700/50">
                 <h3 class="font-bold text-gray-800 dark:text-white text-sm"> Daftar Alumni Belum Mengisi Kuesioner (Angkatan {{ $selectedYear }})</h3>
                 <p class="text-xs text-gray-400 mt-1">Salin draf teks undangan broadcast WhatsApp/Email cepat di bawah ini.</p>
@@ -66,10 +66,10 @@
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-gray-50 dark:bg-gray-900/50 border-b border-gray-200 dark:border-gray-700/50">
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Nama Alumni</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Kontak Terdaftar</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Draf Teks Undangan</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-right">Aksi</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">Nama Alumni</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">Kontak Terdaftar</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">Draf Teks Undangan</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal text-right">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100 dark:divide-gray-700/50 text-sm">

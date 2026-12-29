@@ -23,9 +23,9 @@
         {{-- Top Summary Stats --}}
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm">
-                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Reliabilitas Ujian (KR-20)</p>
+                <p class="text-[10px] font-bold text-slate-400 tracking-normal">Reliabilitas Ujian (KR-20)</p>
                 <div class="flex items-baseline gap-2 mt-1">
-                    <h3 class="text-3xl font-black text-slate-800 dark:text-white">{{ $analysis['stats']['reliability'] }}</h3>
+                    <h3 class="text-3xl font-semibold text-slate-800 dark:text-white">{{ $analysis['stats']['reliability'] }}</h3>
                     @php
                         $relColor = match($analysis['stats']['reliability_text']) {
                             'Tinggi' => 'text-emerald-600 bg-emerald-500/10 dark:text-emerald-400',
@@ -33,50 +33,50 @@
                             default => 'text-rose-600 bg-rose-500/10 dark:text-rose-400'
                         };
                     @endphp
-                    <span class="px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-wider {{ $relColor }}">{{ $analysis['stats']['reliability_text'] }}</span>
+                    <span class="px-2 py-0.5 rounded text-[9px] font-semibold tracking-normal {{ $relColor }}">{{ $analysis['stats']['reliability_text'] }}</span>
                 </div>
                 <p class="text-[9px] text-slate-400 mt-1">Mengukur kekonsistenan soal ujian</p>
             </div>
 
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm">
-                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Rata-rata / Median Nilai</p>
-                <h3 class="text-3xl font-black text-slate-800 dark:text-white mt-1">
+                <p class="text-[10px] font-bold text-slate-400 tracking-normal">Rata-rata / Median Nilai</p>
+                <h3 class="text-3xl font-semibold text-slate-800 dark:text-white mt-1">
                     {{ $analysis['stats']['average'] }} <span class="text-xs font-semibold text-slate-400">/ {{ $analysis['stats']['median'] }}</span>
                 </h3>
                 <p class="text-[9px] text-slate-400 mt-1">Standar Deviasi: {{ $analysis['stats']['std_dev'] }}</p>
             </div>
 
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm">
-                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Tingkat Kesukaran Soal</p>
+                <p class="text-[10px] font-bold text-slate-400 tracking-normal">Tingkat Kesukaran Soal</p>
                 <div class="flex gap-3 mt-2">
                     <div class="text-center flex-1 bg-emerald-500/5 rounded-xl py-1">
-                        <span class="text-xs text-emerald-600 font-black">{{ $analysis['difficulty_counts']['Mudah'] }}</span>
+                        <span class="text-xs text-emerald-600 font-semibold">{{ $analysis['difficulty_counts']['Mudah'] }}</span>
                         <span class="block text-[8px] font-bold text-slate-400 uppercase">Mudah</span>
                     </div>
                     <div class="text-center flex-1 bg-amber-500/5 rounded-xl py-1">
-                        <span class="text-xs text-amber-600 font-black">{{ $analysis['difficulty_counts']['Sedang'] }}</span>
+                        <span class="text-xs text-amber-600 font-semibold">{{ $analysis['difficulty_counts']['Sedang'] }}</span>
                         <span class="block text-[8px] font-bold text-slate-400 uppercase">Sedang</span>
                     </div>
                     <div class="text-center flex-1 bg-rose-500/5 rounded-xl py-1">
-                        <span class="text-xs text-rose-600 font-black">{{ $analysis['difficulty_counts']['Sulit'] }}</span>
+                        <span class="text-xs text-rose-600 font-semibold">{{ $analysis['difficulty_counts']['Sulit'] }}</span>
                         <span class="block text-[8px] font-bold text-slate-400 uppercase">Sulit</span>
                     </div>
                 </div>
             </div>
 
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm">
-                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Rekomendasi Soal</p>
+                <p class="text-[10px] font-bold text-slate-400 tracking-normal">Rekomendasi Soal</p>
                 <div class="flex gap-3 mt-2">
                     <div class="text-center flex-1 bg-emerald-500/10 rounded-xl py-1">
-                        <span class="text-xs text-emerald-600 font-black">{{ $analysis['recommendation_counts']['Pertahankan'] }}</span>
+                        <span class="text-xs text-emerald-600 font-semibold">{{ $analysis['recommendation_counts']['Pertahankan'] }}</span>
                         <span class="block text-[8px] font-bold text-slate-400 uppercase">Simpan</span>
                     </div>
                     <div class="text-center flex-1 bg-amber-500/10 rounded-xl py-1">
-                        <span class="text-xs text-amber-600 font-black">{{ $analysis['recommendation_counts']['Revisi'] }}</span>
+                        <span class="text-xs text-amber-600 font-semibold">{{ $analysis['recommendation_counts']['Revisi'] }}</span>
                         <span class="block text-[8px] font-bold text-slate-400 uppercase">Revisi</span>
                     </div>
                     <div class="text-center flex-1 bg-rose-500/10 rounded-xl py-1">
-                        <span class="text-xs text-rose-600 font-black">{{ $analysis['recommendation_counts']['Buang'] }}</span>
+                        <span class="text-xs text-rose-600 font-semibold">{{ $analysis['recommendation_counts']['Buang'] }}</span>
                         <span class="block text-[8px] font-bold text-slate-400 uppercase">Buang</span>
                     </div>
                 </div>
@@ -84,16 +84,16 @@
         </div>
 
         {{-- Analysis Grid Table --}}
-        <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800 rounded-3xl shadow-sm overflow-hidden">
+        <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
             <div class="p-6 border-b border-gray-100 dark:border-slate-800">
-                <h4 class="text-sm font-black text-slate-800 dark:text-white">Daftar Analisis Per Butir Soal</h4>
+                <h4 class="text-sm font-semibold text-slate-800 dark:text-white">Daftar Analisis Per Butir Soal</h4>
                 <p class="text-[11px] text-slate-400 mt-0.5">Klik pada salah satu baris soal untuk melihat analisis distractor (pengecoh) terperinci.</p>
             </div>
             
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse min-w-[900px]" x-data="{ activeRow: null }">
                     <thead>
-                        <tr class="bg-slate-50/60 dark:bg-slate-950/40 border-b border-gray-100 dark:border-slate-800/80 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                        <tr class="bg-slate-50/60 dark:bg-slate-950/40 border-b border-gray-100 dark:border-slate-800/80 text-[10px] font-semibold tracking-normal text-slate-400">
                             <th class="px-6 py-4 w-12 text-center">No</th>
                             <th class="px-6 py-4">Butir Soal & Pertanyaan</th>
                             <th class="px-6 py-4 text-center">Indeks Kesukaran (P)</th>
@@ -137,7 +137,7 @@
                             @endphp
                             <!-- Question Row -->
                             <tr class="cursor-pointer transition-colors {{ $rowColor }}" @click="activeRow = (activeRow === {{ $q->id }} ? null : {{ $q->id }})">
-                                <td class="px-6 py-4 text-center text-slate-400 font-black">{{ $q->pivot->order ?? ($i + 1) }}</td>
+                                <td class="px-6 py-4 text-center text-slate-400 font-semibold">{{ $q->pivot->order ?? ($i + 1) }}</td>
                                 <td class="px-6 py-4">
                                     <div class="text-slate-900 dark:text-white font-bold line-clamp-1 pr-6 flex items-center gap-1.5">
                                         {{ $q->question_text }}
@@ -146,15 +146,15 @@
                                     <div class="text-[10px] text-slate-400 mt-0.5">Tipe: {{ $q->type === 'multiple_choice' ? 'Pilihan Ganda' : ($q->type === 'true_false' ? 'Benar/Salah' : 'Esai') }}</div>
                                 </td>
                                 <td class="px-6 py-4 text-center">
-                                    <div class="font-black text-sm">{{ $diff['difficulty_index'] }}</div>
-                                    <span class="px-1.5 py-0.5 rounded text-[8px] font-black uppercase border {{ $diffColor }}">{{ $diff['difficulty_text'] }}</span>
+                                    <div class="font-semibold text-sm">{{ $diff['difficulty_index'] }}</div>
+                                    <span class="px-1.5 py-0.5 rounded text-[8px] font-semibold uppercase border {{ $diffColor }}">{{ $diff['difficulty_text'] }}</span>
                                 </td>
                                 <td class="px-6 py-4 text-center">
-                                    <div class="font-black text-sm">{{ $disc['discrimination_index'] }}</div>
-                                    <span class="px-1.5 py-0.5 rounded text-[8px] font-black uppercase border {{ $discColor }}">{{ $disc['discrimination_text'] }}</span>
+                                    <div class="font-semibold text-sm">{{ $disc['discrimination_index'] }}</div>
+                                    <span class="px-1.5 py-0.5 rounded text-[8px] font-semibold uppercase border {{ $discColor }}">{{ $disc['discrimination_text'] }}</span>
                                 </td>
                                 <td class="px-6 py-4 text-center">
-                                    <span class="px-2 py-1 rounded-lg text-[10px] font-black uppercase border {{ $badgeColor }}">{{ $rec['recommendation'] }}</span>
+                                    <span class="px-2 py-1 rounded-lg text-[10px] font-semibold uppercase border {{ $badgeColor }}">{{ $rec['recommendation'] }}</span>
                                 </td>
                                 <td class="px-6 py-4 text-slate-500 dark:text-slate-400 text-[11px] leading-relaxed">{{ $rec['notes'] }}</td>
                             </tr>
@@ -164,7 +164,7 @@
                                 <td colspan="6" class="px-8 py-5 border-b border-gray-100 dark:border-slate-800/80">
                                     <div class="space-y-4">
                                         <div class="p-3 bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 rounded-xl">
-                                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Pertanyaan Soal</p>
+                                            <p class="text-[10px] font-bold text-slate-400 tracking-normal">Pertanyaan Soal</p>
                                             <p class="text-xs font-semibold text-slate-800 dark:text-white mt-1">{{ $q->question_text }}</p>
                                             @if($q->explanation)
                                                 <p class="text-[10px] text-slate-500 mt-2"><span class="font-bold text-emerald-600">Penjelasan:</span> {{ $q->explanation }}</p>
@@ -173,7 +173,7 @@
 
                                         @if($q->type === 'multiple_choice')
                                             <div>
-                                                <h5 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Analisis Efektifitas Pengecoh (Distractor Analysis)</h5>
+                                                <h5 class="text-[10px] font-semibold text-slate-400 tracking-normal mb-2">Analisis Efektifitas Pengecoh (Distractor Analysis)</h5>
                                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                                     @foreach($distractors as $key => $dist)
                                                         @php
@@ -191,17 +191,17 @@
                                                                 : ($dist['is_effective'] ? 'Efektif' : 'Tidak Efektif');
                                                         @endphp
                                                         <div class="p-3 border rounded-xl flex items-start gap-3 {{ $bgColor }} {{ $borderColor }}">
-                                                            <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-black shrink-0 {{ $dist['is_correct'] ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400' }}">{{ $dist['option'] }}</span>
+                                                            <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-semibold shrink-0 {{ $dist['is_correct'] ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400' }}">{{ $dist['option'] }}</span>
                                                             <div class="flex-1 min-w-0 space-y-1">
                                                                 <p class="text-xs font-bold text-slate-800 dark:text-slate-200">{{ $dist['text'] }}</p>
                                                                 <div class="flex items-center gap-2">
                                                                     <div class="flex-1 h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
                                                                         <div class="h-full rounded-full {{ $dist['is_correct'] ? 'bg-emerald-500' : 'bg-slate-400' }}" style="width: {{ $dist['percentage'] }}%"></div>
                                                                     </div>
-                                                                    <span class="text-[10px] font-black text-slate-500 dark:text-slate-400 shrink-0">{{ $dist['count'] }} murid ({{ $dist['percentage'] }}%)</span>
+                                                                    <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 shrink-0">{{ $dist['count'] }} murid ({{ $dist['percentage'] }}%)</span>
                                                                 </div>
                                                                 <div class="flex items-center gap-1.5 mt-1">
-                                                                    <span class="px-1.5 py-0.5 rounded text-[8px] font-black uppercase tracking-wider {{ $badgeColor }}">{{ $badgeText }}</span>
+                                                                    <span class="px-1.5 py-0.5 rounded text-[8px] font-semibold tracking-normal {{ $badgeColor }}">{{ $badgeText }}</span>
                                                                     @if(!$dist['is_correct'])
                                                                         <span class="text-[9px] text-slate-400">
                                                                             {{ $dist['is_effective'] ? 'Bagus, dipilih oleh >= 5% siswa' : 'Jelek, kurang memikat pengecoh' }}
@@ -215,7 +215,7 @@
                                             </div>
                                         @else
                                             <div class="p-3 bg-slate-100/50 dark:bg-slate-950/20 border border-slate-200/50 dark:border-slate-800 rounded-xl">
-                                                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Kunci Jawaban Resmi</p>
+                                                <p class="text-[10px] font-semibold text-slate-400 tracking-normal">Kunci Jawaban Resmi</p>
                                                 <p class="text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-1">{{ $q->correct_answer }}</p>
                                             </div>
                                         @endif

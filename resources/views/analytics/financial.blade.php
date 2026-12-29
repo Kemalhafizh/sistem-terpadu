@@ -12,7 +12,7 @@
                     </div>
                     {{ __('Analitik & Proyeksi Keuangan') }}
                 </h2>
-                <p class="text-xs text-gray-400 font-bold uppercase tracking-widest mt-1">Drill-Down Tren Pembayaran & Prediksi Pelunasan</p>
+                <p class="text-xs text-gray-400 font-bold tracking-normal mt-1">Drill-Down Tren Pembayaran & Prediksi Pelunasan</p>
             </div>
         </div>
     </x-slot>
@@ -24,7 +24,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <!-- Forecast Line Chart -->
                 <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
-                    <h4 class="text-lg font-black text-gray-900 dark:text-white mb-2">Proyeksi Collection Rate</h4>
+                    <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Proyeksi Collection Rate</h4>
                     <p class="text-xs text-gray-400 font-bold mb-6">Persentase tagihan terbayar per bulan jatuh tempo; proyeksi = rata-rata bergerak 3 bulan</p>
                     @if (collect($forecast)->whereNotNull('actual')->isEmpty())
                         <p class="text-sm text-gray-500 font-bold">Belum ada tagihan jatuh tempo dalam 6 bulan terakhir, jadi belum ada tren yang bisa dihitung.</p>
@@ -35,9 +35,9 @@
 
                 <div class="bg-amber-50 dark:bg-amber-900/20 rounded-[2.5rem] p-8 shadow-sm border border-amber-100 dark:border-amber-800/50 flex flex-col justify-center">
                     <div class="text-center">
-                        <h4 class="text-xl font-black text-amber-800 dark:text-amber-400 mb-2">Total Outstanding Tunggakan</h4>
-                        <h2 class="text-5xl font-black text-gray-900 dark:text-white my-4">Rp {{ number_format($finance['global']['unpaid'], 0, ',', '.') }}</h2>
-                        <p class="text-sm text-gray-500 font-bold">Tingkat pelunasan saat ini berada di <span class="text-emerald-600 dark:text-emerald-400 font-black">{{ $finance['global']['paid_percentage'] }}%</span>.</p>
+                        <h4 class="text-xl font-semibold text-amber-800 dark:text-amber-400 mb-2">Total Outstanding Tunggakan</h4>
+                        <h2 class="text-5xl font-semibold text-gray-900 dark:text-white my-4">Rp {{ number_format($finance['global']['unpaid'], 0, ',', '.') }}</h2>
+                        <p class="text-sm text-gray-500 font-bold">Tingkat pelunasan saat ini berada di <span class="text-emerald-600 dark:text-emerald-400 font-semibold">{{ $finance['global']['paid_percentage'] }}%</span>.</p>
                     </div>
                     <div class="mt-8 flex justify-center gap-4">
                         <a href="{{ route('analytics.export.finance') }}" class="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-sm font-bold shadow-sm transition-all flex items-center gap-2">

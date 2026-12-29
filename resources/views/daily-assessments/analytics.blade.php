@@ -20,7 +20,7 @@
                         </select>
                     </form>
                 </div>
-                <a href="{{ route('daily-assessments.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-xl font-semibold text-xs text-gray-700 uppercase tracking-widest bg-white hover:bg-gray-50 shadow-sm transition">
+                <a href="{{ route('daily-assessments.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-xl font-semibold text-xs text-gray-700 tracking-normal bg-white hover:bg-gray-50 shadow-sm transition">
                     Kembali ke Daftar
                 </a>
             </div>
@@ -30,8 +30,8 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
                         <div>
-                            <span class="text-xs text-gray-400 block font-semibold uppercase tracking-wider">Rata-rata Kelas</span>
-                            <span class="text-3xl font-black text-gray-800">{{ $analytics['average_score'] }}</span>
+                            <span class="text-xs text-gray-400 block font-semibold tracking-normal">Rata-rata Kelas</span>
+                            <span class="text-3xl font-semibold text-gray-800">{{ $analytics['average_score'] }}</span>
                         </div>
                         <div class="p-3 bg-blue-50 text-blue-600 rounded-xl">
                             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
@@ -40,8 +40,8 @@
 
                     <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
                         <div>
-                            <span class="text-xs text-gray-400 block font-semibold uppercase tracking-wider">Persentase Tuntas KKM</span>
-                            <span class="text-3xl font-black text-gray-800">{{ $analytics['pass_rate'] }}%</span>
+                            <span class="text-xs text-gray-400 block font-semibold tracking-normal">Persentase Tuntas KKM</span>
+                            <span class="text-3xl font-semibold text-gray-800">{{ $analytics['pass_rate'] }}%</span>
                         </div>
                         <div class="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
                             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -50,7 +50,7 @@
 
                     <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
                         <div>
-                            <span class="text-xs text-gray-400 block font-semibold uppercase tracking-wider">Materi Terendah</span>
+                            <span class="text-xs text-gray-400 block font-semibold tracking-normal">Materi Terendah</span>
                             <span class="text-lg font-bold text-red-600 truncate max-w-[180px] block" title="{{ $analytics['lowest_assessment']['title'] ?? '-' }}">
                                 {{ $analytics['lowest_assessment']['title'] ?? '-' }}
                             </span>

@@ -13,7 +13,7 @@
     <div class="max-w-xl mx-auto py-8 px-4">
         <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6">
             <div class="text-center space-y-1.5 border-b border-slate-100 dark:border-slate-800 pb-5">
-                <p class="text-xs font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+                <p class="text-xs font-semibold tracking-normal text-primary-600 dark:text-primary-400">
                     {{ school_short_name() }}
                 </p>
                 <h1 class="text-xl font-bold text-slate-900 dark:text-slate-100">

@@ -2,32 +2,32 @@
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight flex items-center">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight flex items-center">
                     <span class="w-8 h-8 bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-lg flex items-center justify-center mr-3">
                         
                     </span>
                     {{ __('Dashboard OSIS & Kesiswaan') }}
                 </h2>
-                <p class="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-1 uppercase tracking-wider">{{ mb_strtoupper(school_name()) }}</p>
+                <p class="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-1 tracking-normal">{{ mb_strtoupper(school_name()) }}</p>
             </div>
             
             <div class="flex flex-wrap gap-2">
                 @if(auth()->user()->role !== 'student')
-                    <a href="{{ route('osis.members') }}" class="inline-flex items-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md">
+                    <a href="{{ route('osis.members') }}" class="inline-flex items-center px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all shadow-md">
                          Kepengurusan
                     </a>
-                    <a href="{{ route('osis.work-programs') }}" class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md">
+                    <a href="{{ route('osis.work-programs') }}" class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all shadow-md">
                          Program Kerja
                     </a>
-                    <a href="{{ route('osis.elections') }}" class="inline-flex items-center px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md">
+                    <a href="{{ route('osis.elections') }}" class="inline-flex items-center px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all shadow-md">
                          Pemilihan OSIS
                     </a>
-                    <button type="button" @click="$dispatch('open-modal', 'add-transaction-modal')" class="inline-flex items-center px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md">
+                    <button type="button" @click="$dispatch('open-modal', 'add-transaction-modal')" class="inline-flex items-center px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all shadow-md">
                          Catat Kas Baru
                     </button>
                 @endif
                 
-                <button type="button" @click="$dispatch('open-modal', 'export-pdf-modal')" class="inline-flex items-center px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 rounded-xl text-xs font-black uppercase tracking-wider hover:bg-gray-50 dark:hover:bg-gray-700 transition-all shadow-sm">
+                <button type="button" @click="$dispatch('open-modal', 'export-pdf-modal')" class="inline-flex items-center px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 rounded-xl text-xs font-semibold tracking-normal hover:bg-gray-50 dark:hover:bg-gray-700 transition-all shadow-sm">
                      Cetak Laporan PDF
                 </button>
             </div>
@@ -55,8 +55,8 @@
                 <!-- Stat 1: Total Pemasukan -->
                 <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-[2rem] p-6 shadow-sm border border-gray-200/50 dark:border-gray-700/50 flex items-center justify-between group">
                     <div class="space-y-2">
-                        <p class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">Total Pemasukan</p>
-                        <h3 class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">Rp {{ number_format($totalIncome, 0, ',', '.') }}</h3>
+                        <p class="text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">Total Pemasukan</p>
+                        <h3 class="text-3xl font-semibold text-emerald-600 dark:text-emerald-400">Rp {{ number_format($totalIncome, 0, ',', '.') }}</h3>
                         <p class="text-xs font-semibold text-gray-400 dark:text-gray-500">Penerimaan kas OSIS</p>
                     </div>
                 </div>
@@ -64,8 +64,8 @@
                 <!-- Stat 2: Total Pengeluaran -->
                 <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-[2rem] p-6 shadow-sm border border-gray-200/50 dark:border-gray-700/50 flex items-center justify-between group">
                     <div class="space-y-2">
-                        <p class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">Total Pengeluaran</p>
-                        <h3 class="text-3xl font-extrabold text-red-600 dark:text-red-500">Rp {{ number_format($totalExpense, 0, ',', '.') }}</h3>
+                        <p class="text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">Total Pengeluaran</p>
+                        <h3 class="text-3xl font-semibold text-red-600 dark:text-red-500">Rp {{ number_format($totalExpense, 0, ',', '.') }}</h3>
                         <p class="text-xs font-semibold text-gray-400 dark:text-gray-500">Pengeluaran kas OSIS</p>
                     </div>
                 </div>
@@ -73,8 +73,8 @@
                 <!-- Stat 3: Saldo Aktif -->
                 <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-[2rem] p-6 shadow-sm border border-gray-200/50 dark:border-gray-700/50 flex items-center justify-between group">
                     <div class="space-y-2">
-                        <p class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">Saldo Bersih</p>
-                        <h3 class="text-3xl font-extrabold text-teal-600 dark:text-teal-400">Rp {{ number_format($currentBalance, 0, ',', '.') }}</h3>
+                        <p class="text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">Saldo Bersih</p>
+                        <h3 class="text-3xl font-semibold text-teal-600 dark:text-teal-400">Rp {{ number_format($currentBalance, 0, ',', '.') }}</h3>
                         <p class="text-xs font-semibold text-gray-400 dark:text-gray-500">Sisa saldo aktif</p>
                     </div>
                 </div>
@@ -84,7 +84,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <!-- Pemilu OSIS -->
                 <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 border border-gray-200/50 dark:border-gray-700/50 shadow-md space-y-4">
-                    <h3 class="font-extrabold text-sm text-gray-800 dark:text-white flex items-center">
+                    <h3 class="font-semibold text-sm text-gray-800 dark:text-white flex items-center">
                          Pemilihan Ketua OSIS Aktif
                     </h3>
                     <div class="divide-y divide-gray-100 dark:divide-gray-700/50">
@@ -95,7 +95,7 @@
                                     <p class="text-[10px] text-gray-400 mt-0.5">Periode: {{ $el->voting_start->format('d M') }} s/d {{ $el->voting_end->format('d M Y') }}</p>
                                 </div>
                                 <div class="flex gap-2">
-                                    <a href="{{ route('osis.elections.voting', $el->id) }}" class="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl py-1 px-3 text-[10px] font-bold transition-all shadow-md">
+                                    <a href="{{ route('osis.elections.voting', $el->id) }}" class="bg-primary-600 hover:bg-primary-700 text-white rounded-xl py-1 px-3 text-[10px] font-bold transition-all shadow-md">
                                          Bilik Suara
                                     </a>
                                     <a href="{{ route('osis.elections.results', $el->id) }}" class="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-white rounded-xl py-1 px-3 text-[10px] font-bold transition-all">
@@ -111,7 +111,7 @@
 
                 <!-- Program Kerja Terbaru -->
                 <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 border border-gray-200/50 dark:border-gray-700/50 shadow-md space-y-4">
-                    <h3 class="font-extrabold text-sm text-gray-800 dark:text-white flex items-center">
+                    <h3 class="font-semibold text-sm text-gray-800 dark:text-white flex items-center">
                          Program Kerja OSIS
                     </h3>
                     <div class="divide-y divide-gray-100 dark:divide-gray-700/50">
@@ -121,7 +121,7 @@
                                     <span class="font-bold text-gray-800 dark:text-white">{{ $prog->title }}</span>
                                     <p class="text-[10px] text-gray-400 mt-0.5">{{ $prog->sekbid }} | Realisasi: Rp {{ number_format($prog->budget_actual, 0, ',', '.') }}</p>
                                 </div>
-                                <span class="px-2 py-0.5 rounded-lg text-[9px] font-extrabold {{ $prog->status === 'completed' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700' }}">
+                                <span class="px-2 py-0.5 rounded-lg text-[9px] font-semibold {{ $prog->status === 'completed' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700' }}">
                                     {{ strtoupper($prog->status) }}
                                 </span>
                             </div>
@@ -135,7 +135,7 @@
             <!-- Buku Kas Table -->
             <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 border border-gray-200/50 dark:border-gray-700/50 shadow-md space-y-6">
                 <div>
-                    <h4 class="text-lg font-black text-gray-900 dark:text-white">
+                    <h4 class="text-lg font-semibold text-gray-900 dark:text-white">
                          Jurnal Kas & Transaksi OSIS
                     </h4>
                 </div>
@@ -143,7 +143,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="border-b border-gray-100 dark:border-gray-700 text-[10px] font-black uppercase tracking-wider text-gray-400 dark:text-gray-500">
+                            <tr class="border-b border-gray-100 dark:border-gray-700 text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">
                                 <th class="py-3 px-4">Tanggal</th>
                                 <th class="py-3 px-4">Jenis</th>
                                 <th class="py-3 px-4">Deskripsi Transaksi</th>
@@ -162,23 +162,23 @@
                                     </td>
                                     <td class="py-4 px-4">
                                         @if($trx->type === 'income')
-                                            <span class="px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-400 rounded-lg text-[9px] font-extrabold uppercase">Masuk</span>
+                                            <span class="px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-400 rounded-lg text-[9px] font-semibold uppercase">Masuk</span>
                                         @else
-                                            <span class="px-2 py-0.5 bg-red-50 dark:bg-red-950/20 text-red-700 dark:text-red-400 rounded-lg text-[9px] font-extrabold uppercase">Keluar</span>
+                                            <span class="px-2 py-0.5 bg-red-50 dark:bg-red-950/20 text-red-700 dark:text-red-400 rounded-lg text-[9px] font-semibold uppercase">Keluar</span>
                                         @endif
                                     </td>
-                                    <td class="py-4 px-4 font-extrabold text-gray-900 dark:text-white">
+                                    <td class="py-4 px-4 font-semibold text-gray-900 dark:text-white">
                                         {{ $trx->description }}
                                     </td>
                                     <td class="py-4 px-4 text-gray-500 dark:text-gray-400">
                                         {{ $trx->category }}
                                     </td>
-                                    <td class="py-4 px-4 text-right font-black {{ $trx->type === 'income' ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400' }}">
+                                    <td class="py-4 px-4 text-right font-semibold {{ $trx->type === 'income' ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400' }}">
                                         Rp {{ number_format($trx->amount, 0, ',', '.') }}
                                     </td>
                                     @if(auth()->user()->role !== 'student')
                                         <td class="py-4 px-4 text-center whitespace-nowrap">
-                                            <a href="{{ route('osis.transactions.edit', $trx->id) }}" class="text-indigo-600 hover:text-indigo-700 font-bold mr-3">Edit</a>
+                                            <a href="{{ route('osis.transactions.edit', $trx->id) }}" class="text-primary-600 hover:text-primary-700 font-bold mr-3">Edit</a>
                                             <form action="{{ route('osis.transactions.destroy', $trx->id) }}" method="POST" class="inline" onsubmit="return confirm('Hapus transaksi ini?')">
                                                 @csrf
                                                 @method('DELETE')
@@ -210,7 +210,7 @@
     <x-modal name="add-transaction-modal" focusable>
         <form method="POST" action="{{ route('osis.transactions.store') }}" enctype="multipart/form-data" class="p-6 space-y-6">
             @csrf
-            <h3 class="text-lg font-black text-gray-900 dark:text-white">Pencatatan Baru Kas OSIS</h3>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Pencatatan Baru Kas OSIS</h3>
             
             <div class="grid grid-cols-2 gap-4">
                 <div>
@@ -260,7 +260,7 @@
     <!-- Modal: Cetak Laporan PDF -->
     <x-modal name="export-pdf-modal" focusable>
         <form method="GET" action="{{ route('osis.export') }}" class="p-6 space-y-6">
-            <h3 class="text-lg font-black text-gray-900 dark:text-white">Cetak Laporan Keuangan Kas OSIS</h3>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Cetak Laporan Keuangan Kas OSIS</h3>
             
             <div class="grid grid-cols-2 gap-4">
                 <div>

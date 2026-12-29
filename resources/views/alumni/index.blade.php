@@ -4,7 +4,7 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
                      Kelola Data Alumni
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -12,7 +12,7 @@
                 </p>
             </div>
             <div class="flex flex-wrap gap-2">
-                <a href="{{ route('alumni.dashboard') }}" class="inline-flex items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl py-2 px-4 text-xs font-bold transition-all shadow-md">
+                <a href="{{ route('alumni.dashboard') }}" class="inline-flex items-center justify-center bg-primary-600 hover:bg-primary-700 text-white rounded-xl py-2 px-4 text-xs font-bold transition-all shadow-md">
                      Dashboard Stats
                 </a>
                 <a href="{{ route('alumni.bulk-graduate') }}" class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl py-2 px-4 text-xs font-bold transition-all shadow-md">
@@ -30,14 +30,14 @@
 
     <div class="space-y-6">
         <!-- Filter & Pencarian -->
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl">
             <form method="GET" action="{{ route('alumni.index') }}" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
                 <div>
-                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Cari Alumni</label>
+                    <label class="block text-xs font-bold text-gray-400 tracking-normal mb-2">Cari Alumni</label>
                     <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama atau NISN..." class="w-full bg-gray-50/50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-xs text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Tahun Angkatan</label>
+                    <label class="block text-xs font-bold text-gray-400 tracking-normal mb-2">Tahun Angkatan</label>
                     <select name="year" class="w-full bg-gray-50/50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-xs text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">Semua Angkatan</option>
                         @foreach($graduationYears as $yr)
@@ -46,7 +46,7 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Aktivitas</label>
+                    <label class="block text-xs font-bold text-gray-400 tracking-normal mb-2">Aktivitas</label>
                     <select name="activity" class="w-full bg-gray-50/50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-xs text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">Semua Aktivitas</option>
                         <option value="study" {{ request('activity') == 'study' ? 'selected' : '' }}>Kuliah</option>
@@ -68,9 +68,9 @@
         </div>
 
         <!-- Download Buku Alumni PDF Card -->
-        <div class="bg-gradient-to-r from-blue-500 to-indigo-600 p-6 rounded-3xl text-white shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div class="bg-gradient-to-r from-blue-500 to-primary-600 p-6 rounded-2xl text-white shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-                <h3 class="font-extrabold text-lg"> Cetak Buku Profil Alumni</h3>
+                <h3 class="font-semibold text-lg"> Cetak Buku Profil Alumni</h3>
                 <p class="text-xs text-blue-100 mt-1">Dapatkan data cetak dokumen Buku Angkatan Alumni dalam format PDF portrait resmi.</p>
             </div>
             <div class="flex items-center gap-2 bg-white/10 p-2 rounded-2xl">
@@ -83,25 +83,25 @@
                         @endforeach
                     @endif
                 </select>
-                <button onclick="downloadAlumniBook()" class="bg-white text-blue-600 hover:bg-blue-50 rounded-xl px-4 py-1.5 text-xs font-black transition-all shadow-sm">
+                <button onclick="downloadAlumniBook()" class="bg-white text-blue-600 hover:bg-blue-50 rounded-xl px-4 py-1.5 text-xs font-semibold transition-all shadow-sm">
                     ⬇ Unduh PDF
                 </button>
             </div>
         </div>
 
         <!-- Tabel Alumni -->
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-gray-50 dark:bg-gray-900/50 border-b border-gray-200 dark:border-gray-700/50">
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Nama Alumni</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Angkatan</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Aktivitas</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Tempat Kegiatan</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Kontak</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Tracer Study</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-right">Aksi</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">Nama Alumni</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">Angkatan</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">Aktivitas</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">Tempat Kegiatan</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">Kontak</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">Tracer Study</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal text-right">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100 dark:divide-gray-700/50 text-sm">

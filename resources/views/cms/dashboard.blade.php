@@ -47,8 +47,8 @@
                 <!-- Stat Card 1 -->
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
                     <div>
-                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Total Artikel</p>
-                        <h3 class="text-3xl font-black text-gray-900 mt-2">{{ $stats['total_posts'] }}</h3>
+                        <p class="text-xs font-bold text-gray-400 tracking-normal">Total Artikel</p>
+                        <h3 class="text-3xl font-semibold text-gray-900 mt-2">{{ $stats['total_posts'] }}</h3>
                     </div>
                     <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 4a2 2 0 00-2-2v3m2-3V9m0 0a2 2 0 10-4 0v3M3 19v0M3 14v0M3 9v0"></path></svg>
@@ -58,8 +58,8 @@
                 <!-- Stat Card 2 -->
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
                     <div>
-                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Kunjungan Berita</p>
-                        <h3 class="text-3xl font-black text-gray-900 mt-2">{{ $stats['total_views'] }}</h3>
+                        <p class="text-xs font-bold text-gray-400 tracking-normal">Kunjungan Berita</p>
+                        <h3 class="text-3xl font-semibold text-gray-900 mt-2">{{ $stats['total_views'] }}</h3>
                     </div>
                     <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
@@ -69,8 +69,8 @@
                 <!-- Stat Card 3 -->
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
                     <div>
-                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Galeri Aktif</p>
-                        <h3 class="text-3xl font-black text-gray-900 mt-2">{{ $stats['active_galleries'] }}</h3>
+                        <p class="text-xs font-bold text-gray-400 tracking-normal">Galeri Aktif</p>
+                        <h3 class="text-3xl font-semibold text-gray-900 mt-2">{{ $stats['active_galleries'] }}</h3>
                     </div>
                     <div class="w-12 h-12 bg-teal-50 text-teal-600 rounded-xl flex items-center justify-center">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
@@ -80,8 +80,8 @@
                 <!-- Stat Card 4 -->
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
                     <div>
-                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Halaman Publik</p>
-                        <h3 class="text-3xl font-black text-gray-900 mt-2">{{ $stats['published_pages'] }}</h3>
+                        <p class="text-xs font-bold text-gray-400 tracking-normal">Halaman Publik</p>
+                        <h3 class="text-3xl font-semibold text-gray-900 mt-2">{{ $stats['published_pages'] }}</h3>
                     </div>
                     <div class="w-12 h-12 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
@@ -99,9 +99,9 @@
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-gray-50">
                                 <tr>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Judul</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Views</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Kategori</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 tracking-normal">Judul</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 tracking-normal">Views</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 tracking-normal">Kategori</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-gray-100">
@@ -130,9 +130,9 @@
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-gray-50">
                                 <tr>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Judul</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Status</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Tanggal</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 tracking-normal">Judul</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 tracking-normal">Status</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 tracking-normal">Tanggal</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-gray-100">

@@ -60,18 +60,18 @@ $maxWidth = [
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
     >
-        <div class="absolute inset-0 bg-gray-900/40 dark:bg-gray-950/60 backdrop-blur-xs"></div>
+        <div class="absolute inset-0 bg-black/45 dark:bg-black/70 backdrop-blur-xs"></div>
     </div>
 
     <div
         x-show="show"
-        class="mb-6 bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-2xl border border-gray-100 dark:border-gray-700 transform transition-all sm:w-full {{ $maxWidth }} sm:mx-auto"
-        x-transition:enter="transition duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]"
-        x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-[0.96]"
+        class="mb-6 bg-white dark:bg-[#1C1C1E] rounded-[24px] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.2)] border border-black/[0.07] dark:border-white/[0.1] transform transition-all sm:w-full {{ $maxWidth }} sm:mx-auto"
+        x-transition:enter="transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-[0.97]"
         x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
-        x-transition:leave="transition duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]"
+        x-transition:leave="transition duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
         x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
-        x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-[0.96]"
+        x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-[0.97]"
     >
         {{ $slot }}
     </div>

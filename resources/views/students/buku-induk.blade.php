@@ -4,7 +4,7 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
                     Buku Induk Siswa Resmi
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -34,8 +34,8 @@
 
     <div class="py-6 w-full px-4 sm:px-6 lg:px-8 space-y-6">
         {{-- A. Identitas Siswa & Orang Tua --}}
-        <div class="bg-white/80 dark:bg-gray-800/80 rounded-3xl p-6 border border-gray-200/60 dark:border-gray-700/50 shadow-sm space-y-4">
-            <h3 class="text-sm font-black uppercase tracking-wider text-gray-700 dark:text-gray-200 border-b border-gray-100 dark:border-gray-700 pb-2">
+        <div class="bg-white/80 dark:bg-gray-800/80 rounded-2xl p-6 border border-gray-200/60 dark:border-gray-700/50 shadow-sm space-y-4">
+            <h3 class="text-sm font-semibold tracking-normal text-gray-700 dark:text-gray-200 border-b border-gray-100 dark:border-gray-700 pb-2">
                 A. Identitas Pribadi &amp; Keluarga
             </h3>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
@@ -88,14 +88,14 @@
         </div>
 
         {{-- B. Riwayat Penempatan Rombel per Tahun Ajaran --}}
-        <div class="bg-white/80 dark:bg-gray-800/80 rounded-3xl p-6 border border-gray-200/60 dark:border-gray-700/50 shadow-sm space-y-4">
-            <h3 class="text-sm font-black uppercase tracking-wider text-gray-700 dark:text-gray-200 border-b border-gray-100 dark:border-gray-700 pb-2">
+        <div class="bg-white/80 dark:bg-gray-800/80 rounded-2xl p-6 border border-gray-200/60 dark:border-gray-700/50 shadow-sm space-y-4">
+            <h3 class="text-sm font-semibold tracking-normal text-gray-700 dark:text-gray-200 border-b border-gray-100 dark:border-gray-700 pb-2">
                 B. Riwayat Rombongan Belajar per Tahun Ajaran
             </h3>
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-sm">
                     <thead>
-                        <tr class="border-b border-gray-200 dark:border-gray-700 text-[11px] font-black uppercase text-gray-500">
+                        <tr class="border-b border-gray-200 dark:border-gray-700 text-[11px] font-semibold uppercase text-gray-500">
                             <th class="py-2.5 px-3">Tahun Ajaran</th>
                             <th class="py-2.5 px-3">Kelas / Rombel</th>
                             <th class="py-2.5 px-3">Wali Kelas</th>
@@ -114,7 +114,7 @@
                                     &ndash;
                                     {{ $enrollment->ended_on?->translatedFormat('d M Y') ?? 'Sekarang' }}
                                 </td>
-                                <td class="py-2.5 px-3 uppercase text-xs font-bold text-indigo-700 dark:text-indigo-400">
+                                <td class="py-2.5 px-3 uppercase text-xs font-bold text-primary-700 dark:text-primary-400">
                                     {{ str_replace('_', ' ', (string) $enrollment->status) }}
                                 </td>
                             </tr>
@@ -129,26 +129,26 @@
         </div>
 
         {{-- C. Riwayat Mutasi Siswa --}}
-        <div class="bg-white/80 dark:bg-gray-800/80 rounded-3xl p-6 border border-gray-200/60 dark:border-gray-700/50 shadow-sm space-y-4">
-            <h3 class="text-sm font-black uppercase tracking-wider text-gray-700 dark:text-gray-200 border-b border-gray-100 dark:border-gray-700 pb-2">
+        <div class="bg-white/80 dark:bg-gray-800/80 rounded-2xl p-6 border border-gray-200/60 dark:border-gray-700/50 shadow-sm space-y-4">
+            <h3 class="text-sm font-semibold tracking-normal text-gray-700 dark:text-gray-200 border-b border-gray-100 dark:border-gray-700 pb-2">
                 C. Riwayat Mutasi &amp; Rekap Presensi Kumulatif
             </h3>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
                 <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30">
                     <span class="block text-[10px] font-bold uppercase text-emerald-700">Hadir (H)</span>
-                    <span class="text-xl font-black text-emerald-700">{{ $attendanceSummary['H'] }}</span>
+                    <span class="text-xl font-semibold text-emerald-700">{{ $attendanceSummary['H'] }}</span>
                 </div>
                 <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30">
                     <span class="block text-[10px] font-bold uppercase text-amber-700">Sakit (S)</span>
-                    <span class="text-xl font-black text-amber-700">{{ $attendanceSummary['S'] }}</span>
+                    <span class="text-xl font-semibold text-amber-700">{{ $attendanceSummary['S'] }}</span>
                 </div>
-                <div class="p-3 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30">
-                    <span class="block text-[10px] font-bold uppercase text-indigo-700">Izin (I)</span>
-                    <span class="text-xl font-black text-indigo-700">{{ $attendanceSummary['I'] }}</span>
+                <div class="p-3 rounded-2xl bg-primary-50 dark:bg-primary-950/30">
+                    <span class="block text-[10px] font-bold uppercase text-primary-700">Izin (I)</span>
+                    <span class="text-xl font-semibold text-primary-700">{{ $attendanceSummary['I'] }}</span>
                 </div>
                 <div class="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/30">
                     <span class="block text-[10px] font-bold uppercase text-rose-700">Alpa (A)</span>
-                    <span class="text-xl font-black text-rose-700">{{ $attendanceSummary['A'] }}</span>
+                    <span class="text-xl font-semibold text-rose-700">{{ $attendanceSummary['A'] }}</span>
                 </div>
             </div>
 
@@ -156,7 +156,7 @@
                 <div class="overflow-x-auto pt-2">
                     <table class="w-full text-left border-collapse text-sm">
                         <thead>
-                            <tr class="border-b border-gray-200 dark:border-gray-700 text-[11px] font-black uppercase text-gray-500">
+                            <tr class="border-b border-gray-200 dark:border-gray-700 text-[11px] font-semibold uppercase text-gray-500">
                                 <th class="py-2 px-3">Tanggal</th>
                                 <th class="py-2 px-3">Jenis</th>
                                 <th class="py-2 px-3">Sekolah Asal / Tujuan</th>
@@ -181,8 +181,8 @@
         </div>
 
         {{-- D. Riwayat Nilai Rapor & Mata Pelajaran per Semester --}}
-        <div class="bg-white/80 dark:bg-gray-800/80 rounded-3xl p-6 border border-gray-200/60 dark:border-gray-700/50 shadow-sm space-y-5">
-            <h3 class="text-sm font-black uppercase tracking-wider text-gray-700 dark:text-gray-200 border-b border-gray-100 dark:border-gray-700 pb-2">
+        <div class="bg-white/80 dark:bg-gray-800/80 rounded-2xl p-6 border border-gray-200/60 dark:border-gray-700/50 shadow-sm space-y-5">
+            <h3 class="text-sm font-semibold tracking-normal text-gray-700 dark:text-gray-200 border-b border-gray-100 dark:border-gray-700 pb-2">
                 D. Riwayat Nilai Rapor &amp; Akademik per Semester
             </h3>
             @forelse($semesterSummaries as $summary)
@@ -192,7 +192,7 @@
                             Tahun Ajaran {{ $summary['academic_year']?->year ?? '-' }} &mdash; Semester {{ ucfirst((string) ($summary['academic_year']?->semester ?? '-')) }}
                         </div>
                         @if($summary['report_card'])
-                            <div class="text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                            <div class="text-xs font-semibold text-primary-700 dark:text-primary-300">
                                 Rata-rata Rapor: {{ number_format((float) $summary['report_card']->average_score, 2) }}
                                 @if($summary['report_card']->rank_in_class)
                                     &middot; Peringkat Kelas: #{{ $summary['report_card']->rank_in_class }}
@@ -235,8 +235,8 @@
 
         {{-- E. Prestasi, Ekstrakurikuler & Kelulusan --}}
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div class="bg-white/80 dark:bg-gray-800/80 rounded-3xl p-6 border border-gray-200/60 dark:border-gray-700/50 shadow-sm space-y-3">
-                <h3 class="text-sm font-black uppercase tracking-wider text-gray-700 dark:text-gray-200 border-b border-gray-100 dark:border-gray-700 pb-2">
+            <div class="bg-white/80 dark:bg-gray-800/80 rounded-2xl p-6 border border-gray-200/60 dark:border-gray-700/50 shadow-sm space-y-3">
+                <h3 class="text-sm font-semibold tracking-normal text-gray-700 dark:text-gray-200 border-b border-gray-100 dark:border-gray-700 pb-2">
                     E. Prestasi Tervalidasi
                 </h3>
                 @forelse($achievements as $ach)
@@ -249,14 +249,14 @@
                 @endforelse
             </div>
 
-            <div class="bg-white/80 dark:bg-gray-800/80 rounded-3xl p-6 border border-gray-200/60 dark:border-gray-700/50 shadow-sm space-y-3">
-                <h3 class="text-sm font-black uppercase tracking-wider text-gray-700 dark:text-gray-200 border-b border-gray-100 dark:border-gray-700 pb-2">
+            <div class="bg-white/80 dark:bg-gray-800/80 rounded-2xl p-6 border border-gray-200/60 dark:border-gray-700/50 shadow-sm space-y-3">
+                <h3 class="text-sm font-semibold tracking-normal text-gray-700 dark:text-gray-200 border-b border-gray-100 dark:border-gray-700 pb-2">
                     F. Ekstrakurikuler &amp; Kelulusan
                 </h3>
                 @forelse($extracurriculars as $extra)
                     <div class="flex justify-between items-center p-2.5 rounded-xl bg-gray-50 dark:bg-gray-900/40 text-xs">
                         <span class="font-bold text-gray-800 dark:text-gray-200">{{ $extra->member?->extracurricular?->name ?? '-' }}</span>
-                        <span class="font-semibold text-indigo-700 dark:text-indigo-400">{{ $extra->grade ?: '-' }}</span>
+                        <span class="font-semibold text-primary-700 dark:text-primary-400">{{ $extra->grade ?: '-' }}</span>
                     </div>
                 @empty
                     <p class="text-xs text-gray-400">Belum ada catatan nilai ekstrakurikuler.</p>

@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <h2 class="font-semibold text-xl text-slate-200 leading-tight">
-                <i class="fa-solid fa-desktop text-indigo-400 mr-2"></i> {{ __('Monitoring Sesi Aktif') }}
+                <i class="fa-solid fa-desktop text-primary-400 mr-2"></i> {{ __('Monitoring Sesi Aktif') }}
             </h2>
             <div class="flex space-x-2">
                 <a href="{{ route('admin.security.dashboard') }}" id="btn-security-dashboard" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm font-medium rounded-lg transition-all duration-200 shadow-md flex items-center">
@@ -30,13 +30,13 @@
             @endif
 
             <!-- Warning Notice Card -->
-            <div class="bg-indigo-950/30 border border-indigo-500/30 rounded-2xl p-6 shadow-xl backdrop-blur-xl">
+            <div class="bg-primary-950/30 border border-primary-500/30 rounded-2xl p-6 shadow-xl backdrop-blur-xl">
                 <div class="flex">
-                    <div class="flex-shrink-0 bg-indigo-500/10 p-3 rounded-xl border border-indigo-500/20">
-                        <i class="fa-solid fa-shield-halved text-indigo-400 text-xl"></i>
+                    <div class="flex-shrink-0 bg-primary-500/10 p-3 rounded-xl border border-primary-500/20">
+                        <i class="fa-solid fa-shield-halved text-primary-400 text-xl"></i>
                     </div>
                     <div class="ml-5">
-                        <h3 class="text-md font-semibold text-indigo-200">Manajemen Akses Perangkat</h3>
+                        <h3 class="text-md font-semibold text-primary-200">Manajemen Akses Perangkat</h3>
                         <p class="text-sm text-slate-400 mt-1">Daftar di bawah ini mencakup seluruh sesi pengguna yang saat ini sedang aktif masuk ke sistem **SISTA**. Menekan tombol <strong>"Terminasi Sesi"</strong> akan menghapus otorisasi dari database secara instan. Pada request HTTP berikutnya, sistem akan secara otomatis melogout paksa perangkat tersebut demi alasan keamanan.</p>
                     </div>
                 </div>
@@ -46,9 +46,9 @@
             <div class="bg-slate-800/50 backdrop-blur-xl border border-slate-700/50 rounded-2xl shadow-xl overflow-hidden">
                 <div class="px-6 py-5 border-b border-slate-700/50 flex justify-between items-center">
                     <h3 class="text-lg font-medium text-slate-200">
-                        <i class="fa-solid fa-network-wired mr-2 text-indigo-400"></i> Perangkat Terhubung
+                        <i class="fa-solid fa-network-wired mr-2 text-primary-400"></i> Perangkat Terhubung
                     </h3>
-                    <span class="bg-indigo-500/10 text-indigo-400 text-xs px-3 py-1 rounded-full font-bold border border-indigo-500/25">
+                    <span class="bg-primary-500/10 text-primary-400 text-xs px-3 py-1 rounded-full font-bold border border-primary-500/25">
                         {{ $sessions->total() }} Sesi Terdeteksi
                     </span>
                 </div>
@@ -63,11 +63,11 @@
                         <table class="min-w-full divide-y divide-slate-700/50">
                             <thead class="bg-slate-900/50">
                                 <tr>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">Pengguna / Role</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">Device / Perangkat</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">IP Address</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">Aktivitas Terakhir</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider text-right">Aksi</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-400 tracking-normal">Pengguna / Role</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-400 tracking-normal">Device / Perangkat</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-400 tracking-normal">IP Address</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-400 tracking-normal">Aktivitas Terakhir</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-400 tracking-normal text-right">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-700/50 bg-slate-800/20">
@@ -75,7 +75,7 @@
                                     @php
                                         $isCurrentUser = ($session->session_id === request()->session()->getId());
                                     @endphp
-                                    <tr class="hover:bg-slate-700/20 transition-colors {{ $isCurrentUser ? 'bg-indigo-500/5 border-l-4 border-l-indigo-500' : '' }}">
+                                    <tr class="hover:bg-slate-700/20 transition-colors {{ $isCurrentUser ? 'bg-primary-500/5 border-l-4 border-l-indigo-500' : '' }}">
                                         <!-- User & Role -->
                                         <td class="px-6 py-4 whitespace-nowrap">
                                             <div class="flex items-center">
@@ -86,13 +86,13 @@
                                                     <div class="text-sm font-semibold text-white flex items-center">
                                                         <span>{{ $session->user->name ?? 'Unknown' }}</span>
                                                         @if($isCurrentUser)
-                                                            <span class="ml-2 bg-indigo-500/20 text-indigo-300 text-[10px] px-2 py-0.5 rounded-full font-bold border border-indigo-400/30">
+                                                            <span class="ml-2 bg-primary-500/20 text-primary-300 text-[10px] px-2 py-0.5 rounded-full font-bold border border-primary-400/30">
                                                                 Anda
                                                             </span>
                                                         @endif
                                                     </div>
                                                     <div class="text-xs text-slate-400 flex items-center space-x-1 mt-0.5">
-                                                        <span class="capitalize text-indigo-400 font-semibold">{{ $session->user->role ?? 'N/A' }}</span>
+                                                        <span class="capitalize text-primary-400 font-semibold">{{ $session->user->role ?? 'N/A' }}</span>
                                                         <span>&bull;</span>
                                                         <span>{{ $session->user->email ?? 'N/A' }}</span>
                                                     </div>
@@ -109,7 +109,7 @@
                                                     <i class="fa-solid fa-tablet-screen-button text-amber-400 text-lg mr-2"></i>
                                                     <span>Tablet</span>
                                                 @else
-                                                    <i class="fa-solid fa-desktop text-indigo-400 text-lg mr-2"></i>
+                                                    <i class="fa-solid fa-desktop text-primary-400 text-lg mr-2"></i>
                                                     <span>Desktop / Laptop</span>
                                                 @endif
                                             </div>

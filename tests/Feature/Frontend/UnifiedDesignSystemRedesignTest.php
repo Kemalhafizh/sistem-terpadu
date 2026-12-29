@@ -11,19 +11,23 @@ beforeEach(function () {
     Notification::fake();
 });
 
-test('unified SULAONE Ghost-Mode design tokens and FigCraft Code Connect manifest are present and valid', function () {
+test('unified SULAONE 2026 Apple HIG design tokens and FigCraft Code Connect manifest are present and valid', function () {
     $css = file_get_contents(resource_path('css/app.css')) ?: '';
 
     expect($css)
-        ->toContain('--sula-primary: #06684c')
-        ->toContain('--sula-bg: #f9f9f7')
-        ->toContain('--sula-bg: #111211')
+        ->toContain('--sula-primary: #006b4f')
+        ->toContain('--sula-bg: #f2f2f7')
+        ->toContain('--sula-bg: #000000')
+        ->toContain('--sula-surface: #1c1c1e')
         ->toContain('--font-display:')
-        ->toContain('Newsreader')
+        ->toContain('Instrument Serif')
         ->toContain('Plus Jakarta Sans')
         ->toContain('IBM Plex Mono')
         ->toContain('IBM Plex Sans Arabic')
         ->toContain('.sula-card')
+        ->toContain('.sula-glass-nav')
+        ->toContain('.sula-glass-dock')
+        ->toContain('prefers-reduced-transparency')
         ->toContain('letter-spacing: 0 !important');
 
     $figcraftFile = base_path('design/sulaone-design-system.figcraft');
@@ -37,22 +41,25 @@ test('unified SULAONE Ghost-Mode design tokens and FigCraft Code Connect manifes
         ->and($decoded['links'] ?? [])->toHaveCount(7);
 });
 
-test('public welcome landing page and login portal use calm editorial design with official school logos and zero AI-slop pills', function () {
+test('public welcome landing page and login portal use 2026 handcrafted editorial design with official school logos and zero AI-slop tokens', function () {
     $welcomeHtml = $this->get(route('home'))
         ->assertOk()
         ->getContent();
 
     expect($welcomeHtml)
-        ->toContain('Newsreader')
+        ->toContain('Instrument Serif')
         ->toContain('Plus Jakarta Sans')
-        ->toContain('#06684C')
-        ->toContain('#F9F9F7')
+        ->toContain('#006B4F')
+        ->toContain('#FAF9F6')
+        ->toContain('sula-glass-nav')
+        ->toContain('sula-glass-dock')
         ->toContain('Sulaone')
         ->toContain('images/logo-lonjong.png')
         ->toContain('images/logo-kotak.png')
         ->toContain('images/login-hero.jpg')
         ->not->toContain('bg-indigo-')
-        ->not->toContain('font-black');
+        ->not->toContain('font-black')
+        ->not->toContain('uppercase tracking-widest');
 
     $loginHtml = $this->get(route('login'))
         ->assertOk()
@@ -60,8 +67,9 @@ test('public welcome landing page and login portal use calm editorial design wit
 
     expect($loginHtml)
         ->toContain('sula-card')
-        ->toContain('Newsreader')
-        ->toContain('#06684C')
+        ->toContain('Instrument Serif')
+        ->toContain('#006B4F')
+        ->toContain('#F2F2F7')
         ->toContain('images/logo-kotak.png')
         ->toContain('name="_token"')
         ->toContain('name="email"')
@@ -69,7 +77,7 @@ test('public welcome landing page and login portal use calm editorial design wit
         ->not->toContain('font-black');
 });
 
-test('authenticated dashboard renders quiet graphite sidebar, official school logo, responsive mobile bottom navigation, and Arabic RTL mode without AI slop', function () {
+test('authenticated dashboard renders adaptive macOS Tahoe sidebar, official school logo, iOS 26 floating capsule mobile dock, and Arabic RTL mode without AI slop', function () {
     expect(is_file(public_path('images/logo-kotak.png')))->toBeTrue()
         ->and(is_file(public_path('images/logo-lonjong.png')))->toBeTrue();
 
@@ -84,10 +92,10 @@ test('authenticated dashboard renders quiet graphite sidebar, official school lo
         ->getContent();
 
     expect($html)
-        ->toContain('bg-[#111312]')
+        ->toContain('bg-[#FBFBFD]')
         ->toContain('images/logo-kotak.png')
         ->toContain('pb-mobile-nav')
-        ->toContain('md:hidden fixed bottom-0')
+        ->toContain('sula-glass-dock')
         ->not->toContain('bg-indigo-')
         ->not->toContain('font-black')
         ->not->toContain('uppercase tracking-widest');

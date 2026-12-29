@@ -9,7 +9,7 @@
 <div class="w-full px-6">
 
     {{-- Breadcrumb --}}
-    <nav class="flex items-center space-x-2 text-xs font-bold uppercase tracking-widest mb-12 animate-fade-in-up">
+    <nav class="flex items-center space-x-2 text-xs font-bold tracking-normal mb-12 animate-fade-in-up">
         <a href="{{ route('home') }}" class="text-slate-400 hover:text-primary-600 transition-colors">Beranda</a>
         <svg class="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
         <span class="text-primary-600">Tentang Kami</span>
@@ -27,8 +27,8 @@
                     <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path></svg>
                 </div>
 
-                <p class="text-primary-600 font-black tracking-[0.25em] uppercase text-[10px] mb-4">{{ school_name() }}</p>
-                <h1 class="text-4xl md:text-6xl font-black text-slate-900 tracking-tight mb-6 leading-tight">
+                <p class="text-primary-600 font-semibold tracking-[0.25em] uppercase text-[10px] mb-4">{{ school_name() }}</p>
+                <h1 class="text-4xl md:text-6xl font-semibold text-slate-900 tracking-tight mb-6 leading-tight">
                     Membentuk Generasi<br>
                     <span class="text-primary-600 dark:text-primary-400">Berilmu, Beriman</span><br>
                     & Berakhlak Mulia
@@ -45,10 +45,10 @@
         <div class="grid lg:grid-cols-5 gap-12 items-start">
             {{-- Section label --}}
             <div class="lg:col-span-2 lg:sticky lg:top-32">
-                <p class="text-primary-600 font-black tracking-[0.25em] uppercase text-[10px] mb-4 flex items-center">
+                <p class="text-primary-600 font-semibold tracking-[0.25em] uppercase text-[10px] mb-4 flex items-center">
                     <span class="w-8 h-px bg-primary-600 mr-3"></span>Sejarah Singkat
                 </p>
-                <h2 class="text-3xl md:text-4xl font-black text-slate-900 tracking-tight mb-4">Perjalanan Panjang Penuh Dedikasi</h2>
+                <h2 class="text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight mb-4">Perjalanan Panjang Penuh Dedikasi</h2>
                 <div class="w-16 h-1.5 bg-gradient-to-r from-primary-500 to-emerald-500 rounded-full"></div>
             </div>
 
@@ -69,16 +69,16 @@
                 {{-- Stats row --}}
                 <div class="grid grid-cols-3 gap-4">
                     <div class="glass rounded-[1.5rem] p-6 text-center border border-slate-200/80 hover:shadow-md transition-shadow">
-                        <p class="text-3xl md:text-4xl font-black text-primary-600 dark:text-primary-400">60+</p>
-                        <p class="text-slate-500 text-[10px] font-bold uppercase tracking-widest mt-1">Tahun Berdiri</p>
+                        <p class="text-3xl md:text-4xl font-semibold text-primary-600 dark:text-primary-400">60+</p>
+                        <p class="text-slate-500 text-[10px] font-bold tracking-normal mt-1">Tahun Berdiri</p>
                     </div>
                     <div class="glass rounded-[1.5rem] p-6 text-center border border-slate-200/80 hover:shadow-md transition-shadow">
-                        <p class="text-3xl md:text-4xl font-black text-primary-600 dark:text-primary-400">1000+</p>
-                        <p class="text-slate-500 text-[10px] font-bold uppercase tracking-widest mt-1">Siswa Aktif</p>
+                        <p class="text-3xl md:text-4xl font-semibold text-primary-600 dark:text-primary-400">1000+</p>
+                        <p class="text-slate-500 text-[10px] font-bold tracking-normal mt-1">Siswa Aktif</p>
                     </div>
                     <div class="glass rounded-[1.5rem] p-6 text-center border border-slate-200/80 hover:shadow-md transition-shadow">
-                        <p class="text-3xl md:text-4xl font-black text-primary-600 dark:text-primary-400">100+</p>
-                        <p class="text-slate-500 text-[10px] font-bold uppercase tracking-widest mt-1">Tenaga Pendidik</p>
+                        <p class="text-3xl md:text-4xl font-semibold text-primary-600 dark:text-primary-400">100+</p>
+                        <p class="text-slate-500 text-[10px] font-bold tracking-normal mt-1">Tenaga Pendidik</p>
                     </div>
                 </div>
             </div>
@@ -88,8 +88,8 @@
     {{-- VISI & MISI --}}
     <section class="mb-24 animate-fade-in-up" style="animation-delay: .2s">
         <div class="text-center max-w-3xl mx-auto mb-12">
-            <p class="text-primary-600 font-black tracking-[0.25em] uppercase text-[10px] mb-4">Arah & Tujuan</p>
-            <h2 class="text-3xl md:text-4xl font-black text-slate-900 tracking-tight mb-4">Visi & Misi Sekolah</h2>
+            <p class="text-primary-600 font-semibold tracking-[0.25em] uppercase text-[10px] mb-4">Arah & Tujuan</p>
+            <h2 class="text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight mb-4">Visi & Misi Sekolah</h2>
             <div class="w-16 h-1.5 bg-gradient-to-r from-primary-500 to-emerald-500 rounded-full mx-auto"></div>
         </div>
 
@@ -102,7 +102,7 @@
                     <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                 </div>
 
-                <h3 class="text-2xl font-black text-slate-900 tracking-tight mb-4">Visi</h3>
+                <h3 class="text-2xl font-semibold text-slate-900 tracking-tight mb-4">Visi</h3>
                 <p class="text-slate-600 text-base leading-relaxed font-medium">
                     Terwujudnya sekolah Islam unggulan yang menghasilkan lulusan berilmu amaliah, beramal ilmiah, berkarakter Islami, berdaya saing global, dan berwawasan lingkungan.
                 </p>
@@ -116,7 +116,7 @@
                     <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
                 </div>
 
-                <h3 class="text-2xl font-black text-slate-900 tracking-tight mb-4">Misi</h3>
+                <h3 class="text-2xl font-semibold text-slate-900 tracking-tight mb-4">Misi</h3>
                 <ul class="space-y-3">
                     <li class="flex items-start">
                         <span class="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mt-0.5 mr-3">
@@ -181,10 +181,10 @@
 
                 {{-- Content --}}
                 <div class="md:col-span-3">
-                    <p class="text-primary-600 font-black tracking-[0.25em] uppercase text-[10px] mb-4 flex items-center">
+                    <p class="text-primary-600 font-semibold tracking-[0.25em] uppercase text-[10px] mb-4 flex items-center">
                         <span class="w-8 h-px bg-primary-600 mr-3"></span>Sambutan Kepala Sekolah
                     </p>
-                    <h2 class="text-2xl md:text-3xl font-black text-slate-900 tracking-tight mb-6">
+                    <h2 class="text-2xl md:text-3xl font-semibold text-slate-900 tracking-tight mb-6">
                         Selamat Datang di<br>{{ school_short_name() }}
                     </h2>
                     <div class="space-y-4">
@@ -199,7 +199,7 @@
                         </p>
                     </div>
                     <div class="mt-8 pt-6 border-t border-slate-200/60">
-                        <p class="font-black text-slate-900 text-base">Kepala Sekolah</p>
+                        <p class="font-semibold text-slate-900 text-base">Kepala Sekolah</p>
                         <p class="text-slate-500 text-sm font-bold">{{ school_name() }}</p>
                     </div>
                 </div>

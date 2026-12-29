@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <h2 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight flex items-center gap-3">
+                <h2 class="text-2xl font-semibold text-gray-900 dark:text-white tracking-tight flex items-center gap-3">
                     <span class="p-2 bg-rose-500/10 text-rose-600 dark:text-rose-400 rounded-2xl border border-rose-500/20">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
@@ -24,7 +24,7 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-6">
 
             <!-- Filter Toolbar -->
-            <div class="bg-white dark:bg-gray-800 p-4 rounded-3xl border border-gray-200 dark:border-gray-700/80 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700/80 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
                 <form action="{{ route('admin.security.logs') }}" method="GET" class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
                     <div>
                         <select name="severity" onchange="this.form.submit()" class="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-xs font-semibold rounded-xl px-3 py-2 focus:ring-2 focus:ring-rose-500">
@@ -51,7 +51,7 @@
             </div>
 
             <!-- Logs Table -->
-            <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700/80 shadow-sm p-6 space-y-4">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700/80 shadow-sm p-6 space-y-4">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs">
                         <thead class="bg-gray-50 dark:bg-gray-900/50 text-gray-400 uppercase text-[9px] font-bold">
@@ -79,7 +79,7 @@
                                         <span class="text-[10px] text-gray-400 truncate max-w-[200px] block" title="{{ $log->user_agent }}">{{ $log->user_agent ?? '-' }}</span>
                                     </td>
                                     <td class="p-3">
-                                        <span class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider {{ $log->severity_badge }}">
+                                        <span class="px-2 py-0.5 rounded-full text-[9px] font-semibold tracking-normal {{ $log->severity_badge }}">
                                             {{ $log->severity }}
                                         </span>
                                     </td>
@@ -128,9 +128,9 @@
 
                 <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
 
-                <div x-show="payloadModalOpen" x-transition.scale class="inline-block align-bottom bg-gray-900 text-white rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-xl sm:w-full border border-gray-800 p-6 space-y-4">
+                <div x-show="payloadModalOpen" x-transition.scale class="inline-block align-bottom bg-gray-900 text-white rounded-2xl text-left overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.08)] transform transition-all sm:my-8 sm:align-middle sm:max-w-xl sm:w-full border border-gray-800 p-6 space-y-4">
                     <div class="flex items-center justify-between border-b border-gray-800 pb-3">
-                        <h3 class="text-sm font-black uppercase text-teal-400 tracking-wider">Payload Forensic JSON Request</h3>
+                        <h3 class="text-sm font-semibold uppercase text-teal-400 tracking-wider">Payload Forensic JSON Request</h3>
                         <button @click="payloadModalOpen = false" class="text-gray-400 hover:text-white"></button>
                     </div>
 

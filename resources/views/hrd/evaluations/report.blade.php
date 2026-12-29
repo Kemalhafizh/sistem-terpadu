@@ -4,7 +4,7 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
                      Rekapitulasi Evaluasi Kinerja Pegawai
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -17,7 +17,7 @@
         </div>
     </x-slot>
 
-    <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
+    <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
         <div class="p-6 border-b border-gray-100 dark:border-gray-700/50">
             <h3 class="font-bold text-gray-800 dark:text-white text-sm"> Daftar Hasil Penilaian</h3>
         </div>
@@ -26,11 +26,11 @@
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="bg-gray-50 dark:bg-gray-900/50 border-b border-gray-200/50 dark:border-gray-700/50">
-                        <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Nama Pegawai & Periode</th>
-                        <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Skor Kriteria (P | Pr | S | K)</th>
-                        <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Rata-rata Skor</th>
-                        <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Grade</th>
-                        <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-right">Aksi</th>
+                        <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">Nama Pegawai & Periode</th>
+                        <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">Skor Kriteria (P | Pr | S | K)</th>
+                        <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">Rata-rata Skor</th>
+                        <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">Grade</th>
+                        <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100 dark:divide-gray-700/50 text-sm">
@@ -49,9 +49,9 @@
                                 </span>
                             </td>
                             <td class="px-6 py-4 text-xs font-bold">
-                                <span class="text-indigo-700 dark:text-indigo-400 text-sm font-black">{{ $ev->total_score }}</span>
+                                <span class="text-primary-700 dark:text-primary-400 text-sm font-semibold">{{ $ev->total_score }}</span>
                             </td>
-                            <td class="px-6 py-4 text-xs font-black">
+                            <td class="px-6 py-4 text-xs font-semibold">
                                 <span class="px-2.5 py-1 text-[10px] rounded-lg {{ $ev->grade === 'A' ? 'bg-emerald-50 text-emerald-700' : ($ev->grade === 'B' ? 'bg-blue-50 text-blue-700' : 'bg-amber-50 text-amber-700') }}">
                                     {{ $ev->grade }}
                                 </span>

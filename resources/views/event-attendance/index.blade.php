@@ -2,19 +2,19 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row md:items-center justify-between space-y-4 md:space-y-0">
             <div>
-                <h2 class="font-black text-2xl text-gray-800 tracking-tighter">
+                <h2 class="font-semibold text-2xl text-gray-800 tracking-tighter">
                     {{ __('Presensi Kegiatan & Acara Sekolah') }}
                 </h2>
-                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">
+                <p class="text-xs font-bold text-gray-400 tracking-normal mt-1">
                     {{ school_name() }}
                 </p>
             </div>
             <div class="flex items-center space-x-2">
-                <a href="{{ route('event-attendance.rekap') }}" class="px-4 py-2 bg-amber-500 text-white rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg shadow-amber-500/20 hover:scale-[1.03] transition-all">
+                <a href="{{ route('event-attendance.rekap') }}" class="px-4 py-2 bg-amber-500 text-white rounded-xl text-[10px] font-semibold tracking-normal shadow-lg shadow-amber-500/20 hover:scale-[1.03] transition-all">
                      REKAP KEHADIRAN
                 </a>
                 @if(in_array(auth()->user()->role, ['guru', 'admin', 'superadmin']))
-                    <a href="{{ route('event-attendance.create') }}" class="px-5 py-2 bg-primary-600 text-white rounded-xl text-[10px] font-black uppercase tracking-widest shadow-xl shadow-primary-900/20 hover:scale-[1.05] transition-all">
+                    <a href="{{ route('event-attendance.create') }}" class="px-5 py-2 bg-primary-600 text-white rounded-xl text-[10px] font-semibold tracking-normal shadow-xl shadow-primary-900/20 hover:scale-[1.05] transition-all">
                         + KEGIATAN BARU
                     </a>
                 @endif
@@ -29,7 +29,7 @@
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                 <form action="{{ route('event-attendance.index') }}" method="GET" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Tipe Kegiatan</label>
+                        <label class="block text-[10px] font-semibold text-gray-400 tracking-normal mb-2">Tipe Kegiatan</label>
                         <select name="type" class="w-full bg-gray-50 border-none rounded-xl px-4 py-2 font-bold text-xs focus:ring-4 focus:ring-primary-100">
                             <option value="">-- Semua Tipe --</option>
                             <option value="upacara" {{ request('type') === 'upacara' ? 'selected' : '' }}>Upacara Bendera</option>
@@ -45,16 +45,16 @@
                     </div>
 
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Pilih Bulan</label>
+                        <label class="block text-[10px] font-semibold text-gray-400 tracking-normal mb-2">Pilih Bulan</label>
                         <input type="month" name="month" value="{{ request('month') }}" class="w-full bg-gray-50 border-none rounded-xl px-4 py-2 font-bold text-xs focus:ring-4 focus:ring-primary-100">
                     </div>
 
                     <div class="flex items-end space-x-2">
-                        <button type="submit" class="flex-1 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all">
+                        <button type="submit" class="flex-1 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all">
                             Filter
                         </button>
                         @if(request()->anyFilled(['type', 'month']))
-                            <a href="{{ route('event-attendance.index') }}" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl text-xs font-black uppercase tracking-widest transition-all">
+                            <a href="{{ route('event-attendance.index') }}" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl text-xs font-semibold tracking-normal transition-all">
                                 Reset
                             </a>
                         @endif
@@ -66,7 +66,7 @@
             <div class="bg-white rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 overflow-x-auto">
                 <table class="w-full text-left border-collapse min-w-[750px]">
                     <thead>
-                        <tr class="border-b border-gray-100 text-[10px] font-black text-gray-400 uppercase tracking-wider">
+                        <tr class="border-b border-gray-100 text-[10px] font-semibold text-gray-400 tracking-normal">
                             <th class="pb-3">Kegiatan / Acara</th>
                             <th class="pb-3">Tanggal & Waktu</th>
                             <th class="pb-3 text-center">Tipe</th>
@@ -97,7 +97,7 @@
                                     'sholat_dhuha' => 'bg-emerald-50 text-emerald-600 border border-emerald-100',
                                     'sholat_dzuhur' => 'bg-teal-50 text-teal-600 border border-teal-100',
                                     'kultum' => 'bg-amber-50 text-amber-700 border border-amber-100',
-                                    'phbi' => 'bg-indigo-50 text-indigo-600 border border-indigo-100',
+                                    'phbi' => 'bg-primary-50 text-primary-600 border border-primary-100',
                                     'rapat_guru' => 'bg-slate-50 text-slate-600 border border-slate-100',
                                     'osis' => 'bg-blue-50 text-blue-600 border border-blue-100',
                                     'class_meeting' => 'bg-purple-50 text-purple-600 border border-purple-100',
@@ -113,8 +113,8 @@
                             @endphp
                             <tr>
                                 <td class="py-4">
-                                    <p class="font-black text-gray-800">{{ $event->name }}</p>
-                                    <p class="text-[9px] text-gray-400 uppercase font-black">ID: #{{ $event->id }}</p>
+                                    <p class="font-semibold text-gray-800">{{ $event->name }}</p>
+                                    <p class="text-[9px] text-gray-400 uppercase font-semibold">ID: #{{ $event->id }}</p>
                                 </td>
                                 <td class="py-4">
                                     <p>{{ $event->event_date?->format('d M Y') }}</p>
@@ -124,7 +124,7 @@
                                     </p>
                                 </td>
                                 <td class="py-4 text-center">
-                                    <span class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider {{ $typeColors[$event->type] ?? 'bg-gray-100' }}">
+                                    <span class="px-2 py-0.5 rounded-full text-[9px] font-semibold tracking-normal {{ $typeColors[$event->type] ?? 'bg-gray-100' }}">
                                         {{ $typeLabels[$event->type] ?? $event->type }}
                                     </span>
                                 </td>
@@ -137,17 +137,17 @@
                                             <div class="w-16 bg-gray-100 h-2 rounded-full overflow-hidden">
                                                 <div class="h-full rounded-full {{ $rate >= 85 ? 'bg-emerald-500' : ($rate >= 70 ? 'bg-amber-400' : 'bg-rose-500') }}" style="width: {{ $rate }}%"></div>
                                             </div>
-                                            <span class="text-[10px] font-black">{{ $rate }}%</span>
+                                            <span class="text-[10px] font-semibold">{{ $rate }}%</span>
                                         </div>
                                         <span class="text-[9px] text-gray-400 font-bold uppercase">{{ $event->present_count }} / {{ $event->total_attendees }} Hadir</span>
                                     </div>
                                 </td>
                                 <td class="py-4 text-right space-x-1">
-                                    <a href="{{ route('event-attendance.show', $event->id) }}" class="px-3 py-1 bg-gray-50 hover:bg-gray-100 border border-gray-100 rounded-lg text-[9px] font-black uppercase tracking-wider text-gray-600 transition-all">
+                                    <a href="{{ route('event-attendance.show', $event->id) }}" class="px-3 py-1 bg-gray-50 hover:bg-gray-100 border border-gray-100 rounded-lg text-[9px] font-semibold tracking-normal text-gray-600 transition-all">
                                          DETAIL
                                     </a>
                                     @if(in_array(auth()->user()->role, ['guru', 'admin', 'superadmin']))
-                                        <a href="{{ route('event-attendance.input', $event->id) }}" class="px-3 py-1 bg-primary-50 hover:bg-primary-100 border border-primary-100 rounded-lg text-[9px] font-black uppercase tracking-wider text-primary-600 transition-all">
+                                        <a href="{{ route('event-attendance.input', $event->id) }}" class="px-3 py-1 bg-primary-50 hover:bg-primary-100 border border-primary-100 rounded-lg text-[9px] font-semibold tracking-normal text-primary-600 transition-all">
                                              INPUT ABSEN
                                         </a>
                                     @endif

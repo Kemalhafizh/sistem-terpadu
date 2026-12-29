@@ -9,10 +9,10 @@
                 </span>
             </a>
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight">
                     {{ __('Log Pemberian Obat') }}
                 </h2>
-                <p class="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-1 uppercase tracking-wider">{{ mb_strtoupper(school_short_name()) }} • PEMBERIAN RESEP & SEDIAN OBAT</p>
+                <p class="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-1 tracking-normal">{{ mb_strtoupper(school_short_name()) }} • PEMBERIAN RESEP & SEDIAN OBAT</p>
             </div>
         </div>
     </x-slot>
@@ -21,7 +21,7 @@
         <div class="w-full px-4 sm:px-6 lg:px-8">
             
             <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 flex flex-col">
-                <h4 class="text-lg font-black text-gray-900 dark:text-white flex items-center mb-6">
+                <h4 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center mb-6">
                     <span class="w-2 h-6 bg-teal-600 rounded-full mr-3"></span>
                     Riwayat Transaksi Pemberian Obat Siswa
                 </h4>
@@ -29,7 +29,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="border-b border-gray-100 dark:border-gray-700/50 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">
+                            <tr class="border-b border-gray-100 dark:border-gray-700/50 text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">
                                 <th class="pb-3">Tanggal / Waktu</th>
                                 <th class="pb-3">Nama Penerima (Siswa)</th>
                                 <th class="pb-3">Nama Obat</th>
@@ -43,13 +43,13 @@
                                     <td class="py-4 text-xs font-semibold text-gray-600 dark:text-gray-400">
                                         {{ \Carbon\Carbon::parse($log->created_at)->translatedFormat('d M Y • H:i') }} WIB
                                     </td>
-                                    <td class="py-4 text-sm font-extrabold text-gray-900 dark:text-white">
+                                    <td class="py-4 text-sm font-semibold text-gray-900 dark:text-white">
                                         {{ $log->student_name }}
                                     </td>
                                     <td class="py-4 text-sm font-bold text-teal-600 dark:text-teal-400">
                                         {{ $log->medicine_name }}
                                     </td>
-                                    <td class="py-4 text-center text-xs font-extrabold text-gray-800 dark:text-gray-200">
+                                    <td class="py-4 text-center text-xs font-semibold text-gray-800 dark:text-gray-200">
                                         {{ $log->quantity }} Pcs
                                     </td>
                                     <td class="py-4 text-right text-xs text-gray-400 dark:text-gray-500 font-semibold">

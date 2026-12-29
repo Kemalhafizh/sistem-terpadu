@@ -22,7 +22,7 @@
     <div class="absolute inset-0 bg-[linear-gradient(to_right,#1f293715_1px,transparent_1px),linear-gradient(to_bottom,#1f293715_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none"></div>
     <div class="absolute inset-0 scanline opacity-30 pointer-events-none"></div>
 
-    <div class="max-w-2xl w-full bg-slate-900/90 backdrop-blur-xl border border-red-500/30 rounded-3xl p-8 md:p-10 shadow-2xl shadow-red-950/50 relative z-10">
+    <div class="max-w-2xl w-full bg-slate-900/90 backdrop-blur-xl border border-red-500/30 rounded-2xl p-8 md:p-10 shadow-[0_12px_32px_rgba(0,0,0,0.08)] shadow-red-950/50 relative z-10">
         
         <!-- Header Shield Icon & Status -->
         <div class="flex items-center gap-4 border-b border-red-500/20 pb-6 mb-8">
@@ -32,10 +32,10 @@
                 </svg>
             </div>
             <div>
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/30 uppercase tracking-widest mono">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/30 tracking-normal mono">
                     ACCESS TERMINATED
                 </span>
-                <h1 class="text-xl md:text-2xl font-black text-white tracking-tight mt-1">
+                <h1 class="text-xl md:text-2xl font-semibold text-white tracking-tight mt-1">
                     CYBER THREAT INTERCEPTION NOTICE
                 </h1>
             </div>

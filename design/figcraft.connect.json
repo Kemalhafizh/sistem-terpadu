@@ -7,7 +7,7 @@
       "name": "PrimaryButton",
       "source": "resources/views/components/primary-button.blade.php",
       "template": "<x-primary-button>{{ __('Simpan') }}</x-primary-button>",
-      "notes": "Primary Heritage Emerald CTA button (#06684C light / #56CF9E dark), 44px touch target, sentence-case."
+      "notes": "Heritage Cupertino Emerald capsule primary CTA (#006B4F light / #30D18D dark), 42px+ touch target, sentence-case."
     },
     {
       "component": "SulaButtonSecondary",
@@ -15,7 +15,7 @@
       "name": "SecondaryButton",
       "source": "resources/views/components/secondary-button.blade.php",
       "template": "<x-secondary-button>{{ __('Batal') }}</x-secondary-button>",
-      "notes": "Secondary subtle paper/slate button with 1px hairline border."
+      "notes": "SwiftUI-style soft emerald-tinted capsule secondary button aligned with Android ButtonVariant.Secondary."
     },
     {
       "component": "SulaButtonDanger",
@@ -23,7 +23,7 @@
       "name": "DangerButton",
       "source": "resources/views/components/danger-button.blade.php",
       "template": "<x-danger-button>{{ __('Tolak Permohonan') }}</x-danger-button>",
-      "notes": "Destructive action button (#B81D24) with >= 6.4:1 WCAG AA contrast."
+      "notes": "Apple System Red destructive capsule button (#D70015 light / #FF6961 dark) with >= 6:1 WCAG AA contrast."
     },
     {
       "component": "KPI/Kehadiran Hari Ini",
@@ -31,7 +31,7 @@
       "name": "StatCard",
       "source": "resources/views/components/stat-card.blade.php",
       "template": "<x-stat-card title=\"Kehadiran Hari Ini\" value=\"96.4%\" trend-value=\"+1.2%\" trend-text=\"vs pekan lalu\" color=\"primary\" />",
-      "notes": "Quiet tabular KPI card with 2px SULAONE signature top hairline and zero decorative sparklines."
+      "notes": "Apple Health inspired 20px inset squircle tabular metric tile with subtle semantic dot and zero top stripes."
     },
     {
       "component": "SulaStatusPill",
@@ -39,7 +39,7 @@
       "name": "StatusBadge",
       "source": "resources/views/components/status-badge.blade.php",
       "template": "<x-status-badge status=\"success\" :show-dot=\"true\">{{ __('Terverifikasi') }}</x-status-badge>",
-      "notes": "Sentence-case semantic status pill harmonized with Android StatusPill tones."
+      "notes": "Borderless iOS 26 tinted capsule pill harmonized 1:1 with Android StatusPill."
     },
     {
       "component": "SulaInputField",
@@ -47,15 +47,15 @@
       "name": "TextInput",
       "source": "resources/views/components/text-input.blade.php",
       "template": "<x-input-label for=\"identifier\" :value=\"__('Identitas akun')\" />\n<x-text-input id=\"identifier\" name=\"email\" type=\"text\" class=\"mt-1.5 block w-full\" />",
-      "notes": "44px accessible input field with Heritage Emerald focus ring and RTL logical alignment."
+      "notes": "Notch-free Cupertino filled rounded field (#EFEFF4 light / #2C2C2E dark) with Heritage Emerald focus state."
     },
     {
       "component": "SulaInlineBanner",
       "language": "raw",
       "name": "InlineBanner",
       "source": "resources/views/components/toast.blade.php",
-      "template": "<div class=\"sula-card border-s-4 border-s-sky-700 bg-sky-50/80 dark:bg-sky-950/30 p-4 text-sm\">...</div>",
-      "notes": "Calm semantic notice banner with 4px start hairline accent."
+      "template": "<div class=\"sula-card p-4 text-sm\">...</div>",
+      "notes": "Liquid Glass HUD notification toast and quiet inset grouped inline banner."
     }
   ]
 }

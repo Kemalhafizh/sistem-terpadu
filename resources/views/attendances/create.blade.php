@@ -66,13 +66,13 @@
                             <table class="min-w-full divide-y divide-gray-200">
                                 <thead class="bg-gray-50">
                                     <tr>
-                                        <th scope="col" class="px-6 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider w-16">No</th>
-                                        <th scope="col" class="px-6 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Nama Siswa</th>
-                                        <th scope="col" class="px-6 py-4 text-center text-xs font-black text-emerald-600 uppercase tracking-wider w-24">Hadir</th>
-                                        <th scope="col" class="px-6 py-4 text-center text-xs font-black text-blue-600 uppercase tracking-wider w-24">Sakit</th>
-                                        <th scope="col" class="px-6 py-4 text-center text-xs font-black text-amber-600 uppercase tracking-wider w-24">Izin</th>
-                                        <th scope="col" class="px-6 py-4 text-center text-xs font-black text-red-600 uppercase tracking-wider w-24">Alpa</th>
-                                        <th scope="col" class="px-6 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Keterangan</th>
+                                        <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal w-16">No</th>
+                                        <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal">Nama Siswa</th>
+                                        <th scope="col" class="px-6 py-4 text-center text-xs font-semibold text-emerald-600 tracking-normal w-24">Hadir</th>
+                                        <th scope="col" class="px-6 py-4 text-center text-xs font-semibold text-blue-600 tracking-normal w-24">Sakit</th>
+                                        <th scope="col" class="px-6 py-4 text-center text-xs font-semibold text-amber-600 tracking-normal w-24">Izin</th>
+                                        <th scope="col" class="px-6 py-4 text-center text-xs font-semibold text-red-600 tracking-normal w-24">Alpa</th>
+                                        <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal">Keterangan</th>
                                     </tr>
                                 </thead>
                                 <tbody class="bg-white divide-y divide-gray-200">
@@ -133,7 +133,7 @@
                         </div>
 
                         <div class="p-6 bg-gray-50 border-t border-gray-200 flex justify-end">
-                            <button type="submit" class="inline-flex items-center px-6 py-3 bg-primary-600 border border-transparent rounded-xl font-bold text-sm text-white uppercase tracking-widest hover:bg-primary-700 active:bg-primary-900 focus:outline-none focus:border-primary-900 focus:ring ring-primary-300 disabled:opacity-25 transition ease-in-out duration-150 shadow-md">
+                            <button type="submit" class="inline-flex items-center px-6 py-3 bg-primary-600 border border-transparent rounded-xl font-bold text-sm text-white tracking-normal hover:bg-primary-700 active:bg-primary-900 focus:outline-none focus:border-primary-900 focus:ring ring-primary-300 disabled:opacity-25 transition ease-in-out duration-150 shadow-md">
                                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                                 Simpan Data Presensi
                             </button>

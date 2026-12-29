@@ -2,9 +2,9 @@
 
 @section('content')
 <div class="space-y-6">
-    <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm flex justify-between items-center">
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm flex justify-between items-center">
         <div>
-            <h1 class="text-xl font-black text-gray-900 dark:text-white">Booking Slot Konsultasi Orang Tua: {{ $session->title }}</h1>
+            <h1 class="text-xl font-semibold text-gray-900 dark:text-white">Booking Slot Konsultasi Orang Tua: {{ $session->title }}</h1>
             <p class="text-xs text-gray-500 mt-1">Tanggal: {{ $session->date->format('d M Y') }} ({{ substr($session->start_time, 0, 5) }} - {{ substr($session->end_time, 0, 5) }} WIB)</p>
         </div>
         <a href="{{ route('growth.ptc.sessions') }}" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl font-bold text-xs">Kembali</a>
@@ -16,8 +16,8 @@
         @endif
     @endforeach
 
-    <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm p-6 overflow-x-auto">
-        <h3 class="text-base font-black text-gray-900 dark:text-white mb-4">Daftar Slot Waktu Konsultasi Guru</h3>
+    <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6 overflow-x-auto">
+        <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-4">Daftar Slot Waktu Konsultasi Guru</h3>
 
         <table class="w-full text-left text-sm text-gray-600 dark:text-gray-300">
             <thead class="bg-gray-50 dark:bg-gray-900 text-xs font-bold text-gray-400 uppercase">
@@ -32,7 +32,7 @@
                 @forelse($slots as $sl)
                 <tr>
                     <td class="py-3 px-4 font-bold text-gray-900 dark:text-white">{{ $sl->teacher->name }}</td>
-                    <td class="py-3 px-4 font-mono text-xs font-bold text-indigo-600">{{ substr($sl->start_time, 0, 5) }} - {{ substr($sl->end_time, 0, 5) }} WIB</td>
+                    <td class="py-3 px-4 font-mono text-xs font-bold text-primary-600">{{ substr($sl->start_time, 0, 5) }} - {{ substr($sl->end_time, 0, 5) }} WIB</td>
                     <td class="py-3 px-4">
                         <span class="px-2.5 py-1 text-xs font-bold rounded-lg uppercase
                             {{ $sl->status === 'available' ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-600' }}">
@@ -48,12 +48,12 @@
                                 <option value="{{ $child->user_id }}">{{ $child->user?->name }}</option>
                                 @endforeach
                             </select>
-                            <button type="submit" class="px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold">{{ __('Pesan') }} &rarr;</button>
+                            <button type="submit" class="px-3 py-1 bg-primary-600 hover:bg-primary-700 text-white rounded-lg text-xs font-bold">{{ __('Pesan') }} &rarr;</button>
                         </form>
                         @elseif($sl->status === 'booked' && (int) $sl->parent_id === auth()->id())
                         <form action="{{ route('growth.ptc.cancel_slot', $sl->id) }}" method="POST" class="inline">
                             @csrf
-                            <span class="text-xs font-bold text-indigo-600 mr-2">{{ __('Pesanan Anda: :name', ['name' => $sl->student?->name]) }}</span>
+                            <span class="text-xs font-bold text-primary-600 mr-2">{{ __('Pesanan Anda: :name', ['name' => $sl->student?->name]) }}</span>
                             <button type="submit" class="text-xs font-bold text-rose-600 hover:underline">{{ __('Batalkan') }}</button>
                         </form>
                         @elseif($sl->status === 'booked' && $children->isEmpty())

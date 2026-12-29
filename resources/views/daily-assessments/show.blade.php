@@ -5,11 +5,11 @@
                 {{ __('Detail Penilaian Harian') }}
             </h2>
             <div class="flex gap-2">
-                <a href="{{ route('daily-assessments.pdf', $assessment->id) }}" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-xl font-bold text-xs text-gray-700 uppercase tracking-widest bg-white hover:bg-gray-50 shadow-sm transition">
+                <a href="{{ route('daily-assessments.pdf', $assessment->id) }}" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-xl font-bold text-xs text-gray-700 tracking-normal bg-white hover:bg-gray-50 shadow-sm transition">
                     <svg class="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                     Unduh PDF
                 </a>
-                <a href="{{ route('daily-assessments.input-scores', $assessment->id) }}" class="inline-flex items-center px-4 py-2 bg-gray-900 border border-transparent rounded-xl font-bold text-xs text-white uppercase tracking-widest hover:bg-gray-800 transition shadow-md">
+                <a href="{{ route('daily-assessments.input-scores', $assessment->id) }}" class="inline-flex items-center px-4 py-2 bg-gray-900 border border-transparent rounded-xl font-bold text-xs text-white tracking-normal hover:bg-gray-800 transition shadow-md">
                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                     Edit Semua Nilai
                 </a>
@@ -34,28 +34,28 @@
                     
                     <div class="space-y-3 text-sm">
                         <div>
-                            <span class="text-gray-400 block text-xs font-semibold uppercase tracking-wider">Judul Penilaian</span>
+                            <span class="text-gray-400 block text-xs font-semibold tracking-normal">Judul Penilaian</span>
                             <span class="font-bold text-gray-800">{{ $assessment->title }}</span>
                         </div>
                         <div>
-                            <span class="text-gray-400 block text-xs font-semibold uppercase tracking-wider">Mata Pelajaran</span>
+                            <span class="text-gray-400 block text-xs font-semibold tracking-normal">Mata Pelajaran</span>
                             <span class="font-bold text-gray-800">{{ $assessment->subject->name }}</span>
                         </div>
                         <div>
-                            <span class="text-gray-400 block text-xs font-semibold uppercase tracking-wider">Kelas</span>
+                            <span class="text-gray-400 block text-xs font-semibold tracking-normal">Kelas</span>
                             <span class="font-bold text-gray-800">{{ $assessment->classroom->name }}</span>
                         </div>
                         <div>
-                            <span class="text-gray-400 block text-xs font-semibold uppercase tracking-wider">Tipe / Tanggal</span>
+                            <span class="text-gray-400 block text-xs font-semibold tracking-normal">Tipe / Tanggal</span>
                             <span class="font-bold text-gray-800 capitalize">{{ str_replace('_', ' ', $assessment->type) }} — {{ $assessment->assessment_date->isoFormat('D MMMM YYYY') }}</span>
                         </div>
                         <div>
-                            <span class="text-gray-400 block text-xs font-semibold uppercase tracking-wider">Nilai KKM (Passing Grade)</span>
+                            <span class="text-gray-400 block text-xs font-semibold tracking-normal">Nilai KKM (Passing Grade)</span>
                             <span class="font-bold text-primary-600 text-base">{{ number_format($kkm, 0) }}</span>
                         </div>
                         @if($assessment->description)
                             <div>
-                                <span class="text-gray-400 block text-xs font-semibold uppercase tracking-wider">Deskripsi / Materi</span>
+                                <span class="text-gray-400 block text-xs font-semibold tracking-normal">Deskripsi / Materi</span>
                                 <span class="text-gray-600 block leading-relaxed">{{ $assessment->description }}</span>
                             </div>
                         @endif
@@ -70,15 +70,15 @@
                         <div class="grid grid-cols-3 gap-4">
                             <div class="bg-gray-50 p-4 rounded-xl text-center">
                                 <span class="text-xs text-gray-400 block font-semibold">Rata-rata</span>
-                                <span class="text-2xl font-black text-gray-800">{{ $average }}</span>
+                                <span class="text-2xl font-semibold text-gray-800">{{ $average }}</span>
                             </div>
                             <div class="bg-emerald-50 p-4 rounded-xl text-center border border-emerald-100">
                                 <span class="text-xs text-emerald-600 block font-semibold">Lulus KKM</span>
-                                <span class="text-2xl font-black text-emerald-700">{{ $passedCount }}</span>
+                                <span class="text-2xl font-semibold text-emerald-700">{{ $passedCount }}</span>
                             </div>
                             <div class="bg-red-50 p-4 rounded-xl text-center border border-red-100">
                                 <span class="text-xs text-red-600 block font-semibold">Remedial</span>
-                                <span class="text-2xl font-black text-red-700">{{ $remedialCount }}</span>
+                                <span class="text-2xl font-semibold text-red-700">{{ $remedialCount }}</span>
                             </div>
                         </div>
 
@@ -102,14 +102,14 @@
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-50">
                             <tr>
-                                <th class="px-6 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider w-16">No</th>
-                                <th class="px-6 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Siswa</th>
-                                <th class="px-6 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider w-28">Nilai Awal</th>
-                                <th class="px-6 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider w-40">Status Remedial</th>
-                                <th class="px-6 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider w-32">Nilai Perbaikan</th>
-                                <th class="px-6 py-4 text-center text-xs font-black text-primary-600 uppercase tracking-wider w-32">Nilai Akhir</th>
-                                <th class="px-6 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Catatan</th>
-                                <th class="px-6 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider w-36">Aksi</th>
+                                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal w-16">No</th>
+                                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal">Siswa</th>
+                                <th class="px-6 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal w-28">Nilai Awal</th>
+                                <th class="px-6 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal w-40">Status Remedial</th>
+                                <th class="px-6 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal w-32">Nilai Perbaikan</th>
+                                <th class="px-6 py-4 text-center text-xs font-semibold text-primary-600 tracking-normal w-32">Nilai Akhir</th>
+                                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal">Catatan</th>
+                                <th class="px-6 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal w-36">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="bg-white divide-y divide-gray-200">
@@ -147,7 +147,7 @@
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-center">
                                         @if($finalScore !== null)
-                                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-black {{ $passed ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800' }}">
+                                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold {{ $passed ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800' }}">
                                                 {{ number_format($finalScore, 0) }}
                                             </span>
                                         @else

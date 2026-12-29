@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex justify-between items-center">
-            <h2 class="font-black text-2xl text-gray-800 leading-tight">
+            <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
                 {{ __('Executive Financial Intelligence') }}
             </h2>
             <div class="flex items-center space-x-3">
@@ -24,7 +24,7 @@
             
             <!-- Tab Navigasi -->
             <div class="bg-white p-2 rounded-2xl shadow-sm border border-gray-100 flex flex-wrap gap-2">
-                <a href="{{ route('finance.reports.executive') }}" class="px-4 py-2.5 rounded-xl text-xs font-black transition-all bg-emerald-50 text-emerald-700 shadow-sm">
+                <a href="{{ route('finance.reports.executive') }}" class="px-4 py-2.5 rounded-xl text-xs font-semibold transition-all bg-emerald-50 text-emerald-700 shadow-sm">
                      Ringkasan Eksekutif
                 </a>
                 <a href="{{ route('finance.reports.arrears') }}" class="px-4 py-2.5 rounded-xl text-xs font-bold transition-all text-gray-500 hover:text-gray-900 hover:bg-gray-50">
@@ -51,28 +51,28 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <!-- Total Projected -->
                 <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
-                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Total Target Pendapatan</p>
-                    <h3 class="text-2xl font-black text-gray-900">Rp {{ number_format($totalProjected, 0, ',', '.') }}</h3>
+                    <p class="text-[10px] font-semibold text-gray-400 tracking-normal mb-1">Total Target Pendapatan</p>
+                    <h3 class="text-2xl font-semibold text-gray-900">Rp {{ number_format($totalProjected, 0, ',', '.') }}</h3>
                     <p class="text-[10px] text-gray-400 mt-2 font-bold italic">Berdasarkan total tagihan terbit</p>
                 </div>
                 <!-- Total Collected -->
                 <div class="bg-emerald-600 p-6 rounded-[2rem] shadow-xl text-white">
-                    <p class="text-[10px] font-black text-emerald-100 uppercase tracking-widest mb-1">Dana Terkumpul (Cash In)</p>
-                    <h3 class="text-2xl font-black">Rp {{ number_format($totalCollected, 0, ',', '.') }}</h3>
+                    <p class="text-[10px] font-semibold text-emerald-100 tracking-normal mb-1">Dana Terkumpul (Cash In)</p>
+                    <h3 class="text-2xl font-semibold">Rp {{ number_format($totalCollected, 0, ',', '.') }}</h3>
                     <div class="mt-2 flex items-center text-[10px] font-bold">
                         <span class="px-2 py-0.5 bg-emerald-500 rounded-lg mr-2">{{ number_format($collectionRate, 1) }}% Efficiency</span>
                     </div>
                 </div>
                 <!-- Total Outstanding -->
                 <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
-                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Sisa Piutang (Arrears)</p>
-                    <h3 class="text-2xl font-black text-red-600">Rp {{ number_format($totalOutstanding, 0, ',', '.') }}</h3>
+                    <p class="text-[10px] font-semibold text-gray-400 tracking-normal mb-1">Sisa Piutang (Arrears)</p>
+                    <h3 class="text-2xl font-semibold text-red-600">Rp {{ number_format($totalOutstanding, 0, ',', '.') }}</h3>
                     <p class="text-[10px] text-red-400 mt-2 font-bold italic">Menunggu pembayaran</p>
                 </div>
                 <!-- Status -->
                 <div class="bg-gray-900 p-6 rounded-[2rem] shadow-sm text-white">
-                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Kesehatan Finansial</p>
-                    <h3 class="text-2xl font-black {{ $collectionRate > 80 ? 'text-emerald-400' : 'text-amber-400' }}">
+                    <p class="text-[10px] font-semibold text-gray-400 tracking-normal mb-1">Kesehatan Finansial</p>
+                    <h3 class="text-2xl font-semibold {{ $collectionRate > 80 ? 'text-emerald-400' : 'text-amber-400' }}">
                         {{ $collectionRate > 80 ? 'Sangat Sehat' : ($collectionRate > 50 ? 'Stabil' : 'Perlu Atensi') }}
                     </h3>
                     <p class="text-[10px] text-gray-500 mt-2 font-bold italic tracking-tighter">Berdasarkan rasio kolektabilitas</p>
@@ -82,7 +82,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <!-- Monthly Trend Chart -->
                 <div class="lg:col-span-2 bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100">
-                    <h4 class="text-lg font-black text-gray-800 mb-8 flex items-center">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-8 flex items-center">
                         <span class="w-2 h-6 bg-primary-600 rounded-full mr-3"></span> Tren Pendapatan Bulanan
                     </h4>
                     <div class="h-64">
@@ -92,7 +92,7 @@
 
                 <!-- Arrears by Class -->
                 <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100">
-                    <h4 class="text-lg font-black text-gray-800 mb-6 flex items-center">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-6 flex items-center">
                         <span class="w-2 h-6 bg-red-500 rounded-full mr-3"></span> Tunggakan per Kelas
                     </h4>
                     <div class="space-y-5">
@@ -121,18 +121,18 @@
             <!-- Top Debtors Table -->
             <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
                 <div class="p-8 border-b border-gray-50 flex justify-between items-center">
-                    <h4 class="text-lg font-black text-gray-800 flex items-center">
+                    <h4 class="text-lg font-semibold text-gray-800 flex items-center">
                         <span class="w-2 h-6 bg-amber-500 rounded-full mr-3"></span> 10 Penunggak Terbesar
                     </h4>
-                    <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Memerlukan Penanganan Segera</span>
+                    <span class="text-xs font-bold text-gray-400 tracking-normal">Memerlukan Penanganan Segera</span>
                 </div>
                 <table class="w-full text-left">
                     <thead class="bg-gray-50/50">
                         <tr>
-                            <th class="px-8 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Nama Siswa</th>
-                            <th class="px-8 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Kelas</th>
-                            <th class="px-8 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Total Tunggakan</th>
-                            <th class="px-8 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest text-right">Aksi</th>
+                            <th class="px-8 py-4 text-[10px] font-semibold text-gray-400 tracking-normal">Nama Siswa</th>
+                            <th class="px-8 py-4 text-[10px] font-semibold text-gray-400 tracking-normal">Kelas</th>
+                            <th class="px-8 py-4 text-[10px] font-semibold text-gray-400 tracking-normal">Total Tunggakan</th>
+                            <th class="px-8 py-4 text-[10px] font-semibold text-gray-400 tracking-normal text-right">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-50">
@@ -146,10 +146,10 @@
                                     <span class="text-sm font-bold text-gray-600">{{ $debtor['student']?->classroom?->name ?? 'N/A' }}</span>
                                 </td>
                                 <td class="px-8 py-5">
-                                    <span class="text-sm font-black text-red-600">Rp {{ number_format($debtor['outstanding'], 0, ',', '.') }}</span>
+                                    <span class="text-sm font-semibold text-red-600">Rp {{ number_format($debtor['outstanding'], 0, ',', '.') }}</span>
                                 </td>
                                 <td class="px-8 py-5 text-right">
-                                    <a href="{{ route('finance.billings.index', ['student_id' => $debtor['student']->id]) }}" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl text-[10px] font-black uppercase hover:bg-primary-600 hover:text-white transition-all">Detail Tagihan</a>
+                                    <a href="{{ route('finance.billings.index', ['student_id' => $debtor['student']->id]) }}" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl text-[10px] font-semibold uppercase hover:bg-primary-600 hover:text-white transition-all">Detail Tagihan</a>
                                 </td>
                             </tr>
                         @empty

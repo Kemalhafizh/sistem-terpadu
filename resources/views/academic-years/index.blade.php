@@ -4,7 +4,7 @@
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 {{ __('Master Tahun Ajaran & Semester') }}
             </h2>
-            <a href="{{ route('academic-years.create') }}" class="inline-flex items-center px-4 py-2 bg-primary-600 border border-transparent rounded-lg font-semibold text-xs text-white uppercase tracking-widest hover:bg-primary-700 active:bg-primary-900 focus:outline-none focus:border-primary-900 focus:ring ring-primary-300 disabled:opacity-25 transition ease-in-out duration-150">
+            <a href="{{ route('academic-years.create') }}" class="inline-flex items-center px-4 py-2 bg-primary-600 border border-transparent rounded-lg font-semibold text-xs text-white tracking-normal hover:bg-primary-700 active:bg-primary-900 focus:outline-none focus:border-primary-900 focus:ring ring-primary-300 disabled:opacity-25 transition ease-in-out duration-150">
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                 Tambah Periode
             </a>
@@ -34,11 +34,11 @@
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-50">
                             <tr>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tahun Pelajaran</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Semester</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Durasi</th>
-                                <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 tracking-normal">Tahun Pelajaran</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 tracking-normal">Semester</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 tracking-normal">Durasi</th>
+                                <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 tracking-normal">Status</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 tracking-normal">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="bg-white divide-y divide-gray-100">
@@ -75,7 +75,7 @@
                                             </form>
                                         @endif
                                         @if($period)
-                                            <a href="{{ route('academic-years.edit', $period) }}" class="text-indigo-600 hover:text-indigo-900 mr-3">Edit</a>
+                                            <a href="{{ route('academic-years.edit', $period) }}" class="text-primary-600 hover:text-primary-900 mr-3">Edit</a>
                                             <form action="{{ route('academic-years.destroy', $period) }}" method="POST" class="inline">
                                                 @csrf
                                                 @method('DELETE')

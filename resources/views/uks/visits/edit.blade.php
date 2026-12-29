@@ -9,10 +9,10 @@
                 </span>
             </a>
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight">
                     {{ __('Edit Kunjungan UKS') }}
                 </h2>
-                <p class="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-1 uppercase tracking-wider">{{ mb_strtoupper(school_short_name()) }} • UPDATE MEDIS SISWA</p>
+                <p class="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-1 tracking-normal">{{ mb_strtoupper(school_short_name()) }} • UPDATE MEDIS SISWA</p>
             </div>
         </div>
     </x-slot>
@@ -77,7 +77,7 @@
                     <!-- LEFT COLUMN: Student Profile & Vital Info (1/3) -->
                     <div class="space-y-6">
                         <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50">
-                            <h4 class="text-base font-black text-gray-900 dark:text-white flex items-center mb-6">
+                            <h4 class="text-base font-semibold text-gray-900 dark:text-white flex items-center mb-6">
                                 <span class="w-2 h-5 bg-teal-600 rounded-full mr-3"></span>
                                 1. Identitas Siswa Sakit
                             </h4>
@@ -85,7 +85,7 @@
                             <div class="space-y-6">
                                 <!-- Student Selection -->
                                 <div class="space-y-2">
-                                    <x-input-label for="student_id" value="Pilih Siswa *" class="text-xs font-black uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
+                                    <x-input-label for="student_id" value="Pilih Siswa *" class="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
                                     <select name="student_id" id="student_id" x-model="studentId" @change="updateStudent" required
                                             class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2.5 text-sm focus:border-teal-500 focus:ring-teal-500 dark:text-gray-300">
                                         <option value="">-- Pilih Siswa Aktif --</option>
@@ -105,7 +105,7 @@
                                             <span class="text-teal-700 dark:text-teal-400" x-text="selectedStudent.classroom"></span>
                                         </div>
                                         <hr class="border-teal-100 dark:border-teal-900/30">
-                                        <p class="text-[10px] font-bold text-teal-600 dark:text-teal-500 uppercase tracking-widest leading-relaxed">
+                                        <p class="text-[10px] font-bold text-teal-600 dark:text-teal-500 tracking-normal leading-relaxed">
                                             Data golongan darah dan alergi di bawah ini dapat diperbarui dan akan disimpan permanen ke database siswa.
                                         </p>
                                     </div>
@@ -113,7 +113,7 @@
 
                                 <!-- Blood Type (Stops to edit) -->
                                 <div class="space-y-2">
-                                    <x-input-label for="blood_type" value="Golongan Darah" class="text-xs font-black uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
+                                    <x-input-label for="blood_type" value="Golongan Darah" class="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
                                     <select name="blood_type" id="blood_type" x-model="bloodType" disabled
                                             class="w-full bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2.5 text-sm dark:text-gray-500">
                                         <option value="">Belum Diketahui</option>
@@ -126,7 +126,7 @@
 
                                 <!-- Allergies (Stops to edit) -->
                                 <div class="space-y-2">
-                                    <x-input-label for="allergies" value="Riwayat Alergi Siswa" class="text-xs font-black uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
+                                    <x-input-label for="allergies" value="Riwayat Alergi Siswa" class="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
                                     <textarea name="allergies" id="allergies" x-model="allergies" rows="3" placeholder="Tulis alergi obat, makanan, dll..." readonly
                                               class="w-full bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm dark:text-gray-500"></textarea>
                                 </div>
@@ -137,7 +137,7 @@
                     <!-- RIGHT COLUMN: Medical Records & Treatment (2/3) -->
                     <div class="lg:col-span-2 space-y-6">
                         <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
-                            <h4 class="text-base font-black text-gray-900 dark:text-white flex items-center">
+                            <h4 class="text-base font-semibold text-gray-900 dark:text-white flex items-center">
                                 <span class="w-2 h-5 bg-teal-600 rounded-full mr-3"></span>
                                 2. Keluhan & Tindakan Medis
                             </h4>
@@ -145,7 +145,7 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <!-- Visit Time -->
                                 <div class="space-y-2">
-                                    <x-input-label for="visit_time" value="Waktu Masuk UKS *" class="text-xs font-black uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
+                                    <x-input-label for="visit_time" value="Waktu Masuk UKS *" class="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
                                     <input type="datetime-local" name="visit_time" id="visit_time" required
                                            value="{{ old('visit_time', \Carbon\Carbon::parse($visit->visit_time)->format('Y-m-d\TH:i')) }}"
                                            class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm focus:border-teal-500 focus:ring-teal-500 dark:text-gray-300">
@@ -153,7 +153,7 @@
 
                                 <!-- Leave Time -->
                                 <div class="space-y-2">
-                                    <x-input-label for="leave_time" value="Waktu Keluar UKS" class="text-xs font-black uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
+                                    <x-input-label for="leave_time" value="Waktu Keluar UKS" class="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
                                     <input type="datetime-local" name="leave_time" id="leave_time"
                                            value="{{ old('leave_time', $visit->leave_time ? \Carbon\Carbon::parse($visit->leave_time)->format('Y-m-d\TH:i') : '') }}"
                                            class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm focus:border-teal-500 focus:ring-teal-500 dark:text-gray-300">
@@ -161,7 +161,7 @@
 
                                 <!-- Severity -->
                                 <div class="space-y-2">
-                                    <x-input-label for="severity" value="Tingkat Keparahan *" class="text-xs font-black uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
+                                    <x-input-label for="severity" value="Tingkat Keparahan *" class="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
                                     <select name="severity" id="severity" required
                                             class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2.5 text-sm focus:border-teal-500 focus:ring-teal-500 dark:text-gray-300">
                                         <option value="ringan" {{ old('severity', $visit->severity) === 'ringan' ? 'selected' : '' }}>Ringan (Bisa segera kembali belajar)</option>
@@ -172,7 +172,7 @@
 
                                 <!-- Disposition -->
                                 <div class="space-y-2">
-                                    <x-input-label for="disposition" value="Tindakan / Disposisi *" class="text-xs font-black uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
+                                    <x-input-label for="disposition" value="Tindakan / Disposisi *" class="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
                                     <select name="disposition" id="disposition" required
                                             class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2.5 text-sm focus:border-teal-500 focus:ring-teal-500 dark:text-gray-300">
                                         <option value="istirahat_uks" {{ old('disposition', $visit->disposition) === 'istirahat_uks' ? 'selected' : '' }}>Istirahat di UKS</option>
@@ -184,7 +184,7 @@
 
                                 <!-- Complaint -->
                                 <div class="md:col-span-2 space-y-2">
-                                    <x-input-label for="complaint" value="Keluhan Utama *" class="text-xs font-black uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
+                                    <x-input-label for="complaint" value="Keluhan Utama *" class="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
                                     <input type="text" name="complaint" id="complaint" required placeholder="Contoh: Sakit perut melilit, Demam tinggi, Pusing"
                                            value="{{ old('complaint', $visit->complaint) }}"
                                            class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm focus:border-teal-500 focus:ring-teal-500 dark:text-gray-300">
@@ -192,21 +192,21 @@
 
                                 <!-- Diagnosis -->
                                 <div class="md:col-span-2 space-y-2">
-                                    <x-input-label for="diagnosis" value="Diagnosis Sementara" class="text-xs font-black uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
+                                    <x-input-label for="diagnosis" value="Diagnosis Sementara" class="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
                                     <textarea name="diagnosis" id="diagnosis" rows="2" placeholder="Contoh: Dispepsia (sakit maag), Kelelahan ekstrem, Febris hari pertama" 
                                               class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm focus:border-teal-500 focus:ring-teal-500 dark:text-gray-300">{{ old('diagnosis', $visit->diagnosis) }}</textarea>
                                 </div>
 
                                 <!-- Treatment -->
                                 <div class="md:col-span-2 space-y-2">
-                                    <x-input-label for="treatment" value="Tindakan yang Diberikan" class="text-xs font-black uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
+                                    <x-input-label for="treatment" value="Tindakan yang Diberikan" class="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
                                     <textarea name="treatment" id="treatment" rows="2" placeholder="Contoh: Kompres dahi dengan es, Istirahat berbaring, Minum teh hangat" 
                                               class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm focus:border-teal-500 focus:ring-teal-500 dark:text-gray-300">{{ old('treatment', $visit->treatment) }}</textarea>
                                 </div>
 
                                 <!-- Notes -->
                                 <div class="md:col-span-2 space-y-2">
-                                    <x-input-label for="notes" value="Catatan Tambahan Petugas" class="text-xs font-black uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
+                                    <x-input-label for="notes" value="Catatan Tambahan Petugas" class="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500 tracking-wider" />
                                     <textarea name="notes" id="notes" rows="2" placeholder="Tulis pesan internal atau koordinasi guru piket..." 
                                               class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm focus:border-teal-500 focus:ring-teal-500 dark:text-gray-300">{{ old('notes', $visit->notes) }}</textarea>
                                 </div>
@@ -216,11 +216,11 @@
                         <!-- MEDICINES SECTION: Multi-row selector (AlpineJS) -->
                         <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700/50 space-y-6">
                             <div class="flex justify-between items-center">
-                                <h4 class="text-base font-black text-gray-900 dark:text-white flex items-center">
+                                <h4 class="text-base font-semibold text-gray-900 dark:text-white flex items-center">
                                     <span class="w-2 h-5 bg-teal-600 rounded-full mr-3"></span>
                                     3. Pemberian Obat Inventaris (Opsional)
                                 </h4>
-                                <button type="button" @click="rows.push({id: '', quantity: 1})" class="inline-flex items-center px-3 py-1.5 bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/40 dark:hover:bg-teal-900/60 text-teal-600 dark:text-teal-400 border border-teal-200/50 dark:border-teal-900/30 rounded-xl text-xs font-black uppercase tracking-wider transition-all">
+                                <button type="button" @click="rows.push({id: '', quantity: 1})" class="inline-flex items-center px-3 py-1.5 bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/40 dark:hover:bg-teal-900/60 text-teal-600 dark:text-teal-400 border border-teal-200/50 dark:border-teal-900/30 rounded-xl text-xs font-semibold tracking-normal transition-all">
                                     <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4"></path>
                                     </svg>
@@ -228,7 +228,7 @@
                                 </button>
                             </div>
 
-                            <p class="text-xs text-gray-400 dark:text-gray-500 font-bold leading-relaxed uppercase tracking-wider">
+                            <p class="text-xs text-gray-400 dark:text-gray-500 font-bold leading-relaxed tracking-normal">
                                 Stok obat di inventaris akan berkurang secara otomatis ketika form disimpan.
                             </p>
 
@@ -251,13 +251,13 @@
                                         <div class="w-full sm:w-32 flex items-center gap-2">
                                             <input type="number" :name="`medicines[${index}][quantity]`" x-model.number="row.quantity" min="1" placeholder="Qty"
                                                    class="w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 text-sm focus:border-teal-500 focus:ring-teal-500 dark:text-gray-300 text-center">
-                                            <span class="text-xs text-gray-400 dark:text-gray-500 font-bold shrink-0 uppercase tracking-widest">Pcs</span>
+                                            <span class="text-xs text-gray-400 dark:text-gray-500 font-bold shrink-0 tracking-normal">Pcs</span>
                                         </div>
 
                                         <!-- Stock warning indicator -->
                                         <div class="flex items-center gap-2 shrink-0">
                                             <template x-if="row.id && row.quantity > getAvailableStock(row.id)">
-                                                <span class="text-[10px] font-black text-red-500 dark:text-red-400 uppercase tracking-wider bg-red-50 dark:bg-red-950/30 border border-red-200/50 px-2 py-1 rounded">Stok Tidak Cukup!</span>
+                                                <span class="text-[10px] font-semibold text-red-500 dark:text-red-400 tracking-normal bg-red-50 dark:bg-red-950/30 border border-red-200/50 px-2 py-1 rounded">Stok Tidak Cukup!</span>
                                             </template>
                                             
                                             <button type="button" @click="rows.splice(index, 1)" class="p-2 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/20 hover:border-red-200 dark:hover:border-red-900 text-red-500 transition-all">
@@ -273,10 +273,10 @@
 
                         <!-- Form submission bar -->
                         <div class="flex justify-end gap-3 pt-4">
-                            <a href="{{ route('uks.visits.index') }}" class="px-6 py-3 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-black uppercase tracking-wider transition-all">
+                            <a href="{{ route('uks.visits.index') }}" class="px-6 py-3 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-semibold tracking-normal transition-all">
                                 Batal
                             </a>
-                            <button type="submit" class="px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-teal-600/15">
+                            <button type="submit" class="px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all shadow-md shadow-teal-600/15">
                                 Simpan Perubahan
                             </button>
                         </div>

@@ -7,9 +7,9 @@
 
     <div class="py-8 max-w-4xl mx-auto">
         <!-- Welcome Card -->
-        <div class="bg-gradient-to-r from-primary-900 to-indigo-900 rounded-[2rem] p-8 text-white relative overflow-hidden shadow-xl mb-8">
+        <div class="bg-gradient-to-r from-primary-900 to-primary-900 rounded-[2rem] p-8 text-white relative overflow-hidden shadow-xl mb-8">
             <div class="relative z-10">
-                <h3 class="text-2xl font-black mb-2">Halo, {{ $alumni->student->user->name }}!</h3>
+                <h3 class="text-2xl font-semibold mb-2">Halo, {{ $alumni->student->user->name }}!</h3>
                 <p class="text-primary-100 text-sm max-w-2xl leading-relaxed">
                     Terima kasih telah berkontribusi untuk kemajuan almamater tercinta. Tracer study ini bertujuan untuk melacak serapan lulusan, keselarasan kurikulum, serta mendapatkan masukan berharga dari Anda demi perbaikan Sistem Terpadu {{ school_short_name() }}.
                 </p>
@@ -46,7 +46,7 @@
 
                 <!-- Aktivitas Saat Ini -->
                 <div class="space-y-4">
-                    <label class="block text-sm font-black text-gray-700 dark:text-gray-300 uppercase tracking-widest">
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 tracking-normal">
                         Aktivitas Saat Ini <span class="text-red-500">*</span>
                     </label>
                     <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
@@ -86,14 +86,14 @@
                 <div x-show="activity === 'work' || activity === 'entrepreneur'" 
                      x-transition:enter="transition ease-out duration-300 transform opacity-0 -translate-y-4"
                      x-transition:enter-end="opacity-100 translate-y-0"
-                     class="space-y-6 bg-gray-50/50 dark:bg-gray-900/30 p-6 rounded-3xl border border-gray-100 dark:border-gray-700">
+                     class="space-y-6 bg-gray-50/50 dark:bg-gray-900/30 p-6 rounded-2xl border border-gray-100 dark:border-gray-700">
                     
-                    <h4 class="text-sm font-black text-primary-600 dark:text-primary-400 uppercase tracking-widest mb-4">Informasi Pekerjaan / Wirausaha</h4>
+                    <h4 class="text-sm font-semibold text-primary-600 dark:text-primary-400 tracking-normal mb-4">Informasi Pekerjaan / Wirausaha</h4>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <!-- Nama Perusahaan / Instansi -->
                         <div class="space-y-2">
-                            <label class="block text-xs font-black text-gray-500 uppercase tracking-wider">Nama Perusahaan / Bisnis <span class="text-red-500">*</span></label>
+                            <label class="block text-xs font-semibold text-gray-500 tracking-normal">Nama Perusahaan / Bisnis <span class="text-red-500">*</span></label>
                             <input type="text" name="institution_name" value="{{ old('institution_name', $existingResponse?->alumni?->institution_name) }}"
                                    class="w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500"
                                    placeholder="Contoh: PT Telkom Indonesia / Coffee Shop Jaya">
@@ -104,7 +104,7 @@
 
                         <!-- Jabatan / Posisi -->
                         <div class="space-y-2">
-                            <label class="block text-xs font-black text-gray-500 uppercase tracking-wider">Jabatan / Posisi Pekerjaan <span class="text-red-500">*</span></label>
+                            <label class="block text-xs font-semibold text-gray-500 tracking-normal">Jabatan / Posisi Pekerjaan <span class="text-red-500">*</span></label>
                             <input type="text" name="job_title" value="{{ old('job_title', $existingResponse?->job_title) }}"
                                    class="w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500"
                                    placeholder="Contoh: Junior Developer / Owner">
@@ -115,7 +115,7 @@
 
                         <!-- Rentang Gaji -->
                         <div class="space-y-2 md:col-span-2">
-                            <label class="block text-xs font-black text-gray-500 uppercase tracking-wider">Rentang Pendapatan Bulanan <span class="text-red-500">*</span></label>
+                            <label class="block text-xs font-semibold text-gray-500 tracking-normal">Rentang Pendapatan Bulanan <span class="text-red-500">*</span></label>
                             <select name="salary_range" class="w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500">
                                 <option value="">Pilih Rentang Gaji</option>
                                 <option value="< 3M" {{ old('salary_range', $existingResponse?->salary_range) === '< 3M' ? 'selected' : '' }}>< Rp 3.000.000,-</option>
@@ -134,14 +134,14 @@
                 <div x-show="activity === 'study'" 
                      x-transition:enter="transition ease-out duration-300 transform opacity-0 -translate-y-4"
                      x-transition:enter-end="opacity-100 translate-y-0"
-                     class="space-y-6 bg-gray-50/50 dark:bg-gray-900/30 p-6 rounded-3xl border border-gray-100 dark:border-gray-700">
+                     class="space-y-6 bg-gray-50/50 dark:bg-gray-900/30 p-6 rounded-2xl border border-gray-100 dark:border-gray-700">
                     
-                    <h4 class="text-sm font-black text-primary-600 dark:text-primary-400 uppercase tracking-widest mb-4">Informasi Pendidikan Tinggi</h4>
+                    <h4 class="text-sm font-semibold text-primary-600 dark:text-primary-400 tracking-normal mb-4">Informasi Pendidikan Tinggi</h4>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <!-- Nama Perguruan Tinggi -->
                         <div class="space-y-2">
-                            <label class="block text-xs font-black text-gray-500 uppercase tracking-wider">Nama Perguruan Tinggi / Universitas <span class="text-red-500">*</span></label>
+                            <label class="block text-xs font-semibold text-gray-500 tracking-normal">Nama Perguruan Tinggi / Universitas <span class="text-red-500">*</span></label>
                             <input type="text" name="institution_name" value="{{ old('institution_name', $existingResponse?->alumni?->institution_name) }}"
                                    class="w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500"
                                    placeholder="Contoh: Universitas Indonesia / ITB">
@@ -152,7 +152,7 @@
 
                         <!-- Jurusan / Program Studi -->
                         <div class="space-y-2">
-                            <label class="block text-xs font-black text-gray-500 uppercase tracking-wider">Program Studi / Jurusan <span class="text-red-500">*</span></label>
+                            <label class="block text-xs font-semibold text-gray-500 tracking-normal">Program Studi / Jurusan <span class="text-red-500">*</span></label>
                             <input type="text" name="study_major" value="{{ old('study_major', $existingResponse?->study_major) }}"
                                    class="w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500"
                                    placeholder="Contoh: Teknik Informatika / Sastra Arab">
@@ -165,12 +165,12 @@
 
                 <!-- Evaluasi & Masukan -->
                 <div class="space-y-6 border-t border-gray-100 dark:border-gray-700 pt-8">
-                    <h3 class="text-sm font-black text-gray-700 dark:text-gray-300 uppercase tracking-widest">Evaluasi & Kepuasan Layanan</h3>
+                    <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 tracking-normal">Evaluasi & Kepuasan Layanan</h3>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <!-- Keselarasan Kurikulum -->
-                        <div class="space-y-3 bg-gray-50/50 dark:bg-gray-900/30 p-6 rounded-3xl border border-gray-100 dark:border-gray-700 flex flex-col justify-center">
-                            <label class="block text-xs font-black text-gray-500 uppercase tracking-wider mb-2">Relevansi Kurikulum Sekolah</label>
+                        <div class="space-y-3 bg-gray-50/50 dark:bg-gray-900/30 p-6 rounded-2xl border border-gray-100 dark:border-gray-700 flex flex-col justify-center">
+                            <label class="block text-xs font-semibold text-gray-500 tracking-normal mb-2">Relevansi Kurikulum Sekolah</label>
                             <p class="text-xs text-gray-400 mb-4 leading-relaxed">
                                 Sejauh mana pengetahuan dan keterampilan yang Anda peroleh di sekolah relevan dengan aktivitas Anda saat ini?
                             </p>
@@ -187,13 +187,13 @@
                                         </svg>
                                     </button>
                                 </template>
-                                <span class="text-sm font-black text-gray-500 ml-4" x-text="relevance + ' / 5'"></span>
+                                <span class="text-sm font-semibold text-gray-500 ml-4" x-text="relevance + ' / 5'"></span>
                             </div>
                         </div>
 
                         <!-- Skor Kepuasan Sekolah -->
-                        <div class="space-y-3 bg-gray-50/50 dark:bg-gray-900/30 p-6 rounded-3xl border border-gray-100 dark:border-gray-700 flex flex-col justify-center">
-                            <label class="block text-xs font-black text-gray-500 uppercase tracking-wider mb-2">Skor Kepuasan terhadap Sekolah</label>
+                        <div class="space-y-3 bg-gray-50/50 dark:bg-gray-900/30 p-6 rounded-2xl border border-gray-100 dark:border-gray-700 flex flex-col justify-center">
+                            <label class="block text-xs font-semibold text-gray-500 tracking-normal mb-2">Skor Kepuasan terhadap Sekolah</label>
                             <p class="text-xs text-gray-400 mb-4 leading-relaxed">
                                 Secara keseluruhan, seberapa puas Anda dengan pelayanan akademik, pembinaan akhlak, dan fasilitas sekolah selama menempuh studi?
                             </p>
@@ -210,14 +210,14 @@
                                         </svg>
                                     </button>
                                 </template>
-                                <span class="text-sm font-black text-gray-500 ml-4" x-text="satisfaction + ' / 5'"></span>
+                                <span class="text-sm font-semibold text-gray-500 ml-4" x-text="satisfaction + ' / 5'"></span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Saran/Masukan -->
                     <div class="space-y-2">
-                        <label class="block text-xs font-black text-gray-500 uppercase tracking-wider">Saran & Umpan Balik untuk Kurikulum/Fasilitas Sekolah</label>
+                        <label class="block text-xs font-semibold text-gray-500 tracking-normal">Saran & Umpan Balik untuk Kurikulum/Fasilitas Sekolah</label>
                         <textarea name="suggestions" rows="4"
                                   class="w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl text-sm focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500"
                                   placeholder="Berikan masukan konstruktif Anda di sini (misal: penambahan materi teknologi terbaru, bimbingan karir yang lebih intensif, dll)...">{{ old('suggestions', $existingResponse?->suggestions) }}</textarea>
@@ -229,7 +229,7 @@
 
                 <!-- Submit Button -->
                 <div class="flex justify-end pt-4 border-t border-gray-100 dark:border-gray-700">
-                    <button type="submit" class="px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white rounded-2xl text-sm font-black shadow-lg shadow-primary-900/10 transition-all active:scale-95">
+                    <button type="submit" class="px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white rounded-2xl text-sm font-semibold shadow-lg shadow-primary-900/10 transition-all active:scale-95">
                         SIMPAN KUESIONER TRACER
                     </button>
                 </div>

@@ -5,11 +5,11 @@
             subtitle="Catatan notulensi resmi, daftar hadir peserta rapat, dan action item tindak lanjut hasil rapat sekolah."
         >
             <x-slot name="actions">
-                <a href="{{ route('meeting-notes.tracker') }}" class="px-4 py-2.5 bg-indigo-50 hover:bg-indigo-700 text-indigo-700 hover:text-white border border-indigo-200 dark:border-indigo-900/40 rounded-lg font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-xs">
+                <a href="{{ route('meeting-notes.tracker') }}" class="px-4 py-2.5 bg-primary-50 hover:bg-primary-700 text-primary-700 hover:text-white border border-primary-200 dark:border-primary-900/40 rounded-lg font-bold text-xs tracking-normal transition-all flex items-center gap-1.5 shadow-xs">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"></path></svg>
                     Action Item Tracker
                 </a>
-                <a href="{{ route('meeting-notes.create') }}" class="px-4 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-lg font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-xs">
+                <a href="{{ route('meeting-notes.create') }}" class="px-4 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-lg font-bold text-xs tracking-normal transition-all flex items-center gap-1.5 shadow-xs">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                     Buat Notulensi
                 </a>
@@ -24,12 +24,12 @@
             <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-xs border border-gray-200 dark:border-slate-700/80">
                 <form action="{{ route('meeting-notes.index') }}" method="GET" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest mb-1.5">Pencarian</label>
+                        <label class="block text-[10px] font-semibold text-gray-400 dark:text-slate-400 tracking-normal mb-1.5">Pencarian</label>
                         <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari judul, lokasi..." class="w-full text-xs font-bold rounded-lg border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:border-primary-500 focus:ring-primary-500 py-2 px-3">
                     </div>
 
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest mb-1.5">Jenis Rapat</label>
+                        <label class="block text-[10px] font-semibold text-gray-400 dark:text-slate-400 tracking-normal mb-1.5">Jenis Rapat</label>
                         <select name="type" class="w-full text-xs font-bold rounded-lg border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:border-primary-500 focus:ring-primary-500 py-2 px-3">
                             <option value="">Semua Jenis</option>
                             @foreach($types as $type)
@@ -42,7 +42,7 @@
 
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label class="block text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest mb-1.5">Bulan</label>
+                            <label class="block text-[10px] font-semibold text-gray-400 dark:text-slate-400 tracking-normal mb-1.5">Bulan</label>
                             <select name="month" class="w-full text-xs font-bold rounded-lg border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:border-primary-500 focus:ring-primary-500 py-2 px-3">
                                 <option value="">Semua</option>
                                 @foreach($monthsList as $num => $name)
@@ -53,7 +53,7 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest mb-1.5">Tahun</label>
+                            <label class="block text-[10px] font-semibold text-gray-400 dark:text-slate-400 tracking-normal mb-1.5">Tahun</label>
                             <select name="year" class="w-full text-xs font-bold rounded-lg border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:border-primary-500 focus:ring-primary-500 py-2 px-3">
                                 <option value="">Semua</option>
                                 @foreach($yearsList as $yr)
@@ -66,7 +66,7 @@
                     </div>
 
                     <div class="flex gap-2">
-                        <button type="submit" class="flex-1 py-2 bg-gray-800 dark:bg-slate-700 hover:bg-gray-700 text-white rounded-lg font-bold text-xs uppercase tracking-wider transition-all shadow-xs py-2 px-4 border border-transparent">
+                        <button type="submit" class="flex-1 py-2 bg-gray-800 dark:bg-slate-700 hover:bg-gray-700 text-white rounded-lg font-bold text-xs tracking-normal transition-all shadow-xs py-2 px-4 border border-transparent">
                             Filter
                         </button>
                         @if(request()->anyFilled(['search', 'type', 'month']))
@@ -99,7 +99,7 @@
                 @foreach ($meetingNotes as $note)
                     @php
                         $typeColors = [
-                            'rapat_guru' => 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-900/30',
+                            'rapat_guru' => 'bg-primary-50 text-primary-700 border-primary-200 dark:bg-primary-950/40 dark:text-primary-300 dark:border-primary-900/30',
                             'rapat_osis' => 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-900/30',
                             'rapat_wali_murid' => 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-900/30',
                             'rapat_yayasan' => 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-900/30',
@@ -124,7 +124,7 @@
                             </div>
                         </td>
                         <td class="py-4 px-6">
-                            <span class="px-2.5 py-0.5 rounded-md text-[9px] font-extrabold border uppercase tracking-wider {{ $colorClass }}">
+                            <span class="px-2.5 py-0.5 rounded-md text-[9px] font-semibold border tracking-normal {{ $colorClass }}">
                                 {{ str_replace('_', ' ', $note->type) }}
                             </span>
                         </td>
@@ -146,7 +146,7 @@
                             @if($actionCount > 0)
                                 <div class="flex items-center gap-1.5">
                                     <span>{{ $completedCount }}/{{ $actionCount }}</span>
-                                    <span class="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md border {{ $completedCount == $actionCount ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-900/30' : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-900/30' }}">
+                                    <span class="text-[9px] font-semibold tracking-normal px-1.5 py-0.5 rounded-md border {{ $completedCount == $actionCount ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-900/30' : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-900/30' }}">
                                         {{ $completedCount == $actionCount ? 'Selesai' : 'Pending' }}
                                     </span>
                                 </div>

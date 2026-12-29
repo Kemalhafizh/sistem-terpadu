@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="font-extrabold text-2xl text-slate-900 dark:text-white tracking-tight leading-tight">
+            <h2 class="font-semibold text-2xl text-slate-900 dark:text-white tracking-tight leading-tight">
                 Outgoing Webhooks &amp; Sinkronisasi Yayasan
             </h2>
             <a href="{{ route('admin.integrations.index') }}" class="inline-flex items-center px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
@@ -154,22 +154,22 @@
                     <form method="POST" action="{{ route('admin.integrations.webhooks.store') }}" class="space-y-4 text-sm text-slate-700 dark:text-slate-200">
                         @csrf
                         <div>
-                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">Nama Webhook</label>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 tracking-normal mb-1.5">Nama Webhook</label>
                             <input type="text" name="name" required placeholder="Sync Yayasan Baru" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl py-2.5 px-3 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-cyan-500">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">Endpoint URL</label>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 tracking-normal mb-1.5">Endpoint URL</label>
                             <input type="url" name="url" required placeholder="https://yayasan.smaisa1.sch.id/api/sync" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl py-2.5 px-3 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-cyan-500">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">Secret Signature (Opsional)</label>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 tracking-normal mb-1.5">Secret Signature (Opsional)</label>
                             <input type="text" name="secret" placeholder="signature_secret_key" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl py-2.5 px-3 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-cyan-500">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">Pilih Event Pemicu</label>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 tracking-normal mb-1.5">Pilih Event Pemicu</label>
                             <div class="space-y-2 mt-2">
                                 <label class="flex items-center gap-2 cursor-pointer">
                                     <input type="checkbox" name="events[]" value="student.created" class="rounded bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-cyan-600 focus:ring-cyan-500">
@@ -200,22 +200,22 @@
                         @method('PUT')
 
                         <div>
-                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">Nama Webhook</label>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 tracking-normal mb-1.5">Nama Webhook</label>
                             <input type="text" name="name" x-model="editWebhook.name" required class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl py-2.5 px-3 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-cyan-500">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">Endpoint URL</label>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 tracking-normal mb-1.5">Endpoint URL</label>
                             <input type="url" name="url" x-model="editWebhook.url" required class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl py-2.5 px-3 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-cyan-500">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">Secret Signature (Opsional)</label>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 tracking-normal mb-1.5">Secret Signature (Opsional)</label>
                             <input type="text" name="secret" x-model="editWebhook.secret" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl py-2.5 px-3 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-cyan-500">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">Pilih Event Pemicu</label>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 tracking-normal mb-1.5">Pilih Event Pemicu</label>
                             <div class="space-y-2 mt-2">
                                 <label class="flex items-center gap-2 cursor-pointer">
                                     <input type="checkbox" name="events[]" value="student.created" :checked="editWebhook.events.includes('student.created')" class="rounded bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-cyan-600 focus:ring-cyan-500">
@@ -256,11 +256,11 @@
                             <div class="grid grid-cols-2 gap-4">
                                 <div class="p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl">
                                     <p class="text-xs font-bold text-slate-500 dark:text-slate-400">HTTP Status Code</p>
-                                    <p class="text-lg font-black mt-1" :class="testResult.successful ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'" x-text="testResult.status"></p>
+                                    <p class="text-lg font-semibold mt-1" :class="testResult.successful ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'" x-text="testResult.status"></p>
                                 </div>
                                 <div class="p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl">
                                     <p class="text-xs font-bold text-slate-500 dark:text-slate-400">Latensi Respon</p>
-                                    <p class="text-lg font-black mt-1 text-cyan-700 dark:text-cyan-400" x-text="testResult.latency + ' ms'"></p>
+                                    <p class="text-lg font-semibold mt-1 text-cyan-700 dark:text-cyan-400" x-text="testResult.latency + ' ms'"></p>
                                 </div>
                             </div>
 

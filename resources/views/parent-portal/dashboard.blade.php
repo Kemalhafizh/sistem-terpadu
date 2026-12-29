@@ -2,18 +2,18 @@
   <x-slot name="header">
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
       <div>
-        <h2 class="font-semibold text-xl sm:text-2xl text-[#141815] dark:text-[#ECEEEB] leading-tight tracking-tight">
-          Portal <span class="text-[#06684C] dark:text-[#56CF9E]">Orang Tua</span>
+        <h2 class="font-semibold text-xl sm:text-2xl text-[#0B0B0F] dark:text-[#FFFFFF] leading-tight tracking-tight">
+          Portal <span class="text-[#006B4F] dark:text-[#30D18D]">Orang Tua</span>
         </h2>
-        <p class="text-xs font-medium text-[#4B524D] dark:text-[#A7B0AA] mt-0.5">{{ school_name() }}</p>
+        <p class="text-xs font-medium text-[#5C5C62] dark:text-[#98989F] mt-0.5">{{ school_name() }}</p>
       </div>
 
       <!-- Child Switcher Tab -->
-      <div class="bg-[#F9F9F7] dark:bg-[#1C1F1D] p-1 rounded-xl border border-[#E5E5DF] dark:border-[#272B29] flex flex-wrap gap-1">
+      <div class="bg-[#F2F2F7] dark:bg-[#2C2C2E] p-1 rounded-xl border border-[#E5E5EA] dark:border-[#2C2C2E] flex flex-wrap gap-1">
         @foreach($children as $child)
           <a href="{{ route('parent-portal.dashboard', ['child_id' => $child->id]) }}"
-            class="px-3.5 py-2 rounded-lg text-xs font-medium transition-colors flex items-center gap-2 {{ $student->id === $child->id ? 'bg-[#06684C] dark:bg-[#56CF9E] text-white dark:text-[#023424] font-semibold' : 'text-[#4B524D] dark:text-[#A7B0AA] hover:bg-white dark:hover:bg-[#151917]' }}">
-            <span class="w-2 h-2 rounded-full {{ $student->id === $child->id ? 'bg-[#E4B95E] dark:bg-[#023424]' : 'bg-[#06684C] dark:bg-[#56CF9E]' }}"></span>
+            class="px-3.5 py-2 rounded-lg text-xs font-medium transition-colors flex items-center gap-2 {{ $student->id === $child->id ? 'bg-[#006B4F] dark:bg-[#30D18D] text-white dark:text-[#00291B] font-semibold' : 'text-[#5C5C62] dark:text-[#98989F] hover:bg-white dark:hover:bg-[#1C1C1E]' }}">
+            <span class="w-2 h-2 rounded-full {{ $student->id === $child->id ? 'bg-[#E4B95E] dark:bg-[#00291B]' : 'bg-[#006B4F] dark:bg-[#30D18D]' }}"></span>
             {{ $child->user->name }}
           </a>
         @endforeach
@@ -34,27 +34,27 @@
       @endif
 
       <!-- 1. Profile & Quick Links Header Section -->
-      <div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-6">
+      <div class="bg-white dark:bg-[#1C1C1E] border border-[#E5E5EA] dark:border-[#2C2C2E] rounded-xl p-6">
 
         <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
           <!-- Profile Widget -->
           <div class="flex items-center gap-4">
-            <div class="w-14 h-14 bg-[#F2F2EE] dark:bg-[#1C1F1D] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl flex items-center justify-center font-medium text-xl text-[#141715] dark:text-[#EDEDEB] shrink-0">
+            <div class="w-14 h-14 bg-[#EFEFF4] dark:bg-[#2C2C2E] border border-[#E5E5EA] dark:border-[#2C2C2E] rounded-xl flex items-center justify-center font-medium text-xl text-[#0B0B0F] dark:text-[#FFFFFF] shrink-0">
               {{ strtoupper(substr($student->user->name, 0, 1)) }}
             </div>
             <div>
-              <p class="text-xs font-medium text-[#06684C] dark:text-[#3FB984]">
+              <p class="text-xs font-medium text-[#006B4F] dark:text-[#30D18D]">
                 {{ $classroom->name ?? 'Belum Ada Kelas' }}
               </p>
-              <h3 class="text-xl font-medium mt-0.5 tracking-tight text-[#141715] dark:text-[#EDEDEB]">{{ $student->user->name }}</h3>
-              <p class="text-xs text-[#4C524E] dark:text-[#A1A6A3] mt-1 flex items-center flex-wrap gap-2.5 font-mono-tabular">
+              <h3 class="text-xl font-medium mt-0.5 tracking-tight text-[#0B0B0F] dark:text-[#FFFFFF]">{{ $student->user->name }}</h3>
+              <p class="text-xs text-[#5C5C62] dark:text-[#98989F] mt-1 flex items-center flex-wrap gap-2.5 font-mono-tabular">
                 <span>NIS {{ $student->nis }}</span>
-                <span class="text-[#D4D4CC] dark:text-[#272B29]">&middot;</span>
+                <span class="text-[#D1D1D6] dark:text-[#2C2C2E]">&middot;</span>
                 <span>NISN {{ $student->nisn }}</span>
               </p>
               @if($teacher)
-                <p class="text-xs text-[#6D7470] dark:text-[#787E7A] mt-1">
-                  Wali Kelas: <span class="text-[#141715] dark:text-[#EDEDEB] font-medium">{{ $teacher->name }}</span>
+                <p class="text-xs text-[#636366] dark:text-[#8E8E93] mt-1">
+                  Wali Kelas: <span class="text-[#0B0B0F] dark:text-[#FFFFFF] font-medium">{{ $teacher->name }}</span>
                 </p>
               @endif
             </div>
@@ -62,35 +62,35 @@
 
           <!-- Quick Menu Buttons -->
           <div class="flex flex-wrap gap-2 w-full lg:w-auto lg:max-w-xl lg:justify-end">
-            <a href="{{ route('parent-portal.report-card', $student) }}" class="px-3 py-1.5 bg-[#F9F9F7] dark:bg-[#1C1F1D] hover:bg-[#F2F2EE] dark:hover:bg-[#222624] border border-[#E5E5DF] dark:border-[#272B29] text-[#141715] dark:text-[#EDEDEB] rounded-lg text-xs font-medium transition-colors">
+            <a href="{{ route('parent-portal.report-card', $student) }}" class="px-3 py-1.5 bg-[#F2F2F7] dark:bg-[#2C2C2E] hover:bg-[#EFEFF4] dark:hover:bg-[#3A3A3C] border border-[#E5E5EA] dark:border-[#2C2C2E] text-[#0B0B0F] dark:text-[#FFFFFF] rounded-lg text-xs font-medium transition-colors">
                {{ __('Rapor Akademik') }}
             </a>
-            <a href="{{ route('p5.reports.show', $student) }}" class="px-3 py-1.5 bg-[#F9F9F7] dark:bg-[#1C1F1D] hover:bg-[#F2F2EE] dark:hover:bg-[#222624] border border-[#E5E5DF] dark:border-[#272B29] text-[#141715] dark:text-[#EDEDEB] rounded-lg text-xs font-medium transition-colors">
+            <a href="{{ route('p5.reports.show', $student) }}" class="px-3 py-1.5 bg-[#F2F2F7] dark:bg-[#2C2C2E] hover:bg-[#EFEFF4] dark:hover:bg-[#3A3A3C] border border-[#E5E5EA] dark:border-[#2C2C2E] text-[#0B0B0F] dark:text-[#FFFFFF] rounded-lg text-xs font-medium transition-colors">
                {{ __('Rapor Projek P5') }}
             </a>
-            <a href="{{ route('parent-portal.daily-assessments', $student) }}" class="px-3 py-1.5 bg-[#F9F9F7] dark:bg-[#1C1F1D] hover:bg-[#F2F2EE] dark:hover:bg-[#222624] border border-[#E5E5DF] dark:border-[#272B29] text-[#141715] dark:text-[#EDEDEB] rounded-lg text-xs font-medium transition-colors">
+            <a href="{{ route('parent-portal.daily-assessments', $student) }}" class="px-3 py-1.5 bg-[#F2F2F7] dark:bg-[#2C2C2E] hover:bg-[#EFEFF4] dark:hover:bg-[#3A3A3C] border border-[#E5E5EA] dark:border-[#2C2C2E] text-[#0B0B0F] dark:text-[#FFFFFF] rounded-lg text-xs font-medium transition-colors">
                Nilai Harian
             </a>
-            <a href="{{ route('parent-portal.schedule', $student) }}" class="px-3 py-1.5 bg-[#F9F9F7] dark:bg-[#1C1F1D] hover:bg-[#F2F2EE] dark:hover:bg-[#222624] border border-[#E5E5DF] dark:border-[#272B29] text-[#141715] dark:text-[#EDEDEB] rounded-lg text-xs font-medium transition-colors">
+            <a href="{{ route('parent-portal.schedule', $student) }}" class="px-3 py-1.5 bg-[#F2F2F7] dark:bg-[#2C2C2E] hover:bg-[#EFEFF4] dark:hover:bg-[#3A3A3C] border border-[#E5E5EA] dark:border-[#2C2C2E] text-[#0B0B0F] dark:text-[#FFFFFF] rounded-lg text-xs font-medium transition-colors">
                Jadwal Mingguan
             </a>
-            <a href="{{ route('parent-portal.attendance', $student) }}" class="px-3 py-1.5 bg-[#F9F9F7] dark:bg-[#1C1F1D] hover:bg-[#F2F2EE] dark:hover:bg-[#222624] border border-[#E5E5DF] dark:border-[#272B29] text-[#141715] dark:text-[#EDEDEB] rounded-lg text-xs font-medium transition-colors">
+            <a href="{{ route('parent-portal.attendance', $student) }}" class="px-3 py-1.5 bg-[#F2F2F7] dark:bg-[#2C2C2E] hover:bg-[#EFEFF4] dark:hover:bg-[#3A3A3C] border border-[#E5E5EA] dark:border-[#2C2C2E] text-[#0B0B0F] dark:text-[#FFFFFF] rounded-lg text-xs font-medium transition-colors">
                Log Presensi
             </a>
-            <a href="{{ route('parent-portal.billings', $student) }}" class="px-3 py-1.5 bg-[#F9F9F7] dark:bg-[#1C1F1D] hover:bg-[#F2F2EE] dark:hover:bg-[#222624] border border-[#E5E5DF] dark:border-[#272B29] text-[#141715] dark:text-[#EDEDEB] rounded-lg text-xs font-medium transition-colors">
+            <a href="{{ route('parent-portal.billings', $student) }}" class="px-3 py-1.5 bg-[#F2F2F7] dark:bg-[#2C2C2E] hover:bg-[#EFEFF4] dark:hover:bg-[#3A3A3C] border border-[#E5E5EA] dark:border-[#2C2C2E] text-[#0B0B0F] dark:text-[#FFFFFF] rounded-lg text-xs font-medium transition-colors">
                Tagihan SPP
             </a>
             @if(Route::has('parent-portal.leave-requests.index'))
-              <a href="{{ route('parent-portal.leave-requests.index') }}" class="px-3 py-1.5 bg-[#F9F9F7] dark:bg-[#1C1F1D] hover:bg-[#F2F2EE] dark:hover:bg-[#222624] border border-[#E5E5DF] dark:border-[#272B29] text-[#141715] dark:text-[#EDEDEB] rounded-lg text-xs font-medium transition-colors">
+              <a href="{{ route('parent-portal.leave-requests.index') }}" class="px-3 py-1.5 bg-[#F2F2F7] dark:bg-[#2C2C2E] hover:bg-[#EFEFF4] dark:hover:bg-[#3A3A3C] border border-[#E5E5EA] dark:border-[#2C2C2E] text-[#0B0B0F] dark:text-[#FFFFFF] rounded-lg text-xs font-medium transition-colors">
                  Ajukan Izin/Sakit
               </a>
             @endif
             @if(Route::has('students.ledger'))
-              <a href="{{ route('students.ledger', $student) }}" class="px-3 py-1.5 bg-[#F9F9F7] dark:bg-[#1C1F1D] hover:bg-[#F2F2EE] dark:hover:bg-[#222624] border border-[#E5E5DF] dark:border-[#272B29] text-[#141715] dark:text-[#EDEDEB] rounded-lg text-xs font-medium transition-colors">
+              <a href="{{ route('students.ledger', $student) }}" class="px-3 py-1.5 bg-[#F2F2F7] dark:bg-[#2C2C2E] hover:bg-[#EFEFF4] dark:hover:bg-[#3A3A3C] border border-[#E5E5EA] dark:border-[#2C2C2E] text-[#0B0B0F] dark:text-[#FFFFFF] rounded-lg text-xs font-medium transition-colors">
                  Buku Induk
               </a>
             @endif
-            <a href="{{ route('parent-portal.messages', ['child_id' => $student->id]) }}" class="px-3.5 py-1.5 bg-[#06684C] hover:bg-[#044C37] text-white rounded-lg text-xs font-medium transition-colors inline-flex items-center justify-center">
+            <a href="{{ route('parent-portal.messages', ['child_id' => $student->id]) }}" class="px-3.5 py-1.5 bg-[#006B4F] hover:bg-[#00543E] text-white rounded-lg text-xs font-medium transition-colors inline-flex items-center justify-center">
                Chat Wali Kelas
             </a>
           </div>
@@ -107,34 +107,34 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
             <!-- Academic Widget -->
-            <div class="bg-white dark:bg-[#161817] rounded-2xl p-5 border border-[#E5E5DF] dark:border-[#272B29] flex flex-col justify-between">
+            <div class="bg-white dark:bg-[#1C1C1E] rounded-2xl p-5 border border-[#E5E5EA] dark:border-[#2C2C2E] flex flex-col justify-between">
               <div>
                 <div class="flex justify-between items-center mb-4">
-                  <h4 class="text-xs font-medium text-[#4B524D] dark:text-[#A7B0AA]">Akademik & Perkembangan</h4>
-                  <span class="w-9 h-9 rounded-xl bg-[#DCF2E9] dark:bg-[#0A3D2C] flex items-center justify-center text-[#06684C] dark:text-[#56CF9E]">
+                  <h4 class="text-xs font-medium text-[#5C5C62] dark:text-[#98989F]">Akademik & Perkembangan</h4>
+                  <span class="w-9 h-9 rounded-xl bg-[#E3F4EE] dark:bg-[#0D3828] flex items-center justify-center text-[#006B4F] dark:text-[#30D18D]">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                   </span>
                 </div>
                 <div class="flex items-baseline gap-2 mb-1">
-                  <span class="text-4xl font-semibold text-[#141815] dark:text-[#ECEEEB] tracking-tight tabular-nums">{{ $avgScore }}</span>
-                  <span class="text-sm font-medium text-[#646D67] dark:text-[#88928B] tabular-nums">/ 100</span>
+                  <span class="text-4xl font-semibold text-[#0B0B0F] dark:text-[#FFFFFF] tracking-tight tabular-nums">{{ $avgScore }}</span>
+                  <span class="text-sm font-medium text-[#636366] dark:text-[#8E8E93] tabular-nums">/ 100</span>
                 </div>
-                <p class="text-xs text-[#4B524D] dark:text-[#A7B0AA]">Nilai Rata-Rata Akademik Siswa</p>
+                <p class="text-xs text-[#5C5C62] dark:text-[#98989F]">Nilai Rata-Rata Akademik Siswa</p>
 
-                <div class="mt-5 pt-3.5 border-t border-[#E6E3D8] dark:border-[#242B27] flex justify-between items-center text-xs">
-                  <span class="font-medium text-[#4B524D] dark:text-[#A7B0AA]">Peringkat Kelas</span>
-                  <span class="font-semibold text-[#044432] dark:text-[#C2F0D8] bg-[#DCF2E9] dark:bg-[#0A3D2C] px-2.5 py-1 rounded-lg tabular-nums">
+                <div class="mt-5 pt-3.5 border-t border-[#E5E5EA] dark:border-[#2C2C2E] flex justify-between items-center text-xs">
+                  <span class="font-medium text-[#5C5C62] dark:text-[#98989F]">Peringkat Kelas</span>
+                  <span class="font-semibold text-[#004431] dark:text-[#C2F0D8] bg-[#E3F4EE] dark:bg-[#0D3828] px-2.5 py-1 rounded-lg tabular-nums">
                     Rangking {{ $rank }} dari {{ $totalClassStudents }} Siswa
                   </span>
                 </div>
               </div>
-              <div class="mt-4 pt-3 border-t border-[#E6E3D8] dark:border-[#242B27] flex flex-wrap gap-3 items-center">
-                <a href="{{ route('parent-portal.report-card', $student) }}" class="text-xs font-semibold text-[#06684C] dark:text-[#56CF9E] hover:underline flex items-center gap-1">
+              <div class="mt-4 pt-3 border-t border-[#E5E5EA] dark:border-[#2C2C2E] flex flex-wrap gap-3 items-center">
+                <a href="{{ route('parent-portal.report-card', $student) }}" class="text-xs font-semibold text-[#006B4F] dark:text-[#30D18D] hover:underline flex items-center gap-1">
                   Lihat Rapor Detail
                   <svg class="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                 </a>
-                <span class="text-[#DAD7CC] dark:text-[#2D3531]">|</span>
-                <a href="{{ route('parent-portal.daily-assessments', $student) }}" class="text-xs font-semibold text-[#06684C] dark:text-[#56CF9E] hover:underline flex items-center gap-1">
+                <span class="text-[#E5E5EA] dark:text-[#303034]">|</span>
+                <a href="{{ route('parent-portal.daily-assessments', $student) }}" class="text-xs font-semibold text-[#006B4F] dark:text-[#30D18D] hover:underline flex items-center gap-1">
                   Nilai Harian & Remedial
                   <svg class="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                 </a>
@@ -142,10 +142,10 @@
             </div>
 
             <!-- Attendance Widget -->
-            <div class="bg-white dark:bg-[#161817] rounded-2xl p-5 border border-[#E5E5DF] dark:border-[#272B29] flex flex-col justify-between">
+            <div class="bg-white dark:bg-[#1C1C1E] rounded-2xl p-5 border border-[#E5E5EA] dark:border-[#2C2C2E] flex flex-col justify-between">
               <div>
                 <div class="flex justify-between items-center mb-4">
-                  <h4 class="text-xs font-medium text-[#4B524D] dark:text-[#A7B0AA]">Persentase Kehadiran</h4>
+                  <h4 class="text-xs font-medium text-[#5C5C62] dark:text-[#98989F]">Persentase Kehadiran</h4>
                   <span class="w-9 h-9 rounded-xl bg-[#F8EFE0] dark:bg-[#3A2B0A] flex items-center justify-center text-[#8C5D08] dark:text-[#E4B95E]">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
                   </span>
@@ -154,8 +154,8 @@
                   <div class="relative w-24 h-24 flex items-center justify-center shrink-0">
                     <!-- Ring Donut Visual -->
                     <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
-                      <path class="text-[#EEECE5] dark:text-[#242B27]" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                      <path class="text-[#06684C] dark:text-[#56CF9E]" stroke-dasharray="{{ $hadirPercentage }}, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      <path class="text-[#EFEFF4] dark:text-[#2C2C2E]" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      <path class="text-[#006B4F] dark:text-[#30D18D]" stroke-dasharray="{{ $hadirPercentage }}, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                     </svg>
                     <span class="absolute text-lg font-medium text-slate-800 dark:text-white">{{ $hadirPercentage }}%</span>
                   </div>
@@ -504,7 +504,7 @@
                   </div>
                 </dl>
               @else
-                <p class="text-xs text-[#6D7470]">{{ __('Status eligibilitas SNBP belum diumumkan oleh sekolah.') }}</p>
+                <p class="text-xs text-[#636366]">{{ __('Status eligibilitas SNBP belum diumumkan oleh sekolah.') }}</p>
               @endif
             </div>
 
@@ -512,7 +512,7 @@
               <div class="flex items-center justify-between gap-2">
                 <h4 class="text-sm font-medium text-gray-800">{{ __('Rencana Studi PTN & UNISSULA Anak') }}</h4>
                 @if (! empty($universityPlan))
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#E6F4EE] dark:bg-[#0C2E22] text-[#044432] dark:text-[#3FB984]">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#E3F4EE] dark:bg-[#0C2E22] text-[#004431] dark:text-[#30D18D]">
                     {{ $parentAdmissionLabels[$universityPlan->admission_status] ?? $universityPlan->admission_status }}
                   </span>
                 @endif

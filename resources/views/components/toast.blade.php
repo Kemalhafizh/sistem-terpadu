@@ -21,45 +21,39 @@
             x-transition:leave="transition ease-in duration-200"
             x-transition:leave-start="opacity-100 translate-x-0 scale-100"
             x-transition:leave-end="opacity-0 translate-x-8 scale-95"
-            class="pointer-events-auto max-w-sm w-full shadow-2xl rounded-2xl overflow-hidden border backdrop-blur-xl"
-            :class="{
-                'bg-emerald-50/95 border-emerald-200 dark:bg-emerald-950/95 dark:border-emerald-800': toast.type === 'success',
-                'bg-red-50/95 border-red-200 dark:bg-red-950/95 dark:border-red-800': toast.type === 'error',
-                'bg-amber-50/95 border-amber-200 dark:bg-amber-950/95 dark:border-amber-800': toast.type === 'warning',
-                'bg-blue-50/95 border-blue-200 dark:bg-blue-950/95 dark:border-blue-800': toast.type === 'info',
-            }"
+            class="pointer-events-auto max-w-sm w-full sula-glass-dock rounded-2xl overflow-hidden"
         >
             <div class="p-4 flex items-start gap-3">
                 {{-- Icon --}}
                 <div class="shrink-0 mt-0.5">
                     {{-- Success Icon --}}
                     <template x-if="toast.type === 'success'">
-                        <div class="w-8 h-8 bg-emerald-100 dark:bg-emerald-900 rounded-xl flex items-center justify-center">
-                            <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <div class="w-8 h-8 bg-[#E6F5EA] dark:bg-[#0F3319] rounded-xl flex items-center justify-center">
+                            <svg class="w-4 h-4 text-[#1E7E34] dark:text-[#32D74B]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                             </svg>
                         </div>
                     </template>
                     {{-- Error Icon --}}
                     <template x-if="toast.type === 'error'">
-                        <div class="w-8 h-8 bg-red-100 dark:bg-red-900 rounded-xl flex items-center justify-center">
-                            <svg class="w-5 h-5 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <div class="w-8 h-8 bg-[#FCE8E8] dark:bg-[#3F1215] rounded-xl flex items-center justify-center">
+                            <svg class="w-4 h-4 text-[#D70015] dark:text-[#FF6961]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                             </svg>
                         </div>
                     </template>
                     {{-- Warning Icon --}}
                     <template x-if="toast.type === 'warning'">
-                        <div class="w-8 h-8 bg-amber-100 dark:bg-amber-900 rounded-xl flex items-center justify-center">
-                            <svg class="w-5 h-5 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <div class="w-8 h-8 bg-[#FDF3DF] dark:bg-[#3B2606] rounded-xl flex items-center justify-center">
+                            <svg class="w-4 h-4 text-[#9A5B00] dark:text-[#FFB340]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
                             </svg>
                         </div>
                     </template>
                     {{-- Info Icon --}}
                     <template x-if="toast.type === 'info'">
-                        <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-xl flex items-center justify-center">
-                            <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <div class="w-8 h-8 bg-[#E5F0FF] dark:bg-[#0D2847] rounded-xl flex items-center justify-center">
+                            <svg class="w-4 h-4 text-[#0066D6] dark:text-[#409CFF]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                             </svg>
                         </div>
@@ -67,27 +61,15 @@
                 </div>
 
                 {{-- Content --}}
-                <div class="flex-1 min-w-0">
-                    <p class="text-sm font-bold"
-                       :class="{
-                            'text-emerald-800 dark:text-emerald-200': toast.type === 'success',
-                            'text-red-800 dark:text-red-200': toast.type === 'error',
-                            'text-amber-800 dark:text-amber-200': toast.type === 'warning',
-                            'text-blue-800 dark:text-blue-200': toast.type === 'info',
-                       }"
+                <div class="flex-1 min-w-0 pt-0.5">
+                    <p class="text-[13.5px] font-medium text-[#0B0B0F] dark:text-white leading-snug"
                        x-text="toast.message">
                     </p>
                 </div>
 
                 {{-- Close Button --}}
                 <button @click="removeToast(toast.id)"
-                        class="shrink-0 p-1 rounded-lg opacity-50 hover:opacity-100 transition-opacity"
-                        :class="{
-                            'text-emerald-600 hover:bg-emerald-100 dark:text-emerald-400 dark:hover:bg-emerald-900': toast.type === 'success',
-                            'text-red-600 hover:bg-red-100 dark:text-red-400 dark:hover:bg-red-900': toast.type === 'error',
-                            'text-amber-600 hover:bg-amber-100 dark:text-amber-400 dark:hover:bg-amber-900': toast.type === 'warning',
-                            'text-blue-600 hover:bg-blue-100 dark:text-blue-400 dark:hover:bg-blue-900': toast.type === 'info',
-                        }"
+                        class="shrink-0 p-1 rounded-full text-[#8E8E93] hover:text-[#0B0B0F] dark:hover:text-white hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
                         aria-label="Tutup notifikasi">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -96,19 +78,13 @@
             </div>
 
             {{-- Progress bar --}}
-            <div class="h-1 w-full"
-                 :class="{
-                    'bg-emerald-100 dark:bg-emerald-900': toast.type === 'success',
-                    'bg-red-100 dark:bg-red-900': toast.type === 'error',
-                    'bg-amber-100 dark:bg-amber-900': toast.type === 'warning',
-                    'bg-blue-100 dark:bg-blue-900': toast.type === 'info',
-                 }">
+            <div class="h-0.5 w-full bg-black/[0.05] dark:bg-white/[0.08]">
                 <div class="h-full transition-all duration-100 ease-linear rounded-full"
                      :class="{
-                        'bg-emerald-500': toast.type === 'success',
-                        'bg-red-500': toast.type === 'error',
-                        'bg-amber-500': toast.type === 'warning',
-                        'bg-blue-500': toast.type === 'info',
+                        'bg-[#1E7E34] dark:bg-[#32D74B]': toast.type === 'success',
+                        'bg-[#D70015] dark:bg-[#FF6961]': toast.type === 'error',
+                        'bg-[#9A5B00] dark:bg-[#FFB340]': toast.type === 'warning',
+                        'bg-[#0066D6] dark:bg-[#409CFF]': toast.type === 'info',
                      }"
                      :style="'width: ' + toast.progress + '%'">
                 </div>

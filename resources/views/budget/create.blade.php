@@ -2,8 +2,8 @@
 
 @section('content')
 <div class="max-w-3xl mx-auto space-y-6">
-    <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm">
-        <h1 class="text-xl font-black text-gray-900 dark:text-white mb-2">{{ __('Buat RKAS Baru') }}</h1>
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm">
+        <h1 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">{{ __('Buat RKAS Baru') }}</h1>
         <p class="text-xs text-gray-500 mb-6">Rencana Anggaran Pendapatan dan Belanja Sekolah {{ school_name() }}</p>
 
         <form action="{{ route('financial.budget.store') }}" method="POST" class="space-y-4">

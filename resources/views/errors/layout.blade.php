@@ -24,25 +24,25 @@
                 </div>
             </div>
 
-            <h1 class="text-9xl font-black text-primary-900 tracking-tighter mb-4" style="font-size: 8rem; font-weight: 900; color: #064e3b; margin-bottom: 1rem; line-height: 1;">@yield('code')</h1>
-            <h2 class="text-3xl font-black text-gray-800 tracking-tight mb-6" style="font-size: 1.875rem; font-weight: 900; color: #1f2937; margin-bottom: 1.5rem;">@yield('message')</h2>
+            <h1 class="text-9xl font-semibold text-primary-900 tracking-tighter mb-4" style="font-size: 8rem; font-weight: 900; color: #064e3b; margin-bottom: 1rem; line-height: 1;">@yield('code')</h1>
+            <h2 class="text-3xl font-semibold text-gray-800 tracking-tight mb-6" style="font-size: 1.875rem; font-weight: 900; color: #1f2937; margin-bottom: 1.5rem;">@yield('message')</h2>
             <p class="text-gray-400 font-medium mb-10 px-8" style="color: #9ca3af; font-weight: 500; margin-bottom: 2.5rem; padding-left: 2rem; padding-right: 2rem;">
                 @yield('description')
             </p>
 
             @section('buttons')
             <div class="space-y-4 sm:space-y-0 sm:space-x-4 flex flex-col sm:flex-row justify-center" style="display: flex; gap: 1rem; justify-content: center; align-items: center;">
-                <a href="{{ url()->previous() == url()->current() ? route('dashboard') : url()->previous() }}" class="px-8 py-4 bg-white border border-gray-100 rounded-2xl font-black text-sm text-gray-600 shadow-sm hover:bg-gray-50 transition-all" style="padding: 1rem 2rem; background-color: #ffffff; border: 1px solid #f3f4f6; border-radius: 1rem; color: #4b5563; text-decoration: none; font-weight: 800; font-size: 0.875rem;">
+                <a href="{{ url()->previous() == url()->current() ? route('dashboard') : url()->previous() }}" class="px-8 py-4 bg-white border border-gray-100 rounded-2xl font-semibold text-sm text-gray-600 shadow-sm hover:bg-gray-50 transition-all" style="padding: 1rem 2rem; background-color: #ffffff; border: 1px solid #f3f4f6; border-radius: 1rem; color: #4b5563; text-decoration: none; font-weight: 800; font-size: 0.875rem;">
                     KEMBALI KE SEBELUMNYA
                 </a>
-                <a href="{{ route('dashboard') }}" class="px-8 py-4 bg-primary-600 text-white rounded-2xl font-black text-sm shadow-xl shadow-primary-900/20 hover:scale-[1.05] active:scale-95 transition-all" style="padding: 1rem 2rem; background-color: #059669; color: #ffffff; border-radius: 1rem; text-decoration: none; font-weight: 800; font-size: 0.875rem;">
+                <a href="{{ route('dashboard') }}" class="px-8 py-4 bg-primary-600 text-white rounded-2xl font-semibold text-sm shadow-xl shadow-primary-900/20 hover:scale-[1.05] active:scale-95 transition-all" style="padding: 1rem 2rem; background-color: #059669; color: #ffffff; border-radius: 1rem; text-decoration: none; font-weight: 800; font-size: 0.875rem;">
                     MENU UTAMA DASHBOARD
                 </a>
             </div>
             @show
 
             <div class="mt-20 pt-10 border-t border-gray-100/50" style="margin-top: 5rem; padding-top: 2.5rem; border-top: 1px solid rgba(243, 244, 246, 0.5);">
-                <p class="text-[10px] font-black text-gray-300 uppercase tracking-[0.3em]" style="font-size: 10px; font-weight: 900; color: #d1d5db; text-transform: uppercase; letter-spacing: 0.3em;">
+                <p class="text-[10px] font-semibold text-gray-300 uppercase tracking-[0.3em]" style="font-size: 10px; font-weight: 900; color: #d1d5db; text-transform: uppercase; letter-spacing: 0.3em;">
                     {{ school_name() }} Integrated System
                 </p>
             </div>
