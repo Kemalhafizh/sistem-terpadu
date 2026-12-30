@@ -248,35 +248,35 @@
             <div role="navigation" aria-label="{{ __('Navigasi Cepat Mobile') }}" class="md:hidden fixed bottom-0 inset-x-0 z-20 px-4 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] pt-1 pointer-events-none no-print">
                 <div class="pointer-events-auto sula-glass-dock rounded-full p-1.5 grid grid-cols-4 gap-1 max-w-md mx-auto">
                     @canVisit('dashboard')
-                        <a href="{{ route('dashboard') }}" class="flex flex-col items-center justify-center gap-0.5 py-2 rounded-full text-[11px] font-medium transition-colors {{ request()->routeIs('dashboard') ? 'bg-[#E3F4EE] dark:bg-[#0D3828] text-[#006B4F] dark:text-[#30D18D] font-semibold' : 'text-[#5C5C62] dark:text-[#AEAEB2]' }}">
+                        <a href="{{ route('dashboard') }}" class="sula-dock-item flex flex-col items-center justify-center gap-0.5 py-2 rounded-full text-[11px] font-medium {{ request()->routeIs('dashboard') ? 'bg-[#E3F4EE] dark:bg-[#0D3828] text-[#006B4F] dark:text-[#30D18D] font-semibold' : 'text-[#5C5C62] dark:text-[#AEAEB2]' }}">
                             <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                             <span class="truncate max-w-full">{{ __('navigation.dashboard') }}</span>
                         </a>
                     @else
-                        <button type="button" @click="sidebarOpen = true" class="flex flex-col items-center justify-center gap-0.5 py-2 rounded-full text-[11px] font-medium text-[#5C5C62] dark:text-[#AEAEB2]">
+                        <button type="button" @click="sidebarOpen = true" class="sula-dock-item flex flex-col items-center justify-center gap-0.5 py-2 rounded-full text-[11px] font-medium text-[#5C5C62] dark:text-[#AEAEB2]">
                             <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg>
                             <span class="truncate max-w-full">{{ __('navigation.dashboard') }}</span>
                         </button>
                     @endcanVisit
 
                     @canVisit('calendar.index')
-                        <a href="{{ route('calendar.index') }}" class="flex flex-col items-center justify-center gap-0.5 py-2 rounded-full text-[11px] font-medium transition-colors {{ request()->routeIs('calendar.*') ? 'bg-[#E3F4EE] dark:bg-[#0D3828] text-[#006B4F] dark:text-[#30D18D] font-semibold' : 'text-[#5C5C62] dark:text-[#AEAEB2]' }}">
+                        <a href="{{ route('calendar.index') }}" class="sula-dock-item flex flex-col items-center justify-center gap-0.5 py-2 rounded-full text-[11px] font-medium {{ request()->routeIs('calendar.*') ? 'bg-[#E3F4EE] dark:bg-[#0D3828] text-[#006B4F] dark:text-[#30D18D] font-semibold' : 'text-[#5C5C62] dark:text-[#AEAEB2]' }}">
                             <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                             <span class="truncate max-w-full">{{ __('navigation.calendar') }}</span>
                         </a>
                     @else
-                        <button type="button" @click="sidebarOpen = true" class="flex flex-col items-center justify-center gap-0.5 py-2 rounded-full text-[11px] font-medium text-[#5C5C62] dark:text-[#AEAEB2]">
+                        <button type="button" @click="sidebarOpen = true" class="sula-dock-item flex flex-col items-center justify-center gap-0.5 py-2 rounded-full text-[11px] font-medium text-[#5C5C62] dark:text-[#AEAEB2]">
                             <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                             <span class="truncate max-w-full">{{ __('navigation.calendar') }}</span>
                         </button>
                     @endcanVisit
 
-                    <button type="button" @click="sidebarOpen = !sidebarOpen" class="flex flex-col items-center justify-center gap-0.5 py-2 rounded-full text-[11px] font-medium transition-colors" :class="sidebarOpen ? 'bg-[#E3F4EE] dark:bg-[#0D3828] text-[#006B4F] dark:text-[#30D18D] font-semibold' : 'text-[#5C5C62] dark:text-[#AEAEB2]'">
+                    <button type="button" @click="sidebarOpen = !sidebarOpen" class="sula-dock-item flex flex-col items-center justify-center gap-0.5 py-2 rounded-full text-[11px] font-medium" :class="sidebarOpen ? 'bg-[#E3F4EE] dark:bg-[#0D3828] text-[#006B4F] dark:text-[#30D18D] font-semibold' : 'text-[#5C5C62] dark:text-[#AEAEB2]'">
                         <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
                         <span class="truncate max-w-full">{{ __('Menu') }}</span>
                     </button>
 
-                    <a href="{{ route('profile.edit') }}" class="flex flex-col items-center justify-center gap-0.5 py-2 rounded-full text-[11px] font-medium transition-colors {{ request()->routeIs('profile.*') ? 'bg-[#E3F4EE] dark:bg-[#0D3828] text-[#006B4F] dark:text-[#30D18D] font-semibold' : 'text-[#5C5C62] dark:text-[#AEAEB2]' }}">
+                    <a href="{{ route('profile.edit') }}" class="sula-dock-item flex flex-col items-center justify-center gap-0.5 py-2 rounded-full text-[11px] font-medium {{ request()->routeIs('profile.*') ? 'bg-[#E3F4EE] dark:bg-[#0D3828] text-[#006B4F] dark:text-[#30D18D] font-semibold' : 'text-[#5C5C62] dark:text-[#AEAEB2]' }}">
                         <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                         <span class="truncate max-w-full">{{ __('navigation.profile') }}</span>
                     </a>

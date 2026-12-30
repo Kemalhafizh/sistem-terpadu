@@ -8,7 +8,7 @@
         sidebarOpen ? 'translate-x-0' : '-translate-x-full rtl:translate-x-full',
         sidebarCollapsed ? 'md:w-[72px]' : 'md:w-60 lg:w-[252px]'
     ]"
-    class="fixed inset-y-0 start-0 z-30 bg-[#FBFBFD] dark:bg-[#111113] text-[#1C1C1E] dark:text-[#F2F2F7] flex flex-col border-e border-[#E5E5EA] dark:border-[#242426] transition-[width,transform] duration-200 md:relative md:translate-x-0 md:rtl:translate-x-0 overflow-x-hidden"
+    class="fixed inset-y-0 start-0 z-30 bg-[#FBFBFD] dark:bg-[#111113] text-[#1C1C1E] dark:text-[#F2F2F7] flex flex-col border-e border-[#E5E5EA] dark:border-[#242426] transition-[width,transform] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] md:relative md:translate-x-0 md:rtl:translate-x-0 overflow-x-hidden"
     aria-label="Sidebar Navigation"
 >
     <!-- Institutional Logo Lockup -->

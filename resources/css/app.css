@@ -67,6 +67,7 @@
   --sula-glass-chrome: rgba(255, 255, 255, 0.94);
   --sula-glass-border: rgba(0, 0, 0, 0.11);
   --sula-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sula-spring: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .dark {
@@ -321,11 +322,43 @@
   background-color: #48484a;
 }
 
-/* Purposeful Motion — Single Easing Curve, Zero Layout-Jitter */
+/* Purposeful Apple HIG Motion — Fluid Spring Physics, Cross-Document View Transitions & Reduced-Motion Safety */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: sulaViewFadeOut 170ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: sulaViewFadeIn 240ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes sulaViewFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes sulaViewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes sulaFadeRise {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
@@ -335,11 +368,11 @@
 
 .page-enter,
 .animate-fade-in {
-  animation: sulaFadeRise 240ms var(--sula-ease) forwards;
+  animation: sulaFadeRise 260ms var(--sula-spring) forwards;
 }
 
 .card-hover {
-  transition: border-color 160ms var(--sula-ease), background-color 160ms var(--sula-ease), box-shadow 180ms var(--sula-ease);
+  transition: transform 220ms var(--sula-spring), border-color 180ms var(--sula-ease), background-color 180ms var(--sula-ease), box-shadow 220ms var(--sula-spring);
 }
 
 .card-hover:hover {
@@ -353,15 +386,27 @@
 }
 
 .btn-click {
-  transition: transform 120ms var(--sula-ease), background-color 150ms var(--sula-ease), border-color 150ms var(--sula-ease);
+  transition: transform 180ms var(--sula-spring), background-color 160ms var(--sula-ease), border-color 160ms var(--sula-ease), box-shadow 180ms var(--sula-ease);
 }
 
 .btn-click:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
+}
+
+.sula-dock-item {
+  transition: transform 200ms var(--sula-spring), background-color 220ms var(--sula-spring), color 180ms var(--sula-ease);
+}
+
+.sula-dock-item:active {
+  transform: scale(0.93);
 }
 
 .sidebar-item {
-  transition: background-color 150ms var(--sula-ease), color 150ms var(--sula-ease), border-color 150ms var(--sula-ease);
+  transition: transform 180ms var(--sula-spring), background-color 180ms var(--sula-spring), color 160ms var(--sula-ease), border-color 160ms var(--sula-ease);
+}
+
+.sidebar-item:active {
+  transform: scale(0.985);
 }
 
 @keyframes shimmer {
@@ -386,32 +431,48 @@
 
 @keyframes slideInRight {
   from {
-    transform: translateX(16px);
+    transform: translateY(-6px) scale(0.97);
     opacity: 0;
   }
   to {
-    transform: translateX(0);
+    transform: translateY(0) scale(1);
     opacity: 1;
   }
 }
 
 .toast-enter {
-  animation: slideInRight 220ms var(--sula-ease) forwards;
+  animation: slideInRight 240ms var(--sula-spring) forwards;
 }
 
 @keyframes modalIn {
   from {
-    transform: scale(0.97);
+    transform: translateY(6px) scale(0.97);
     opacity: 0;
   }
   to {
-    transform: scale(1);
+    transform: translateY(0) scale(1);
     opacity: 1;
   }
 }
 
 .modal-enter {
-  animation: modalIn 180ms var(--sula-ease) forwards;
+  animation: modalIn 240ms var(--sula-spring) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
 }
 
 /* Responsive Touch Targets & Floating iOS 27 Capsule Mobile Bottom Navigation */

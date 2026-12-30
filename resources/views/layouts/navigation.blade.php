@@ -74,7 +74,14 @@
           </button>
 
           <!-- Notification Popover -->
-          <div x-show="open" @click.away="open = false" class="absolute end-0 mt-2 w-80 bg-white dark:bg-[#1C1C1E] rounded-2xl shadow-[0_12px_36px_rgba(0,0,0,0.12)] border border-black/[0.08] dark:border-white/[0.1] z-50 overflow-hidden" style="display:none">
+          <div x-show="open" @click.away="open = false"
+             x-transition:enter="transition ease-[cubic-bezier(0.32,0.72,0,1)] duration-200"
+             x-transition:enter-start="opacity-0 scale-[0.96] -translate-y-1"
+             x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+             x-transition:leave="transition ease-[cubic-bezier(0.32,0.72,0,1)] duration-150"
+             x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+             x-transition:leave-end="opacity-0 scale-[0.96] -translate-y-1"
+             class="absolute end-0 mt-2 w-80 bg-white dark:bg-[#1C1C1E] rounded-2xl shadow-[0_12px_36px_rgba(0,0,0,0.12)] border border-black/[0.08] dark:border-white/[0.1] z-50 overflow-hidden origin-top-right" style="display:none">
             <div class="px-4 py-3 border-b border-black/[0.06] dark:border-white/[0.08] flex justify-between items-center">
               <h3 class="font-semibold text-[#0B0B0F] dark:text-white text-sm">{{ __('navigation.notifications') }}</h3>
               <a href="#" x-show="unreadCount > 0" onclick="event.preventDefault(); document.getElementById('mark-all-read-form').submit();" class="text-xs font-medium text-[#006B4F] dark:text-[#30D18D] hover:underline" style="display: none;">{{ __('navigation.mark_all_read') }}</a>
@@ -102,7 +109,7 @@
         <!-- Language Switcher -->
         <div class="relative" x-data="{ open: false }">
           <button type="button" @click="open = !open"
-              class="h-9 px-3 rounded-full bg-white/95 dark:bg-[#323236]/95 border border-black/[0.10] dark:border-white/[0.15] text-[#1C1C1E] dark:text-[#F2F2F7] hover:bg-white dark:hover:bg-[#2C2C2E] focus:outline-none focus:ring-2 focus:ring-[#006B4F] transition-colors inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
+              class="h-9 px-3 rounded-full bg-white/95 dark:bg-[#323236]/95 border border-black/[0.10] dark:border-white/[0.15] text-[#1C1C1E] dark:text-[#F2F2F7] hover:bg-white dark:hover:bg-[#2C2C2E] focus:outline-none focus:ring-2 focus:ring-[#006B4F] transition-colors inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer btn-click"
               title="{{ __('navigation.language') }}"
               aria-label="{{ __('navigation.language') }}">
             <svg class="w-4 h-4 text-[#5C5C62] dark:text-[#98989F]" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true">
@@ -111,13 +118,13 @@
             <span class="hidden md:inline-block">{{ strtoupper(app()->getLocale()) }}</span>
           </button>
           <div x-show="open" @click.away="open = false"
-             x-transition:enter="transition ease-out duration-150"
-             x-transition:enter-start="opacity-0 translate-y-1"
-             x-transition:enter-end="opacity-100 translate-y-0"
-             x-transition:leave="transition ease-in duration-100"
-             x-transition:leave-start="opacity-100"
-             x-transition:leave-end="opacity-0"
-             class="absolute end-0 mt-2 w-40 bg-white dark:bg-[#1C1C1E] rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.12)] border border-black/[0.08] dark:border-white/[0.1] z-50 overflow-hidden p-1.5 space-y-0.5"
+             x-transition:enter="transition ease-[cubic-bezier(0.32,0.72,0,1)] duration-200"
+             x-transition:enter-start="opacity-0 scale-[0.96] -translate-y-1"
+             x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+             x-transition:leave="transition ease-[cubic-bezier(0.32,0.72,0,1)] duration-150"
+             x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+             x-transition:leave-end="opacity-0 scale-[0.96] -translate-y-1"
+             class="absolute end-0 mt-2 w-40 bg-white dark:bg-[#1C1C1E] rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.12)] border border-black/[0.08] dark:border-white/[0.1] z-50 overflow-hidden p-1.5 space-y-0.5 origin-top-right"
              style="display:none">
             <form action="{{ route('preferences.locale', 'id') }}" method="POST" class="block">
               @csrf

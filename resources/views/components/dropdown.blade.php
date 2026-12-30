@@ -19,12 +19,12 @@ $width = match ($width) {
     </div>
 
     <div x-show="open"
-            x-transition:enter="transition ease-out duration-150"
-            x-transition:enter-start="opacity-0 scale-95"
-            x-transition:enter-end="opacity-100 scale-100"
-            x-transition:leave="transition ease-in duration-100"
-            x-transition:leave-start="opacity-100 scale-100"
-            x-transition:leave-end="opacity-0 scale-95"
+            x-transition:enter="transition ease-[cubic-bezier(0.32,0.72,0,1)] duration-200"
+            x-transition:enter-start="opacity-0 scale-[0.96] -translate-y-1"
+            x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+            x-transition:leave="transition ease-[cubic-bezier(0.32,0.72,0,1)] duration-150"
+            x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+            x-transition:leave-end="opacity-0 scale-[0.96] -translate-y-1"
             class="absolute z-50 mt-2 {{ $width }} rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.1)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)] {{ $alignmentClasses }}"
             style="display: none;"
             @click="open = false">

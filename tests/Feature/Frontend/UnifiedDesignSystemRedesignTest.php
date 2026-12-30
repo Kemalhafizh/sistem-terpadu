@@ -29,6 +29,9 @@ test('unified SULAONE 2026 Apple HIG iOS 27 & macOS 27 Golden Gate design tokens
         ->toContain('.sula-card')
         ->toContain('.sula-glass-nav')
         ->toContain('.sula-glass-dock')
+        ->toContain('--sula-spring:')
+        ->toContain('@view-transition')
+        ->toContain('prefers-reduced-motion')
         ->toContain('prefers-reduced-transparency')
         ->toContain('letter-spacing: 0 !important');
 
