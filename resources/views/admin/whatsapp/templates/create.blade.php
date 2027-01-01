@@ -20,13 +20,13 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 
                 <!-- Left Panel: Form Input (2 Columns wide) -->
-                <div class="lg:col-span-2 bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 shadow-sm p-6">
+                <div class="lg:col-span-2 bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm p-6">
                     <form action="{{ route('admin.whatsapp.templates.store') }}" method="POST" class="space-y-6">
                         @csrf
                         
                         <!-- Name Input -->
                         <div>
-                            <label for="name" class="block text-xs font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-2">Nama Template</label>
+                            <label for="name" class="block text-xs font-semibold text-gray-500 dark:text-gray-400 tracking-normal mb-2">Nama Template</label>
                             <input type="text" id="name" name="name" required placeholder="Contoh: Pemberitahuan Tagihan SPP Bulanan" value="{{ old('name') }}" class="w-full text-sm bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl px-4 py-3 text-gray-800 dark:text-white focus:ring-teal-500 focus:border-teal-500 transition-colors">
                             @error('name')
                                 <p class="text-rose-600 text-xs mt-1 font-bold">{{ $message }}</p>
@@ -35,7 +35,7 @@
 
                         <!-- Category Select -->
                         <div>
-                            <label for="category" class="block text-xs font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-2">Kategori Template</label>
+                            <label for="category" class="block text-xs font-semibold text-gray-500 dark:text-gray-400 tracking-normal mb-2">Kategori Template</label>
                             <select id="category" name="category" required class="w-full text-sm bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl px-4 py-3 text-gray-800 dark:text-white focus:ring-teal-500 focus:border-teal-500 transition-colors">
                                 <option value="" disabled selected>Pilih Kategori...</option>
                                 <option value="keuangan" {{ old('category') === 'keuangan' ? 'selected' : '' }}>Keuangan (SPP, Iuran, Invoice)</option>
@@ -51,7 +51,7 @@
 
                         <!-- Content Textarea -->
                         <div>
-                            <label for="content" class="block text-xs font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-2">Isi Pesan Template</label>
+                            <label for="content" class="block text-xs font-semibold text-gray-500 dark:text-gray-400 tracking-normal mb-2">Isi Pesan Template</label>
                             <textarea id="content" name="content" rows="8" required placeholder="Tulis isi pesan WhatsApp di sini..." class="w-full text-sm bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl px-4 py-3 text-gray-800 dark:text-white focus:ring-teal-500 focus:border-teal-500 font-mono transition-colors">{{ old('content') }}</textarea>
                             @error('content')
                                 <p class="text-rose-600 text-xs mt-1 font-bold">{{ $message }}</p>
@@ -60,7 +60,7 @@
 
                         <!-- Placeholder Tag Helper Section -->
                         <div>
-                            <span class="block text-xs font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">Klik Variabel Penampung untuk Menyisipkan</span>
+                            <span class="block text-xs font-semibold text-gray-400 dark:text-gray-500 tracking-normal mb-3">Klik Variabel Penampung untuk Menyisipkan</span>
                             <div class="flex flex-wrap gap-2">
                                 @php
                                     $placeholders = [
@@ -92,10 +92,10 @@
 
                         <!-- Submit Buttons -->
                         <div class="flex items-center justify-end gap-3">
-                            <a href="{{ route('admin.whatsapp.templates.index') }}" class="px-5 py-3 bg-gray-50 hover:bg-gray-100 dark:bg-gray-900 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-2xl text-xs font-black uppercase tracking-wider transition-all">
+                            <a href="{{ route('admin.whatsapp.templates.index') }}" class="px-5 py-3 bg-gray-50 hover:bg-gray-100 dark:bg-gray-900 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-2xl text-xs font-semibold tracking-normal transition-all">
                                 Batal
                             </a>
-                            <button type="submit" class="px-5 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-2xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-teal-500/20 hover:-translate-y-0.5">
+                            <button type="submit" class="px-5 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-2xl text-xs font-semibold tracking-normal transition-all shadow-md shadow-teal-500/20 hover:-translate-y-0.5">
                                 Simpan Template
                             </button>
                         </div>
@@ -104,8 +104,8 @@
 
                 <!-- Right Panel: Live Mobile Preview (1 Column wide) -->
                 <div class="space-y-6">
-                    <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 shadow-sm p-6">
-                        <h3 class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm p-6">
+                        <h3 class="text-sm font-bold text-gray-900 dark:text-white tracking-normal mb-4 flex items-center gap-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
                             Live Simulator Preview
                         </h3>
@@ -132,7 +132,7 @@
                         
                         <!-- Formatting Guidelines -->
                         <div class="mt-4 p-4 bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 text-[11px] text-gray-500 space-y-1.5 leading-relaxed">
-                            <span class="block font-bold text-gray-700 dark:text-gray-300 uppercase tracking-widest text-[9px] mb-1">Tips Format Markdown WhatsApp:</span>
+                            <span class="block font-bold text-gray-700 dark:text-gray-300 tracking-normal text-[9px] mb-1">Tips Format Markdown WhatsApp:</span>
                             <p><strong class="font-bold text-gray-800 dark:text-white">*teks tebal*</strong> &rarr; menghasilkan <strong>teks tebal</strong></p>
                             <p><strong class="font-bold text-gray-800 dark:text-white">_teks miring_</strong> &rarr; menghasilkan <em>teks miring</em></p>
                             <p><strong class="font-bold text-gray-800 dark:text-white">~teks dicoret~</strong> &rarr; menghasilkan <del>teks dicoret</del></p>
@@ -182,7 +182,7 @@
                         .replace(/>/g, "&gt;");
                     
                     // Format bold (*text*)
-                    escaped = escaped.replace(/\*(.*?)\*/g, '<strong class="font-black">$1</strong>');
+                    escaped = escaped.replace(/\*(.*?)\*/g, '<strong class="font-semibold">$1</strong>');
                     
                     // Format italic (_text_)
                     escaped = escaped.replace(/_(.*?)_/g, '<em class="italic text-slate-200">$1</em>');

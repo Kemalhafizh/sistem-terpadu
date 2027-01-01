@@ -17,10 +17,10 @@
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                 </a>
                 <div>
-                    <span class="px-3 py-1 text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-200/30 rounded-full inline-block mb-1">
+                    <span class="px-3 py-1 text-[10px] font-semibold tracking-normal bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-200/30 rounded-full inline-block mb-1">
                         {{ $survey->is_anonymous ? 'Survei Anonim (PDP Protected)' : 'Survei Terbuka' }}
                     </span>
-                    <h1 class="text-3xl font-black tracking-tight text-slate-800 dark:text-white leading-tight">
+                    <h1 class="text-3xl font-semibold tracking-tight text-slate-800 dark:text-white leading-tight">
                         Analitik Hasil & Umpan Balik
                     </h1>
                 </div>
@@ -28,12 +28,12 @@
             
             <div class="flex items-center space-x-3">
                 <a href="{{ route('surveys.export.pdf', $survey->uuid) }}"
-                   class="inline-flex items-center justify-center px-4 py-2.5 bg-rose-500 hover:bg-rose-600 text-white rounded-2xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-rose-500/10 border border-rose-400/20">
+                   class="inline-flex items-center justify-center px-4 py-2.5 bg-rose-500 hover:bg-rose-600 text-white rounded-2xl text-xs font-semibold tracking-normal transition-all shadow-md shadow-rose-500/10 border border-rose-400/20">
                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                     Unduh PDF
                 </a>
                 <a href="{{ route('surveys.export.excel', $survey->uuid) }}"
-                   class="inline-flex items-center justify-center px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-emerald-600/10 border border-emerald-500/20">
+                   class="inline-flex items-center justify-center px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-semibold tracking-normal transition-all shadow-md shadow-emerald-600/10 border border-emerald-500/20">
                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                     Ekspor Excel
                 </a>
@@ -44,10 +44,10 @@
     <!-- Top KPI Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <!-- 1. Total Submissions -->
-        <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-3xl p-6 shadow-xl relative overflow-hidden flex items-center justify-between">
+        <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-2xl p-6 shadow-xl relative overflow-hidden flex items-center justify-between">
             <div class="space-y-1">
-                <p class="text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Responden</p>
-                <h3 class="text-3xl font-black text-slate-800 dark:text-white">{{ $survey->responses()->count() }}</h3>
+                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Total Responden</p>
+                <h3 class="text-3xl font-semibold text-slate-800 dark:text-white">{{ $survey->responses()->count() }}</h3>
                 @if($survey->max_responses)
                     <p class="text-[10px] text-slate-400 font-bold">Dari kuota {{ $survey->max_responses }}</p>
                 @else
@@ -60,10 +60,10 @@
         </div>
 
         <!-- 2. Participation Rate -->
-        <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-3xl p-6 shadow-xl relative overflow-hidden flex items-center justify-between">
+        <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-2xl p-6 shadow-xl relative overflow-hidden flex items-center justify-between">
             <div class="space-y-1">
-                <p class="text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tingkat Partisipasi</p>
-                <h3 class="text-3xl font-black text-slate-800 dark:text-white">{{ $responseRate }}%</h3>
+                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Tingkat Partisipasi</p>
+                <h3 class="text-3xl font-semibold text-slate-800 dark:text-white">{{ $responseRate }}%</h3>
                 <p class="text-[10px] text-emerald-500 font-bold">Terhadap Target Sekolah</p>
             </div>
             <div class="p-3 bg-teal-50 dark:bg-teal-950/20 text-teal-600 dark:text-teal-400 rounded-2xl">
@@ -72,10 +72,10 @@
         </div>
 
         <!-- 3. Target Audience -->
-        <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-3xl p-6 shadow-xl relative overflow-hidden flex items-center justify-between">
+        <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-2xl p-6 shadow-xl relative overflow-hidden flex items-center justify-between">
             <div class="space-y-1">
-                <p class="text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Target Responden</p>
-                <h3 class="text-lg font-black text-slate-800 dark:text-white uppercase">
+                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Target Responden</p>
+                <h3 class="text-lg font-semibold text-slate-800 dark:text-white uppercase">
                     @if($survey->target_role)
                         {{ $survey->target_role === 'guru' ? 'Guru' : ($survey->target_role === 'student' ? 'Siswa' : ($survey->target_role === 'parent' ? 'Orang Tua' : $survey->target_role)) }}
                     @else
@@ -88,16 +88,16 @@
                     <p class="text-[10px] text-slate-400 font-bold">Skala Seluruh Sekolah</p>
                 @endif
             </div>
-            <div class="p-3 bg-indigo-50 dark:bg-indigo-950/20 text-indigo-600 dark:text-indigo-400 rounded-2xl">
+            <div class="p-3 bg-primary-50 dark:bg-primary-950/20 text-primary-600 dark:text-primary-400 rounded-2xl">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
             </div>
         </div>
 
         <!-- 4. Survey Status -->
-        <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-3xl p-6 shadow-xl relative overflow-hidden flex items-center justify-between">
+        <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-2xl p-6 shadow-xl relative overflow-hidden flex items-center justify-between">
             <div class="space-y-1">
-                <p class="text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Status Pengisian</p>
-                <h3 class="text-2xl font-black uppercase text-emerald-500 flex items-center">
+                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Status Pengisian</p>
+                <h3 class="text-2xl font-semibold uppercase text-emerald-500 flex items-center">
                     <span class="inline-block w-2.5 h-2.5 rounded-full mr-2 {{ $survey->status === 'active' ? 'bg-emerald-500 animate-pulse' : ($survey->status === 'closed' ? 'bg-slate-500' : 'bg-amber-500') }}"></span>
                     {{ $survey->status === 'active' ? 'Aktif/Buka' : ($survey->status === 'closed' ? 'Tutup' : 'Draf') }}
                 </h3>
@@ -132,14 +132,14 @@
         <!-- 1. TAB: CHARTS & SUMMARIES -->
         <div x-show="viewMode === 'charts'" x-transition class="space-y-8">
             @foreach($survey->questions as $index => $question)
-                <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-3xl p-6 shadow-xl space-y-6">
+                <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-2xl p-6 shadow-xl space-y-6">
                     <!-- Header -->
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-slate-200/50 dark:border-slate-700/50 space-y-2 sm:space-y-0">
                         <div>
-                            <span class="px-2 py-0.5 text-[9px] font-black uppercase tracking-wider bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200/50 rounded-md">
+                            <span class="px-2 py-0.5 text-[9px] font-semibold tracking-normal bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200/50 rounded-md">
                                 Tipe: {{ $question->type }}
                             </span>
-                            <h3 class="text-base font-extrabold text-slate-800 dark:text-white mt-1 leading-snug">
+                            <h3 class="text-base font-semibold text-slate-800 dark:text-white mt-1 leading-snug">
                                 <span class="text-emerald-500 mr-0.5">{{ $index + 1 }}.</span>
                                 {{ $question->question_text }}
                             </h3>
@@ -170,7 +170,7 @@
                                                     {{ $breakdown['label'] }}
                                                 </td>
                                                 <td class="py-3 text-right text-slate-800 dark:text-white">{{ $breakdown['count'] }}</td>
-                                                <td class="py-3 text-right text-emerald-600 dark:text-emerald-400 font-extrabold">{{ $breakdown['percentage'] }}%</td>
+                                                <td class="py-3 text-right text-emerald-600 dark:text-emerald-400 font-semibold">{{ $breakdown['percentage'] }}%</td>
                                             </tr>
                                         @endforeach
                                     </tbody>
@@ -188,13 +188,13 @@
                             <!-- Key Metrics Indicators -->
                             <div class="bg-slate-50 dark:bg-slate-900/40 rounded-2xl p-5 border border-slate-200/50 dark:border-slate-800/50 space-y-4">
                                 <div class="text-center py-2 border-b border-slate-200 dark:border-slate-800">
-                                    <p class="text-[10px] font-black uppercase text-slate-500 tracking-wider">Skor Rata-rata (Mean)</p>
-                                    <h4 class="text-4xl font-black text-emerald-500 mt-1">{{ $analytics[$question->id]['data']['average'] ?? 0 }}</h4>
+                                    <p class="text-[10px] font-semibold uppercase text-slate-500 tracking-wider">Skor Rata-rata (Mean)</p>
+                                    <h4 class="text-4xl font-semibold text-emerald-500 mt-1">{{ $analytics[$question->id]['data']['average'] ?? 0 }}</h4>
                                     <p class="text-[10px] text-slate-400 font-bold mt-1">Skala ({{ $question->scale_min }} s/d {{ $question->scale_max }})</p>
                                 </div>
                                 <div class="text-center py-2">
-                                    <p class="text-[10px] font-black uppercase text-slate-500 tracking-wider">Nilai Tengah (Median)</p>
-                                    <h4 class="text-3xl font-black text-teal-500 mt-1">{{ $analytics[$question->id]['data']['median'] ?? 0 }}</h4>
+                                    <p class="text-[10px] font-semibold uppercase text-slate-500 tracking-wider">Nilai Tengah (Median)</p>
+                                    <h4 class="text-3xl font-semibold text-teal-500 mt-1">{{ $analytics[$question->id]['data']['median'] ?? 0 }}</h4>
                                 </div>
                             </div>
 
@@ -222,7 +222,7 @@
         </div>
 
         <!-- 2. TAB: RAW RESPONSES TABLE -->
-        <div x-show="viewMode === 'responses'" x-transition class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-3xl p-6 shadow-xl space-y-6" style="display: none;">
+        <div x-show="viewMode === 'responses'" x-transition class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-2xl p-6 shadow-xl space-y-6" style="display: none;">
             <div class="flex items-center justify-between pb-4 border-b border-slate-200/50 dark:border-slate-700/50">
                 <h3 class="text-lg font-bold text-slate-800 dark:text-white">Semua Tanggapan Masuk</h3>
                 <span class="text-xs font-bold text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-900/50 px-3 py-1.5 rounded-xl border border-slate-200/50 dark:border-slate-700/50">
@@ -234,7 +234,7 @@
             <div class="overflow-x-auto rounded-2xl border border-slate-200/50 dark:border-slate-700/50">
                 <table class="w-full text-left text-xs font-bold text-slate-700 dark:text-slate-300">
                     <thead>
-                        <tr class="bg-slate-50 dark:bg-slate-900 text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+                        <tr class="bg-slate-50 dark:bg-slate-900 text-[10px] text-slate-500 dark:text-slate-400 tracking-normal border-b border-slate-200 dark:border-slate-800">
                             <th class="px-6 py-4">#</th>
                             <th class="px-6 py-4">Responden</th>
                             <th class="px-6 py-4">IP Address</th>
@@ -246,7 +246,7 @@
                         @forelse($rawResponses as $response)
                             <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-700/30 transition-all">
                                 <td class="px-6 py-4">{{ ($rawResponses->currentPage() - 1) * $rawResponses->perPage() + $loop->iteration }}</td>
-                                <td class="px-6 py-4 font-black">
+                                <td class="px-6 py-4 font-semibold">
                                     @if($survey->is_anonymous)
                                         <div class="flex items-center text-emerald-600 dark:text-emerald-400">
                                             <svg class="w-4.5 h-4.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.952 11.952 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
@@ -267,7 +267,7 @@
                                             @click="$dispatch('open-modal', {
                                                 modalId: 'response-modal-{{ $response->id }}'
                                             })"
-                                            class="inline-flex items-center px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl hover:bg-emerald-500 hover:text-white transition-all text-[10px] font-black uppercase tracking-wider">
+                                            class="inline-flex items-center px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl hover:bg-emerald-500 hover:text-white transition-all text-[10px] font-semibold tracking-normal">
                                         Lihat Jawaban
                                     </button>
 
@@ -275,7 +275,7 @@
                                     <x-modal name="response-modal-{{ $response->id }}" focusable>
                                         <div class="p-6 space-y-6">
                                             <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-                                                <h3 class="text-lg font-black text-slate-800 dark:text-white">
+                                                <h3 class="text-lg font-semibold text-slate-800 dark:text-white">
                                                     @if($survey->is_anonymous)
                                                         Detail Jawaban: Responden Anonim #{{ ($rawResponses->currentPage() - 1) * $rawResponses->perPage() + $loop->iteration }}
                                                     @else
@@ -291,10 +291,10 @@
                                             <div class="space-y-4 max-h-[60vh] overflow-y-auto text-left pr-2">
                                                 @foreach($survey->questions as $q)
                                                     <div class="bg-slate-50 dark:bg-slate-900/50 rounded-2xl p-4 border border-slate-200/50 dark:border-slate-800/50">
-                                                        <h4 class="text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Pertanyaan:</h4>
-                                                        <p class="text-sm font-extrabold text-slate-800 dark:text-white mt-1 leading-snug">{{ $q->question_text }}</p>
+                                                        <h4 class="text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Pertanyaan:</h4>
+                                                        <p class="text-sm font-semibold text-slate-800 dark:text-white mt-1 leading-snug">{{ $q->question_text }}</p>
                                                         
-                                                        <h4 class="text-xs font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-wider mt-3">Jawaban:</h4>
+                                                        <h4 class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 tracking-normal mt-3">Jawaban:</h4>
                                                         <div class="text-sm font-bold text-slate-700 dark:text-slate-300 mt-1 pl-1">
                                                             @php
                                                                 $ans = $response->answers[$q->id] ?? null;

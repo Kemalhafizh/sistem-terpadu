@@ -4,7 +4,7 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
                      Bilik Suara E-Voting OSIS
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -31,30 +31,30 @@
         @endif
 
         @if($hasVoted)
-            <div class="bg-emerald-50/50 dark:bg-emerald-950/20 p-8 rounded-3xl border border-emerald-200/50 dark:border-emerald-900/50 text-center space-y-3">
+            <div class="bg-emerald-50/50 dark:bg-emerald-950/20 p-8 rounded-2xl border border-emerald-200/50 dark:border-emerald-900/50 text-center space-y-3">
                 <div class="text-4xl"></div>
-                <h3 class="font-black text-gray-900 dark:text-white text-lg">Terima Kasih, Suara Anda Telah Tercatat!</h3>
+                <h3 class="font-semibold text-gray-900 dark:text-white text-lg">Terima Kasih, Suara Anda Telah Tercatat!</h3>
                 <p class="text-xs text-gray-500">Anda telah berpartisipasi dalam e-voting pemilihan Ketua OSIS periode ini. Partisipasi Anda sangat berharga bagi demokrasi sekolah.</p>
             </div>
         @else
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 @forelse($election->candidates as $cand)
-                    <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden flex flex-col justify-between">
+                    <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden flex flex-col justify-between">
                         <div>
                             @if($cand->photo_path)
                                 <img src="{{ asset('storage/' . $cand->photo_path) }}" class="w-full h-48 object-cover">
                             @else
-                                <div class="w-full h-48 bg-gray-100 dark:bg-gray-900/50 flex items-center justify-center text-5xl font-black text-gray-400">
+                                <div class="w-full h-48 bg-gray-100 dark:bg-gray-900/50 flex items-center justify-center text-5xl font-semibold text-gray-400">
                                     
                                 </div>
                             @endif
 
                             <div class="p-6 space-y-4">
                                 <div class="flex items-center gap-2">
-                                    <span class="px-3 py-1 bg-indigo-600 text-white font-black text-xs rounded-xl">
+                                    <span class="px-3 py-1 bg-primary-600 text-white font-semibold text-xs rounded-xl">
                                         No Urut: {{ $cand->candidate_number }}
                                     </span>
-                                    <h3 class="font-extrabold text-gray-800 dark:text-white text-base">{{ $cand->student->name }}</h3>
+                                    <h3 class="font-semibold text-gray-800 dark:text-white text-base">{{ $cand->student->name }}</h3>
                                 </div>
 
                                 <div class="space-y-2 text-xs">

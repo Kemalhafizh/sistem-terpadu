@@ -4,7 +4,7 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
                      Analisis & Evaluasi Tracer Study
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -12,7 +12,7 @@
                 </p>
             </div>
             <div class="flex flex-wrap gap-2">
-                <a href="{{ route('alumni.tracer-study.comparison') }}" class="inline-flex items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl py-2 px-4 text-xs font-bold transition-all shadow-md">
+                <a href="{{ route('alumni.tracer-study.comparison') }}" class="inline-flex items-center justify-center bg-primary-600 hover:bg-primary-700 text-white rounded-xl py-2 px-4 text-xs font-bold transition-all shadow-md">
                      Perbandingan Angkatan
                 </a>
                 <a href="{{ route('alumni.tracer-study.invitation') }}" class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl py-2 px-4 text-xs font-bold transition-all shadow-md">
@@ -29,35 +29,35 @@
         <!-- Stat Widget Row -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <!-- Total Responded -->
-            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl flex items-center gap-4">
+            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl flex items-center gap-4">
                 <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center text-xl font-bold">
                     
                 </div>
                 <div>
-                    <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider">Total Mengisi</span>
-                    <h3 class="font-black text-2xl text-gray-800 dark:text-white mt-0.5">{{ $summary['total_responses'] }} <span class="text-xs font-bold text-gray-400 ml-1">alumni</span></h3>
+                    <span class="block text-[10px] font-bold text-gray-400 tracking-normal">Total Mengisi</span>
+                    <h3 class="font-semibold text-2xl text-gray-800 dark:text-white mt-0.5">{{ $summary['total_responses'] }} <span class="text-xs font-bold text-gray-400 ml-1">alumni</span></h3>
                 </div>
             </div>
 
             <!-- Relevance Avg -->
-            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl flex items-center gap-4">
+            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl flex items-center gap-4">
                 <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-2xl flex items-center justify-center text-xl font-bold">
                     
                 </div>
                 <div>
-                    <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider">Rata-rata Keselarasan</span>
-                    <h3 class="font-black text-2xl text-gray-800 dark:text-white mt-0.5">{{ $summary['avg_relevance'] }} <span class="text-xs font-bold text-gray-400 ml-1">/ 5</span></h3>
+                    <span class="block text-[10px] font-bold text-gray-400 tracking-normal">Rata-rata Keselarasan</span>
+                    <h3 class="font-semibold text-2xl text-gray-800 dark:text-white mt-0.5">{{ $summary['avg_relevance'] }} <span class="text-xs font-bold text-gray-400 ml-1">/ 5</span></h3>
                 </div>
             </div>
 
             <!-- Satisfaction Avg -->
-            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl flex items-center gap-4">
+            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl flex items-center gap-4">
                 <div class="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-2xl flex items-center justify-center text-xl font-bold">
                     
                 </div>
                 <div>
-                    <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider">Rata-rata Kepuasan</span>
-                    <h3 class="font-black text-2xl text-gray-800 dark:text-white mt-0.5">{{ $summary['avg_satisfaction'] }} <span class="text-xs font-bold text-gray-400 ml-1">/ 5</span></h3>
+                    <span class="block text-[10px] font-bold text-gray-400 tracking-normal">Rata-rata Kepuasan</span>
+                    <h3 class="font-semibold text-2xl text-gray-800 dark:text-white mt-0.5">{{ $summary['avg_satisfaction'] }} <span class="text-xs font-bold text-gray-400 ml-1">/ 5</span></h3>
                 </div>
             </div>
         </div>
@@ -65,7 +65,7 @@
         <!-- Charts Row -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <!-- Salary Distribution Chart -->
-            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl min-h-[300px] flex flex-col justify-between">
+            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl min-h-[300px] flex flex-col justify-between">
                 <h3 class="font-bold text-gray-800 dark:text-white text-sm mb-4"> Sebaran Pendapatan Bulanan Alumni</h3>
                 <div class="relative w-full aspect-[2/1] min-h-[220px]">
                     <canvas id="salaryChart"></canvas>
@@ -73,7 +73,7 @@
             </div>
 
             <!-- Graduation Year Trend Chart -->
-            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl min-h-[300px] flex flex-col justify-between">
+            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl min-h-[300px] flex flex-col justify-between">
                 <h3 class="font-bold text-gray-800 dark:text-white text-sm mb-4"> Tren Tanggapan Tracer per Angkatan</h3>
                 <div class="relative w-full aspect-[2/1] min-h-[220px]">
                     <canvas id="trendChart"></canvas>
@@ -84,7 +84,7 @@
         <!-- Feedback & Suggestions List Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- Left Column: Suggestions -->
-            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl space-y-4">
+            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl space-y-4">
                 <h3 class="font-bold text-gray-800 dark:text-white text-sm"> Saran & Aspirasi untuk Kurikulum Sekolah</h3>
                 <div class="space-y-3 max-h-[350px] overflow-y-auto pr-2 divide-y divide-gray-100 dark:divide-gray-700/50 animate-fade-in">
                     @php
@@ -108,7 +108,7 @@
             </div>
 
             <!-- Right Column: Recent Responded -->
-            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl space-y-4">
+            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl space-y-4">
                 <h3 class="font-bold text-gray-800 dark:text-white text-sm"> Responden Terbaru</h3>
                 <div class="space-y-3 max-h-[350px] overflow-y-auto pr-2 divide-y divide-gray-100 dark:divide-gray-700/50">
                     @php

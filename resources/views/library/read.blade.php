@@ -34,12 +34,12 @@
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
             </a>
             <div>
-                <h1 class="font-black text-sm text-white leading-tight truncate max-w-[250px] sm:max-w-md">{{ $libraryBook->title }}</h1>
-                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-0.5">{{ $libraryBook->author ?? 'Sekolah' }} &bull; E-Book Terproteksi</p>
+                <h1 class="font-semibold text-sm text-white leading-tight truncate max-w-[250px] sm:max-w-md">{{ $libraryBook->title }}</h1>
+                <p class="text-[10px] text-gray-400 font-bold tracking-normal mt-0.5">{{ $libraryBook->author ?? 'Sekolah' }} &bull; E-Book Terproteksi</p>
             </div>
         </div>
         <div class="flex items-center gap-2">
-            <span class="px-3 py-1.5 bg-gray-800 border border-gray-700 rounded-xl text-[10px] font-black text-emerald-500 uppercase tracking-widest">ONLINE READER ONLY</span>
+            <span class="px-3 py-1.5 bg-gray-800 border border-gray-700 rounded-xl text-[10px] font-semibold text-emerald-500 tracking-normal">ONLINE READER ONLY</span>
         </div>
     </header>
 
@@ -58,7 +58,7 @@
     </main>
 
     <!-- Footer Copyright Status -->
-    <footer class="bg-gray-900 border-t border-gray-800 px-6 py-3 text-center text-[10px] font-bold text-gray-500 uppercase tracking-wider z-20">
+    <footer class="bg-gray-900 border-t border-gray-800 px-6 py-3 text-center text-[10px] font-bold text-gray-500 tracking-normal z-20">
         &copy; {{ date('Y') }} {{ school_short_name() }}. Hak Cipta Dilindungi. Dilarang menggandakan atau menyebarluaskan dokumen ini.
     </footer>
 

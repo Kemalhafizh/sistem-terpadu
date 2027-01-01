@@ -29,7 +29,7 @@
             <div class="w-20 h-20 rounded-full bg-red-500/20 border-2 border-red-500 flex items-center justify-center mx-auto">
                 <svg class="w-10 h-10 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path></svg>
             </div>
-            <h1 class="text-2xl font-black text-white">UJIAN DIBLOKIR</h1>
+            <h1 class="text-2xl font-semibold text-white">UJIAN DIBLOKIR</h1>
             <p class="text-sm text-red-300">Anda telah melanggar batas maksimal pelanggaran (<span x-text="maxViolations"></span>x). Jawaban Anda telah disimpan dan dikirimkan secara otomatis.</p>
             <a href="{{ route('cbt.exams.results', $exam) }}" class="inline-block mt-4 px-6 py-3 bg-white text-red-700 rounded-xl text-sm font-bold">Lihat Hasil</a>
         </div>
@@ -37,14 +37,14 @@
 
     {{-- VIOLATION WARNING MODAL --}}
     <div x-show="showViolationModal" x-transition class="fixed inset-0 z-[150] bg-red-950/90 backdrop-blur-sm flex items-center justify-center p-6" style="display:none">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 max-w-sm w-full text-center space-y-4 shadow-2xl shake border-2 border-red-500">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 max-w-sm w-full text-center space-y-4 shadow-[0_12px_32px_rgba(0,0,0,0.08)] shake border-2 border-red-500">
             <div class="w-16 h-16 rounded-full bg-red-500/10 border-2 border-red-500/50 flex items-center justify-center mx-auto">
                 <svg class="w-8 h-8 text-red-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
             </div>
-            <h2 class="text-lg font-black text-red-600"> PELANGGARAN TERDETEKSI</h2>
+            <h2 class="text-lg font-semibold text-red-600"> PELANGGARAN TERDETEKSI</h2>
             <p class="text-sm text-slate-600 dark:text-slate-300" x-text="violationMessage"></p>
             <div class="flex items-center justify-center gap-2">
-                <span class="text-2xl font-black text-red-600" x-text="violationCount"></span>
+                <span class="text-2xl font-semibold text-red-600" x-text="violationCount"></span>
                 <span class="text-sm text-slate-400">/ <span x-text="maxViolations"></span> pelanggaran</span>
             </div>
             <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
@@ -60,17 +60,17 @@
     <header class="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 px-4 py-3">
         <div class="flex items-center justify-between max-w-2xl mx-auto">
             <div class="min-w-0 flex-1 mr-3">
-                <h1 class="text-sm font-black text-slate-800 dark:text-white truncate">{{ $exam->title }}</h1>
+                <h1 class="text-sm font-semibold text-slate-800 dark:text-white truncate">{{ $exam->title }}</h1>
                 <p class="text-[10px] text-slate-400 font-semibold">{{ $exam->subject?->name }} — Soal <span x-text="currentQuestion + 1"></span>/<span x-text="totalQuestions"></span></p>
             </div>
             <div class="flex items-center gap-3 shrink-0">
                 {{-- Violation Badge --}}
                 <div x-show="violationCount > 0" class="flex items-center gap-1 px-2 py-1 rounded-lg bg-red-500/10 border border-red-500/20">
                     <svg class="w-3.5 h-3.5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01"></path></svg>
-                    <span class="text-[10px] font-black text-red-600" x-text="violationCount + '/' + maxViolations"></span>
+                    <span class="text-[10px] font-semibold text-red-600" x-text="violationCount + '/' + maxViolations"></span>
                 </div>
                 {{-- Timer --}}
-                <div class="px-3 py-1.5 rounded-xl font-mono text-sm font-black" :class="remainingSeconds <= 300 ? 'bg-red-500/10 text-red-600 border border-red-500/30 animate-pulse' : 'bg-emerald-500/10 text-emerald-700 border border-emerald-500/20'" x-text="formatTime(remainingSeconds)"></div>
+                <div class="px-3 py-1.5 rounded-xl font-mono text-sm font-semibold" :class="remainingSeconds <= 300 ? 'bg-red-500/10 text-red-600 border border-red-500/30 animate-pulse' : 'bg-emerald-500/10 text-emerald-700 border border-emerald-500/20'" x-text="formatTime(remainingSeconds)"></div>
             </div>
         </div>
     </header>
@@ -81,7 +81,7 @@
             <div x-show="currentQuestion === {{ $idx }}" x-transition:enter="question-fade-enter" class="space-y-5">
                 {{-- Question Text --}}
                 <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Soal {{ $idx + 1 }}</p>
+                    <p class="text-[10px] font-semibold text-slate-400 tracking-normal mb-2">Soal {{ $idx + 1 }}</p>
                     <p class="text-sm font-semibold text-slate-800 dark:text-white leading-relaxed">{{ $q->question_text }}</p>
                     @if($q->question_image)
                         <img src="{{ Storage::url($q->question_image) }}" alt="Gambar soal" class="mt-3 rounded-xl max-h-48 object-contain w-full">
@@ -97,7 +97,7 @@
                                 @click="selectAnswer({{ $q->id }}, '{{ $key }}')"
                                 class="w-full flex items-center gap-3 p-4 rounded-xl border-2 text-left transition-all active:scale-[0.98]"
                                 :class="answers[{{ $q->id }}] === '{{ $key }}' ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-600'">
-                                <span class="w-9 h-9 rounded-lg flex items-center justify-center text-xs font-black shrink-0 transition-all"
+                                <span class="w-9 h-9 rounded-lg flex items-center justify-center text-xs font-semibold shrink-0 transition-all"
                                     :class="answers[{{ $q->id }}] === '{{ $key }}' ? 'bg-emerald-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'">{{ $key }}</span>
                                 <span class="text-sm font-semibold text-slate-700 dark:text-slate-300 flex-1">{{ $text }}</span>
                             </button>
@@ -110,7 +110,7 @@
                                 @click="selectAnswer({{ $q->id }}, '{{ $val }}')"
                                 class="p-5 rounded-xl border-2 text-center transition-all active:scale-[0.98]"
                                 :class="answers[{{ $q->id }}] === '{{ $val }}' ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900'">
-                                <span class="text-lg font-black" :class="answers[{{ $q->id }}] === '{{ $val }}' ? 'text-emerald-600' : 'text-slate-700 dark:text-slate-300'">{{ $label }}</span>
+                                <span class="text-lg font-semibold" :class="answers[{{ $q->id }}] === '{{ $val }}' ? 'text-emerald-600' : 'text-slate-700 dark:text-slate-300'">{{ $label }}</span>
                             </button>
                         @endforeach
                     </div>
@@ -131,7 +131,7 @@
             {{-- Question Navigator --}}
             <div class="flex gap-1.5 overflow-x-auto pb-1 scrollbar-hide">
                 @foreach($questions as $idx => $q)
-                    <button @click="goToQuestion({{ $idx }})" class="w-8 h-8 rounded-lg text-[10px] font-black shrink-0 transition-all"
+                    <button @click="goToQuestion({{ $idx }})" class="w-8 h-8 rounded-lg text-[10px] font-semibold shrink-0 transition-all"
                         :class="{
                             'bg-emerald-500 text-white': answers[{{ $q->id }}] && currentQuestion !== {{ $idx }},
                             'bg-blue-500 text-white ring-2 ring-blue-300': currentQuestion === {{ $idx }},
@@ -150,7 +150,7 @@
                 </template>
                 <template x-if="currentQuestion === totalQuestions - 1">
                     <button @click="confirmSubmit()"
-                        class="flex-1 py-3 rounded-xl text-sm font-extrabold transition-all bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg shadow-emerald-500/20"> Kumpulkan Ujian</button>
+                        class="flex-1 py-3 rounded-xl text-sm font-semibold transition-all bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg shadow-emerald-500/20"> Kumpulkan Ujian</button>
                 </template>
             </div>
         </div>

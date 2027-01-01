@@ -5,7 +5,7 @@
                 <svg class="w-5 h-5 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
             </a>
             <div>
-                <h2 class="font-black text-xl md:text-2xl text-gray-800 dark:text-white leading-tight tracking-tight uppercase">
+                <h2 class="font-semibold text-xl md:text-2xl text-gray-800 dark:text-white leading-tight tracking-tight uppercase">
                     {{ __('Create WhatsApp Broadcast') }}
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Buat siaran baru untuk disebarkan secara instan atau terjadwal ke target audiens Anda.</p>
@@ -51,13 +51,13 @@
             }" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 
                 <!-- Form Panel (2 Columns Wide on large screens) -->
-                <div class="lg:col-span-2 bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 shadow-sm p-6 md:p-8">
+                <div class="lg:col-span-2 bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm p-6 md:p-8">
                     <form action="{{ route('admin.whatsapp.broadcasts.store') }}" method="POST" class="space-y-6">
                         @csrf
 
                         <!-- Judul Siaran -->
                         <div>
-                            <label for="title" class="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2">Judul Siaran / Kampanye</label>
+                            <label for="title" class="block text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal mb-2">Judul Siaran / Kampanye</label>
                             <input type="text" id="title" name="title" x-model="title" required
                                    class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all"
                                    placeholder="Contoh: Pengumuman Pembagian Rapor Semester 2">
@@ -68,7 +68,7 @@
 
                         <!-- Target Penerima -->
                         <div>
-                            <label for="target_type" class="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2">Target Penerima</label>
+                            <label for="target_type" class="block text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal mb-2">Target Penerima</label>
                             <select id="target_type" name="target_type" x-model="targetType" required
                                     class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all">
                                 <option value="all_parents">Semua Orang Tua / Wali Murid</option>
@@ -83,7 +83,7 @@
 
                         <!-- Specific Class Selector (Hidden by default unless target_type = specific_class) -->
                         <div x-show="targetType === 'specific_class'" x-transition class="space-y-3 p-4 bg-gray-50 dark:bg-gray-900/50 rounded-2xl border border-gray-100 dark:border-gray-700">
-                            <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Pilih Rombongan Belajar (Kelas)</label>
+                            <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 tracking-normal">Pilih Rombongan Belajar (Kelas)</label>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-60 overflow-y-auto pr-2">
                                 @foreach($classrooms as $classroom)
                                     <label class="flex items-center space-x-3 p-3 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-teal-500 dark:hover:border-teal-500 cursor-pointer transition-all">
@@ -105,7 +105,7 @@
                         <div x-show="targetType === 'custom'" x-transition class="space-y-4 p-4 bg-gray-50 dark:bg-gray-900/50 rounded-2xl border border-gray-100 dark:border-gray-700">
                             <!-- Alpine user search component -->
                             <div>
-                                <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Cari & Pilih Pengguna Penerima</label>
+                                <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 tracking-normal mb-2">Cari & Pilih Pengguna Penerima</label>
                                 <div class="relative">
                                     <input type="text" x-model="search" placeholder="Ketik nama atau nomor telepon..."
                                            class="w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 text-xs text-gray-800 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all">
@@ -138,7 +138,7 @@
                             <!-- Manual Phone Number Textarea as Fallback/Option -->
                             <hr class="border-gray-200 dark:border-gray-700 my-2">
                             <div>
-                                <label for="custom_phone_numbers" class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Input Manual Nomor Telepon (Opsional)</label>
+                                <label for="custom_phone_numbers" class="block text-xs font-bold text-gray-500 dark:text-gray-400 tracking-normal mb-2">Input Manual Nomor Telepon (Opsional)</label>
                                 <textarea id="custom_phone_numbers" name="custom_phone_numbers" rows="3"
                                           class="w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 text-xs text-gray-800 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all"
                                           placeholder="Masukkan nomor telepon dipisah dengan koma atau baris baru...&#10;Contoh: 628123456789, 628987654321"></textarea>
@@ -151,7 +151,7 @@
 
                         <!-- Template Select (optional, preloaded templates) -->
                         <div>
-                            <label for="template_id" class="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2">Pilih Template Pesan (Opsional)</label>
+                            <label for="template_id" class="block text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal mb-2">Pilih Template Pesan (Opsional)</label>
                             <select id="template_id" name="template_id" x-model="templateId" @change="updateTemplateContent()"
                                     class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all">
                                 <option value="">-- Tanpa Template (Tulis Kustom) --</option>
@@ -166,7 +166,7 @@
 
                         <!-- Isi Pesan Siaran -->
                         <div>
-                            <label for="message" class="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2">Isi Pesan Siaran</label>
+                            <label for="message" class="block text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal mb-2">Isi Pesan Siaran</label>
                             <textarea id="message" name="message" rows="6" x-model="messageText" :readonly="templateId !== ''"
                                       :class="templateId !== '' ? 'bg-gray-100 dark:bg-gray-800 cursor-not-allowed opacity-75' : 'bg-gray-50 dark:bg-gray-900'"
                                       class="w-full border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all"
@@ -181,7 +181,7 @@
 
                         <!-- Waktu Penjadwalan (datetime-local, optional) -->
                         <div>
-                            <label for="scheduled_at" class="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2">Jadwalkan Pengiriman (Opsional)</label>
+                            <label for="scheduled_at" class="block text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal mb-2">Jadwalkan Pengiriman (Opsional)</label>
                             <input type="datetime-local" id="scheduled_at" name="scheduled_at" x-model="scheduledAt"
                                    class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all">
                             <p class="text-[10px] text-gray-400 dark:text-gray-500 mt-1">Kosongkan jika ingin langsung dikirimkan sekarang secara instan.</p>
@@ -193,11 +193,11 @@
                         <!-- Form Actions -->
                         <div class="flex items-center justify-end gap-3 pt-4 border-t border-gray-100 dark:border-gray-700">
                             <a href="{{ route('admin.whatsapp.broadcasts.index') }}" 
-                               class="inline-flex items-center px-5 py-2.5 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 text-xs font-bold uppercase tracking-wider rounded-xl transition-all">
+                               class="inline-flex items-center px-5 py-2.5 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 text-xs font-bold tracking-normal rounded-xl transition-all">
                                 Batal
                             </a>
                             <button type="submit" 
-                                    class="inline-flex items-center px-6 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all hover:scale-102 shadow-sm focus:outline-none">
+                                    class="inline-flex items-center px-6 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold tracking-normal rounded-xl transition-all hover:scale-102 shadow-sm focus:outline-none">
                                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
                                 Kirim Sekarang / Jadwalkan
                             </button>
@@ -207,9 +207,9 @@
 
                 <!-- Live Preview Mockup Column -->
                 <div>
-                    <div class="bg-gray-50 dark:bg-gray-900/50 rounded-3xl border border-gray-100 dark:border-gray-700 p-6 flex flex-col justify-between h-full min-h-[450px]">
+                    <div class="bg-gray-50 dark:bg-gray-900/50 rounded-2xl border border-gray-100 dark:border-gray-700 p-6 flex flex-col justify-between h-full min-h-[450px]">
                         <div>
-                            <span class="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-4">Pratinjau Pesan Terkirim</span>
+                            <span class="block text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal mb-4">Pratinjau Pesan Terkirim</span>
                             
                             <!-- Mock Phone Screen -->
                             <div class="bg-[#efeae2] dark:bg-gray-950 rounded-2xl p-4 shadow-inner border border-gray-200 dark:border-gray-900 flex flex-col space-y-3 relative overflow-hidden" style="min-height: 340px; background-image: radial-gradient(circle, #e5ddd5 10%, transparent 11%), radial-gradient(circle, #e5ddd5 10%, transparent 11%); background-size: 20px 20px;">
@@ -234,7 +234,7 @@
                                     <!-- Main Message Bubble -->
                                     <div class="self-start bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 text-xs py-2.5 px-3 rounded-lg rounded-tl-none shadow-sm max-w-[85%] relative border border-gray-200 dark:border-gray-700/30">
                                         <div class="whitespace-pre-line font-medium leading-relaxed" x-text="messageText || 'Tulis pesan atau pilih template untuk melihat pratinjau...' "></div>
-                                        <span class="block text-[8px] text-gray-400 text-right mt-1.5 font-bold uppercase tracking-wider">
+                                        <span class="block text-[8px] text-gray-400 text-right mt-1.5 font-bold tracking-normal">
                                             <span x-show="scheduledAt">Terjadwal</span>
                                             <span x-show="!scheduledAt">Instan</span>
                                         </span>

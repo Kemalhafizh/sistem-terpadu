@@ -39,14 +39,14 @@
           <img src="{{ asset('images/logo-kotak.png') }}" alt="{{ school_short_name() }}" class="h-full object-contain">
         </div>
         <div>
-          <h1 class="font-black text-lg text-slate-900 tracking-tight leading-none text-emerald-700 dark:text-emerald-400">{{ school_short_name() }}</h1>
-          <p class="text-[9px] text-slate-400 font-bold tracking-widest uppercase leading-none mt-1">{{ __('spmb.register_title') }}</p>
+          <h1 class="font-semibold text-lg text-slate-900 tracking-tight leading-none text-emerald-700 dark:text-emerald-400">{{ school_short_name() }}</h1>
+          <p class="text-[9px] text-slate-400 font-bold tracking-normal leading-none mt-1">{{ __('spmb.register_title') }}</p>
         </div>
       </div>
       <div class="flex items-center space-x-3 rtl:space-x-reverse">
         <!-- Language Selector Dropdown -->
         <div class="relative" x-data="{ open: false }">
-          <button @click="open = !open" class="flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-white/40 dark:bg-slate-950/40 border border-slate-200/50 dark:border-slate-800/50 hover:bg-white/80 transition-all text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+          <button @click="open = !open" class="flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-white/40 dark:bg-slate-950/40 border border-slate-200/50 dark:border-slate-800/50 hover:bg-white/80 transition-all text-xs font-bold tracking-normal text-slate-700 dark:text-slate-300">
             <span>{{ app()->getLocale() === 'id' ? ' ID' : (app()->getLocale() === 'en' ? ' EN' : ' AR') }}</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
           </button>
@@ -57,7 +57,7 @@
              x-transition:leave="transition ease-in duration-75"
              x-transition:leave-start="transform opacity-100 scale-100"
              x-transition:leave-end="transform opacity-0 scale-95"
-             class="absolute right-0 rtl:left-0 rtl:right-auto mt-2 w-36 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 z-50 overflow-hidden" 
+             class="absolute right-0 rtl:left-0 rtl:right-auto mt-2 w-36 bg-white dark:bg-slate-900 rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-slate-100 dark:border-slate-800 z-50 overflow-hidden" 
              style="display:none">
             <div class="p-1.5 space-y-1">
               <form action="{{ route('preferences.locale', 'id') }}" method="POST" class="block">
@@ -91,30 +91,30 @@
     <div class="max-w-3xl w-full">
       
       <div class="text-center mb-8">
-        <h2 class="text-3xl font-black text-slate-900 tracking-tight">{{ __('spmb.form_title_online') }}</h2>
+        <h2 class="text-3xl font-semibold text-slate-900 tracking-tight">{{ __('spmb.form_title_online') }}</h2>
         <p class="text-xs text-slate-500 max-w-md mx-auto mt-2 leading-relaxed font-inter font-normal">
           {{ __('spmb.form_desc_online') }}
         </p>
       </div>
 
       @if(session('error'))
-        <div class="mb-6 bg-red-50 border border-red-200 text-red-700 px-6 py-4 rounded-2xl shadow-sm text-center text-xs font-bold uppercase tracking-wider">
+        <div class="mb-6 bg-red-50 border border-red-200 text-red-700 px-6 py-4 rounded-2xl shadow-sm text-center text-xs font-bold tracking-normal">
           {{ session('error') }}
         </div>
       @endif
 
       @if(isset($activeYear) && $activeYear)
-        <div class="bg-white/80 backdrop-blur-md py-8 px-6 md:px-10 shadow-xl rounded-3xl border border-slate-200/60 relative">
+        <div class="bg-white/80 backdrop-blur-md py-8 px-6 md:px-10 shadow-xl rounded-2xl border border-slate-200/60 relative">
           
           <!-- Wave design on card header -->
           <div class="mb-8 border-b border-slate-100 pb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-              <span class="inline-flex px-3 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-black rounded-full border border-emerald-100 uppercase tracking-widest mb-1.5">
+              <span class="inline-flex px-3 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-semibold rounded-full border border-emerald-100 tracking-normal mb-1.5">
                 {{ __('spmb.active_wave') }}
               </span>
-              <h3 class="text-sm font-black text-slate-800 leading-none">{{ __('spmb.wave_academic_year', ['year' => $activeYear->year, 'semester' => ucfirst($activeYear->semester)]) }}</h3>
+              <h3 class="text-sm font-semibold text-slate-800 leading-none">{{ __('spmb.wave_academic_year', ['year' => $activeYear->year, 'semester' => ucfirst($activeYear->semester)]) }}</h3>
             </div>
-            <div class="text-xs font-black text-slate-400 uppercase tracking-widest">
+            <div class="text-xs font-semibold text-slate-400 tracking-normal">
               {{ app()->getLocale() === 'en' ? 'Step' : (app()->getLocale() === 'ar' ? 'الخطوة' : 'Langkah') }} <span class="text-emerald-600" x-text="step"></span> {{ app()->getLocale() === 'en' ? 'of 5' : (app()->getLocale() === 'ar' ? 'من 5' : 'Dari 5') }}
             </div>
           </div>
@@ -131,7 +131,7 @@
               <template x-for="s in [1, 2, 3, 4, 5]">
                 <div class="flex flex-col items-center">
                   <div 
-                    class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-black border transition-all duration-500 cursor-pointer shadow-sm"
+                    class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold border transition-all duration-500 cursor-pointer shadow-sm"
                     :class="step >= s 
                       ? 'bg-emerald-500 border-emerald-500 text-white ring-4 ring-emerald-50 dark:ring-emerald-950/20' 
                       : 'bg-white border-slate-200 text-slate-400'"
@@ -140,7 +140,7 @@
                     <span x-text="s"></span>
                   </div>
                   <span 
-                    class="text-[9px] font-black uppercase tracking-wider mt-2 transition-colors duration-300"
+                    class="text-[9px] font-semibold tracking-normal mt-2 transition-colors duration-300"
                     :class="step >= s ? 'text-emerald-600' : 'text-slate-400'"
                     x-text="getStepLabel(s)"
                   ></span>
@@ -160,11 +160,11 @@
 
             <!-- STEP 1: PILIH GELOMBANG & JALUR -->
             <div x-show="step === 1" x-transition:enter="transition ease-out duration-300 transform" x-transition:enter-start="opacity-0 translate-x-4" x-transition:enter-end="opacity-100 translate-x-0" class="space-y-4">
-              <h4 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">Langkah 1: Jalur & Gelombang Masuk</h4>
+              <h4 class="text-xs font-semibold text-slate-400 tracking-normal mb-4">Langkah 1: Jalur & Gelombang Masuk</h4>
               
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label for="spmb_wave_id" class="block font-bold text-xs text-slate-400 uppercase tracking-wider mb-1.5">Gelombang Pendaftaran <span class="text-red-500">*</span></label>
+                  <label for="spmb_wave_id" class="block font-bold text-xs text-slate-400 tracking-normal mb-1.5">Gelombang Pendaftaran <span class="text-red-500">*</span></label>
                   <select 
                     name="spmb_wave_id" 
                     id="spmb_wave_id" 
@@ -180,7 +180,7 @@
                   <span class="text-xs text-red-500 font-medium" x-show="errors.spmb_wave_id" x-text="errors.spmb_wave_id"></span>
                 </div>
                 <div>
-                  <label for="spmb_track_id" class="block font-bold text-xs text-slate-400 uppercase tracking-wider mb-1.5">Jalur Seleksi <span class="text-red-500">*</span></label>
+                  <label for="spmb_track_id" class="block font-bold text-xs text-slate-400 tracking-normal mb-1.5">Jalur Seleksi <span class="text-red-500">*</span></label>
                   <select 
                     name="spmb_track_id" 
                     id="spmb_track_id" 
@@ -199,10 +199,10 @@
 
               <hr class="border-slate-100 my-4" />
 
-              <h4 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">{{ __('spmb.step_biodata') }}</h4>
+              <h4 class="text-xs font-semibold text-slate-400 tracking-normal mb-4">{{ __('spmb.step_biodata') }}</h4>
               
               <div>
-                <label for="full_name" class="block font-bold text-xs text-slate-400 uppercase tracking-wider mb-1.5">{{ __('spmb.label_full_name') }} <span class="text-red-500">*</span></label>
+                <label for="full_name" class="block font-bold text-xs text-slate-400 tracking-normal mb-1.5">{{ __('spmb.label_full_name') }} <span class="text-red-500">*</span></label>
                 <input 
                   type="text" 
                   name="full_name" 
@@ -217,7 +217,7 @@
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label for="nisn" class="block font-bold text-xs text-slate-400 uppercase tracking-wider mb-1.5">{{ __('spmb.label_nisn_optional') }}</label>
+                  <label for="nisn" class="block font-bold text-xs text-slate-400 tracking-normal mb-1.5">{{ __('spmb.label_nisn_optional') }}</label>
                   <input 
                     type="text" 
                     name="nisn" 
@@ -229,7 +229,7 @@
                   <span class="text-xs text-red-500 font-medium" x-show="errors.nisn" x-text="errors.nisn"></span>
                 </div>
                 <div>
-                  <label for="gender" class="block font-bold text-xs text-slate-400 uppercase tracking-wider mb-1.5">Jenis Kelamin <span class="text-red-500">*</span></label>
+                  <label for="gender" class="block font-bold text-xs text-slate-400 tracking-normal mb-1.5">Jenis Kelamin <span class="text-red-500">*</span></label>
                   <select 
                     name="gender" 
                     id="gender" 
@@ -246,7 +246,7 @@
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label for="birth_place" class="block font-bold text-xs text-slate-400 uppercase tracking-wider mb-1.5">Tempat Lahir <span class="text-red-500">*</span></label>
+                  <label for="birth_place" class="block font-bold text-xs text-slate-400 tracking-normal mb-1.5">Tempat Lahir <span class="text-red-500">*</span></label>
                   <input 
                     type="text" 
                     name="birth_place" 
@@ -259,7 +259,7 @@
                   <span class="text-xs text-red-500 font-medium" x-show="errors.birth_place" x-text="errors.birth_place"></span>
                 </div>
                 <div>
-                  <label for="birth_date" class="block font-bold text-xs text-slate-400 uppercase tracking-wider mb-1.5">Tanggal Lahir <span class="text-red-500">*</span></label>
+                  <label for="birth_date" class="block font-bold text-xs text-slate-400 tracking-normal mb-1.5">Tanggal Lahir <span class="text-red-500">*</span></label>
                   <input 
                     type="date" 
                     name="birth_date" 
@@ -273,7 +273,7 @@
               </div>
 
               <div>
-                <label for="previous_school" class="block font-bold text-xs text-slate-400 uppercase tracking-wider mb-1.5">{{ __('spmb.label_previous_school') }} <span class="text-red-500">*</span></label>
+                <label for="previous_school" class="block font-bold text-xs text-slate-400 tracking-normal mb-1.5">{{ __('spmb.label_previous_school') }} <span class="text-red-500">*</span></label>
                 <input 
                   type="text" 
                   name="previous_school" 
@@ -289,10 +289,10 @@
 
             <!-- STEP 2: DATA ORANG TUA & KONTAK -->
             <div x-show="step === 2" x-transition:enter="transition ease-out duration-300 transform" x-transition:enter-start="opacity-0 translate-x-4" x-transition:enter-end="opacity-100 translate-x-0" class="space-y-4">
-              <h4 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">Langkah 2: Data Orang Tua & Kontak</h4>
+              <h4 class="text-xs font-semibold text-slate-400 tracking-normal mb-4">Langkah 2: Data Orang Tua & Kontak</h4>
               
               <div>
-                <label for="parent_name" class="block font-bold text-xs text-slate-400 uppercase tracking-wider mb-1.5">Nama Orang Tua / Wali <span class="text-red-500">*</span></label>
+                <label for="parent_name" class="block font-bold text-xs text-slate-400 tracking-normal mb-1.5">Nama Orang Tua / Wali <span class="text-red-500">*</span></label>
                 <input 
                   type="text" 
                   name="parent_name" 
@@ -306,7 +306,7 @@
               </div>
 
               <div>
-                <label for="email" class="block font-bold text-xs text-slate-400 uppercase tracking-wider mb-1.5">{{ __('spmb.label_email') }} <span class="text-red-500">*</span></label>
+                <label for="email" class="block font-bold text-xs text-slate-400 tracking-normal mb-1.5">{{ __('spmb.label_email') }} <span class="text-red-500">*</span></label>
                 <input 
                   type="email" 
                   name="email" 
@@ -321,7 +321,7 @@
               </div>
 
               <div>
-                <label for="parent_phone" class="block font-bold text-xs text-slate-400 uppercase tracking-wider mb-1.5">{{ __('spmb.label_phone') }} <span class="text-red-500">*</span></label>
+                <label for="parent_phone" class="block font-bold text-xs text-slate-400 tracking-normal mb-1.5">{{ __('spmb.label_phone') }} <span class="text-red-500">*</span></label>
                 <input 
                   type="text" 
                   name="parent_phone" 
@@ -336,7 +336,7 @@
               </div>
 
               <div>
-                <label for="address" class="block font-bold text-xs text-slate-400 uppercase tracking-wider mb-1.5">Alamat Tempat Tinggal <span class="text-red-500">*</span></label>
+                <label for="address" class="block font-bold text-xs text-slate-400 tracking-normal mb-1.5">Alamat Tempat Tinggal <span class="text-red-500">*</span></label>
                 <textarea 
                   name="address" 
                   id="address" 
@@ -352,7 +352,7 @@
 
             <!-- STEP 3: NILAI RAPOR & DATA PENDUKUNG -->
             <div x-show="step === 3" x-transition:enter="transition ease-out duration-300 transform" x-transition:enter-start="opacity-0 translate-x-4" x-transition:enter-end="opacity-100 translate-x-0" class="space-y-4">
-              <h4 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">Langkah 3: Nilai Rapor & Data Pendukung</h4>
+              <h4 class="text-xs font-semibold text-slate-400 tracking-normal mb-4">Langkah 3: Nilai Rapor & Data Pendukung</h4>
               
               <p class="text-xs text-slate-500 mb-4 bg-amber-50 border border-amber-200 p-3 rounded-xl">Masukkan rata-rata nilai semester 1-5 SMP/MTs Anda untuk mata pelajaran inti berikut:</p>
 
@@ -384,7 +384,7 @@
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label for="tahfidz_count" class="block font-bold text-xs text-slate-400 uppercase tracking-wider mb-1.5">Jumlah Juz Hafalan (Khusus Jalur Tahfidz)</label>
+                  <label for="tahfidz_count" class="block font-bold text-xs text-slate-400 tracking-normal mb-1.5">Jumlah Juz Hafalan (Khusus Jalur Tahfidz)</label>
                   <input 
                     type="number" 
                     name="tahfidz_data[juz_count]" 
@@ -395,7 +395,7 @@
                   >
                 </div>
                 <div>
-                  <label for="achievement_title" class="block font-bold text-xs text-slate-400 uppercase tracking-wider mb-1.5">Prestasi Tertinggi (Khusus Jalur Prestasi)</label>
+                  <label for="achievement_title" class="block font-bold text-xs text-slate-400 tracking-normal mb-1.5">Prestasi Tertinggi (Khusus Jalur Prestasi)</label>
                   <div class="grid grid-cols-2 gap-2">
                     <input 
                       type="text" 
@@ -424,12 +424,12 @@
 
             <!-- STEP 4: UNGGAH BERKAS PERSYARATAN -->
             <div x-show="step === 4" x-transition:enter="transition ease-out duration-300 transform" x-transition:enter-start="opacity-0 translate-x-4" x-transition:enter-end="opacity-100 translate-x-0" class="space-y-6">
-              <h4 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">{{ __('spmb.step_files') }}</h4>
+              <h4 class="text-xs font-semibold text-slate-400 tracking-normal mb-4">{{ __('spmb.step_files') }}</h4>
               
               <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-50 p-6 rounded-2xl border border-slate-200/60 shadow-inner">
                 <!-- KK File -->
                 <div>
-                  <label class="block font-bold text-xs text-slate-400 uppercase tracking-wider mb-1.5">Scan Kartu Keluarga <span class="text-red-500">*</span></label>
+                  <label class="block font-bold text-xs text-slate-400 tracking-normal mb-1.5">Scan Kartu Keluarga <span class="text-red-500">*</span></label>
                   <input 
                     type="file" 
                     name="document_kk" 
@@ -437,14 +437,14 @@
                     accept=".pdf,.jpg,.jpeg,.png" 
                     required 
                     @change="handleFileChange($event, 'document_kk')"
-                    class="file-input block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-black file:bg-white file:text-slate-700 hover:file:bg-slate-50 border border-slate-200 bg-white rounded-xl shadow-sm cursor-pointer"
+                    class="file-input block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-white file:text-slate-700 hover:file:bg-slate-50 border border-slate-200 bg-white rounded-xl shadow-sm cursor-pointer"
                   >
                   <span class="text-xs text-red-500 font-medium mt-1 block" x-show="errors.document_kk" x-text="errors.document_kk"></span>
                 </div>
 
                 <!-- Certificate File -->
                 <div>
-                  <label class="block font-bold text-xs text-slate-400 uppercase tracking-wider mb-1.5">Scan Ijazah / SKL <span class="text-red-500">*</span></label>
+                  <label class="block font-bold text-xs text-slate-400 tracking-normal mb-1.5">Scan Ijazah / SKL <span class="text-red-500">*</span></label>
                   <input 
                     type="file" 
                     name="document_certificate" 
@@ -452,42 +452,42 @@
                     accept=".pdf,.jpg,.jpeg,.png" 
                     required 
                     @change="handleFileChange($event, 'document_certificate')"
-                    class="file-input block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-black file:bg-white file:text-slate-700 hover:file:bg-slate-50 border border-slate-200 bg-white rounded-xl shadow-sm cursor-pointer"
+                    class="file-input block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-white file:text-slate-700 hover:file:bg-slate-50 border border-slate-200 bg-white rounded-xl shadow-sm cursor-pointer"
                   >
                   <span class="text-xs text-red-500 font-medium mt-1 block" x-show="errors.document_certificate" x-text="errors.document_certificate"></span>
                 </div>
 
                 <!-- SKHUN File -->
                 <div>
-                  <label class="block font-bold text-xs text-slate-400 uppercase tracking-wider mb-1.5">Scan SKHUN / Rapor Semester 5</label>
+                  <label class="block font-bold text-xs text-slate-400 tracking-normal mb-1.5">Scan SKHUN / Rapor Semester 5</label>
                   <input 
                     type="file" 
                     name="document_skhun" 
                     id="document_skhun" 
                     accept=".pdf,.jpg,.jpeg,.png" 
                     @change="handleFileChange($event, 'document_skhun')"
-                    class="file-input block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-black file:bg-white file:text-slate-700 hover:file:bg-slate-50 border border-slate-200 bg-white rounded-xl shadow-sm cursor-pointer"
+                    class="file-input block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-white file:text-slate-700 hover:file:bg-slate-50 border border-slate-200 bg-white rounded-xl shadow-sm cursor-pointer"
                   >
                   <span class="text-xs text-red-500 font-medium mt-1 block" x-show="errors.document_skhun" x-text="errors.document_skhun"></span>
                 </div>
 
                 <!-- Akta Kelahiran -->
                 <div>
-                  <label class="block font-bold text-xs text-slate-400 uppercase tracking-wider mb-1.5">Scan Akta Kelahiran</label>
+                  <label class="block font-bold text-xs text-slate-400 tracking-normal mb-1.5">Scan Akta Kelahiran</label>
                   <input 
                     type="file" 
                     name="document_akta" 
                     id="document_akta" 
                     accept=".pdf,.jpg,.jpeg,.png" 
                     @change="handleFileChange($event, 'document_akta')"
-                    class="file-input block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-black file:bg-white file:text-slate-700 hover:file:bg-slate-50 border border-slate-200 bg-white rounded-xl shadow-sm cursor-pointer"
+                    class="file-input block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-white file:text-slate-700 hover:file:bg-slate-50 border border-slate-200 bg-white rounded-xl shadow-sm cursor-pointer"
                   >
                   <span class="text-xs text-red-500 font-medium mt-1 block" x-show="errors.document_akta" x-text="errors.document_akta"></span>
                 </div>
 
                 <!-- Photo Pas Foto 3x4 -->
                 <div class="col-span-1 md:col-span-2">
-                  <label class="block font-bold text-xs text-slate-400 uppercase tracking-wider mb-1.5">Pas Foto Calon Siswa (3x4) <span class="text-red-500">*</span></label>
+                  <label class="block font-bold text-xs text-slate-400 tracking-normal mb-1.5">Pas Foto Calon Siswa (3x4) <span class="text-red-500">*</span></label>
                   <input 
                     type="file" 
                     name="photo" 
@@ -495,7 +495,7 @@
                     accept=".jpg,.jpeg,.png" 
                     required 
                     @change="handleFileChange($event, 'photo')"
-                    class="file-input block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-black file:bg-white file:text-slate-700 hover:file:bg-slate-50 border border-slate-200 bg-white rounded-xl shadow-sm cursor-pointer"
+                    class="file-input block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-white file:text-slate-700 hover:file:bg-slate-50 border border-slate-200 bg-white rounded-xl shadow-sm cursor-pointer"
                   >
                   <span class="text-xs text-red-500 font-medium mt-1 block" x-show="errors.photo" x-text="errors.photo"></span>
                 </div>
@@ -508,44 +508,44 @@
 
             <!-- STEP 5: REVIEW & KONFIRMASI -->
             <div x-show="step === 5" x-transition:enter="transition ease-out duration-300 transform" x-transition:enter-start="opacity-0 translate-x-4" x-transition:enter-end="opacity-100 translate-x-0" class="space-y-6">
-              <h4 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">{{ __('spmb.step_review') }}</h4>
+              <h4 class="text-xs font-semibold text-slate-400 tracking-normal mb-4">{{ __('spmb.step_review') }}</h4>
               
               <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/60 space-y-4">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">{{ __('spmb.label_full_name') }}</span>
+                    <span class="block text-[10px] font-bold text-slate-400 tracking-normal">{{ __('spmb.label_full_name') }}</span>
                     <strong class="text-xs text-slate-800" x-text="formData.full_name"></strong>
                   </div>
                   <div>
-                    <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">{{ __('spmb.label_previous_school') }}</span>
+                    <span class="block text-[10px] font-bold text-slate-400 tracking-normal">{{ __('spmb.label_previous_school') }}</span>
                     <strong class="text-xs text-slate-800" x-text="formData.previous_school"></strong>
                   </div>
                   <div>
-                    <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">NISN</span>
+                    <span class="block text-[10px] font-bold text-slate-400 tracking-normal">NISN</span>
                     <strong class="text-xs text-slate-800" x-text="formData.nisn || '-'"></strong>
                   </div>
                   <div>
-                    <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Jenis Kelamin</span>
+                    <span class="block text-[10px] font-bold text-slate-400 tracking-normal">Jenis Kelamin</span>
                     <strong class="text-xs text-slate-800" x-text="formData.gender === 'L' ? 'Laki-laki' : 'Perempuan'"></strong>
                   </div>
                   <div>
-                    <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">{{ __('spmb.label_email') }}</span>
+                    <span class="block text-[10px] font-bold text-slate-400 tracking-normal">{{ __('spmb.label_email') }}</span>
                     <strong class="text-xs text-slate-800" x-text="formData.email"></strong>
                   </div>
                   <div>
-                    <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">{{ __('spmb.label_phone') }}</span>
+                    <span class="block text-[10px] font-bold text-slate-400 tracking-normal">{{ __('spmb.label_phone') }}</span>
                     <strong class="text-xs text-slate-800" x-text="formData.parent_phone"></strong>
                   </div>
                   <div>
-                    <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Nama Orang Tua</span>
+                    <span class="block text-[10px] font-bold text-slate-400 tracking-normal">Nama Orang Tua</span>
                     <strong class="text-xs text-slate-800" x-text="formData.parent_name"></strong>
                   </div>
                   <div>
-                    <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Alamat Lengkap</span>
+                    <span class="block text-[10px] font-bold text-slate-400 tracking-normal">Alamat Lengkap</span>
                     <strong class="text-xs text-slate-800" x-text="formData.address"></strong>
                   </div>
                   <div class="col-span-1 md:col-span-2">
-                    <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Rata-rata Nilai Rapor</span>
+                    <span class="block text-[10px] font-bold text-slate-400 tracking-normal">Rata-rata Nilai Rapor</span>
                     <strong class="text-xs text-slate-800">
                       Matematika: <span x-text="formData.rapor_scores.matematika"></span>, 
                       IPA: <span x-text="formData.rapor_scores.ipa"></span>, 
@@ -578,7 +578,7 @@
                 type="button" 
                 @click="nextStep()" 
                 x-show="step < 5" 
-                class="px-6 py-2.5 bg-slate-900 hover:bg-black text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all"
+                class="px-6 py-2.5 bg-slate-900 hover:bg-black text-white rounded-xl text-xs font-semibold tracking-normal transition-all"
               >
                 {{ __('spmb.btn_next') }} &rarr;
               </button>
@@ -587,7 +587,7 @@
                 type="submit" 
                 x-show="step === 5" 
                 :disabled="isSubmitting"
-                class="px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:opacity-50 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-lg shadow-emerald-500/20 transition-all flex items-center gap-1.5"
+                class="px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:opacity-50 text-white rounded-xl text-xs font-semibold tracking-normal shadow-lg shadow-emerald-500/20 transition-all flex items-center gap-1.5"
               >
                 <span x-show="isSubmitting" class="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full mr-2"></span>
                 <span x-text="isSubmitting ? '{{ __('spmb.btn_submitting') }}' : '{{ __('spmb.btn_submit') }}'"></span>
@@ -596,9 +596,9 @@
           </form>
         </div>
       @else
-        <div class="bg-white py-12 px-6 text-center shadow-xl rounded-3xl border border-slate-200/60">
+        <div class="bg-white py-12 px-6 text-center shadow-xl rounded-2xl border border-slate-200/60">
           <span class="text-5xl"></span>
-          <h3 class="text-lg font-black text-slate-800 mt-4">{{ __('spmb.closed_title') }}</h3>
+          <h3 class="text-lg font-semibold text-slate-800 mt-4">{{ __('spmb.closed_title') }}</h3>
           <p class="text-xs text-slate-400 mt-1 max-w-sm mx-auto leading-relaxed">{{ __('spmb.closed_desc') }}</p>
         </div>
       @endif
@@ -607,7 +607,7 @@
 
   <!-- Footer -->
   <footer class="bg-slate-50 border-t border-slate-200/50 py-6 text-center mt-auto">
-    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">&copy; {{ date('Y') }} {{ __('public.footer_copyright', school_placeholders()) }}</p>
+    <p class="text-[10px] text-slate-400 font-bold tracking-normal">&copy; {{ date('Y') }} {{ __('public.footer_copyright', school_placeholders()) }}</p>
   </footer>
 
   <!-- AlpineJS Handler Script -->

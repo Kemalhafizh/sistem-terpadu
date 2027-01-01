@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="font-extrabold text-2xl text-slate-900 dark:text-white tracking-tight leading-tight">
+            <h2 class="font-semibold text-2xl text-slate-900 dark:text-white tracking-tight leading-tight">
                 Log Riwayat Audit Integrasi
             </h2>
             <a href="{{ route('admin.integrations.index') }}" class="inline-flex items-center px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
@@ -17,7 +17,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-start border-collapse">
                         <thead>
-                            <tr class="border-b border-slate-200 dark:border-slate-700 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            <tr class="border-b border-slate-200 dark:border-slate-700 text-xs font-bold tracking-normal text-slate-500 dark:text-slate-400">
                                 <th class="pb-3 text-start">Provider</th>
                                 <th class="pb-3 text-start">Aksi</th>
                                 <th class="pb-3 text-start">Waktu Sinkron</th>

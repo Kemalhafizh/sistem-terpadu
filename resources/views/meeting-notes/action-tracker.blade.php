@@ -2,10 +2,10 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-                <h2 class="font-black text-2xl text-gray-800 leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
                     {{ __('Action Item Tracker') }}
                 </h2>
-                <p class="text-xs text-gray-400 font-bold uppercase tracking-wider mt-1">Pemantauan Tindak Lanjut Keputusan Rapat</p>
+                <p class="text-xs text-gray-400 font-bold tracking-normal mt-1">Pemantauan Tindak Lanjut Keputusan Rapat</p>
             </div>
             <a href="{{ route('meeting-notes.index') }}" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl font-bold text-xs transition-all flex items-center gap-1">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
@@ -18,15 +18,15 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-8">
 
             <!-- Filter Panel -->
-            <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-100">
+            <div class="bg-white rounded-[18px] p-6 shadow-sm border border-gray-100">
                 <form action="{{ route('meeting-notes.tracker') }}" method="GET" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Pencarian Tugas atau PIC</label>
+                        <label class="block text-[10px] font-semibold text-gray-400 tracking-normal mb-1.5">Pencarian Tugas atau PIC</label>
                         <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari tugas, PIC, nama rapat..." class="w-full text-xs font-bold rounded-xl border-gray-100 focus:border-primary-500 focus:ring-primary-500">
                     </div>
 
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Status Penugasan</label>
+                        <label class="block text-[10px] font-semibold text-gray-400 tracking-normal mb-1.5">Status Penugasan</label>
                         <select name="status" class="w-full text-xs font-bold rounded-xl border-gray-100 focus:border-primary-500 focus:ring-primary-500">
                             <option value="">Semua Status</option>
                             <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>Pending (Belum Selesai)</option>
@@ -48,7 +48,7 @@
             </div>
 
             <!-- Action Items Table -->
-            <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100" 
+            <div class="bg-white rounded-[18px] p-8 shadow-sm border border-gray-100" 
                  x-data="{
                      toggleItem(meetingId, itemId, event) {
                          const btn = event.currentTarget;
@@ -71,12 +71,12 @@
                                  
                                  if(data.is_completed) {
                                      btn.innerHTML = `<span class='w-3 h-3 rounded-full bg-emerald-500 inline-block border border-emerald-500'></span>`;
-                                     statusSpan.className = 'px-2 py-0.5 bg-emerald-50 text-emerald-600 border border-emerald-100 rounded-lg text-[9px] font-black uppercase tracking-wider';
+                                     statusSpan.className = 'px-2 py-0.5 bg-emerald-50 text-emerald-600 border border-emerald-100 rounded-lg text-[9px] font-semibold tracking-normal';
                                      statusSpan.innerText = 'Selesai';
                                      taskText.className = 'font-bold text-gray-400 line-through';
                                  } else {
                                      btn.innerHTML = `<span class='w-3 h-3 rounded-full bg-white inline-block border border-gray-300'></span>`;
-                                     statusSpan.className = 'px-2 py-0.5 bg-amber-50 text-amber-600 border border-amber-100 rounded-lg text-[9px] font-black uppercase tracking-wider';
+                                     statusSpan.className = 'px-2 py-0.5 bg-amber-50 text-amber-600 border border-amber-100 rounded-lg text-[9px] font-semibold tracking-normal';
                                      statusSpan.innerText = 'Pending';
                                      taskText.className = 'font-bold text-gray-800';
                                  }
@@ -93,7 +93,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="border-b border-gray-100 text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                            <tr class="border-b border-gray-100 text-[10px] font-semibold text-gray-400 tracking-normal">
                                 <th class="pb-4 pl-4 text-center w-12">TOGGLE</th>
                                 <th class="pb-4">TUGAS / TINDAK LANJUT</th>
                                 <th class="pb-4">PENANGGUNG JAWAB (PIC)</th>
@@ -125,14 +125,14 @@
                                             {{ $item->task }}
                                         </span>
                                     </td>
-                                    <td class="py-5 font-black text-gray-900 uppercase">
+                                    <td class="py-5 font-semibold text-gray-900 uppercase">
                                         {{ $item->pic }}
                                     </td>
                                     <td class="py-5 font-bold">
                                         <span class="{{ $isOverdue ? 'text-red-600 bg-red-50 px-2 py-0.5 rounded-lg border border-red-100' : 'text-gray-700' }}">
                                             {{ $item->deadline->translatedFormat('d M Y') }}
                                             @if($isOverdue)
-                                                <span class="text-[9px] font-black uppercase tracking-wider block mt-0.5 text-red-500">TERLAMBAT</span>
+                                                <span class="text-[9px] font-semibold tracking-normal block mt-0.5 text-red-500">TERLAMBAT</span>
                                             @endif
                                         </span>
                                     </td>
@@ -144,11 +144,11 @@
                                     </td>
                                     <td class="py-5">
                                         @if($item->is_completed)
-                                            <span id="status-badge-{{ $item->meeting_id }}-{{ $item->id }}" class="px-2 py-0.5 bg-emerald-50 text-emerald-600 border border-emerald-100 rounded-lg text-[9px] font-black uppercase tracking-wider">
+                                            <span id="status-badge-{{ $item->meeting_id }}-{{ $item->id }}" class="px-2 py-0.5 bg-emerald-50 text-emerald-600 border border-emerald-100 rounded-lg text-[9px] font-semibold tracking-normal">
                                                 Selesai
                                             </span>
                                         @else
-                                            <span id="status-badge-{{ $item->meeting_id }}-{{ $item->id }}" class="px-2 py-0.5 bg-amber-50 text-amber-600 border border-amber-100 rounded-lg text-[9px] font-black uppercase tracking-wider">
+                                            <span id="status-badge-{{ $item->meeting_id }}-{{ $item->id }}" class="px-2 py-0.5 bg-amber-50 text-amber-600 border border-amber-100 rounded-lg text-[9px] font-semibold tracking-normal">
                                                 Pending
                                             </span>
                                         @endif

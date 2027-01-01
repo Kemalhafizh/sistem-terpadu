@@ -19,14 +19,14 @@
     <div class="text-center max-w-3xl mx-auto mb-16 animate-fade-in-up">
         <div class="inline-flex items-center px-5 py-2 rounded-full bg-gradient-to-r from-primary-50 to-emerald-50 border border-primary-200/60 mb-6">
             <svg class="w-4 h-4 text-primary-600 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-            <span class="text-[10px] font-black text-primary-700 uppercase tracking-[0.2em]">Tur 360°</span>
+            <span class="text-[10px] font-semibold text-primary-700 uppercase tracking-[0.2em]">Tur 360°</span>
         </div>
-        <h2 class="text-4xl md:text-5xl font-black text-slate-900 tracking-tight mb-6">Virtual Tour Sekolah</h2>
+        <h2 class="text-4xl md:text-5xl font-semibold text-slate-900 tracking-tight mb-6">Virtual Tour Sekolah</h2>
         <p class="text-slate-500 text-lg font-medium leading-relaxed">Jelajahi kampus kami secara virtual dan rasakan pengalaman menjadi bagian dari keluarga besar {{ school_name() }}.</p>
     </div>
 
     {{-- 360° Viewer Placeholder --}}
-    <div class="glass rounded-[2.5rem] overflow-hidden border border-slate-200/60 shadow-sm mb-16 animate-fade-in-up" style="animation-delay: 150ms;">
+    <div class="glass rounded-[18px] overflow-hidden border border-slate-200/60 shadow-sm mb-16 animate-fade-in-up" style="animation-delay: 150ms;">
         <div class="relative w-full" style="min-height: 28rem;">
             {{-- Institutional Gradient Background --}}
             <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-primary-900 to-teal-900 overflow-hidden">
@@ -45,13 +45,13 @@
                     </svg>
                 </div>
 
-                <h3 class="text-white font-black text-2xl md:text-3xl mb-4 tracking-tight">Segera Hadir</h3>
+                <h3 class="text-white font-semibold text-2xl md:text-3xl mb-4 tracking-tight">Segera Hadir</h3>
                 <p class="text-white/85 font-medium text-base md:text-lg max-w-lg leading-relaxed mb-8">
                     Konten Virtual Tour sedang disiapkan. Silakan hubungi atau kunjungi sekolah kami untuk melihat fasilitas kampus secara langsung.
                 </p>
 
                 {{-- CTA Button --}}
-                <a href="{{ route('public.contact') }}" class="inline-flex items-center px-8 py-4 bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white font-bold text-xs uppercase tracking-widest rounded-2xl border border-white/25 transition-all duration-300 hover:-translate-y-0.5 shadow-lg">
+                <a href="{{ route('public.contact') }}" class="inline-flex items-center px-8 py-4 bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white font-bold text-xs tracking-normal rounded-2xl border border-white/25 transition-all duration-300 hover:-translate-y-0.5 shadow-lg">
                     <svg class="w-4 h-4 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                     Kunjungi Sekolah
                 </a>
@@ -63,38 +63,38 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
 
         {{-- Card 1: Gedung Utama --}}
-        <div class="glass rounded-[2rem] p-8 border border-slate-200/60 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group animate-fade-in-up" style="animation-delay: 300ms;">
-            <div class="w-16 h-16 rounded-[1.25rem] bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center mb-6 shadow-lg shadow-blue-500/20 group-hover:scale-110 transition-transform duration-300">
+        <div class="glass rounded-[18px] p-8 border border-slate-200/60 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group animate-fade-in-up" style="animation-delay: 300ms;">
+            <div class="w-16 h-16 rounded-[1.25rem] bg-gradient-to-br from-blue-400 to-primary-500 flex items-center justify-center mb-6 shadow-lg shadow-blue-500/20 group-hover:scale-110 transition-transform duration-300">
                 <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M2 22h20M3 22V6l9-4 9 4v16M9 22v-5a3 3 0 016 0v5M7 10h.01M12 10h.01M17 10h.01M7 14h.01M12 14h.01M17 14h.01"></path>
                 </svg>
             </div>
-            <span class="text-[10px] font-black text-blue-600 uppercase tracking-[0.2em] mb-2 block">Zona 01</span>
-            <h3 class="text-xl font-black text-slate-900 mb-3 tracking-tight">Gedung Utama</h3>
+            <span class="text-[10px] font-semibold text-blue-600 uppercase tracking-[0.2em] mb-2 block">Zona 01</span>
+            <h3 class="text-xl font-semibold text-slate-900 mb-3 tracking-tight">Gedung Utama</h3>
             <p class="text-slate-500 text-sm font-medium leading-relaxed">Ruang kelas modern, laboratorium lengkap, perpustakaan digital, dan ruang multimedia yang menunjang kegiatan belajar mengajar.</p>
         </div>
 
         {{-- Card 2: Area Olahraga --}}
-        <div class="glass rounded-[2rem] p-8 border border-slate-200/60 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group animate-fade-in-up" style="animation-delay: 450ms;">
+        <div class="glass rounded-[18px] p-8 border border-slate-200/60 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group animate-fade-in-up" style="animation-delay: 450ms;">
             <div class="w-16 h-16 rounded-[1.25rem] bg-gradient-to-br from-emerald-400 to-green-500 flex items-center justify-center mb-6 shadow-lg shadow-emerald-500/20 group-hover:scale-110 transition-transform duration-300">
                 <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
             </div>
-            <span class="text-[10px] font-black text-emerald-600 uppercase tracking-[0.2em] mb-2 block">Zona 02</span>
-            <h3 class="text-xl font-black text-slate-900 mb-3 tracking-tight">Area Olahraga</h3>
+            <span class="text-[10px] font-semibold text-emerald-600 uppercase tracking-[0.2em] mb-2 block">Zona 02</span>
+            <h3 class="text-xl font-semibold text-slate-900 mb-3 tracking-tight">Area Olahraga</h3>
             <p class="text-slate-500 text-sm font-medium leading-relaxed">Lapangan olahraga terbuka, hall indoor serbaguna, serta fasilitas pendukung aktivitas fisik dan ekstrakurikuler siswa.</p>
         </div>
 
         {{-- Card 3: Masjid & Taman --}}
-        <div class="glass rounded-[2rem] p-8 border border-slate-200/60 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group animate-fade-in-up" style="animation-delay: 600ms;">
+        <div class="glass rounded-[18px] p-8 border border-slate-200/60 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group animate-fade-in-up" style="animation-delay: 600ms;">
             <div class="w-16 h-16 rounded-[1.25rem] bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center mb-6 shadow-lg shadow-amber-500/20 group-hover:scale-110 transition-transform duration-300">
                 <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-1.2 0-2.4.6-3 1.5C8.4 5.4 7.2 6 6 6c-2.2 0-4 1.8-4 4v8a2 2 0 002 2h16a2 2 0 002-2v-8c0-2.2-1.8-4-4-4-1.2 0-2.4-.6-3-1.5-.6-.9-1.8-1.5-3-1.5zM12 3v4M8 20v-3a4 4 0 018 0v3"></path>
                 </svg>
             </div>
-            <span class="text-[10px] font-black text-amber-600 uppercase tracking-[0.2em] mb-2 block">Zona 03</span>
-            <h3 class="text-xl font-black text-slate-900 mb-3 tracking-tight">Masjid & Taman</h3>
+            <span class="text-[10px] font-semibold text-amber-600 uppercase tracking-[0.2em] mb-2 block">Zona 03</span>
+            <h3 class="text-xl font-semibold text-slate-900 mb-3 tracking-tight">Masjid & Taman</h3>
             <p class="text-slate-500 text-sm font-medium leading-relaxed">Masjid sekolah sebagai pusat kegiatan keagamaan, dilengkapi taman asri yang menjadi ruang refleksi dan relaksasi warga sekolah.</p>
         </div>
 

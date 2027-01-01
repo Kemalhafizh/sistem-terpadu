@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <h2 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight flex items-center gap-3">
+                <h2 class="text-2xl font-semibold text-gray-900 dark:text-white tracking-tight flex items-center gap-3">
                     <span class="p-2 bg-teal-500/10 text-teal-600 dark:text-teal-400 rounded-2xl border border-teal-500/20">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -31,10 +31,10 @@
 
             <!-- Stats Bar -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="bg-gradient-to-br from-teal-500/10 via-emerald-500/5 to-transparent p-5 rounded-3xl border border-teal-500/20 flex items-center justify-between">
+                <div class="bg-gradient-to-br from-teal-500/10 via-emerald-500/5 to-transparent p-5 rounded-2xl border border-teal-500/20 flex items-center justify-between">
                     <div>
-                        <p class="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider">Buku Sedang Dipinjam</p>
-                        <h3 class="text-3xl font-black text-gray-900 dark:text-white mt-1">{{ number_format($activeLoansCount) }}</h3>
+                        <p class="text-xs font-bold text-teal-600 dark:text-teal-400 tracking-normal">Buku Sedang Dipinjam</p>
+                        <h3 class="text-3xl font-semibold text-gray-900 dark:text-white mt-1">{{ number_format($activeLoansCount) }}</h3>
                     </div>
                     <div class="p-3 bg-teal-500 text-white rounded-2xl shadow-lg shadow-teal-500/30">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -43,12 +43,12 @@
                     </div>
                 </div>
 
-                <div class="bg-gradient-to-br from-indigo-500/10 via-purple-500/5 to-transparent p-5 rounded-3xl border border-indigo-500/20 flex items-center justify-between">
+                <div class="bg-gradient-to-br from-primary-500/10 via-purple-500/5 to-transparent p-5 rounded-2xl border border-primary-500/20 flex items-center justify-between">
                     <div>
-                        <p class="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">Transaksi Hari Ini</p>
-                        <h3 class="text-3xl font-black text-gray-900 dark:text-white mt-1">{{ number_format($todayLoansCount) }}</h3>
+                        <p class="text-xs font-bold text-primary-600 dark:text-primary-400 tracking-normal">Transaksi Hari Ini</p>
+                        <h3 class="text-3xl font-semibold text-gray-900 dark:text-white mt-1">{{ number_format($todayLoansCount) }}</h3>
                     </div>
-                    <div class="p-3 bg-indigo-500 text-white rounded-2xl shadow-lg shadow-indigo-500/30">
+                    <div class="p-3 bg-primary-500 text-white rounded-2xl shadow-lg shadow-primary-500/30">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                         </svg>
@@ -57,18 +57,18 @@
             </div>
 
             <!-- Terminal Main Area -->
-            <div class="bg-gray-900 text-white p-6 sm:p-8 rounded-3xl border border-gray-800 shadow-2xl space-y-6 relative overflow-hidden">
+            <div class="bg-gray-900 text-white p-6 sm:p-8 rounded-2xl border border-gray-800 shadow-[0_12px_32px_rgba(0,0,0,0.08)] space-y-6 relative overflow-hidden">
 
                 <!-- Mode Switch Tabs -->
                 <div class="flex items-center justify-between border-b border-gray-800 pb-4">
                     <div class="flex items-center gap-3">
-                        <button @click="setMode('borrow')" :class="mode === 'borrow' ? 'bg-teal-500 text-white shadow-lg shadow-teal-500/30' : 'bg-gray-800 text-gray-400 hover:text-white'" class="px-5 py-2.5 rounded-2xl text-xs font-black tracking-wider uppercase transition-all duration-300 flex items-center gap-2">
+                        <button @click="setMode('borrow')" :class="mode === 'borrow' ? 'bg-teal-500 text-white shadow-lg shadow-teal-500/30' : 'bg-gray-800 text-gray-400 hover:text-white'" class="px-5 py-2.5 rounded-2xl text-xs font-semibold tracking-normal transition-all duration-300 flex items-center gap-2">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
                             </svg>
                             Mode Peminjaman (Borrow)
                         </button>
-                        <button @click="setMode('return')" :class="mode === 'return' ? 'bg-indigo-500 text-white shadow-lg shadow-indigo-500/30' : 'bg-gray-800 text-gray-400 hover:text-white'" class="px-5 py-2.5 rounded-2xl text-xs font-black tracking-wider uppercase transition-all duration-300 flex items-center gap-2">
+                        <button @click="setMode('return')" :class="mode === 'return' ? 'bg-primary-500 text-white shadow-lg shadow-primary-500/30' : 'bg-gray-800 text-gray-400 hover:text-white'" class="px-5 py-2.5 rounded-2xl text-xs font-semibold tracking-normal transition-all duration-300 flex items-center gap-2">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 15v-1a4 4 0 00-4-4H4m0 0l4 4m-4-4l4-4"></path>
                             </svg>
@@ -113,7 +113,7 @@
                     <!-- Left: Active Student Profile Card -->
                     <div class="lg:col-span-5 bg-gray-950/60 p-5 rounded-2xl border border-gray-800/80 space-y-4">
                         <div class="flex items-center justify-between">
-                            <h4 class="text-xs font-black uppercase text-gray-400 tracking-wider">Identitas Siswa Peminjam</h4>
+                            <h4 class="text-xs font-semibold uppercase text-gray-400 tracking-wider">Identitas Siswa Peminjam</h4>
                             <template x-if="student">
                                 <button @click="resetStudent()" class="text-[10px] text-rose-400 hover:text-rose-300 font-bold underline">Ganti Siswa</button>
                             </template>
@@ -122,7 +122,7 @@
                         <template x-if="student">
                             <div class="space-y-4 animate-fadeIn">
                                 <div class="flex items-center gap-4 p-3 bg-gray-900/80 rounded-2xl border border-gray-800">
-                                    <div class="w-12 h-12 rounded-xl bg-teal-500/20 text-teal-400 border border-teal-500/30 flex items-center justify-center font-black text-xl">
+                                    <div class="w-12 h-12 rounded-xl bg-teal-500/20 text-teal-400 border border-teal-500/30 flex items-center justify-center font-semibold text-xl">
                                         <span x-text="student.name.charAt(0)"></span>
                                     </div>
                                     <div>
@@ -168,7 +168,7 @@
 
                         <!-- Log Table Sesi Ini -->
                         <div class="bg-gray-950/60 rounded-2xl border border-gray-800/80 p-4 space-y-3">
-                            <h4 class="text-xs font-black uppercase text-gray-400 tracking-wider">Log Transaksi Sesi Terminal Ini</h4>
+                            <h4 class="text-xs font-semibold uppercase text-gray-400 tracking-wider">Log Transaksi Sesi Terminal Ini</h4>
                             <div class="overflow-x-auto">
                                 <table class="w-full text-left text-xs">
                                     <thead class="text-gray-500 uppercase border-b border-gray-800 text-[10px]">
@@ -186,7 +186,7 @@
                                                 <td class="py-2.5 text-white" x-text="log.student_name"></td>
                                                 <td class="py-2.5 text-gray-300" x-text="log.book_title"></td>
                                                 <td class="py-2.5 text-right">
-                                                    <span :class="log.status === 'borrow' ? 'bg-teal-500/10 text-teal-400 border-teal-500/20' : 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20'" class="px-2 py-0.5 rounded text-[9px] font-bold border" x-text="log.status === 'borrow' ? 'PINJAM' : 'KEMBALI'"></span>
+                                                    <span :class="log.status === 'borrow' ? 'bg-teal-500/10 text-teal-400 border-teal-500/20' : 'bg-primary-500/10 text-primary-400 border-primary-500/20'" class="px-2 py-0.5 rounded text-[9px] font-bold border" x-text="log.status === 'borrow' ? 'PINJAM' : 'KEMBALI'"></span>
                                                 </td>
                                             </tr>
                                         </template>

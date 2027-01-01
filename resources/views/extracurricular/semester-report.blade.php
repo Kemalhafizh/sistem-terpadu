@@ -4,7 +4,7 @@
     <x-slot name="header">
         <div class="flex justify-between items-center flex-wrap gap-4">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
                      Laporan Semester Kesiswaan
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -24,31 +24,31 @@
 
     <div class="space-y-6">
         <!-- Rincian Pembina & Info Ekskul -->
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl space-y-4">
-            <h3 class="font-black text-sm text-gray-900 dark:text-white"> Profil & Agenda Latihan</h3>
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl space-y-4">
+            <h3 class="font-semibold text-sm text-gray-900 dark:text-white"> Profil & Agenda Latihan</h3>
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
                 <div class="p-3 bg-gray-50/50 dark:bg-gray-900/50 rounded-2xl">
                     <span class="block text-[9px] text-gray-400 font-bold uppercase">Nama Ekskul</span>
-                    <p class="font-extrabold text-gray-800 dark:text-white mt-1">{{ $extracurricular->name }}</p>
+                    <p class="font-semibold text-gray-800 dark:text-white mt-1">{{ $extracurricular->name }}</p>
                 </div>
                 <div class="p-3 bg-gray-50/50 dark:bg-gray-900/50 rounded-2xl">
                     <span class="block text-[9px] text-gray-400 font-bold uppercase">Guru Pembina</span>
-                    <p class="font-extrabold text-gray-800 dark:text-white mt-1">{{ $extracurricular->advisor->name ?? '-' }}</p>
+                    <p class="font-semibold text-gray-800 dark:text-white mt-1">{{ $extracurricular->advisor->name ?? '-' }}</p>
                 </div>
                 <div class="p-3 bg-gray-50/50 dark:bg-gray-900/50 rounded-2xl">
                     <span class="block text-[9px] text-gray-400 font-bold uppercase">Hari & Waktu</span>
-                    <p class="font-extrabold text-gray-800 dark:text-white mt-1">{{ $extracurricular->schedule_day }}, {{ $extracurricular->schedule_time }}</p>
+                    <p class="font-semibold text-gray-800 dark:text-white mt-1">{{ $extracurricular->schedule_day }}, {{ $extracurricular->schedule_time }}</p>
                 </div>
                 <div class="p-3 bg-gray-50/50 dark:bg-gray-900/50 rounded-2xl">
                     <span class="block text-[9px] text-gray-400 font-bold uppercase">Tempat Latihan</span>
-                    <p class="font-extrabold text-gray-800 dark:text-white mt-1">{{ $extracurricular->location }}</p>
+                    <p class="font-semibold text-gray-800 dark:text-white mt-1">{{ $extracurricular->location }}</p>
                 </div>
             </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <!-- 1. Daftar Anggota Aktif -->
-            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
+            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
                 <div class="p-6 border-b border-gray-100 dark:border-gray-700/50">
                     <h3 class="font-bold text-gray-800 dark:text-white text-sm"> Daftar Anggota Aktif</h3>
                 </div>
@@ -59,7 +59,7 @@
                                 <span class="font-bold text-gray-800 dark:text-white">{{ $mb->student->name }}</span>
                                 <p class="text-[9px] text-gray-400 mt-0.5">NISN: {{ $mb->student->nisn ?? '-' }} | Kelas: {{ $mb->student->classroom->name ?? '-' }}</p>
                             </div>
-                            <span class="px-2 py-0.5 bg-blue-50 dark:bg-blue-950/20 text-blue-700 dark:text-blue-400 font-extrabold text-[9px] rounded-lg">
+                            <span class="px-2 py-0.5 bg-blue-50 dark:bg-blue-950/20 text-blue-700 dark:text-blue-400 font-semibold text-[9px] rounded-lg">
                                 {{ strtoupper($mb->role) }}
                             </span>
                         </div>
@@ -70,7 +70,7 @@
             </div>
 
             <!-- 2. Rincian Prestasi Lomba -->
-            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
+            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
                 <div class="p-6 border-b border-gray-100 dark:border-gray-700/50">
                     <h3 class="font-bold text-gray-800 dark:text-white text-sm"> Prestasi Lomba & Penghargaan</h3>
                 </div>
@@ -81,7 +81,7 @@
                                 <span class="font-bold text-gray-800 dark:text-white">{{ $ac->title }}</span>
                                 <p class="text-[9px] text-gray-400 mt-0.5">Organizer: {{ $ac->organizer }} | {{ $ac->event_date->format('d M Y') }}</p>
                             </div>
-                            <span class="px-2 py-0.5 bg-amber-50 dark:bg-amber-950/20 text-amber-700 dark:text-amber-400 font-extrabold text-[9px] rounded-lg">
+                            <span class="px-2 py-0.5 bg-amber-50 dark:bg-amber-950/20 text-amber-700 dark:text-amber-400 font-semibold text-[9px] rounded-lg">
                                 {{ strtoupper($ac->level) }}
                             </span>
                         </div>
@@ -93,7 +93,7 @@
         </div>
 
         <!-- 3. Riwayat Dokumentasi Kegiatan -->
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
             <div class="p-6 border-b border-gray-100 dark:border-gray-700/50">
                 <h3 class="font-bold text-gray-800 dark:text-white text-sm"> Dokumentasi Agenda Latihan</h3>
             </div>

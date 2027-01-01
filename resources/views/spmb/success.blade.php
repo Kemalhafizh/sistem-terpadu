@@ -50,7 +50,7 @@
 <body class="antialiased min-h-screen flex flex-col items-center justify-center p-4">
 
     <!-- Struk Card -->
-    <div class="max-w-md w-full bg-white rounded-[2.5rem] shadow-2xl overflow-hidden border border-slate-200/60 print-card">
+    <div class="max-w-md w-full bg-white rounded-[18px] shadow-[0_12px_32px_rgba(0,0,0,0.08)] overflow-hidden border border-slate-200/60 print-card">
         
         <!-- Header Struk (Voucher Header) -->
         <div class="bg-emerald-500 py-8 px-6 text-center text-white relative print-header">
@@ -61,7 +61,7 @@
                 <div class="mx-auto w-16 h-16 bg-white rounded-2xl flex items-center justify-center p-2 mb-4 shadow-lg">
                     <img src="{{ asset('images/logo-kotak.png') }}" alt="{{ school_short_name() }}" class="h-full object-contain">
                 </div>
-                <h2 class="text-xl font-black tracking-tight uppercase leading-none">{{ __('spmb.success_header') }}</h2>
+                <h2 class="text-xl font-semibold tracking-tight uppercase leading-none">{{ __('spmb.success_header') }}</h2>
                 <p class="text-emerald-100 mt-1.5 text-xs font-semibold leading-none">{{ __('spmb.success_voucher') }}</p>
             </div>
         </div>
@@ -69,11 +69,11 @@
         <!-- Body Struk -->
         <div class="p-8 space-y-6">
             <div class="text-center">
-                <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest mb-1.5">{{ __('spmb.label_reg_number_your') }}</p>
+                <p class="text-[9px] text-slate-400 font-bold tracking-normal mb-1.5">{{ __('spmb.label_reg_number_your') }}</p>
                 <div class="bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl py-5">
-                    <span class="text-3xl font-black text-slate-900 tracking-tighter">{{ session('registration_number') }}</span>
+                    <span class="text-3xl font-semibold text-slate-900 tracking-tighter">{{ session('registration_number') }}</span>
                 </div>
-                <p class="mt-2 text-[10px] text-red-500 font-bold bg-red-50 py-1.5 px-3 rounded-lg inline-block uppercase tracking-wider no-print">
+                <p class="mt-2 text-[10px] text-red-500 font-bold bg-red-50 py-1.5 px-3 rounded-lg inline-block tracking-normal no-print">
                     {{ __('spmb.warning_save_number') }}
                 </p>
             </div>
@@ -110,7 +110,7 @@
             <div class="pt-4 space-y-3 no-print">
                 <button 
                     onclick="window.print()"
-                    class="w-full flex justify-center py-3.5 px-4 bg-slate-900 hover:bg-black text-white rounded-2xl text-xs font-black uppercase tracking-wider shadow-lg hover:shadow-black/25 transition-all transform hover:-translate-y-0.5"
+                    class="w-full flex justify-center py-3.5 px-4 bg-slate-900 hover:bg-black text-white rounded-2xl text-xs font-semibold tracking-normal shadow-lg hover:shadow-black/25 transition-all transform hover:-translate-y-0.5"
                 >
                     {{ __('spmb.btn_print_receipt') }}
                 </button>

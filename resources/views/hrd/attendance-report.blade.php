@@ -4,7 +4,7 @@
     <x-slot name="header">
         <div class="flex justify-between items-center flex-wrap gap-4">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
                      Laporan Kehadiran Bulanan Pegawai
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -24,10 +24,10 @@
 
     <div class="space-y-6">
         <!-- Pemilih Bulan/Tahun -->
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl">
             <form method="GET" action="{{ route('hrd.attendance-report') }}" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
                 <div>
-                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Pilih Bulan</label>
+                    <label class="block text-xs font-bold text-gray-400 tracking-normal mb-2">Pilih Bulan</label>
                     <select name="month" class="w-full bg-gray-50/50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-xs text-gray-800 dark:text-white focus:outline-none">
                         @for($m = 1; $m <= 12; $m++)
                             <option value="{{ sprintf('%02d', $m) }}" {{ $month == sprintf('%02d', $m) ? 'selected' : '' }}>
@@ -37,7 +37,7 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Pilih Tahun</label>
+                    <label class="block text-xs font-bold text-gray-400 tracking-normal mb-2">Pilih Tahun</label>
                     <select name="year" class="w-full bg-gray-50/50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-xs text-gray-800 dark:text-white focus:outline-none">
                         @for($y = date('Y') - 2; $y <= date('Y') + 1; $y++)
                             <option value="{{ $y }}" {{ $year == $y ? 'selected' : '' }}>{{ $y }}</option>
@@ -53,7 +53,7 @@
         </div>
 
         <!-- Tabel Rekap Absensi -->
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
             <div class="p-6 border-b border-gray-100 dark:border-gray-700/50">
                 <h3 class="font-bold text-gray-800 dark:text-white text-sm"> Rekap Presensi Pegawai</h3>
                 <p class="text-[11px] text-gray-400 mt-1">
@@ -69,13 +69,13 @@
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-gray-50 dark:bg-gray-900/50 border-b border-gray-200/50 dark:border-gray-700/50">
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Nama Pegawai & NIY</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Jabatan</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-center">Hadir</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-center">Terlambat</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-center">Izin/Sakit/Cuti</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-center">Tidak Hadir</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-right">Persentase</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">Nama Pegawai & NIY</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">Jabatan</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal text-center">Hadir</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal text-center">Terlambat</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal text-center">Izin/Sakit/Cuti</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal text-center">Tidak Hadir</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal text-right">Persentase</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100 dark:divide-gray-700/50 text-sm">
@@ -101,7 +101,7 @@
                                     {{ $row['tidak_hadir'] ?? '–' }}
                                 </td>
                                 <td class="px-6 py-4 text-right">
-                                    <span class="px-2.5 py-1 rounded-lg text-[10px] font-black {{ $row['rate'] === null ? 'bg-gray-50 text-gray-500' : ($row['rate'] >= 90 ? 'bg-emerald-50 text-emerald-700' : ($row['rate'] >= 75 ? 'bg-blue-50 text-blue-700' : 'bg-rose-50 text-rose-700')) }}">
+                                    <span class="px-2.5 py-1 rounded-lg text-[10px] font-semibold {{ $row['rate'] === null ? 'bg-gray-50 text-gray-500' : ($row['rate'] >= 90 ? 'bg-emerald-50 text-emerald-700' : ($row['rate'] >= 75 ? 'bg-blue-50 text-blue-700' : 'bg-rose-50 text-rose-700')) }}">
                                         {{ $row['rate'] === null ? '–' : $row['rate'].'%' }}
                                     </span>
                                 </td>

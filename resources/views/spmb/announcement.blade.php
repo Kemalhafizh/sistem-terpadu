@@ -33,7 +33,7 @@
           <img src="{{ asset('images/logo-kotak.png') }}" alt="{{ school_short_name() }}" class="h-full object-contain">
         </div>
         <div>
-          <h1 class="font-black text-lg text-slate-900 leading-none">{{ school_short_name() }}</h1>
+          <h1 class="font-semibold text-lg text-slate-900 leading-none">{{ school_short_name() }}</h1>
           <p class="text-[9px] text-slate-400 font-bold uppercase mt-1">Hasil Seleksi Murid Baru</p>
         </div>
       </div>
@@ -45,18 +45,18 @@
     <div class="max-w-xl w-full">
       
       <div class="text-center mb-8">
-        <span class="inline-flex px-3 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-black rounded-full uppercase tracking-wider mb-3">Pengumuman</span>
-        <h2 class="text-3xl font-black text-slate-900 tracking-tight">Pencarian Hasil Seleksi</h2>
+        <span class="inline-flex px-3 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-semibold rounded-full tracking-normal mb-3">Pengumuman</span>
+        <h2 class="text-3xl font-semibold text-slate-900 tracking-tight">Pencarian Hasil Seleksi</h2>
         <p class="text-xs text-slate-500 max-w-sm mx-auto mt-2">
           Masukkan nomor pendaftaran atau NISN Anda untuk melihat status kelulusan seleksi murid baru.
         </p>
       </div>
 
       <!-- Search Box -->
-      <div class="bg-white p-6 shadow-xl rounded-3xl border border-slate-200/60 mb-6">
+      <div class="bg-white p-6 shadow-xl rounded-2xl border border-slate-200/60 mb-6">
         <form action="{{ route('spmb.announcement') }}" method="GET" class="space-y-4">
           <div>
-            <label for="search" class="block font-bold text-xs text-slate-400 uppercase tracking-wider mb-1.5">No. Pendaftaran / NISN</label>
+            <label for="search" class="block font-bold text-xs text-slate-400 tracking-normal mb-1.5">No. Pendaftaran / NISN</label>
             <div class="flex gap-2">
               <input 
                 type="text" 
@@ -67,7 +67,7 @@
                 placeholder="Misal: SPMB-2026-0001 atau NISN Anda"
                 class="block w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               >
-              <button type="submit" class="px-5 py-2.5 bg-slate-900 hover:bg-black text-white text-xs font-black uppercase tracking-wider rounded-xl transition-all">Cari</button>
+              <button type="submit" class="px-5 py-2.5 bg-slate-900 hover:bg-black text-white text-xs font-semibold tracking-normal rounded-xl transition-all">Cari</button>
             </div>
           </div>
         </form>
@@ -76,31 +76,31 @@
       <!-- Search Result -->
       @if(request()->filled('search'))
         @if($registration)
-          <div class="bg-white p-6 shadow-xl rounded-3xl border border-slate-200/60 transition-all">
+          <div class="bg-white p-6 shadow-xl rounded-2xl border border-slate-200/60 transition-all">
             <div class="text-center pb-6 border-b border-slate-100">
               <div class="h-16 w-16 mx-auto rounded-full bg-slate-50 border border-slate-200 flex items-center justify-center mb-3">
-                <span class="text-xl font-black text-slate-500">{{ strtoupper(mb_substr($registration->full_name, 0, 1)) }}</span>
+                <span class="text-xl font-semibold text-slate-500">{{ strtoupper(mb_substr($registration->full_name, 0, 1)) }}</span>
               </div>
-              <h3 class="text-base font-black text-slate-800 leading-none">{{ $registration->full_name }}</h3>
+              <h3 class="text-base font-semibold text-slate-800 leading-none">{{ $registration->full_name }}</h3>
               <p class="text-[10px] text-slate-400 font-bold uppercase mt-1.5">{{ $registration->registration_number }}</p>
             </div>
 
             <div class="py-6 space-y-4">
               <div class="grid grid-cols-2 gap-4 text-xs">
                 <div>
-                  <span class="block text-[9px] font-bold text-slate-400 uppercase tracking-wider">Jalur Seleksi</span>
+                  <span class="block text-[9px] font-bold text-slate-400 tracking-normal">Jalur Seleksi</span>
                   <strong class="text-slate-700">{{ $registration->spmbTrack->name ?? 'Reguler' }}</strong>
                 </div>
                 <div>
-                  <span class="block text-[9px] font-bold text-slate-400 uppercase tracking-wider">Skor Akhir / Peringkat</span>
+                  <span class="block text-[9px] font-bold text-slate-400 tracking-normal">Skor Akhir / Peringkat</span>
                   <strong class="text-slate-700">{{ $registration->total_score ?? '-' }} (Rank #{{ $registration->rank ?? '-' }})</strong>
                 </div>
                 <div>
-                  <span class="block text-[9px] font-bold text-slate-400 uppercase tracking-wider">Sekolah Asal</span>
+                  <span class="block text-[9px] font-bold text-slate-400 tracking-normal">Sekolah Asal</span>
                   <strong class="text-slate-700">{{ $registration->previous_school }}</strong>
                 </div>
                 <div>
-                  <span class="block text-[9px] font-bold text-slate-400 uppercase tracking-wider">Tahun Ajaran</span>
+                  <span class="block text-[9px] font-bold text-slate-400 tracking-normal">Tahun Ajaran</span>
                   <strong class="text-slate-700">{{ $registration->academicYear->year ?? '-' }}</strong>
                 </div>
               </div>
@@ -108,9 +108,9 @@
               <hr class="border-slate-100" />
 
               <div class="text-center py-2">
-                <span class="block text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-2">Status Hasil Seleksi</span>
+                <span class="block text-[9px] font-bold text-slate-400 tracking-normal mb-2">Status Hasil Seleksi</span>
                 @if($registration->status === 'accepted')
-                  <div class="inline-flex px-6 py-3 bg-emerald-50 border border-emerald-200 text-emerald-700 font-black rounded-2xl text-sm uppercase tracking-wider animate-pulse">
+                  <div class="inline-flex px-6 py-3 bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold rounded-2xl text-sm tracking-normal animate-pulse">
                      DITERIMA / PASSED
                   </div>
                   <p class="text-[11px] text-slate-500 mt-3 max-w-sm mx-auto leading-relaxed">
@@ -126,14 +126,14 @@
                     </div>
                   @endif
                 @elseif($registration->status === 'rejected')
-                  <div class="inline-flex px-6 py-3 bg-red-50 border border-red-200 text-red-700 font-black rounded-2xl text-sm uppercase tracking-wider">
+                  <div class="inline-flex px-6 py-3 bg-red-50 border border-red-200 text-red-700 font-semibold rounded-2xl text-sm tracking-normal">
                      TIDAK DITERIMA
                   </div>
                   <p class="text-[11px] text-slate-500 mt-3 max-w-sm mx-auto leading-relaxed">
                     Terima kasih atas partisipasi Anda. Jangan berkecil hati dan tetap semangat belajar untuk meraih cita-cita Anda.
                   </p>
                 @else
-                  <div class="inline-flex px-6 py-3 bg-blue-50 border border-blue-200 text-blue-700 font-black rounded-2xl text-sm uppercase tracking-wider">
+                  <div class="inline-flex px-6 py-3 bg-blue-50 border border-blue-200 text-blue-700 font-semibold rounded-2xl text-sm tracking-normal">
                      PROSES VERIFIKASI / SELEKSI
                   </div>
                   <p class="text-[11px] text-slate-500 mt-3 max-w-sm mx-auto leading-relaxed">
@@ -148,9 +148,9 @@
             </div>
           </div>
         @else
-          <div class="bg-white p-8 shadow-xl rounded-3xl border border-slate-200/60 text-center">
+          <div class="bg-white p-8 shadow-xl rounded-2xl border border-slate-200/60 text-center">
             <span class="text-4xl"></span>
-            <h3 class="text-sm font-black text-slate-800 mt-2">Data Tidak Ditemukan</h3>
+            <h3 class="text-sm font-semibold text-slate-800 mt-2">Data Tidak Ditemukan</h3>
             <p class="text-xs text-slate-400 mt-1 max-w-xs mx-auto leading-relaxed">Pastikan nomor pendaftaran yang Anda masukkan benar dan sesuai dengan format SPMB-YYYY-XXXX.</p>
           </div>
         @endif
@@ -161,7 +161,7 @@
 
   <!-- Footer -->
   <footer class="bg-slate-50 border-t border-slate-200/50 py-6 text-center">
-    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">&copy; {{ date('Y') }} {{ school_name() }}. All Rights Reserved.</p>
+    <p class="text-[10px] text-slate-400 font-bold tracking-normal">&copy; {{ date('Y') }} {{ school_name() }}. All Rights Reserved.</p>
   </footer>
 
 </body>

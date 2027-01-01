@@ -2,12 +2,12 @@
 @section('content')
 <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
     @include('treasury.partials.nav')
-    <h1 class="text-2xl font-black text-gray-900 dark:text-white mb-6">{{ school_name() }} - Detail Pembayaran Vendor</h1>
+    <h1 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6">{{ school_name() }} - Detail Pembayaran Vendor</h1>
     @include('treasury.partials.alerts')
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm p-6">
+        <div class="lg:col-span-2 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6">
             <h3 class="font-bold text-lg text-gray-900 dark:text-white">{{ $payment->vendor_name }}</h3>
-            <div class="mt-2 text-3xl font-black text-gray-900 dark:text-white">Rp {{ number_format($payment->amount, 0, ',', '.') }}</div>
+            <div class="mt-2 text-3xl font-semibold text-gray-900 dark:text-white">Rp {{ number_format($payment->amount, 0, ',', '.') }}</div>
             <dl class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
                 <div><dt class="text-gray-500">Status</dt><dd class="font-bold text-gray-900 dark:text-white">{{ $payment->statusLabel() }}</dd></div>
                 <div><dt class="text-gray-500">Jatuh tempo</dt><dd class="text-gray-900 dark:text-white">{{ $payment->due_date->format('d/m/Y') }}</dd></div>
@@ -19,12 +19,12 @@
                 <div><dt class="text-gray-500">{{ $payment->status === 'cancelled' ? 'Dibatalkan oleh' : 'Dibayar/disetujui oleh' }}</dt><dd class="text-gray-900 dark:text-white">{{ $payment->approver?->name ?? '-' }}</dd></div>
                 <div class="sm:col-span-2"><dt class="text-gray-500">Keterangan</dt><dd class="text-gray-900 dark:text-white">{{ $payment->description }}</dd></div>
                 @if($payment->proof_file_path)
-                <div class="sm:col-span-2"><dt class="text-gray-500">Bukti bayar</dt><dd><a href="{{ route('treasury.vendor.proof', $payment) }}" class="text-indigo-600 font-bold hover:text-indigo-900">Unduh bukti</a></dd></div>
+                <div class="sm:col-span-2"><dt class="text-gray-500">Bukti bayar</dt><dd><a href="{{ route('treasury.vendor.proof', $payment) }}" class="text-primary-600 font-bold hover:text-primary-900">Unduh bukti</a></dd></div>
                 @endif
             </dl>
         </div>
         @if($payment->isOpen())
-        <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm p-6">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6">
             <h3 class="font-bold text-lg text-gray-900 dark:text-white mb-4">Catat Pembayaran</h3>
             <form action="{{ route('treasury.vendor.pay', $payment) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
                 @csrf

@@ -20,24 +20,24 @@
                 <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-6">
                     <!-- Average Card -->
                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center">
-                        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Rata-Rata Nilai</span>
-                        <h3 class="text-4xl font-black text-primary-600">{{ $reportCard ? number_format($reportCard->average_score, 2) : '0.00' }}</h3>
+                        <span class="text-xs font-bold text-gray-400 tracking-normal mb-1">Rata-Rata Nilai</span>
+                        <h3 class="text-4xl font-semibold text-primary-600">{{ $reportCard ? number_format($reportCard->average_score, 2) : '0.00' }}</h3>
                         <p class="text-xs text-gray-400 mt-2">Semester ini</p>
                     </div>
 
                     <!-- Rank Card -->
                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center">
-                        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Peringkat Kelas</span>
-                        <h3 class="text-4xl font-black text-amber-500">#{{ $reportCard ? $reportCard->rank_in_class : '-' }}</h3>
+                        <span class="text-xs font-bold text-gray-400 tracking-normal mb-1">Peringkat Kelas</span>
+                        <h3 class="text-4xl font-semibold text-amber-500">#{{ $reportCard ? $reportCard->rank_in_class : '-' }}</h3>
                         <p class="text-xs text-gray-400 mt-2">Dari seluruh siswa</p>
                     </div>
 
                     <!-- PDF Card -->
                     <div class="bg-primary-900 p-6 rounded-2xl shadow-lg border border-primary-800 flex flex-col items-center justify-center text-center text-white">
                         <svg class="w-8 h-8 mb-3 text-primary-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-                        <h4 class="text-sm font-bold mb-3 uppercase tracking-wider">E-Rapor PDF</h4>
+                        <h4 class="text-sm font-bold mb-3 tracking-normal">E-Rapor PDF</h4>
                         <div class="flex flex-wrap items-center gap-2">
-                            <a href="{{ route('report-cards.pdf', $student) }}" target="_blank" class="px-4 py-2 bg-white text-primary-900 rounded-lg text-xs font-black hover:bg-primary-50 transition-colors shadow-sm">
+                            <a href="{{ route('report-cards.pdf', $student) }}" target="_blank" class="px-4 py-2 bg-white text-primary-900 rounded-lg text-xs font-semibold hover:bg-primary-50 transition-colors shadow-sm">
                                 UNDUH SEKARANG
                             </a>
                             @if(Route::has('students.ledger'))
@@ -56,7 +56,7 @@
                              <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
                         </div>
                         <div>
-                            <h4 class="font-black text-gray-800">{{ $student->name }}</h4>
+                            <h4 class="font-semibold text-gray-800">{{ $student->name }}</h4>
                             <p class="text-xs text-gray-400">NIS: {{ $student->nis }}</p>
                         </div>
                     </div>
@@ -77,10 +77,10 @@
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                 <div class="p-6 border-b border-gray-50 flex flex-col sm:flex-row justify-between items-start sm:items-center bg-gray-50/50 gap-4">
                     <div>
-                        <h3 class="font-black text-gray-800 uppercase tracking-widest text-sm">Rincian Nilai Akhir per Mata Pelajaran</h3>
-                        <p class="text-[10px] text-gray-400 font-bold mt-1 uppercase tracking-wider">Nilai Gabungan Raport Akhir Semester</p>
+                        <h3 class="font-semibold text-gray-800 tracking-normal text-sm">Rincian Nilai Akhir per Mata Pelajaran</h3>
+                        <p class="text-[10px] text-gray-400 font-bold mt-1 tracking-normal">Nilai Gabungan Raport Akhir Semester</p>
                     </div>
-                    <a href="{{ route('student.daily-assessments') }}" class="inline-flex items-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-md shadow-indigo-900/10 transition-all">
+                    <a href="{{ route('student.daily-assessments') }}" class="inline-flex items-center px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-xs font-semibold tracking-normal shadow-md shadow-primary-900/10 transition-all">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                         Lihat Nilai Harian & Remedial
                     </a>
@@ -89,12 +89,12 @@
                     <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-700">
                         <thead class="bg-slate-50 dark:bg-slate-900/60">
                             <tr>
-                                <th class="px-6 py-4 text-start text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Mata Pelajaran</th>
-                                <th class="px-6 py-4 text-center text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Jenis Penilaian</th>
-                                <th class="px-6 py-4 text-center text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">KKM</th>
-                                <th class="px-6 py-4 text-start text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Catatan</th>
-                                <th class="px-6 py-4 text-center text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Nilai</th>
-                                <th class="px-6 py-4 text-center text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Predikat</th>
+                                <th class="px-6 py-4 text-start text-xs font-bold text-slate-500 dark:text-slate-400 tracking-normal">Mata Pelajaran</th>
+                                <th class="px-6 py-4 text-center text-xs font-bold text-slate-500 dark:text-slate-400 tracking-normal">Jenis Penilaian</th>
+                                <th class="px-6 py-4 text-center text-xs font-bold text-slate-500 dark:text-slate-400 tracking-normal">KKM</th>
+                                <th class="px-6 py-4 text-start text-xs font-bold text-slate-500 dark:text-slate-400 tracking-normal">Catatan</th>
+                                <th class="px-6 py-4 text-center text-xs font-bold text-slate-500 dark:text-slate-400 tracking-normal">Nilai</th>
+                                <th class="px-6 py-4 text-center text-xs font-bold text-slate-500 dark:text-slate-400 tracking-normal">Predikat</th>
                             </tr>
                         </thead>
                         <tbody class="bg-white dark:bg-slate-800 divide-y divide-slate-100 dark:divide-slate-700">
@@ -122,12 +122,12 @@
                                         {{ $grade->description ?: '-' }}
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-center">
-                                        <span class="inline-flex px-3 py-1 rounded-full text-xs font-black bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 border border-primary-100 dark:border-primary-800">
+                                        <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 border border-primary-100 dark:border-primary-800">
                                             {{ number_format($score, 0) }}
                                         </span>
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-center">
-                                        <span class="text-sm font-black {{ $color }}">{{ $predikat }}</span>
+                                        <span class="text-sm font-semibold {{ $color }}">{{ $predikat }}</span>
                                     </td>
                                 </tr>
                             @empty
@@ -145,7 +145,7 @@
             <!-- Notes Section -->
             @if($reportCard && $reportCard->homeroom_notes)
                 <div class="bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50 rounded-2xl p-6">
-                    <h4 class="text-sm font-black text-blue-800 dark:text-blue-300 uppercase tracking-widest mb-3 flex items-center gap-2">
+                    <h4 class="text-sm font-semibold text-blue-800 dark:text-blue-300 tracking-normal mb-3 flex items-center gap-2">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path></svg>
                         Catatan Wali Kelas
                     </h4>

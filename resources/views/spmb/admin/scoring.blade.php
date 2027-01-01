@@ -20,7 +20,7 @@
 
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div class="p-5 border-b border-slate-100 bg-slate-50">
-                    <h3 class="font-black text-slate-800 text-sm">Lembar Input Nilai Seleksi</h3>
+                    <h3 class="font-semibold text-slate-800 text-sm">Lembar Input Nilai Seleksi</h3>
                 </div>
 
                 <form action="{{ route('spmb.admin.scoring.store', $wave) }}" method="POST">
@@ -28,7 +28,7 @@
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
-                                <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-black text-slate-400 uppercase tracking-wider">
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-semibold text-slate-400 tracking-normal">
                                     <th class="p-4">No. Pendaftaran</th>
                                     <th class="p-4">Nama Lengkap</th>
                                     <th class="p-4">Sekolah Asal</th>
@@ -40,7 +40,7 @@
                                 @forelse($applicants as $app)
                                     <tr class="hover:bg-slate-50 transition-colors">
                                         <td class="p-4 font-bold text-slate-500">{{ $app->registration_number }}</td>
-                                        <td class="p-4 font-black text-slate-900">{{ $app->full_name }}</td>
+                                        <td class="p-4 font-semibold text-slate-900">{{ $app->full_name }}</td>
                                         <td class="p-4 text-slate-500 font-inter">{{ $app->previous_school }}</td>
                                         <td class="p-4 font-semibold text-slate-700">{{ $app->spmbTrack->name ?? 'Reguler' }}</td>
                                         <td class="p-4">
@@ -67,7 +67,7 @@
 
                     @if($applicants->count() > 0)
                         <div class="p-6 bg-slate-50 border-t border-slate-100 flex justify-end">
-                            <button type="submit" class="px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-md transition-all">Simpan Nilai Seleksi</button>
+                            <button type="submit" class="px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-semibold tracking-normal shadow-md transition-all">Simpan Nilai Seleksi</button>
                         </div>
                     @endif
                 </form>

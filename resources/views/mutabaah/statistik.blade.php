@@ -2,16 +2,16 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row md:items-center justify-between space-y-4 md:space-y-0">
             <div>
-                <h2 class="font-black text-2xl text-gray-800 tracking-tighter">
+                <h2 class="font-semibold text-2xl text-gray-800 tracking-tighter">
                     {{ __('Analisis & Statistik Mutaba\'ah') }}
                 </h2>
-                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">
+                <p class="text-xs font-bold text-gray-400 tracking-normal mt-1">
                     Visualisasi Kualitas Ibadah Kelas: {{ $classroom->name }}
                 </p>
             </div>
             @if($classroom)
                 <a href="{{ route('mutabaah.rekap-kelas', ['classroom' => $classroom->id, 'week_start' => $weekStart]) }}" 
-                   class="px-4 py-2 bg-white hover:bg-gray-50 text-gray-700 rounded-xl text-xs font-bold uppercase tracking-wider border border-gray-200 shadow-sm transition-all flex items-center gap-1">
+                   class="px-4 py-2 bg-white hover:bg-gray-50 text-gray-700 rounded-xl text-xs font-bold tracking-normal border border-gray-200 shadow-sm transition-all flex items-center gap-1">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                     Kembali ke Rekap Kelas
                 </a>
@@ -27,7 +27,7 @@
                 <form action="{{ route('mutabaah.statistik') }}" method="GET" class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
                     @if(count($classrooms) > 1)
                         <div class="w-full sm:w-48">
-                            <label class="text-[9px] font-black text-gray-400 uppercase tracking-widest block mb-1">Pilih Kelas</label>
+                            <label class="text-[9px] font-semibold text-gray-400 tracking-normal block mb-1">Pilih Kelas</label>
                             <select name="classroom_id" onchange="this.form.submit()" 
                                     class="w-full border-gray-200 focus:border-emerald-500 focus:ring-emerald-500 rounded-xl text-xs font-bold text-gray-700">
                                 @foreach($classrooms as $c)
@@ -39,7 +39,7 @@
                         <input type="hidden" name="classroom_id" value="{{ $classroom->id }}">
                     @endif
                     <div class="w-full sm:w-48">
-                        <label class="text-[9px] font-black text-gray-400 uppercase tracking-widest block mb-1">Mulai Minggu</label>
+                        <label class="text-[9px] font-semibold text-gray-400 tracking-normal block mb-1">Mulai Minggu</label>
                         <input type="date" name="week_start" value="{{ $weekStart }}" onchange="this.form.submit()" 
                                class="w-full border-gray-200 focus:border-emerald-500 focus:ring-emerald-500 rounded-xl text-xs font-bold text-gray-700">
                     </div>
@@ -69,8 +69,8 @@
                 <div class="lg:col-span-2 space-y-6">
                     
                     {{-- Grade distribution chart --}}
-                    <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-6">
-                        <h3 class="text-sm font-black text-gray-800 uppercase tracking-wider mb-4">Distribusi Grade Pekan Ini</h3>
+                    <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 p-6">
+                        <h3 class="text-sm font-semibold text-gray-800 tracking-normal mb-4">Distribusi Grade Pekan Ini</h3>
                         <div class="h-64 relative flex items-center justify-center">
                             @if($summaries->count() > 0)
                                 <canvas id="gradeChart" class="max-w-[250px] max-h-[250px]"></canvas>
@@ -84,8 +84,8 @@
                     </div>
 
                     {{-- Average score vs peers --}}
-                    <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-6">
-                        <h3 class="text-sm font-black text-gray-800 uppercase tracking-wider mb-4">Grafik Nilai Rata-rata Siswa</h3>
+                    <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 p-6">
+                        <h3 class="text-sm font-semibold text-gray-800 tracking-normal mb-4">Grafik Nilai Rata-rata Siswa</h3>
                         <div class="h-72 relative">
                             @if($summaries->count() > 0)
                                 <canvas id="scoresBarChart"></canvas>
@@ -103,49 +103,49 @@
                 <div class="space-y-6">
                     
                     {{-- Quick Stat Summary Card --}}
-                    <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-6 space-y-4">
-                        <h3 class="text-sm font-black text-gray-800 uppercase tracking-wider border-b border-gray-100 pb-3">Ringkasan Pekan Ini</h3>
+                    <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 p-6 space-y-4">
+                        <h3 class="text-sm font-semibold text-gray-800 tracking-normal border-b border-gray-100 pb-3">Ringkasan Pekan Ini</h3>
                         <div class="space-y-3.5">
                             <div class="flex items-center justify-between text-xs font-bold">
-                                <span class="text-gray-400 uppercase tracking-wider">Rata-rata Kelas</span>
-                                <span class="text-gray-800 text-sm font-black">{{ round($avgClassScore, 1) }} / 100</span>
+                                <span class="text-gray-400 tracking-normal">Rata-rata Kelas</span>
+                                <span class="text-gray-800 text-sm font-semibold">{{ round($avgClassScore, 1) }} / 100</span>
                             </div>
                             <div class="flex items-center justify-between text-xs font-bold">
-                                <span class="text-gray-400 uppercase tracking-wider">Total Siswa Terdata</span>
-                                <span class="text-gray-800 text-sm font-black">{{ $summaries->count() }} / {{ count($classroom->students ?? []) }}</span>
+                                <span class="text-gray-400 tracking-normal">Total Siswa Terdata</span>
+                                <span class="text-gray-800 text-sm font-semibold">{{ $summaries->count() }} / {{ count($classroom->students ?? []) }}</span>
                             </div>
                             <div class="flex items-center justify-between text-xs font-bold">
-                                <span class="text-gray-400 uppercase tracking-wider">Tingkat Ketuntasan (&ge;70)</span>
+                                <span class="text-gray-400 tracking-normal">Tingkat Ketuntasan (&ge;70)</span>
                                 @php
                                     $tuntasCount = $summaries->where('total_score', '>=', 70)->count();
                                     $tuntasPercent = $summaries->count() > 0 ? round(($tuntasCount / $summaries->count()) * 100, 1) : 0;
                                 @endphp
-                                <span class="text-emerald-600 text-sm font-black">{{ $tuntasPercent }}%</span>
+                                <span class="text-emerald-600 text-sm font-semibold">{{ $tuntasPercent }}%</span>
                             </div>
                         </div>
                     </div>
 
                     {{-- Leaderboard (Istiqomah Top Performers) --}}
-                    <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                         <div class="px-6 py-4 bg-gray-50/50 border-b border-gray-100">
-                            <h3 class="text-xs font-black text-gray-500 uppercase tracking-[0.2em]">Top 5 Siswa Istiqomah</h3>
+                            <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-[0.2em]">Top 5 Siswa Istiqomah</h3>
                         </div>
                         <div class="divide-y divide-gray-100">
                             @forelse($topPerformers as $index => $summary)
                                 <div class="px-6 py-4 flex items-center justify-between hover:bg-gray-50/30 transition-colors">
                                     <div class="flex items-center space-x-3">
                                         {{-- Rank Badge --}}
-                                        <div class="w-6 h-6 rounded-full font-black text-xs flex items-center justify-center 
+                                        <div class="w-6 h-6 rounded-full font-semibold text-xs flex items-center justify-center 
                                             {{ $index === 0 ? 'bg-amber-100 text-amber-800' : ($index === 1 ? 'bg-slate-100 text-slate-800' : ($index === 2 ? 'bg-orange-100 text-orange-800' : 'bg-gray-100 text-gray-700')) }}">
                                             {{ $index + 1 }}
                                         </div>
                                         <div>
-                                            <div class="text-xs font-black text-gray-800">{{ $summary->student->user->name }}</div>
-                                            <div class="text-[9px] font-bold text-gray-400 uppercase tracking-wider">Grade {{ $summary->grade }}</div>
+                                            <div class="text-xs font-semibold text-gray-800">{{ $summary->student->user->name }}</div>
+                                            <div class="text-[9px] font-bold text-gray-400 tracking-normal">Grade {{ $summary->grade }}</div>
                                         </div>
                                     </div>
                                     <div class="text-right">
-                                        <span class="text-xs font-black text-primary-600">{{ $summary->total_score }} Poin</span>
+                                        <span class="text-xs font-semibold text-primary-600">{{ $summary->total_score }} Poin</span>
                                     </div>
                                 </div>
                             @empty

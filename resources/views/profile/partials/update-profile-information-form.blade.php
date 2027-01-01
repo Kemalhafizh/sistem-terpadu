@@ -33,7 +33,7 @@
                     <p class="text-sm mt-2 text-gray-800">
                         {{ __('Your email address is unverified.') }}
 
-                        <button form="send-verification" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        <button form="send-verification" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
                             {{ __('Click here to re-send the verification email.') }}
                         </button>
                     </p>
@@ -66,7 +66,7 @@
         <p class="text-xs text-gray-600">
             Perlu memperbarui Nomor HP langsung atau mengajukan koreksi identitas Dapodik (NISN/NIK/Tanggal Lahir/Nama Ibu/Alamat KK)?
         </p>
-        <a href="{{ route('profile.change-requests.index') }}" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold">
+        <a href="{{ route('profile.change-requests.index') }}" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-primary-50 text-primary-700 hover:bg-primary-100 text-xs font-semibold">
             Kelola Kontak &amp; Pengajuan Data Diri &rarr;
         </a>
     </div>

@@ -29,7 +29,7 @@
                         @forelse($pending ?? [] as $reg)
                             <a href="{{ route('spmb.admin.show', $reg) }}" class="block bg-white p-4 rounded-xl shadow-sm border border-gray-100 hover:border-primary-300 hover:shadow-md transition-all cursor-pointer">
                                 <div class="text-xs font-bold text-gray-400 mb-1">{{ $reg->registration_number }}</div>
-                                <div class="font-black text-gray-900 mb-2">{{ $reg->full_name }}</div>
+                                <div class="font-semibold text-gray-900 mb-2">{{ $reg->full_name }}</div>
                                 <div class="text-xs text-gray-500 mb-3 flex items-center">
                                     <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
                                     {{ $reg->previous_school }}
@@ -54,7 +54,7 @@
                         @forelse($reviewing ?? [] as $reg)
                             <a href="{{ route('spmb.admin.show', $reg) }}" class="block bg-white p-4 rounded-xl shadow-sm border border-gray-100 hover:border-primary-300 hover:shadow-md transition-all cursor-pointer">
                                 <div class="text-xs font-bold text-gray-400 mb-1">{{ $reg->registration_number }}</div>
-                                <div class="font-black text-gray-900 mb-2">{{ $reg->full_name }}</div>
+                                <div class="font-semibold text-gray-900 mb-2">{{ $reg->full_name }}</div>
                                 <div class="text-xs text-gray-500 mb-3 flex items-center">
                                     <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
                                     {{ $reg->previous_school }}
@@ -78,13 +78,13 @@
                         @forelse($accepted ?? [] as $reg)
                             <a href="{{ route('spmb.admin.show', $reg) }}" class="block bg-white p-4 rounded-xl shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-md transition-all cursor-pointer">
                                 <div class="text-xs font-bold text-emerald-500 mb-1">{{ $reg->registration_number }}</div>
-                                <div class="font-black text-gray-900 mb-2">{{ $reg->full_name }}</div>
+                                <div class="font-semibold text-gray-900 mb-2">{{ $reg->full_name }}</div>
                                 @if($reg->user_id)
                                     <div class="mt-2 flex space-x-2">
-                                        <span class="inline-block bg-emerald-100 text-emerald-700 text-[9px] font-bold px-2 py-1 rounded uppercase tracking-wider">
+                                        <span class="inline-block bg-emerald-100 text-emerald-700 text-[9px] font-bold px-2 py-1 rounded tracking-normal">
                                             Akun Siswa Aktif
                                         </span>
-                                        <span class="inline-block bg-blue-100 text-blue-700 text-[9px] font-bold px-2 py-1 rounded uppercase tracking-wider">
+                                        <span class="inline-block bg-blue-100 text-blue-700 text-[9px] font-bold px-2 py-1 rounded tracking-normal">
                                             Tagihan Terbit
                                         </span>
                                     </div>

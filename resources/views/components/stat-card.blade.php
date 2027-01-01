@@ -1,4 +1,4 @@
-{{-- Dashboard Stat Card Component: Quiet Numbers-First Utility --}}
+{{-- Dashboard Stat Card Component: Apple Health Inspired Quiet Metric Tile --}}
 @props([
     'title',
     'value',
@@ -11,12 +11,12 @@
 
 @php
     $dotMap = [
-        'primary' => 'bg-[#06684C] dark:bg-[#3FB984]',
-        'success' => 'bg-[#16804A] dark:bg-[#4CC38A]',
-        'danger' => 'bg-[#C62828] dark:bg-[#E5484D]',
-        'warning' => 'bg-[#8C5D08] dark:bg-[#D9AE57]',
-        'info' => 'bg-[#1458A6] dark:bg-[#7FB2F0]',
-        'secondary' => 'bg-[#6D7470] dark:bg-[#787E7A]',
+        'primary' => 'bg-[#006B4F] dark:bg-[#30D18D]',
+        'success' => 'bg-[#1E7E34] dark:bg-[#32D74B]',
+        'danger' => 'bg-[#D70015] dark:bg-[#FF6961]',
+        'warning' => 'bg-[#9A5B00] dark:bg-[#FFB340]',
+        'info' => 'bg-[#0066D6] dark:bg-[#409CFF]',
+        'secondary' => 'bg-[#8E8E93] dark:bg-[#636366]',
     ];
 
     $dotClass = $dotMap[$color] ?? $dotMap['primary'];
@@ -44,17 +44,17 @@
     }
 @endphp
 
-<div class="bg-white dark:bg-[#161817] border border-[#E5E5DF] dark:border-[#272B29] rounded-xl p-5 transition-colors hover:border-[#D4D4CC] dark:hover:border-[#343A37]">
+<div class="sula-card p-5">
     <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
-            <span class="w-1.5 h-1.5 rounded-full shrink-0 {{ $dotClass }}" aria-hidden="true"></span>
-            <h3 class="text-xs font-normal text-[#4C524E] dark:text-[#A1A6A3] truncate">
+            <span class="w-2 h-2 rounded-full shrink-0 {{ $dotClass }}" aria-hidden="true"></span>
+            <h3 class="text-[12.5px] font-medium text-[#5C5C62] dark:text-[#98989F] truncate">
                 {{ $title }}
             </h3>
         </div>
 
         @if(isset($icon) || $slot->isNotEmpty())
-            <div class="w-4 h-4 flex items-center justify-center shrink-0 text-[#6D7470] dark:text-[#787E7A]">
+            <div class="w-4 h-4 flex items-center justify-center shrink-0 text-[#8E8E93] dark:text-[#636366]">
                 @if(isset($icon))
                     {!! $icon !!}
                 @else
@@ -64,8 +64,8 @@
         @endif
     </div>
 
-    <div class="mt-3 flex items-baseline flex-wrap gap-x-2 gap-y-1">
-        <span class="text-[28px] font-medium text-[#141715] dark:text-[#EDEDEB] tracking-tight tabular-nums leading-none"
+    <div class="mt-3.5 flex items-baseline flex-wrap gap-x-2 gap-y-1">
+        <span class="text-[28px] font-semibold text-[#0B0B0F] dark:text-white tracking-[-0.02em] tabular-nums leading-none"
               @if($isNumericOnly)
               x-data="{ count: 0, target: {{ $numericValue }} }"
               x-init="
@@ -103,12 +103,12 @@
     @if($trendValue || $trendText)
         <div class="mt-3 flex items-center gap-2 text-xs">
             @if($trendValue)
-                <span class="font-mono-tabular font-medium {{ $trendDirection === 'up' ? 'text-[#0F6B43] dark:text-[#4CC38A]' : 'text-[#B81D24] dark:text-[#E5484D]' }}">
+                <span class="font-mono-tabular font-semibold {{ $trendDirection === 'up' ? 'text-[#1E7E34] dark:text-[#32D74B]' : 'text-[#D70015] dark:text-[#FF6961]' }}">
                     <bdi dir="ltr">{{ $trendValue }}</bdi>
                 </span>
             @endif
             @if($trendText)
-                <span class="text-[#6D7470] dark:text-[#787E7A] truncate">
+                <span class="text-[#8E8E93] dark:text-[#8E8E93] truncate">
                     {{ $trendText }}
                 </span>
             @endif

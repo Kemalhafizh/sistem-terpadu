@@ -6,7 +6,7 @@
     </x-slot>
 
     <x-slot name="breadcrumbs">
-        <nav class="flex text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider" aria-label="Breadcrumb">
+        <nav class="flex text-xs font-semibold text-gray-500 dark:text-gray-400 tracking-normal" aria-label="Breadcrumb">
             <ol class="inline-flex items-center space-x-1 md:space-x-3">
                 <li class="inline-flex items-center">
                     <a href="{{ route('dashboard') }}" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Dashboard</a>
@@ -52,7 +52,7 @@
     }" class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
 
         <!-- Editor Form Panel (Left) -->
-        <div class="xl:col-span-7 bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl p-6 md:p-8 shadow-xl border border-white/20 dark:border-gray-700/50">
+        <div class="xl:col-span-7 bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-2xl p-6 md:p-8 shadow-xl border border-white/20 dark:border-gray-700/50">
             <div class="flex items-center justify-between mb-8 pb-4 border-b border-gray-200 dark:border-gray-700">
                 <div>
                     <h3 class="text-lg font-bold text-gray-900 dark:text-white">Pengaturan Identitas & Tema</h3>
@@ -72,7 +72,7 @@
                 <!-- Application Identity -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                        <label for="app_name" class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Nama Sekolah / Aplikasi</label>
+                        <label for="app_name" class="block text-xs font-bold tracking-normal text-gray-500 dark:text-gray-400 mb-2">Nama Sekolah / Aplikasi</label>
                         <input type="text" id="app_name" name="app_name" x-model="app_name" 
                             class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl text-sm font-semibold focus:ring-2 focus:ring-primary-500 transition-all dark:text-white"
                             required>
@@ -80,7 +80,7 @@
                     </div>
 
                     <div>
-                        <label for="footer_text" class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Teks Hak Cipta Footer</label>
+                        <label for="footer_text" class="block text-xs font-bold tracking-normal text-gray-500 dark:text-gray-400 mb-2">Teks Hak Cipta Footer</label>
                         <input type="text" id="footer_text" name="footer_text" x-model="footer_text" 
                             class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl text-sm font-semibold focus:ring-2 focus:ring-primary-500 transition-all dark:text-white"
                             required>
@@ -89,8 +89,8 @@
                 </div>
 
                 <!-- Theme Color Palette Preset Buttons -->
-                <div class="p-5 bg-primary-900/5 dark:bg-slate-900/40 border border-primary-500/10 dark:border-slate-800 rounded-3xl">
-                    <h4 class="text-xs font-bold uppercase tracking-widest text-gray-600 dark:text-gray-300 mb-3">Rekomendasi Preset Warna Instan</h4>
+                <div class="p-5 bg-primary-900/5 dark:bg-slate-900/40 border border-primary-500/10 dark:border-slate-800 rounded-2xl">
+                    <h4 class="text-xs font-bold tracking-normal text-gray-600 dark:text-gray-300 mb-3">Rekomendasi Preset Warna Instan</h4>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         <button type="button" @click="applyPreset('#10b981', '#047857', '#34d399', '#064e3b')" 
                             class="flex flex-col items-center p-3 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 hover:scale-[1.03] transition-all shadow-sm">
@@ -99,7 +99,7 @@
                                 <span class="w-4 h-4 rounded-full bg-[#047857]"></span>
                                 <span class="w-4 h-4 rounded-full bg-[#064e3b]"></span>
                             </div>
-                            <span class="text-[10px] font-black uppercase text-gray-500 dark:text-gray-400">Emerald Islam</span>
+                            <span class="text-[10px] font-semibold uppercase text-gray-500 dark:text-gray-400">Emerald Islam</span>
                         </button>
 
                         <button type="button" @click="applyPreset('#2563eb', '#1d4ed8', '#60a5fa', '#1e3a8a')" 
@@ -109,7 +109,7 @@
                                 <span class="w-4 h-4 rounded-full bg-[#1d4ed8]"></span>
                                 <span class="w-4 h-4 rounded-full bg-[#1e3a8a]"></span>
                             </div>
-                            <span class="text-[10px] font-black uppercase text-gray-500 dark:text-gray-400">Ocean Blue</span>
+                            <span class="text-[10px] font-semibold uppercase text-gray-500 dark:text-gray-400">Ocean Blue</span>
                         </button>
 
                         <button type="button" @click="applyPreset('#8b5cf6', '#6d28d9', '#a78bfa', '#2e1065')" 
@@ -119,7 +119,7 @@
                                 <span class="w-4 h-4 rounded-full bg-[#6d28d9]"></span>
                                 <span class="w-4 h-4 rounded-full bg-[#2e1065]"></span>
                             </div>
-                            <span class="text-[10px] font-black uppercase text-gray-500 dark:text-gray-400">Royal Purple</span>
+                            <span class="text-[10px] font-semibold uppercase text-gray-500 dark:text-gray-400">Royal Purple</span>
                         </button>
 
                         <button type="button" @click="applyPreset('#3b82f6', '#8b5cf6', '#06b6d4', '#0f172a')" 
@@ -129,7 +129,7 @@
                                 <span class="w-4 h-4 rounded-full bg-[#8b5cf6]"></span>
                                 <span class="w-4 h-4 rounded-full bg-[#0f172a]"></span>
                             </div>
-                            <span class="text-[10px] font-black uppercase text-gray-500 dark:text-gray-400">Default SISTA</span>
+                            <span class="text-[10px] font-semibold uppercase text-gray-500 dark:text-gray-400">Default SISTA</span>
                         </button>
                     </div>
                 </div>
@@ -138,7 +138,7 @@
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <!-- Primary Color -->
                     <div>
-                        <label for="primary_color" class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Warna Utama</label>
+                        <label for="primary_color" class="block text-[11px] font-bold tracking-normal text-gray-500 dark:text-gray-400 mb-2">Warna Utama</label>
                         <div class="flex items-center space-x-2">
                             <input type="color" id="primary_color_picker" x-model="primary_color" 
                                 class="w-10 h-10 border-0 rounded-xl cursor-pointer p-0 overflow-hidden shadow-inner">
@@ -151,7 +151,7 @@
 
                     <!-- Secondary Color -->
                     <div>
-                        <label for="secondary_color" class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Warna Sekunder</label>
+                        <label for="secondary_color" class="block text-[11px] font-bold tracking-normal text-gray-500 dark:text-gray-400 mb-2">Warna Sekunder</label>
                         <div class="flex items-center space-x-2">
                             <input type="color" id="secondary_color_picker" x-model="secondary_color" 
                                 class="w-10 h-10 border-0 rounded-xl cursor-pointer p-0 overflow-hidden shadow-inner">
@@ -164,7 +164,7 @@
 
                     <!-- Accent Color -->
                     <div>
-                        <label for="accent_color" class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Warna Aksen</label>
+                        <label for="accent_color" class="block text-[11px] font-bold tracking-normal text-gray-500 dark:text-gray-400 mb-2">Warna Aksen</label>
                         <div class="flex items-center space-x-2">
                             <input type="color" id="accent_color_picker" x-model="accent_color" 
                                 class="w-10 h-10 border-0 rounded-xl cursor-pointer p-0 overflow-hidden shadow-inner">
@@ -177,7 +177,7 @@
 
                     <!-- Sidebar Color -->
                     <div>
-                        <label for="sidebar_color" class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Warna Sidebar</label>
+                        <label for="sidebar_color" class="block text-[11px] font-bold tracking-normal text-gray-500 dark:text-gray-400 mb-2">Warna Sidebar</label>
                         <div class="flex items-center space-x-2">
                             <input type="color" id="sidebar_color_picker" x-model="sidebar_color" 
                                 class="w-10 h-10 border-0 rounded-xl cursor-pointer p-0 overflow-hidden shadow-inner">
@@ -191,7 +191,7 @@
 
                 <!-- Font Family Selection -->
                 <div>
-                    <label for="font_family" class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Keluarga Font Teks (Google Fonts)</label>
+                    <label for="font_family" class="block text-xs font-bold tracking-normal text-gray-500 dark:text-gray-400 mb-2">Keluarga Font Teks (Google Fonts)</label>
                     <select id="font_family" name="font_family" x-model="font_family" 
                         class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl text-sm font-semibold focus:ring-2 focus:ring-primary-500 transition-all dark:text-white">
                         @foreach($fonts as $fontKey => $fontName)
@@ -203,11 +203,11 @@
 
                 <!-- File Uploads Section -->
                 <div class="border-t border-gray-200 dark:border-gray-700 pt-6">
-                    <h4 class="text-xs font-black uppercase tracking-widest text-primary-600 dark:text-primary-400 mb-4">Aset Gambar & Logo Sekolah</h4>
+                    <h4 class="text-xs font-semibold tracking-normal text-primary-600 dark:text-primary-400 mb-4">Aset Gambar & Logo Sekolah</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <!-- Light Logo -->
                         <div class="p-4 bg-gray-50 dark:bg-gray-900/50 rounded-2xl border border-gray-200 dark:border-gray-700">
-                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Logo Utama (Tema Terang)</label>
+                            <label class="block text-xs font-bold tracking-normal text-gray-500 dark:text-gray-400 mb-2">Logo Utama (Tema Terang)</label>
                             @if($appearance->logo_path)
                                 <div class="mb-3 h-16 w-32 bg-white rounded-xl border border-gray-200 flex items-center justify-center p-2 overflow-hidden shadow-sm">
                                     <img src="{{ asset('storage/' . $appearance->logo_path) }}" class="h-full object-contain" alt="Current Logo Light">
@@ -220,7 +220,7 @@
 
                         <!-- Dark Logo -->
                         <div class="p-4 bg-gray-50 dark:bg-gray-900/50 rounded-2xl border border-gray-200 dark:border-gray-700">
-                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Logo Utama (Tema Gelap)</label>
+                            <label class="block text-xs font-bold tracking-normal text-gray-500 dark:text-gray-400 mb-2">Logo Utama (Tema Gelap)</label>
                             @if($appearance->logo_dark_path)
                                 <div class="mb-3 h-16 w-32 bg-gray-950 rounded-xl border border-gray-800 flex items-center justify-center p-2 overflow-hidden shadow-sm">
                                     <img src="{{ asset('storage/' . $appearance->logo_dark_path) }}" class="h-full object-contain" alt="Current Logo Dark">
@@ -233,7 +233,7 @@
 
                         <!-- Favicon -->
                         <div class="p-4 bg-gray-50 dark:bg-gray-900/50 rounded-2xl border border-gray-200 dark:border-gray-700">
-                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Favicon (Ikon Browser)</label>
+                            <label class="block text-xs font-bold tracking-normal text-gray-500 dark:text-gray-400 mb-2">Favicon (Ikon Browser)</label>
                             @if($appearance->favicon_path)
                                 <div class="mb-3 h-12 w-12 bg-white rounded-xl border border-gray-200 flex items-center justify-center p-1.5 overflow-hidden shadow-sm">
                                     <img src="{{ asset('storage/' . $appearance->favicon_path) }}" class="h-full object-contain" alt="Current Favicon">
@@ -246,7 +246,7 @@
 
                         <!-- Login Background -->
                         <div class="p-4 bg-gray-50 dark:bg-gray-900/50 rounded-2xl border border-gray-200 dark:border-gray-700">
-                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Latar Belakang Login Kustom</label>
+                            <label class="block text-xs font-bold tracking-normal text-gray-500 dark:text-gray-400 mb-2">Latar Belakang Login Kustom</label>
                             @if($appearance->login_background_path)
                                 <div class="mb-3 h-12 w-32 bg-white rounded-xl border border-gray-200 flex items-center justify-center p-1 overflow-hidden shadow-sm">
                                     <img src="{{ asset('storage/' . $appearance->login_background_path) }}" class="h-full w-full object-cover rounded" alt="Current Background">
@@ -261,7 +261,7 @@
 
                 <!-- Custom Additional CSS -->
                 <div class="border-t border-gray-200 dark:border-gray-700 pt-6">
-                    <label for="custom_css" class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Kode CSS Kustom Tambahan (Lanjutan)</label>
+                    <label for="custom_css" class="block text-xs font-bold tracking-normal text-gray-500 dark:text-gray-400 mb-2">Kode CSS Kustom Tambahan (Lanjutan)</label>
                     <textarea id="custom_css" name="custom_css" rows="5" 
                         class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl text-xs font-mono focus:ring-2 focus:ring-primary-500 transition-all dark:text-white"
                         placeholder="/* Masukkan CSS tambahan di sini untuk override layout */\n.custom-class {\n    border-radius: 50px;\n}">{{ old('custom_css', $appearance->custom_css) }}</textarea>
@@ -271,7 +271,7 @@
 
                 <!-- Action Button -->
                 <div class="flex justify-end pt-6 border-t border-gray-200 dark:border-gray-700">
-                    <button type="submit" class="px-8 py-3.5 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white rounded-2xl text-xs font-bold shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 transition-all border border-blue-400/20 flex items-center">
+                    <button type="submit" class="px-8 py-3.5 bg-gradient-to-r from-blue-500 to-primary-600 hover:from-blue-600 hover:to-primary-700 text-white rounded-2xl text-xs font-bold shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 transition-all border border-blue-400/20 flex items-center">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
                         Simpan Perubahan
                     </button>
@@ -281,7 +281,7 @@
 
         <!-- Visual Real-time Mockup Live Preview (Right Panel) -->
         <div class="xl:col-span-5 sticky top-8 space-y-6">
-            <div class="bg-gray-900 text-white rounded-3xl p-6 shadow-2xl border border-gray-800 flex flex-col relative overflow-hidden min-h-[500px]">
+            <div class="bg-gray-900 text-white rounded-2xl p-6 shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-gray-800 flex flex-col relative overflow-hidden min-h-[500px]">
 
                 <div class="flex items-center justify-between mb-6 border-b border-gray-800 pb-3">
                     <div class="flex items-center space-x-2">
@@ -289,7 +289,7 @@
                         <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
                         <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
                     </div>
-                    <span class="text-[10px] font-black uppercase text-gray-500 tracking-widest">Visual Live Preview</span>
+                    <span class="text-[10px] font-semibold uppercase text-gray-500 tracking-widest">Visual Live Preview</span>
                 </div>
 
                 <!-- Embedded Dynamic Styles for Live Preview -->
@@ -303,10 +303,10 @@
                                 @if($appearance->logo_path)
                                     <img src="{{ asset('storage/' . $appearance->logo_path) }}" class="h-full object-contain">
                                 @else
-                                    <span class="text-[8px] font-black text-blue-700">SA1</span>
+                                    <span class="text-[8px] font-semibold text-blue-700">SA1</span>
                                 @endif
                             </div>
-                            <span class="text-xs font-black text-white" x-text="app_name"></span>
+                            <span class="text-xs font-semibold text-white" x-text="app_name"></span>
                         </div>
                         <div class="h-5 w-5 bg-white/10 rounded-full flex items-center justify-center shrink-0">
                             <span class="w-2.5 h-2.5 rounded-full inline-block" :style="'background-color: ' + primary_color"></span>
@@ -335,7 +335,7 @@
                         <div class="flex-1 p-4 bg-slate-900/90 text-slate-100 flex flex-col justify-between">
                             <div class="space-y-4">
                                 <div class="flex items-center justify-between">
-                                    <h5 class="text-[10px] font-black uppercase text-slate-500 tracking-wider">Dashboard Utama</h5>
+                                    <h5 class="text-[10px] font-semibold uppercase text-slate-500 tracking-wider">Dashboard Utama</h5>
                                     <span class="px-2 py-0.5 rounded-full text-[8px] font-bold text-white shadow-sm" :style="'background-color: ' + secondary_color">Tahun Ajaran Aktif</span>
                                 </div>
 
@@ -343,18 +343,18 @@
                                 <div class="grid grid-cols-2 gap-3">
                                     <div class="p-3 bg-white/5 border border-white/5 rounded-xl shadow-md">
                                         <p class="text-[8px] text-slate-400 font-semibold leading-tight">Total Siswa Aktif</p>
-                                        <h4 class="text-sm font-black mt-1" :style="'color: ' + primary_color">1.240 Siswa</h4>
+                                        <h4 class="text-sm font-semibold mt-1" :style="'color: ' + primary_color">1.240 Siswa</h4>
                                     </div>
                                     <div class="p-3 bg-white/5 border border-white/5 rounded-xl shadow-md">
                                         <p class="text-[8px] text-slate-400 font-semibold leading-tight">Kehadiran Hari Ini</p>
-                                        <h4 class="text-sm font-black mt-1 text-emerald-400">98,2%</h4>
+                                        <h4 class="text-sm font-semibold mt-1 text-emerald-400">98,2%</h4>
                                     </div>
                                 </div>
 
                                 <!-- Button & Badges in Mockup -->
                                 <div class="p-3 bg-white/5 border border-white/5 rounded-xl flex items-center justify-between">
                                     <span class="text-[8px] font-bold text-slate-400">Pusat Pembayaran SPP</span>
-                                    <button class="px-3 py-1 text-[8px] font-black text-white rounded-lg transition-all"
+                                    <button class="px-3 py-1 text-[8px] font-semibold text-white rounded-lg transition-all"
                                         :style="'background-color: ' + primary_color">
                                         Bayar Tagihan
                                     </button>
@@ -369,8 +369,8 @@
             </div>
 
             <!-- Tip Card -->
-            <div class="p-5 bg-blue-500/10 border border-blue-500/20 text-blue-300 rounded-3xl backdrop-blur-md">
-                <h4 class="text-xs font-bold flex items-center uppercase tracking-wider text-blue-200 mb-2">
+            <div class="p-5 bg-blue-500/10 border border-blue-500/20 text-blue-300 rounded-2xl backdrop-blur-md">
+                <h4 class="text-xs font-bold flex items-center tracking-normal text-blue-200 mb-2">
                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     Informasi Penyelarasan Font
                 </h4>
@@ -382,11 +382,11 @@
 
         <!-- Reset Factory Default Modal Confirmation -->
         <div x-show="resetConfirm" class="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm px-4" style="display: none;">
-            <div @click.away="resetConfirm = false" class="bg-gray-900 border border-gray-800 rounded-3xl p-6 max-w-md w-full shadow-2xl relative">
+            <div @click.away="resetConfirm = false" class="bg-gray-900 border border-gray-800 rounded-2xl p-6 max-w-md w-full shadow-[0_12px_32px_rgba(0,0,0,0.08)] relative">
                 <div class="h-12 w-12 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-500 mb-4 mx-auto">
                     <svg class="w-6 h-6 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                 </div>
-                <h4 class="text-base font-black text-white text-center uppercase tracking-wide">Konfirmasi Reset Tampilan</h4>
+                <h4 class="text-base font-semibold text-white text-center uppercase tracking-wide">Konfirmasi Reset Tampilan</h4>
                 <p class="text-xs text-gray-400 mt-2 text-center leading-relaxed">
                     Apakah Anda yakin ingin menghapus semua branding kustom (Logo, favicon, warna kustom, dll) dan mengembalikannya ke setelan bawaan default?
                 </p>

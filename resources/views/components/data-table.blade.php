@@ -9,10 +9,10 @@
     'emptyActionText' => null,
 ])
 
-<div class="bg-white dark:bg-[#151917] rounded-2xl border border-[#DAD7CC] dark:border-[#2D3531] overflow-hidden">
+<div class="sula-card overflow-hidden">
     {{-- Header Actions Slot (e.g. Filters, Search) --}}
     @if(isset($search) || isset($actions))
-        <div class="p-4 sm:p-5 border-b border-[#E6E3D8] dark:border-[#242B27] flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-[#F6F5F0]/60 dark:bg-[#1A1F1D]/60">
+        <div class="p-4 sm:p-5 border-b border-black/[0.06] dark:border-white/[0.08] flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-[#FBFBFD] dark:bg-[#161618]">
             @if(isset($search))
                 <div class="w-full md:w-auto">
                     {{ $search }}
@@ -31,19 +31,19 @@
         @if(($items && $items->isNotEmpty()) || (!$items && strlen(trim($slot)) > 0))
             <table class="w-full text-start border-collapse">
                 <thead>
-                    <tr class="bg-[#F6F5F0] dark:bg-[#1A1F1D] border-b border-[#DAD7CC] dark:border-[#2D3531]">
+                    <tr class="bg-[#F2F2F7]/70 dark:bg-[#242426] border-b border-black/[0.06] dark:border-white/[0.08]">
                         @foreach($headers as $header)
                             @php
                                 $alignClass = isset($header['align']) && $header['align'] === 'right' ? 'text-end' : (isset($header['align']) && $header['align'] === 'center' ? 'text-center' : 'text-start');
                                 $widthClass = isset($header['width']) ? $header['width'] : '';
                             @endphp
-                            <th scope="col" class="py-3.5 px-5 font-medium text-xs text-[#4B524D] dark:text-[#A7B0AA] {{ $alignClass }} {{ $widthClass }}">
+                            <th scope="col" class="py-3.5 px-5 font-semibold text-xs text-[#5C5C62] dark:text-[#98989F] {{ $alignClass }} {{ $widthClass }}">
                                 {{ $header['label'] ?? $header }}
                             </th>
                         @endforeach
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-[#E6E3D8] dark:divide-[#242B27] bg-white dark:bg-[#151917]">
+                <tbody class="divide-y divide-black/[0.05] dark:divide-white/[0.06] bg-white dark:bg-[#1C1C1E]">
                     {{ $slot }}
                 </tbody>
             </table>
@@ -61,7 +61,7 @@
 
     {{-- Pagination Footer --}}
     @if($items && method_exists($items, 'links') && $items->hasPages())
-        <div class="p-4 sm:p-5 border-t border-[#E6E3D8] dark:border-[#242B27] bg-[#F6F5F0]/40 dark:bg-[#1A1F1D]/40">
+        <div class="p-4 sm:p-5 border-t border-black/[0.06] dark:border-white/[0.08] bg-[#FBFBFD] dark:bg-[#161618]">
             {{ $items->links() }}
         </div>
     @endif

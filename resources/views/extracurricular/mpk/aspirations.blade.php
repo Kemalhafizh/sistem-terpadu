@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-extrabold text-2xl text-slate-800 dark:text-slate-100 tracking-tight flex items-center gap-3">
+        <h2 class="font-semibold text-2xl text-slate-800 dark:text-slate-100 tracking-tight flex items-center gap-3">
             <span class="p-2 bg-emerald-100 text-emerald-700 rounded-xl dark:bg-emerald-950 dark:text-emerald-300"></span>
             Kotak Aspirasi & Suara Siswa
         </h2>
@@ -19,13 +19,13 @@
         
         <!-- Tab Navigation -->
         <div class="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-            <a href="{{ route('mpk.index') }}" class="px-4 py-2 bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700 rounded-xl text-xs font-black uppercase tracking-wider transition-all">
+            <a href="{{ route('mpk.index') }}" class="px-4 py-2 bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700 rounded-xl text-xs font-semibold tracking-normal transition-all">
                  Audit Keuangan
             </a>
-            <a href="{{ route('mpk.lpj.index') }}" class="px-4 py-2 bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700 rounded-xl text-xs font-black uppercase tracking-wider transition-all">
+            <a href="{{ route('mpk.lpj.index') }}" class="px-4 py-2 bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700 rounded-xl text-xs font-semibold tracking-normal transition-all">
                  Repositori LPJ OSIS
             </a>
-            <a href="{{ route('mpk.aspirations.index') }}" class="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-sm transition-all">
+            <a href="{{ route('mpk.aspirations.index') }}" class="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-semibold tracking-normal shadow-sm transition-all">
                  Kotak Suara Aspirasi
             </a>
         </div>
@@ -47,8 +47,8 @@
                     this.selectedAsp = asp;
                 }
             }">
-                <div class="bg-white border border-slate-100 dark:bg-gray-800 dark:border-gray-700 p-6 rounded-3xl shadow-xl">
-                    <h3 class="text-base font-black text-slate-900 dark:text-white tracking-tight mb-1">Feed Suara Aspirasi Siswa</h3>
+                <div class="bg-white border border-slate-100 dark:bg-gray-800 dark:border-gray-700 p-6 rounded-2xl shadow-xl">
+                    <h3 class="text-base font-semibold text-slate-900 dark:text-white tracking-tight mb-1">Feed Suara Aspirasi Siswa</h3>
                     <p class="text-xs text-slate-400 font-medium mb-6">Umpan suara masuk dari siswa mengenai iklim akademis dan sarana prasarana sekolah</p>
 
                     <div class="space-y-4">
@@ -56,14 +56,14 @@
                             <div class="bg-slate-50/50 dark:bg-gray-700/20 border border-slate-200/40 p-5 rounded-2xl flex flex-col justify-between gap-4 relative overflow-hidden group">
                                 <div class="space-y-2">
                                     <div class="flex flex-wrap items-center gap-2">
-                                        <h4 class="text-sm font-black text-slate-900 dark:text-white">
+                                        <h4 class="text-sm font-semibold text-slate-900 dark:text-white">
                                             {{ $asp->title }}
                                         </h4>
-                                        <span class="px-2.5 py-0.5 bg-slate-200/60 dark:bg-gray-700 text-slate-700 dark:text-gray-300 rounded-md text-[9px] font-bold uppercase tracking-wider">
+                                        <span class="px-2.5 py-0.5 bg-slate-200/60 dark:bg-gray-700 text-slate-700 dark:text-gray-300 rounded-md text-[9px] font-bold tracking-normal">
                                             Kategori: {{ strtoupper($asp->category) }}
                                         </span>
                                         @if($asp->is_anonymous)
-                                            <span class="px-2.5 py-0.5 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-300 rounded-md text-[9px] font-bold uppercase tracking-wider">
+                                            <span class="px-2.5 py-0.5 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-300 rounded-md text-[9px] font-bold tracking-normal">
                                                  Anonim
                                             </span>
                                         @endif
@@ -71,7 +71,7 @@
                                     <p class="text-xs text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
                                         {{ $asp->body }}
                                     </p>
-                                    <div class="flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-slate-400 font-bold uppercase tracking-wider">
+                                    <div class="flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-slate-400 font-bold tracking-normal">
                                         <span>Pengirim: {{ $asp->is_anonymous ? 'Siswa Rahasia' : ($asp->student?->name ?? 'Siswa Umum') }}</span>
                                         <span>Tanggal: {{ $asp->created_at->format('d M Y') }}</span>
                                         @if($asp->resolver)
@@ -81,7 +81,7 @@
 
                                     @if($asp->resolution_notes)
                                         <div class="mt-3 p-3.5 bg-white dark:bg-gray-800 rounded-xl border border-slate-200/50 text-[11px] leading-relaxed text-slate-700 dark:text-slate-300">
-                                            <span class="font-extrabold text-emerald-700 dark:text-emerald-400 block uppercase text-[9px] tracking-wider mb-1">Tanggapan/Solusi MPK & Sekolah:</span>
+                                            <span class="font-semibold text-emerald-700 dark:text-emerald-400 block uppercase text-[9px] tracking-wider mb-1">Tanggapan/Solusi MPK & Sekolah:</span>
                                             "{{ $asp->resolution_notes }}"
                                         </div>
                                     @endif
@@ -91,22 +91,22 @@
                                     <!-- Status Badge -->
                                     <div>
                                         @if($asp->status === 'pending')
-                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 rounded-full text-[10px] font-extrabold uppercase tracking-wider border border-amber-200/30">
+                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 rounded-full text-[10px] font-semibold tracking-normal border border-amber-200/30">
                                                 <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
                                                 Pending
                                             </span>
                                         @elseif($asp->status === 'reviewed')
-                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 rounded-full text-[10px] font-extrabold uppercase tracking-wider border border-blue-200/30">
+                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 rounded-full text-[10px] font-semibold tracking-normal border border-blue-200/30">
                                                 <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
                                                 Ditinjau MPK
                                             </span>
                                         @elseif($asp->status === 'delegated')
-                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300 rounded-full text-[10px] font-extrabold uppercase tracking-wider border border-teal-200/30">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-teal-500 animate-bounce"></span>
+                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300 rounded-full text-[10px] font-semibold tracking-normal border border-teal-200/30">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
                                                 Didelegasikan ke OSIS
                                             </span>
                                         @else
-                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 rounded-full text-[10px] font-extrabold uppercase tracking-wider border border-emerald-200/30">
+                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 rounded-full text-[10px] font-semibold tracking-normal border border-emerald-200/30">
                                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
                                                 Selesai / Terjawab
                                             </span>
@@ -118,7 +118,7 @@
                                         @if($canResolve)
                                             <button 
                                                 @click="openResolveModal({{ json_encode($asp) }})" 
-                                                class="px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-700 text-white rounded-xl text-[10px] font-black uppercase tracking-wider transition-all"
+                                                class="px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-700 text-white rounded-xl text-[10px] font-semibold tracking-normal transition-all"
                                             >
                                                  Jawab & Solusi
                                             </button>
@@ -152,15 +152,15 @@
                     style="display: none;"
                 >
                     <div 
-                        class="bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 w-full max-w-md rounded-3xl shadow-2xl p-6 relative overflow-hidden"
+                        class="bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 w-full max-w-md rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.08)] p-6 relative overflow-hidden"
                         @click.away="selectedAsp = null"
                     >
                         <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 to-teal-500"></div>
                         
-                        <h4 class="text-base font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2 mb-1">
+                        <h4 class="text-base font-semibold text-slate-900 dark:text-white tracking-tight flex items-center gap-2 mb-1">
                             Tanggapan Resmi MPK
                         </h4>
-                        <p class="text-[10px] text-slate-400 font-extrabold uppercase tracking-widest mb-6">Pemberian Solusi & Tindak Lanjut Aspirasi</p>
+                        <p class="text-[10px] text-slate-400 font-semibold tracking-normal mb-6">Pemberian Solusi & Tindak Lanjut Aspirasi</p>
 
                         <template x-if="selectedAsp">
                             <form method="POST" :action="'/admin/mpk/aspirations/' + selectedAsp.uuid + '/resolve'" class="space-y-5">
@@ -170,7 +170,7 @@
                                 <div class="bg-slate-50 dark:bg-gray-700/30 p-4 rounded-2xl border border-slate-200/40 text-xs">
                                     <div class="flex flex-col mb-1">
                                         <span class="text-slate-400 font-bold">Judul Aspirasi:</span>
-                                        <span class="font-extrabold text-slate-800 dark:text-slate-200" x-text="selectedAsp.title"></span>
+                                        <span class="font-semibold text-slate-800 dark:text-slate-200" x-text="selectedAsp.title"></span>
                                     </div>
                                     <div class="flex flex-col mt-2">
                                         <span class="text-slate-400 font-bold">Isi Suara:</span>
@@ -180,7 +180,7 @@
 
                                 <!-- Aspiration Action Status -->
                                 <div class="space-y-2">
-                                    <label class="block text-[10px] font-black text-emerald-900 uppercase tracking-widest">Update Status Tindakan</label>
+                                    <label class="block text-[10px] font-semibold text-emerald-900 tracking-normal">Update Status Tindakan</label>
                                     <div class="grid grid-cols-1 gap-2">
                                         <label class="flex items-center gap-3 p-3 bg-white border border-slate-200 dark:bg-gray-800 dark:border-gray-700 rounded-xl cursor-pointer hover:bg-slate-50/50 transition-colors">
                                             <input type="radio" name="status" value="reviewed" class="w-4 h-4 text-blue-600 focus:ring-blue-500/10" required>
@@ -199,7 +199,7 @@
 
                                 <!-- Resolution Notes -->
                                 <div class="space-y-2">
-                                    <label for="resolution_notes" class="block text-[10px] font-black text-emerald-900 uppercase tracking-widest">Tanggapan/Solusi Resmi Sekolah</label>
+                                    <label for="resolution_notes" class="block text-[10px] font-semibold text-emerald-900 tracking-normal">Tanggapan/Solusi Resmi Sekolah</label>
                                     <textarea 
                                         id="resolution_notes" 
                                         name="resolution_notes" 
@@ -212,10 +212,10 @@
 
                                 <!-- Actions -->
                                 <div class="flex justify-end gap-3 pt-2">
-                                    <button type="button" @click="selectedAsp = null" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-black uppercase tracking-wider transition-colors">
+                                    <button type="button" @click="selectedAsp = null" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold tracking-normal transition-colors">
                                         Batal
                                     </button>
-                                    <button type="submit" class="px-5 py-2 bg-emerald-700 hover:bg-emerald-700 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-md shadow-emerald-700/10 transition-colors">
+                                    <button type="submit" class="px-5 py-2 bg-emerald-700 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold tracking-normal shadow-md shadow-emerald-700/10 transition-colors">
                                         Kirim Tanggapan
                                     </button>
                                 </div>
@@ -228,8 +228,8 @@
 
             <!-- Right Side: Submit Aspiration Form (Only visible/applicable to active students / users) -->
             <div class="space-y-6">
-                <div class="bg-white border border-slate-100 dark:bg-gray-800 dark:border-gray-700 p-6 rounded-3xl shadow-xl">
-                    <h3 class="text-base font-black text-slate-900 dark:text-white tracking-tight mb-1">Kirim Aspirasi Baru</h3>
+                <div class="bg-white border border-slate-100 dark:bg-gray-800 dark:border-gray-700 p-6 rounded-2xl shadow-xl">
+                    <h3 class="text-base font-semibold text-slate-900 dark:text-white tracking-tight mb-1">Kirim Aspirasi Baru</h3>
                     <p class="text-xs text-slate-400 font-medium mb-6">Sampaikan usul, saran, atau keluhan konstruktif Anda untuk masa depan sekolah</p>
 
                     <form method="POST" action="{{ route('mpk.aspirations.store') }}" class="space-y-4">
@@ -237,7 +237,7 @@
 
                         <!-- Category -->
                         <div class="space-y-2">
-                            <label for="category" class="block text-[10px] font-black text-emerald-900 uppercase tracking-widest">Kategori Aspirasi</label>
+                            <label for="category" class="block text-[10px] font-semibold text-emerald-900 tracking-normal">Kategori Aspirasi</label>
                             <select 
                                 id="category" 
                                 name="category" 
@@ -255,7 +255,7 @@
 
                         <!-- Title -->
                         <div class="space-y-2">
-                            <label for="title" class="block text-[10px] font-black text-emerald-900 uppercase tracking-widest">Subjek / Topik</label>
+                            <label for="title" class="block text-[10px] font-semibold text-emerald-900 tracking-normal">Subjek / Topik</label>
                             <input 
                                 id="title" 
                                 type="text" 
@@ -268,7 +268,7 @@
 
                         <!-- Body (Aspiration) -->
                         <div class="space-y-2">
-                            <label for="body" class="block text-[10px] font-black text-emerald-900 uppercase tracking-widest">Isi Suara Aspirasi Anda</label>
+                            <label for="body" class="block text-[10px] font-semibold text-emerald-900 tracking-normal">Isi Suara Aspirasi Anda</label>
                             <textarea 
                                 id="body" 
                                 name="body" 
@@ -289,14 +289,14 @@
                                     name="is_anonymous"
                                     value="1"
                                 >
-                                <span class="ms-3 text-[10px] font-black text-slate-500 uppercase tracking-widest group-hover:text-slate-700 transition-colors">
+                                <span class="ms-3 text-[10px] font-semibold text-slate-500 tracking-normal group-hover:text-slate-700 transition-colors">
                                     Kirim Secara Rahasia (Anonim)
                                 </span>
                             </label>
                         </div>
 
                         <div class="pt-2">
-                            <button type="submit" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 py-4.5 rounded-[1.25rem] text-xs font-black text-white uppercase tracking-[0.2em] shadow-lg shadow-emerald-500/10 hover:shadow-emerald-500/25 hover:scale-[1.015] transition-all transform cursor-pointer">
+                            <button type="submit" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 py-4.5 rounded-[1.25rem] text-xs font-semibold text-white uppercase tracking-[0.2em] shadow-lg shadow-emerald-500/10 hover:shadow-emerald-500/25 hover:scale-[1.015] transition-all transform cursor-pointer">
                                 Kirim Aspirasi Siswa
                             </button>
                         </div>

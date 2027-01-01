@@ -3,7 +3,7 @@
 
     <x-slot name="header">
         <div>
-            <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">{{ __('Impor Presensi Sidik Jari') }}</h2>
+            <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">{{ __('Impor Presensi Sidik Jari') }}</h2>
             <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
                 {{ __('Unggah log yang diekspor mesin sidik jari (CSV, TXT, DAT, atau Excel). Scan pertama sehari menjadi jam masuk, scan terakhir menjadi jam pulang. Mengimpor file yang sama dua kali tidak menggandakan data.') }}
             </p>
@@ -15,11 +15,11 @@
             <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold">{{ session('success') }}</div>
         @endif
 
-        <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm">
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm">
             <form method="POST" action="{{ route('hrd.fingerprint-import.store') }}" enctype="multipart/form-data" class="flex flex-col md:flex-row gap-4 md:items-end">
                 @csrf
                 <div class="flex-1">
-                    <label for="file" class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">{{ __('File log mesin') }}</label>
+                    <label for="file" class="block text-xs font-bold text-gray-500 tracking-normal mb-2">{{ __('File log mesin') }}</label>
                     <input id="file" type="file" name="file" required accept=".csv,.txt,.dat,.xlsx,.xls" class="w-full text-sm">
                     @error('file')<p class="text-xs text-red-600 mt-2">{{ $message }}</p>@enderror
                 </div>
@@ -28,14 +28,14 @@
         </div>
 
         @if($lastImport)
-            <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm space-y-4">
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm space-y-4">
                 <h3 class="font-bold text-gray-800 dark:text-white">{{ __('Hasil impor: :file', ['file' => $lastImport->original_name]) }}</h3>
                 <dl class="grid grid-cols-2 md:grid-cols-5 gap-4 text-sm">
-                    <div><dt class="text-xs text-gray-400">{{ __('Baris dibaca') }}</dt><dd class="font-black">{{ $lastImport->rows_read }}</dd></div>
-                    <div><dt class="text-xs text-gray-400">{{ __('Hari presensi baru') }}</dt><dd class="font-black">{{ $lastImport->attendances_created }}</dd></div>
-                    <div><dt class="text-xs text-gray-400">{{ __('Hari diperbarui') }}</dt><dd class="font-black">{{ $lastImport->attendances_updated }}</dd></div>
-                    <div><dt class="text-xs text-gray-400">{{ __('Sudah ada, tidak berubah') }}</dt><dd class="font-black">{{ $lastImport->attendances_unchanged }}</dd></div>
-                    <div><dt class="text-xs text-gray-400">{{ __('Hari cuti/izin dibiarkan') }}</dt><dd class="font-black">{{ $lastImport->leave_days_kept }}</dd></div>
+                    <div><dt class="text-xs text-gray-400">{{ __('Baris dibaca') }}</dt><dd class="font-semibold">{{ $lastImport->rows_read }}</dd></div>
+                    <div><dt class="text-xs text-gray-400">{{ __('Hari presensi baru') }}</dt><dd class="font-semibold">{{ $lastImport->attendances_created }}</dd></div>
+                    <div><dt class="text-xs text-gray-400">{{ __('Hari diperbarui') }}</dt><dd class="font-semibold">{{ $lastImport->attendances_updated }}</dd></div>
+                    <div><dt class="text-xs text-gray-400">{{ __('Sudah ada, tidak berubah') }}</dt><dd class="font-semibold">{{ $lastImport->attendances_unchanged }}</dd></div>
+                    <div><dt class="text-xs text-gray-400">{{ __('Hari cuti/izin dibiarkan') }}</dt><dd class="font-semibold">{{ $lastImport->leave_days_kept }}</dd></div>
                 </dl>
 
                 @if($lastImport->unknown_ids)
@@ -64,7 +64,7 @@
         @endif
 
         @if($unmapped->isNotEmpty())
-            <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm">
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm">
                 <h3 class="font-bold text-gray-800 dark:text-white mb-2">{{ __('Pegawai tanpa ID mesin sidik jari') }}</h3>
                 <ul class="text-sm text-gray-600 dark:text-gray-300 space-y-1">
                     @foreach($unmapped as $employee)
@@ -76,7 +76,7 @@
             </div>
         @endif
 
-        <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm">
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm">
             <h3 class="font-bold text-gray-800 dark:text-white mb-3">{{ __('Riwayat impor') }}</h3>
             @forelse($imports as $import)
                 <p class="text-sm text-gray-600 dark:text-gray-300">

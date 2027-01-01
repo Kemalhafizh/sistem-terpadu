@@ -1,11 +1,11 @@
 <x-guest-layout>
     <div class="max-w-xl mx-auto py-8 px-4">
-        <div class="bg-white dark:bg-gray-900 rounded-3xl shadow-xl border border-gray-200 dark:border-gray-800 p-8 space-y-6">
+        <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-800 p-8 space-y-6">
             <div class="text-center space-y-2 border-b border-gray-100 dark:border-gray-800 pb-6">
-                <p class="text-xs font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+                <p class="text-xs font-bold tracking-normal text-primary-600 dark:text-primary-400">
                     {{ school_short_name() }}
                 </p>
-                <h1 class="text-xl font-extrabold text-gray-900 dark:text-white">
+                <h1 class="text-xl font-semibold text-gray-900 dark:text-white">
                     Verifikasi Keaslian Surat Resmi
                 </h1>
             </div>
@@ -16,7 +16,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                     <div>
-                        <p class="text-sm font-extrabold text-emerald-800 dark:text-emerald-300">DOKUMEN RESMI TERVERIFIKASI</p>
+                        <p class="text-sm font-semibold text-emerald-800 dark:text-emerald-300">DOKUMEN RESMI TERVERIFIKASI</p>
                         <p class="text-xs text-emerald-700 dark:text-emerald-400">Surat ini tercatat sah dan diterbitkan oleh {{ school_short_name() }}.</p>
                     </div>
                 </div>
@@ -51,7 +51,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path>
                     </svg>
                     <div>
-                        <p class="text-sm font-extrabold text-amber-800 dark:text-amber-300">DOKUMEN DIBATALKAN / DICABUT</p>
+                        <p class="text-sm font-semibold text-amber-800 dark:text-amber-300">DOKUMEN DIBATALKAN / DICABUT</p>
                         <p class="text-xs text-amber-700 dark:text-amber-400">Nomor {{ $letter->letter_number }} sudah dicabut dan tidak lagi berlaku.</p>
                     </div>
                 </div>
@@ -61,7 +61,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                     <div>
-                        <p class="text-sm font-extrabold text-rose-800 dark:text-rose-300">KODE VERIFIKASI TIDAK VALID</p>
+                        <p class="text-sm font-semibold text-rose-800 dark:text-rose-300">KODE VERIFIKASI TIDAK VALID</p>
                         <p class="text-xs text-rose-700 dark:text-rose-400">Token verifikasi tidak terdaftar pada arsip resmi {{ school_short_name() }}.</p>
                     </div>
                 </div>

@@ -2,10 +2,10 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-                <h2 class="font-black text-2xl text-gray-800 leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
                      Jurnal Umum & Buku Besar (General Ledger)
                 </h2>
-                <p class="text-xs text-gray-400 font-bold mt-1 uppercase tracking-widest">Sistem Akuntansi Buku Besar Terpadu</p>
+                <p class="text-xs text-gray-400 font-bold mt-1 tracking-normal">Sistem Akuntansi Buku Besar Terpadu</p>
             </div>
             <div class="flex items-center space-x-3">
                 <button onclick="window.print()" class="px-5 py-2.5 bg-gray-900 text-white rounded-xl font-bold text-xs hover:bg-black transition-all shadow-md shadow-gray-900/10 flex items-center space-x-2">
@@ -41,31 +41,31 @@
                 <a href="{{ route('finance.reports.balance') }}" class="px-4 py-2.5 rounded-xl text-xs font-bold transition-all text-gray-500 hover:text-gray-900 hover:bg-gray-50">
                      Neraca Keuangan
                 </a>
-                <a href="{{ route('finance.reports.ledger') }}" class="px-4 py-2.5 rounded-xl text-xs font-black transition-all bg-emerald-50 text-emerald-700 shadow-sm">
+                <a href="{{ route('finance.reports.ledger') }}" class="px-4 py-2.5 rounded-xl text-xs font-semibold transition-all bg-emerald-50 text-emerald-700 shadow-sm">
                      Log Jurnal Umum
                 </a>
             </div>
 
             <!-- Jurnal Entries List -->
-            <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
+            <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                 <div class="p-8 border-b border-gray-50 flex justify-between items-center bg-gray-50/30">
                     <div>
-                        <h4 class="text-lg font-black text-gray-800 flex items-center">
+                        <h4 class="text-lg font-semibold text-gray-800 flex items-center">
                             <span class="w-2.5 h-6 bg-emerald-500 rounded-full mr-3"></span> Histori Entri Jurnal Berpasangan
                         </h4>
                         <p class="text-xs text-gray-400 font-semibold mt-1">Log kronologis seluruh aktivitas finansial sekolah secara riil</p>
                     </div>
-                    <span class="text-xs font-mono font-black bg-gray-900 text-white px-4 py-1.5 rounded-full">Double-Entry Ledger</span>
+                    <span class="text-xs font-mono font-semibold bg-gray-900 text-white px-4 py-1.5 rounded-full">Double-Entry Ledger</span>
                 </div>
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="bg-gray-50/50 border-b border-gray-100">
-                                <th class="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest w-40">Tanggal & Ref</th>
-                                <th class="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest">Keterangan Jurnal & Pos Akun</th>
-                                <th class="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest text-right w-44">Debit</th>
-                                <th class="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest text-right w-44">Kredit</th>
+                                <th class="px-8 py-5 text-[10px] font-semibold text-gray-400 tracking-normal w-40">Tanggal & Ref</th>
+                                <th class="px-8 py-5 text-[10px] font-semibold text-gray-400 tracking-normal">Keterangan Jurnal & Pos Akun</th>
+                                <th class="px-8 py-5 text-[10px] font-semibold text-gray-400 tracking-normal text-right w-44">Debit</th>
+                                <th class="px-8 py-5 text-[10px] font-semibold text-gray-400 tracking-normal text-right w-44">Kredit</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100">
@@ -73,14 +73,14 @@
                                 <tr class="hover:bg-gray-50/30 transition-colors">
                                     <!-- Tanggal & Referensi -->
                                     <td class="px-8 py-6 align-top">
-                                        <div class="font-extrabold text-gray-800 text-xs font-mono">{{ \Carbon\Carbon::parse($entry->entry_date)->translatedFormat('d M Y') }}</div>
-                                        <div class="text-[9px] font-mono font-black text-cyan-600 bg-cyan-50 px-2 py-0.5 rounded-md inline-block mt-1.5 uppercase tracking-tighter">
+                                        <div class="font-semibold text-gray-800 text-xs font-mono">{{ \Carbon\Carbon::parse($entry->entry_date)->translatedFormat('d M Y') }}</div>
+                                        <div class="text-[9px] font-mono font-semibold text-cyan-600 bg-cyan-50 px-2 py-0.5 rounded-md inline-block mt-1.5 uppercase tracking-tighter">
                                             {{ $entry->reference ?? '-' }}
                                         </div>
                                     </td>
                                     <!-- Detail Akun & Deskripsi Jurnal -->
                                     <td class="px-8 py-6 align-top">
-                                        <div class="text-xs font-extrabold text-gray-900 mb-4 bg-gray-50 px-3 py-1.5 rounded-xl border border-gray-100/50">
+                                        <div class="text-xs font-semibold text-gray-900 mb-4 bg-gray-50 px-3 py-1.5 rounded-xl border border-gray-100/50">
                                             {{ $entry->description }}
                                         </div>
                                         
@@ -122,7 +122,7 @@
                                         <div class="h-6 mb-4"></div> <!-- Spacer align dengan header entry -->
                                         <div class="space-y-3">
                                             @foreach($entry->lines as $line)
-                                                <div class="h-4 font-bold {{ $line->credit > 0 ? 'text-indigo-600' : 'text-transparent select-none' }}">
+                                                <div class="h-4 font-bold {{ $line->credit > 0 ? 'text-primary-600' : 'text-transparent select-none' }}">
                                                     {{ $line->credit > 0 ? 'Rp ' . number_format($line->credit, 0, ',', '.') : '-' }}
                                                 </div>
                                             @endforeach

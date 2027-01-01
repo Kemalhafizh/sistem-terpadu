@@ -3,7 +3,7 @@
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4" 
              x-data="{}">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight flex items-center">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight flex items-center">
                     <a href="{{ route('uks.dashboard') }}" class="hover:text-teal-600 transition-colors mr-2">
                         <span class="w-8 h-8 bg-teal-100 dark:bg-teal-950/50 text-teal-600 dark:text-teal-400 rounded-lg flex items-center justify-center">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -13,11 +13,11 @@
                     </a>
                     {{ __('Inventaris Obat UKS') }}
                 </h2>
-                <p class="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-1 uppercase tracking-wider">{{ mb_strtoupper(school_short_name()) }} • MANAJEMEN STOK & KADALUWARSA</p>
+                <p class="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-1 tracking-normal">{{ mb_strtoupper(school_short_name()) }} • MANAJEMEN STOK & KADALUWARSA</p>
             </div>
             
             <button type="button" @click="$dispatch('open-modal', 'add-medicine-modal')"
-                    class="inline-flex items-center px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-teal-600/10">
+                    class="inline-flex items-center px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all shadow-md shadow-teal-600/10">
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                 </svg>
@@ -85,11 +85,11 @@
                         $catColor = $catColors[$med->category] ?? 'bg-gray-50 text-gray-700';
                     @endphp
                     
-                    <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-[2.5rem] p-6 shadow-sm border border-gray-100 dark:border-gray-700/50 flex flex-col justify-between group hover:border-teal-500/30 transition-all duration-300 relative overflow-hidden">
+                    <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-[18px] p-6 shadow-sm border border-gray-100 dark:border-gray-700/50 flex flex-col justify-between group hover:border-teal-500/30 transition-all duration-300 relative overflow-hidden">
                         
                         <!-- Top actions / Category -->
                         <div class="flex justify-between items-center mb-4">
-                            <span class="px-2.5 py-1 {{ $catColor }} border rounded-lg text-[9px] font-black uppercase tracking-widest">
+                            <span class="px-2.5 py-1 {{ $catColor }} border rounded-lg text-[9px] font-semibold tracking-normal">
                                 {{ $med->category }}
                             </span>
                             
@@ -118,7 +118,7 @@
 
                         <!-- Info -->
                         <div class="space-y-2 flex-grow">
-                            <h4 class="text-base font-extrabold text-gray-900 dark:text-white leading-snug tracking-tight">
+                            <h4 class="text-base font-semibold text-gray-900 dark:text-white leading-snug tracking-tight">
                                 {{ $med->name }}
                             </h4>
                             
@@ -135,7 +135,7 @@
                         <div class="mt-6 space-y-2">
                             <div class="flex justify-between items-center text-xs">
                                 <span class="font-bold text-gray-400 dark:text-gray-500">Ketersediaan</span>
-                                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold {{ $isLowStock ? 'bg-red-100 dark:bg-red-950/50 text-red-700 dark:text-red-400' : 'bg-teal-100 dark:bg-teal-950/50 text-teal-700 dark:text-teal-400' }}">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-semibold {{ $isLowStock ? 'bg-red-100 dark:bg-red-950/50 text-red-700 dark:text-red-400' : 'bg-teal-100 dark:bg-teal-950/50 text-teal-700 dark:text-teal-400' }}">
                                     {{ $med->stock }} Pcs
                                 </span>
                             </div>
@@ -171,11 +171,11 @@
                         </div>
                     </div>
                 @empty
-                    <div class="col-span-full py-16 bg-white dark:bg-gray-800 rounded-[2.5rem] p-6 text-center border border-gray-100 dark:border-gray-700/50 flex flex-col items-center justify-center">
-                        <svg class="w-16 h-16 text-gray-300 dark:text-gray-600 mb-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="col-span-full py-16 bg-white dark:bg-gray-800 rounded-[18px] p-6 text-center border border-gray-100 dark:border-gray-700/50 flex flex-col items-center justify-center">
+                        <svg class="w-16 h-16 text-gray-300 dark:text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
                         </svg>
-                        <h5 class="text-base font-black text-gray-800 dark:text-white">Inventaris Obat Masih Kosong</h5>
+                        <h5 class="text-base font-semibold text-gray-800 dark:text-white">Inventaris Obat Masih Kosong</h5>
                         <p class="text-xs text-gray-400 dark:text-gray-500 font-bold max-w-sm mt-1 uppercase tracking-wide">Silakan tambahkan data obat baru menggunakan tombol di pojok kanan atas.</p>
                     </div>
                 @endforelse
@@ -192,7 +192,7 @@
             <form method="POST" action="{{ route('uks.medicines.store') }}" class="p-6 sm:p-8 space-y-6">
                 @csrf
                 <div class="flex justify-between items-center pb-4 border-b border-gray-100 dark:border-gray-700">
-                    <h3 class="text-lg font-black text-gray-900 dark:text-white">Tambah Obat Inventaris Baru</h3>
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Tambah Obat Inventaris Baru</h3>
                     <button type="button" @click="$dispatch('close')" class="text-gray-400 hover:text-gray-700 transition-colors">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -243,10 +243,10 @@
                 </div>
 
                 <div class="flex justify-end gap-3 pt-4 border-t border-gray-100 dark:border-gray-700">
-                    <button type="button" @click="$dispatch('close')" class="px-4 py-2.5 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-300 rounded-xl text-xs font-black uppercase tracking-wider transition-all">
+                    <button type="button" @click="$dispatch('close')" class="px-4 py-2.5 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-300 rounded-xl text-xs font-semibold tracking-normal transition-all">
                         Batal
                     </button>
-                    <button type="submit" class="px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-teal-600/10">
+                    <button type="submit" class="px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all shadow-md shadow-teal-600/10">
                         Simpan Obat
                     </button>
                 </div>
@@ -259,7 +259,7 @@
                 @csrf
                 @method('PUT')
                 <div class="flex justify-between items-center pb-4 border-b border-gray-100 dark:border-gray-700">
-                    <h3 class="text-lg font-black text-gray-900 dark:text-white">Edit Detail Obat</h3>
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Edit Detail Obat</h3>
                     <button type="button" @click="$dispatch('close')" class="text-gray-400 hover:text-gray-700 transition-colors">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -310,10 +310,10 @@
                 </div>
 
                 <div class="flex justify-end gap-3 pt-4 border-t border-gray-100 dark:border-gray-700">
-                    <button type="button" @click="$dispatch('close')" class="px-4 py-2.5 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-300 rounded-xl text-xs font-black uppercase tracking-wider transition-all">
+                    <button type="button" @click="$dispatch('close')" class="px-4 py-2.5 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-300 rounded-xl text-xs font-semibold tracking-normal transition-all">
                         Batal
                     </button>
-                    <button type="submit" class="px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-teal-600/10">
+                    <button type="submit" class="px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all shadow-md shadow-teal-600/10">
                         Perbarui Obat
                     </button>
                 </div>

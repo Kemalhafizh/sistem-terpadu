@@ -36,13 +36,13 @@
                         <form method="POST" action="{{ route('report-cards.sync') }}">
                             @csrf
                             <input type="hidden" name="classroom_id" value="{{ $selectedClassroomId }}">
-                            <button type="submit" class="inline-flex items-center px-4 py-2 bg-amber-600 border border-transparent rounded-lg font-bold text-xs text-white uppercase tracking-widest hover:bg-amber-700 shadow-sm transition-all">
+                            <button type="submit" class="inline-flex items-center px-4 py-2 bg-amber-600 border border-transparent rounded-lg font-bold text-xs text-white tracking-normal hover:bg-amber-700 shadow-sm transition-all">
                                 Kalkulasi Ulang Rapor
                             </button>
                         </form>
 
                         <a href="{{ route('report-cards.export-erapor', ['classroom_id' => $selectedClassroomId, 'report_type' => $selectedReportType ?? 'pas']) }}"
-                           class="inline-flex items-center px-4 py-2 bg-emerald-700 border border-transparent rounded-lg font-bold text-xs text-white uppercase tracking-widest hover:bg-emerald-800 shadow-sm transition-all">
+                           class="inline-flex items-center px-4 py-2 bg-emerald-700 border border-transparent rounded-lg font-bold text-xs text-white tracking-normal hover:bg-emerald-800 shadow-sm transition-all">
                             Ekspor CSV e-Rapor
                         </a>
                     </div>
@@ -73,7 +73,7 @@
                 <div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
-                            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-white">Dasbor Kelengkapan Input Nilai</h3>
+                            <h3 class="text-sm font-bold tracking-normal text-slate-800 dark:text-white">Dasbor Kelengkapan Input Nilai</h3>
                             <p class="text-xs text-slate-500 dark:text-slate-400">
                                 Total Siswa: {{ $completeness['total_students'] }} | Catatan Wali Kelas Terisi: {{ $completeness['notes_filled'] }}
                             </p>
@@ -101,7 +101,7 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
-                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-white">Unggah Massal PDF Rapor Resmi (e-Rapor)</h3>
+                        <h3 class="text-sm font-bold tracking-normal text-slate-800 dark:text-white">Unggah Massal PDF Rapor Resmi (e-Rapor)</h3>
                         <p class="text-xs text-slate-500 dark:text-slate-400">Unggah banyak file PDF sekaligus atau satu arsip ZIP. Sistem mencocokkan nama file dengan NISN siswa secara otomatis.</p>
                         <form method="POST" action="{{ route('report-cards.upload-official-pdfs') }}" enctype="multipart/form-data" class="space-y-3">
                             @csrf
@@ -119,7 +119,7 @@
                                 <label for="official_pdf_files" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Berkas PDF / ZIP</label>
                                 <input id="official_pdf_files" type="file" name="files[]" multiple accept=".pdf,.zip" required class="block w-full text-xs text-slate-700 dark:text-slate-300 file:me-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-100 dark:file:bg-slate-700 file:text-slate-700 dark:file:text-slate-200">
                             </div>
-                            <button type="submit" class="px-4 py-2 bg-primary-700 hover:bg-primary-800 text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-colors">
+                            <button type="submit" class="px-4 py-2 bg-primary-700 hover:bg-primary-800 text-white rounded-lg text-xs font-bold tracking-normal transition-colors">
                                 Unggah & Cocokkan NISN
                             </button>
                         </form>
@@ -127,7 +127,7 @@
 
                     @if(\App\Http\Middleware\RoleMiddleware::allowsUser(auth()->user(), ['admin', 'superadmin', 'waka_kurikulum', ...\App\Support\Access\Roles::PRINCIPAL]))
                         <div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
-                            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-white">Penerbitan Massal per Angkatan</h3>
+                            <h3 class="text-sm font-bold tracking-normal text-slate-800 dark:text-white">Penerbitan Massal per Angkatan</h3>
                             <p class="text-xs text-slate-500 dark:text-slate-400">Terbitkan seluruh rapor resmi angkatan agar tampil untuk siswa dan orang tua di aplikasi Hanyakra.</p>
                             <form method="POST" action="{{ route('report-cards.publish-batch') }}" class="grid grid-cols-1 sm:grid-cols-2 gap-3" onsubmit="return confirm('Terbitkan seluruh rapor resmi angkatan ini agar dapat dilihat oleh siswa dan orang tua?')">
                                 @csrf
@@ -155,7 +155,7 @@
                                     <input type="date" name="issued_date" value="{{ now()->toDateString() }}" class="block w-full rounded-md border-slate-300 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 text-sm">
                                 </div>
                                 <div class="sm:col-span-2">
-                                    <button type="submit" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-colors">
+                                    <button type="submit" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-bold tracking-normal transition-colors">
                                         Terbitkan ke Siswa & Orang Tua
                                     </button>
                                 </div>
@@ -174,12 +174,12 @@
                             <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-700">
                                 <thead class="bg-primary-900 text-white">
                                     <tr>
-                                        <th scope="col" class="px-6 py-4 text-center text-xs font-black uppercase tracking-wider w-16">Rank</th>
-                                        <th scope="col" class="px-6 py-4 text-start text-xs font-black uppercase tracking-wider">Nama Siswa</th>
-                                        <th scope="col" class="px-6 py-4 text-center text-xs font-black uppercase tracking-wider w-32 bg-primary-800">Total Nilai</th>
-                                        <th scope="col" class="px-6 py-4 text-center text-xs font-black uppercase tracking-wider w-32 bg-primary-700">Rata-Rata</th>
-                                        <th scope="col" class="px-6 py-4 text-start text-xs font-black uppercase tracking-wider">Catatan Wali Kelas</th>
-                                        <th scope="col" class="px-6 py-4 text-center text-xs font-black uppercase tracking-wider w-44">Dokumen Rapor</th>
+                                        <th scope="col" class="px-6 py-4 text-center text-xs font-semibold tracking-normal w-16">Rank</th>
+                                        <th scope="col" class="px-6 py-4 text-start text-xs font-semibold tracking-normal">Nama Siswa</th>
+                                        <th scope="col" class="px-6 py-4 text-center text-xs font-semibold tracking-normal w-32 bg-primary-800">Total Nilai</th>
+                                        <th scope="col" class="px-6 py-4 text-center text-xs font-semibold tracking-normal w-32 bg-primary-700">Rata-Rata</th>
+                                        <th scope="col" class="px-6 py-4 text-start text-xs font-semibold tracking-normal">Catatan Wali Kelas</th>
+                                        <th scope="col" class="px-6 py-4 text-center text-xs font-semibold tracking-normal w-44">Dokumen Rapor</th>
                                     </tr>
                                 </thead>
                                 <tbody class="bg-white dark:bg-slate-800 divide-y divide-slate-200 dark:divide-slate-700">
@@ -196,17 +196,17 @@
                                         <tr class="hover:bg-blue-50/60 dark:hover:bg-slate-700/40 transition-colors">
                                             <td class="px-6 py-4 whitespace-nowrap text-center">
                                                 @if($rank == 1)
-                                                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-300 font-black border-2 border-amber-300 dark:border-amber-700" title="Juara 1">1</span>
+                                                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-300 font-semibold border-2 border-amber-300 dark:border-amber-700" title="Juara 1">1</span>
                                                 @elseif($rank == 2)
-                                                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 font-black border-2 border-slate-300 dark:border-slate-500" title="Juara 2">2</span>
+                                                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 font-semibold border-2 border-slate-300 dark:border-slate-500" title="Juara 2">2</span>
                                                 @elseif($rank == 3)
-                                                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-100 dark:bg-orange-900/50 text-orange-600 dark:text-orange-300 font-black border-2 border-orange-300 dark:border-orange-700" title="Juara 3">3</span>
+                                                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-100 dark:bg-orange-900/50 text-orange-600 dark:text-orange-300 font-semibold border-2 border-orange-300 dark:border-orange-700" title="Juara 3">3</span>
                                                 @else
                                                     <span class="text-sm font-bold text-slate-500 dark:text-slate-400">{{ $rank }}</span>
                                                 @endif
                                             </td>
 
-                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-black text-slate-900 dark:text-white">
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-slate-900 dark:text-white">
                                                 {{ $student->user->name ?? 'Siswa' }}
                                                 <div class="text-xs font-normal text-slate-400 dark:text-slate-400">NIS: {{ $student->nis }} | NISN: {{ $student->nisn }}</div>
                                             </td>
@@ -215,7 +215,7 @@
                                                 {{ number_format($total, 2) }}
                                             </td>
 
-                                            <td class="px-6 py-4 whitespace-nowrap text-center font-black text-primary-600 dark:text-primary-300 bg-primary-50 dark:bg-primary-950/40">
+                                            <td class="px-6 py-4 whitespace-nowrap text-center font-semibold text-primary-600 dark:text-primary-300 bg-primary-50 dark:bg-primary-950/40">
                                                 {{ number_format($avg, 2) }}
                                             </td>
 
@@ -255,7 +255,7 @@
                         </div>
 
                         <div class="p-6 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-200 dark:border-slate-700 flex justify-end">
-                            <button type="submit" class="inline-flex items-center px-6 py-3 bg-primary-600 border border-transparent rounded-xl font-bold text-sm text-white uppercase tracking-widest hover:bg-primary-700 active:bg-primary-900 focus:outline-none focus:border-primary-900 focus:ring ring-primary-300 transition ease-in-out duration-150 shadow-md">
+                            <button type="submit" class="inline-flex items-center px-6 py-3 bg-primary-600 border border-transparent rounded-xl font-bold text-sm text-white tracking-normal hover:bg-primary-700 active:bg-primary-900 focus:outline-none focus:border-primary-900 focus:ring ring-primary-300 transition ease-in-out duration-150 shadow-md">
                                 Simpan Seluruh Catatan
                             </button>
                         </div>

@@ -2,17 +2,17 @@
 @section('content')
 <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
     @include('treasury.partials.nav')
-    <h1 class="text-2xl font-black text-gray-900 dark:text-white mb-6">{{ school_name() }} - Persetujuan Kas Kecil</h1>
+    <h1 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6">{{ school_name() }} - Persetujuan Kas Kecil</h1>
     @include('treasury.partials.alerts')
-    <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-x-auto">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-x-auto">
         <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
             <thead class="bg-gray-50 dark:bg-gray-900">
                 <tr>
-                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Tanggal</th>
-                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Dana</th>
-                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Keterangan</th>
-                    <th class="px-6 py-3 text-right text-xs font-bold text-gray-500 uppercase tracking-wider">Jumlah</th>
-                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Keputusan</th>
+                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 tracking-normal">Tanggal</th>
+                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 tracking-normal">Dana</th>
+                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 tracking-normal">Keterangan</th>
+                    <th class="px-6 py-3 text-right text-xs font-bold text-gray-500 tracking-normal">Jumlah</th>
+                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 tracking-normal">Keputusan</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-200 dark:divide-gray-700 text-sm text-gray-600 dark:text-gray-300">
@@ -21,7 +21,7 @@
                 <tr>
                     <td class="px-6 py-4">{{ $tx->transaction_date->format('d/m/Y') }}</td>
                     <td class="px-6 py-4">
-                        <a href="{{ route('treasury.petty-cash.show', $tx->fund_id) }}" class="text-indigo-600 font-bold">{{ $tx->fund->fund_name }}</a>
+                        <a href="{{ route('treasury.petty-cash.show', $tx->fund_id) }}" class="text-primary-600 font-bold">{{ $tx->fund->fund_name }}</a>
                         <div class="text-xs text-gray-400">Saldo Rp {{ number_format($tx->fund->current_balance, 0, ',', '.') }}</div>
                     </td>
                     <td class="px-6 py-4">

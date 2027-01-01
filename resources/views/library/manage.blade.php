@@ -1,28 +1,28 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex justify-between items-center">
-            <h2 class="font-black text-2xl text-gray-800 leading-tight">
+            <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
                 {{ __('Manajemen E-Library') }}
             </h2>
             <div class="flex space-x-2">
                 <a href="{{ route('library.circulation.index') }}" class="px-4 py-2 bg-blue-50 text-blue-600 rounded-xl font-bold text-xs hover:bg-blue-100 transition-all flex items-center gap-1">Sirkulasi</a>
                 <a href="{{ route('library.index') }}" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl font-bold text-xs hover:bg-gray-200 transition-all">Lihat Library</a>
-                <a href="{{ route('library.create') }}" class="px-6 py-2 bg-primary-600 text-white rounded-xl font-black text-xs shadow-lg shadow-primary-200 hover:bg-primary-700 transition-all">+ Upload Materi Baru</a>
+                <a href="{{ route('library.create') }}" class="px-6 py-2 bg-primary-600 text-white rounded-xl font-semibold text-xs shadow-lg shadow-primary-200 hover:bg-primary-700 transition-all">+ Upload Materi Baru</a>
             </div>
         </div>
     </x-slot>
 
     <div class="py-12">
         <div class="w-full px-4 sm:px-6 lg:px-8">
-            <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
+            <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                 <table class="w-full text-left">
                     <thead class="bg-gray-50/50">
                         <tr>
-                            <th class="px-8 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Judul & Penulis</th>
-                            <th class="px-8 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Kategori & Mapel</th>
-                            <th class="px-8 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Tipe</th>
-                            <th class="px-8 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest text-center">Unduhan</th>
-                            <th class="px-8 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest text-right">Aksi</th>
+                            <th class="px-8 py-4 text-[10px] font-semibold text-gray-400 tracking-normal">Judul & Penulis</th>
+                            <th class="px-8 py-4 text-[10px] font-semibold text-gray-400 tracking-normal">Kategori & Mapel</th>
+                            <th class="px-8 py-4 text-[10px] font-semibold text-gray-400 tracking-normal">Tipe</th>
+                            <th class="px-8 py-4 text-[10px] font-semibold text-gray-400 tracking-normal text-center">Unduhan</th>
+                            <th class="px-8 py-4 text-[10px] font-semibold text-gray-400 tracking-normal text-right">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-50">
@@ -34,17 +34,17 @@
                                 </td>
                                 <td class="px-8 py-5">
                                     <div class="text-xs font-bold text-gray-700">{{ $book?->category?->name }}</div>
-                                    <div class="text-[10px] text-primary-600 font-bold uppercase tracking-widest">{{ $book?->subject?->name ?? 'Umum' }}</div>
+                                    <div class="text-[10px] text-primary-600 font-bold tracking-normal">{{ $book?->subject?->name ?? 'Umum' }}</div>
                                 </td>
                                 <td class="px-8 py-5">
                                     @if($book?->type == 'digital')
-                                        <span class="px-3 py-1 bg-emerald-50 text-emerald-600 rounded-full text-[10px] font-black uppercase">Digital</span>
+                                        <span class="px-3 py-1 bg-emerald-50 text-emerald-600 rounded-full text-[10px] font-semibold uppercase">Digital</span>
                                     @else
-                                        <span class="px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-[10px] font-black uppercase">Fisik</span>
+                                        <span class="px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-[10px] font-semibold uppercase">Fisik</span>
                                     @endif
                                 </td>
                                 <td class="px-8 py-5 text-center">
-                                    <span class="text-xs font-black text-gray-900">{{ number_format($book?->download_count ?? 0) }}</span>
+                                    <span class="text-xs font-semibold text-gray-900">{{ number_format($book?->download_count ?? 0) }}</span>
                                 </td>
                                 <td class="px-8 py-5 text-right">
                                     <div class="flex justify-end items-center gap-1.5">
@@ -93,9 +93,9 @@
                 html: `
                     <div class="flex flex-col items-center justify-center p-4 bg-white select-none">
                         <div id="swal-qrcode" class="p-2.5 border border-emerald-100 rounded-2xl shadow-sm bg-emerald-50/10"></div>
-                        <div class="mt-4 text-xs font-black text-gray-900 leading-tight text-center max-w-[250px] uppercase">${title}</div>
+                        <div class="mt-4 text-xs font-semibold text-gray-900 leading-tight text-center max-w-[250px] uppercase">${title}</div>
                         <div class="text-[9px] text-gray-400 font-bold uppercase mt-1 tracking-wider">${author}</div>
-                        <div class="text-[9px] text-emerald-600 font-black tracking-widest mt-2.5 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-100">${uuid.substring(0, 8)}...</div>
+                        <div class="text-[9px] text-emerald-600 font-semibold tracking-widest mt-2.5 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-100">${uuid.substring(0, 8)}...</div>
                     </div>
                 `,
                 showCancelButton: true,

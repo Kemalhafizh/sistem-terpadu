@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-                <h2 class="font-black text-2xl text-gray-800 dark:text-white leading-tight tracking-tight uppercase">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight uppercase">
                     {{ __('WhatsApp Automations') }}
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Kelola aturan pengiriman pesan otomatis berdasarkan pemicu kejadian di sistem sekolah.</p>
@@ -14,23 +14,23 @@
         <div class="w-full sm:px-6 lg:px-8 space-y-6">
             
             <!-- Navigation Tabs -->
-            <div class="bg-white dark:bg-gray-800 rounded-3xl p-2 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-wrap gap-2">
-                <a href="{{ route('admin.whatsapp.dashboard') }}" class="px-4 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-2 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-wrap gap-2">
+                <a href="{{ route('admin.whatsapp.dashboard') }}" class="px-4 py-2 rounded-2xl text-xs font-bold tracking-normal transition-all text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50">
                     Dashboard
                 </a>
-                <a href="{{ route('admin.whatsapp.templates.index') }}" class="px-4 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                <a href="{{ route('admin.whatsapp.templates.index') }}" class="px-4 py-2 rounded-2xl text-xs font-bold tracking-normal transition-all text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50">
                     Templates
                 </a>
-                <a href="{{ route('admin.whatsapp.broadcasts.index') }}" class="px-4 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                <a href="{{ route('admin.whatsapp.broadcasts.index') }}" class="px-4 py-2 rounded-2xl text-xs font-bold tracking-normal transition-all text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50">
                     Broadcasts
                 </a>
-                <a href="{{ route('admin.whatsapp.automations.index') }}" class="px-4 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all bg-teal-600 text-white shadow-sm hover:scale-102">
+                <a href="{{ route('admin.whatsapp.automations.index') }}" class="px-4 py-2 rounded-2xl text-xs font-bold tracking-normal transition-all bg-teal-600 text-white shadow-sm hover:scale-102">
                     Automations
                 </a>
-                <a href="{{ route('admin.whatsapp.index') }}" class="px-4 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                <a href="{{ route('admin.whatsapp.index') }}" class="px-4 py-2 rounded-2xl text-xs font-bold tracking-normal transition-all text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50">
                     Settings
                 </a>
-                <a href="{{ route('admin.whatsapp.logs') }}" class="px-4 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                <a href="{{ route('admin.whatsapp.logs') }}" class="px-4 py-2 rounded-2xl text-xs font-bold tracking-normal transition-all text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50">
                     Logs
                 </a>
             </div>
@@ -51,10 +51,10 @@
             @endif
 
             <!-- List of automation triggers -->
-            <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 shadow-sm overflow-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm overflow-hidden">
                 <div class="p-6 border-b border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/50 flex justify-between items-center">
-                    <h3 class="text-sm font-bold text-gray-800 dark:text-white uppercase tracking-wider">Aturan Pemicu Otomasi WhatsApp</h3>
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-100 dark:bg-teal-900/30 text-teal-900 dark:text-teal-300">
+                    <h3 class="text-sm font-bold text-gray-800 dark:text-white tracking-normal">Aturan Pemicu Otomasi WhatsApp</h3>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-normal bg-teal-100 dark:bg-teal-900/30 text-teal-900 dark:text-teal-300">
                         {{ $automations->count() }} Aturan
                     </span>
                 </div>
@@ -62,7 +62,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-xs">
                         <thead>
-                            <tr class="border-b border-gray-100 dark:border-gray-700 bg-gray-50/30 dark:bg-gray-800/30 text-gray-400 uppercase tracking-widest font-black">
+                            <tr class="border-b border-gray-100 dark:border-gray-700 bg-gray-50/30 dark:bg-gray-800/30 text-gray-400 tracking-normal font-semibold">
                                 <th class="py-4 px-6">Nama Otomasi</th>
                                 <th class="py-4 px-6">Event Pemicu (Trigger)</th>
                                 <th class="py-4 px-6">Template Aktif</th>
@@ -109,7 +109,7 @@
                                         </form>
                                     </td>
                                     <td class="py-4 px-6 text-right">
-                                        <button type="submit" form="form-automation-{{ $automation->id }}" class="inline-flex items-center px-3 py-1.5 bg-teal-50 dark:bg-teal-950/30 text-teal-600 dark:text-teal-400 hover:bg-teal-600 hover:text-white rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all focus:outline-none hover:-translate-y-0.5">
+                                        <button type="submit" form="form-automation-{{ $automation->id }}" class="inline-flex items-center px-3 py-1.5 bg-teal-50 dark:bg-teal-950/30 text-teal-600 dark:text-teal-400 hover:bg-teal-600 hover:text-white rounded-xl text-[10px] font-bold tracking-normal transition-all focus:outline-none hover:-translate-y-0.5">
                                             <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2v-9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
                                             Simpan
                                         </button>
@@ -128,8 +128,8 @@
             </div>
 
             <!-- Automation Trigger Details Reference Section -->
-            <div class="bg-white dark:bg-gray-800 rounded-3xl p-6 border border-gray-100 dark:border-gray-700 shadow-sm">
-                <h3 class="font-bold text-sm text-gray-800 dark:text-white uppercase tracking-wider border-b border-gray-50 dark:border-gray-700 pb-3 mb-4">Panduan & Referensi Event Pemicu (Trigger)</h3>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 shadow-sm">
+                <h3 class="font-bold text-sm text-gray-800 dark:text-white tracking-normal border-b border-gray-50 dark:border-gray-700 pb-3 mb-4">Panduan & Referensi Event Pemicu (Trigger)</h3>
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     <!-- Billing Reminder H-3 -->
@@ -138,7 +138,7 @@
                             <span class="p-1.5 rounded-lg bg-teal-50 dark:bg-teal-950/30 text-teal-700 dark:text-teal-400">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                             </span>
-                            <span class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">Remind Tagihan H-3</span>
+                            <span class="text-xs font-bold text-gray-900 dark:text-white tracking-normal">Remind Tagihan H-3</span>
                         </div>
                         <code class="block text-[9px] text-gray-400 dark:text-gray-500 font-mono mb-2">billing_due_3_days</code>
                         <p class="text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed font-medium">
@@ -152,7 +152,7 @@
                             <span class="p-1.5 rounded-lg bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-400">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                             </span>
-                            <span class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">Tagihan Terlambat</span>
+                            <span class="text-xs font-bold text-gray-900 dark:text-white tracking-normal">Tagihan Terlambat</span>
                         </div>
                         <code class="block text-[9px] text-gray-400 dark:text-gray-500 font-mono mb-2">billing_overdue</code>
                         <p class="text-[11px] text-gray-600 dark:text-gray-400 leading-relaxed font-medium">
@@ -166,7 +166,7 @@
                             <span class="p-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-400">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                             </span>
-                            <span class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">Absensi Siswa Alpa</span>
+                            <span class="text-xs font-bold text-gray-900 dark:text-white tracking-normal">Absensi Siswa Alpa</span>
                         </div>
                         <code class="block text-[9px] text-gray-400 dark:text-gray-500 font-mono mb-2">attendance_absent</code>
                         <p class="text-[11px] text-gray-600 dark:text-gray-400 leading-relaxed font-medium">
@@ -180,7 +180,7 @@
                             <span class="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/30 text-blue-700 dark:text-blue-400">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
                             </span>
-                            <span class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">Ujian CBT Besok</span>
+                            <span class="text-xs font-bold text-gray-900 dark:text-white tracking-normal">Ujian CBT Besok</span>
                         </div>
                         <code class="block text-[9px] text-gray-400 dark:text-gray-500 font-mono mb-2">exam_upcoming_1_day</code>
                         <p class="text-[11px] text-gray-600 dark:text-gray-400 leading-relaxed font-medium">
@@ -194,7 +194,7 @@
                             <span class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-400">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
                             </span>
-                            <span class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">Darurat UKS</span>
+                            <span class="text-xs font-bold text-gray-900 dark:text-white tracking-normal">Darurat UKS</span>
                         </div>
                         <code class="block text-[9px] text-gray-400 dark:text-gray-500 font-mono mb-2">uks_visit_severe</code>
                         <p class="text-[11px] text-gray-600 dark:text-gray-400 leading-relaxed font-medium">
@@ -205,10 +205,10 @@
                     <!-- Grade Below KKM -->
                     <div class="p-4 rounded-2xl bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800 hover:scale-[1.02] hover:-translate-y-0.5 transition-all duration-300">
                         <div class="flex items-center gap-2 mb-2">
-                            <span class="p-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/30 text-indigo-700 dark:text-indigo-400">
+                            <span class="p-1.5 rounded-lg bg-primary-50 dark:bg-primary-950/30 text-primary-700 dark:text-primary-400">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
                             </span>
-                            <span class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">Nilai di Bawah KKM</span>
+                            <span class="text-xs font-bold text-gray-900 dark:text-white tracking-normal">Nilai di Bawah KKM</span>
                         </div>
                         <code class="block text-[9px] text-gray-400 dark:text-gray-500 font-mono mb-2">grade_below_kkm</code>
                         <p class="text-[11px] text-gray-600 dark:text-gray-400 leading-relaxed font-medium">
@@ -222,7 +222,7 @@
                             <span class="p-1.5 rounded-lg bg-orange-50 dark:bg-orange-950/30 text-orange-700 dark:text-orange-400">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                             </span>
-                            <span class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">Mutaba'ah Kurang</span>
+                            <span class="text-xs font-bold text-gray-900 dark:text-white tracking-normal">Mutaba'ah Kurang</span>
                         </div>
                         <code class="block text-[9px] text-gray-400 dark:text-gray-500 font-mono mb-2">mutabaah_grade_d</code>
                         <p class="text-[11px] text-gray-600 dark:text-gray-400 leading-relaxed font-medium">
@@ -236,7 +236,7 @@
                             <span class="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                             </span>
-                            <span class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">Tahfidz Tertinggal</span>
+                            <span class="text-xs font-bold text-gray-900 dark:text-white tracking-normal">Tahfidz Tertinggal</span>
                         </div>
                         <code class="block text-[9px] text-gray-400 dark:text-gray-500 font-mono mb-2">tahfidz_behind_target</code>
                         <p class="text-[11px] text-gray-600 dark:text-gray-400 leading-relaxed font-medium">

@@ -42,7 +42,7 @@
             @endif
 
             {{-- Metadata Card --}}
-            <div class="rounded-3xl border border-white/20 dark:border-gray-700/40 bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow-xl overflow-hidden p-6">
+            <div class="rounded-2xl border border-white/20 dark:border-gray-700/40 bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow-xl overflow-hidden p-6">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                     <div class="space-y-3">
                         <div class="flex items-center gap-2">
@@ -50,16 +50,16 @@
                                 Minggu Ke-{{ $lessonPlan->week_number }}
                             </span>
                             @if($lessonPlan->status === 'draft')
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-amber-100 text-amber-800 dark:bg-amber-950/30 dark:text-amber-400 border border-amber-200 dark:border-amber-900/50">DRAFT</span>
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/30 dark:text-amber-400 border border-amber-200 dark:border-amber-900/50">DRAFT</span>
                             @elseif($lessonPlan->status === 'submitted')
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-blue-100 text-blue-800 dark:bg-blue-950/30 dark:text-blue-400 border border-blue-200 dark:border-blue-900/50">DIAJUKAN</span>
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 dark:bg-blue-950/30 dark:text-blue-400 border border-blue-200 dark:border-blue-900/50">DIAJUKAN</span>
                             @elseif($lessonPlan->status === 'approved')
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/50">DISETUJUI</span>
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/50">DISETUJUI</span>
                             @elseif($lessonPlan->status === 'revision_needed')
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-red-100 text-red-800 dark:bg-red-950/30 dark:text-red-400 border border-red-200 dark:border-red-900/50">REVISI</span>
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-800 dark:bg-red-950/30 dark:text-red-400 border border-red-200 dark:border-red-900/50">REVISI</span>
                             @endif
                         </div>
-                        <h3 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight">{{ $lessonPlan->topic }}</h3>
+                        <h3 class="text-2xl font-semibold text-gray-900 dark:text-white tracking-tight">{{ $lessonPlan->topic }}</h3>
                         <p class="text-sm text-gray-500 dark:text-gray-400">
                             Disusun oleh: <strong class="text-gray-700 dark:text-gray-200">{{ $lessonPlan->user->name }}</strong> — Guru Pengampu {{ $lessonPlan->subject->name }}
                         </p>
@@ -67,19 +67,19 @@
 
                     <div class="grid grid-cols-2 gap-4 lg:border-l lg:border-gray-200/60 dark:lg:border-gray-700/60 lg:pl-8">
                         <div>
-                            <span class="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Mata Pelajaran</span>
+                            <span class="block text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal">Mata Pelajaran</span>
                             <span class="text-sm font-semibold text-gray-950 dark:text-white">{{ $lessonPlan->subject->name }}</span>
                         </div>
                         <div>
-                            <span class="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Rombel / Kelas</span>
+                            <span class="block text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal">Rombel / Kelas</span>
                             <span class="text-sm font-semibold text-gray-950 dark:text-white">{{ $lessonPlan->classroom->name }}</span>
                         </div>
                         <div class="mt-2">
-                            <span class="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Tahun Akademik</span>
+                            <span class="block text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal">Tahun Akademik</span>
                             <span class="text-sm font-semibold text-gray-950 dark:text-white">{{ $lessonPlan->academicYear->year ?? '-' }}</span>
                         </div>
                         <div class="mt-2">
-                            <span class="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Terakhir Diperbarui</span>
+                            <span class="block text-xs font-bold text-gray-400 dark:text-gray-500 tracking-normal">Terakhir Diperbarui</span>
                             <span class="text-sm font-semibold text-gray-950 dark:text-white">{{ $lessonPlan->updated_at->locale('id')->isoFormat('D MMMM Y') }}</span>
                         </div>
                     </div>
@@ -89,7 +89,7 @@
             {{-- RPP Body Sections --}}
             <div class="space-y-6">
                 {{-- 1. Standar Kompetensi --}}
-                <div class="rounded-3xl border border-white/20 dark:border-gray-700/40 bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow-lg p-6 space-y-3">
+                <div class="rounded-2xl border border-white/20 dark:border-gray-700/40 bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow-lg p-6 space-y-3">
                     <h4 class="text-base font-bold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-3 flex items-center gap-2">
                         <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 text-xs font-bold">I</span>
                         Standar Kompetensi / Kompetensi Inti & Dasar (KI - KD)
@@ -100,7 +100,7 @@
                 </div>
 
                 {{-- 2. Tujuan Pembelajaran --}}
-                <div class="rounded-3xl border border-white/20 dark:border-gray-700/40 bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow-lg p-6 space-y-3">
+                <div class="rounded-2xl border border-white/20 dark:border-gray-700/40 bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow-lg p-6 space-y-3">
                     <h4 class="text-base font-bold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-3 flex items-center gap-2">
                         <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 text-xs font-bold">II</span>
                         Tujuan Pembelajaran
@@ -111,7 +111,7 @@
                 </div>
 
                 {{-- 3. Kegiatan Pembelajaran --}}
-                <div class="rounded-3xl border border-white/20 dark:border-gray-700/40 bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow-lg p-6 space-y-3">
+                <div class="rounded-2xl border border-white/20 dark:border-gray-700/40 bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow-lg p-6 space-y-3">
                     <h4 class="text-base font-bold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-3 flex items-center gap-2">
                         <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 text-xs font-bold">III</span>
                         Langkah & Kegiatan Pembelajaran
@@ -123,7 +123,7 @@
 
                 {{-- 4. Metode Penilaian --}}
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="rounded-3xl border border-white/20 dark:border-gray-700/40 bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow-lg p-6 space-y-3">
+                    <div class="rounded-2xl border border-white/20 dark:border-gray-700/40 bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow-lg p-6 space-y-3">
                         <h4 class="text-base font-bold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-3 flex items-center gap-2">
                             <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 text-xs font-bold">IV</span>
                             Metode Penilaian / Asesmen
@@ -133,7 +133,7 @@
                         </p>
                     </div>
 
-                    <div class="rounded-3xl border border-white/20 dark:border-gray-700/40 bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow-lg p-6 space-y-3">
+                    <div class="rounded-2xl border border-white/20 dark:border-gray-700/40 bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow-lg p-6 space-y-3">
                         <h4 class="text-base font-bold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-3 flex items-center gap-2">
                             <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 text-xs font-bold">V</span>
                             Sumber & Media Pembelajaran
@@ -146,7 +146,7 @@
 
                 {{-- Attachment section if exists --}}
                 @if($lessonPlan->file_path)
-                    <div class="rounded-3xl border border-white/20 dark:border-gray-700/40 bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow-lg p-6 space-y-3">
+                    <div class="rounded-2xl border border-white/20 dark:border-gray-700/40 bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow-lg p-6 space-y-3">
                         <h4 class="text-base font-bold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-3 flex items-center gap-2">
                             <svg class="h-5 w-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                             Lampiran Dokumen PDF
@@ -167,24 +167,24 @@
 
             {{-- Peninjauan / Reviewer Details --}}
             @if($lessonPlan->reviewed_by && $lessonPlan->reviewed_at)
-                <div class="rounded-3xl border border-white/20 dark:border-gray-700/40 bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow-lg p-6 space-y-4">
+                <div class="rounded-2xl border border-white/20 dark:border-gray-700/40 bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow-lg p-6 space-y-4">
                     <h4 class="text-base font-bold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-3 flex items-center gap-2">
-                        <svg class="h-5 w-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <svg class="h-5 w-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                         Hasil Peninjauan Kurikulum
                     </h4>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="space-y-1.5">
-                            <span class="block text-xs font-bold text-gray-400 uppercase tracking-wider">Reviewer</span>
+                            <span class="block text-xs font-bold text-gray-400 tracking-normal">Reviewer</span>
                             <span class="text-sm font-semibold text-gray-900 dark:text-white">{{ $lessonPlan->reviewer->name ?? '—' }}</span>
                         </div>
                         <div class="space-y-1.5">
-                            <span class="block text-xs font-bold text-gray-400 uppercase tracking-wider">Waktu Review</span>
+                            <span class="block text-xs font-bold text-gray-400 tracking-normal">Waktu Review</span>
                             <span class="text-sm font-semibold text-gray-900 dark:text-white">{{ $lessonPlan->reviewed_at->locale('id')->isoFormat('dddd, D MMMM Y — HH:mm') }} WIB</span>
                         </div>
                     </div>
                     @if($lessonPlan->reviewer_notes)
                         <div class="p-4 bg-gray-50 dark:bg-gray-900/40 rounded-2xl border border-gray-200 dark:border-gray-700/50">
-                            <span class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Catatan Peninjau / Catatan Revisi</span>
+                            <span class="block text-xs font-bold text-gray-400 tracking-normal mb-1">Catatan Peninjau / Catatan Revisi</span>
                             <p class="text-sm text-gray-700 dark:text-gray-300 italic whitespace-pre-line">
                                 "{{ $lessonPlan->reviewer_notes }}"
                             </p>
@@ -197,10 +197,10 @@
             {{-- WAKA KURIKULUM / ADMIN REVIEW PANEL                           --}}
             {{-- ============================================================ --}}
             @if(in_array(auth()->user()->role ?? '', ['waka_kurikulum', 'admin']) && $lessonPlan->status === 'submitted')
-                <div class="rounded-3xl border border-white/20 dark:border-gray-700/40 bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow-xl overflow-hidden">
-                    <div class="px-6 py-5 border-b border-gray-200/60 dark:border-gray-700/60 bg-gradient-to-r from-blue-50/50 to-indigo-50/50 dark:from-blue-900/10 dark:to-indigo-900/10">
-                        <h4 class="text-base font-bold text-indigo-950 dark:text-indigo-300 flex items-center gap-2">
-                            <svg class="h-5 w-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <div class="rounded-2xl border border-white/20 dark:border-gray-700/40 bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow-xl overflow-hidden">
+                    <div class="px-6 py-5 border-b border-gray-200/60 dark:border-gray-700/60 bg-gradient-to-r from-blue-50/50 to-primary-50/50 dark:from-blue-900/10 dark:to-primary-900/10">
+                        <h4 class="text-base font-bold text-primary-950 dark:text-primary-300 flex items-center gap-2">
+                            <svg class="h-5 w-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                             Panel Peninjauan Kurikulum (Waka Kurikulum)
                         </h4>
                     </div>
@@ -239,7 +239,7 @@
 
                         <div class="flex items-center justify-end gap-3 pt-2">
                             <button type="submit"
-                                    class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-blue-500 to-indigo-600 shadow-md shadow-blue-500/25 hover:shadow-lg hover:shadow-blue-500/40 hover:-translate-y-0.5 transition-all duration-300">
+                                    class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-blue-500 to-primary-600 shadow-md shadow-blue-500/25 hover:shadow-lg hover:shadow-blue-500/40 hover:-translate-y-0.5 transition-all duration-300">
                                 <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                                 Kirim Keputusan Review
                             </button>

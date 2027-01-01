@@ -79,7 +79,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
             {{-- Presensi 30 Hari --}}
             <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-5 shadow-sm space-y-3">
-                <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{{ __('Kehadiran 30 Hari Terakhir') }}</h2>
+                <h2 class="text-xs font-semibold tracking-normal text-slate-500 dark:text-slate-400">{{ __('Kehadiran 30 Hari Terakhir') }}</h2>
                 <div class="grid grid-cols-5 gap-2 text-center">
                     <div class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/30">
                         <p class="text-base font-bold text-emerald-700 dark:text-emerald-300 tabular-nums">{{ $attendance['hadir'] ?? 0 }}</p>
@@ -106,7 +106,7 @@
 
             {{-- Poin Kedisiplinan --}}
             <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-5 shadow-sm space-y-3">
-                <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{{ __('Poin Kedisiplinan & Prestasi') }}</h2>
+                <h2 class="text-xs font-semibold tracking-normal text-slate-500 dark:text-slate-400">{{ __('Poin Kedisiplinan & Prestasi') }}</h2>
                 <div class="grid grid-cols-2 gap-3">
                     <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/60">
                         <p class="text-xs text-emerald-700 dark:text-emerald-300">{{ __('Poin Prestasi') }}</p>
@@ -121,7 +121,7 @@
 
             {{-- Program BUSI & Syahadah --}}
             <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-5 shadow-sm space-y-3">
-                <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{{ __('Program BUSI, Tahfidz & Syahadah') }}</h2>
+                <h2 class="text-xs font-semibold tracking-normal text-slate-500 dark:text-slate-400">{{ __('Program BUSI, Tahfidz & Syahadah') }}</h2>
                 <div class="flex flex-wrap gap-2 text-xs tabular-nums">
                     <span class="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/40 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 font-semibold">
                         {{ __("Uzur Syar'i:") }} {{ $busi['uzur_syari_count'] ?? 0 }}

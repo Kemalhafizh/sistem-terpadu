@@ -13,7 +13,7 @@
                 
                 <form action="{{ route('spmb.admin.bulk-convert', $wave) }}" method="POST">
                     @csrf
-                    <button type="submit" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black uppercase tracking-wider rounded-xl shadow-md transition-all flex items-center gap-1.5">
+                    <button type="submit" class="px-5 py-2.5 bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold tracking-normal rounded-xl shadow-md transition-all flex items-center gap-1.5">
                          Konversi Massal ke Akun Siswa Baru
                     </button>
                 </form>
@@ -27,14 +27,14 @@
 
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div class="p-5 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
-                    <h3 class="font-black text-slate-800 text-sm">Status Daftar Ulang Calon Siswa Diterima</h3>
+                    <h3 class="font-semibold text-slate-800 text-sm">Status Daftar Ulang Calon Siswa Diterima</h3>
                     <span class="text-xs text-slate-400 font-semibold font-inter">Hanya calon siswa dengan status "DITERIMA" yang muncul di sini</span>
                 </div>
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-black text-slate-400 uppercase tracking-wider">
+                            <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-semibold text-slate-400 tracking-normal">
                                 <th class="p-4">No. Pendaftaran</th>
                                 <th class="p-4">Nama Lengkap</th>
                                 <th class="p-4">Jalur Seleksi</th>
@@ -47,13 +47,13 @@
                             @forelse($applicants as $app)
                                 <tr class="hover:bg-slate-50 transition-colors">
                                     <td class="p-4 font-bold text-slate-500">{{ $app->registration_number }}</td>
-                                    <td class="p-4 font-black text-slate-900">{{ $app->full_name }}</td>
+                                    <td class="p-4 font-semibold text-slate-900">{{ $app->full_name }}</td>
                                     <td class="p-4 font-semibold text-slate-700">{{ $app->spmbTrack->name ?? 'Reguler' }}</td>
                                     <td class="p-4 text-center">
                                         @if($app->has_reregistered)
-                                            <span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-black rounded-lg">SUDAH BAYAR / DAFTAR ULANG</span>
+                                            <span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold rounded-lg">SUDAH BAYAR / DAFTAR ULANG</span>
                                         @else
-                                            <span class="px-2.5 py-1 bg-amber-50 text-amber-700 text-[10px] font-black rounded-lg border border-amber-200">BELUM DAFTAR ULANG</span>
+                                            <span class="px-2.5 py-1 bg-amber-50 text-amber-700 text-[10px] font-semibold rounded-lg border border-amber-200">BELUM DAFTAR ULANG</span>
                                         @endif
                                     </td>
                                     <td class="p-4 text-center font-inter font-semibold">

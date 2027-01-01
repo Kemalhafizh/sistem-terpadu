@@ -4,7 +4,7 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
                      Pembuatan Surat Resmi Massal (Bulk)
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -18,8 +18,8 @@
     </x-slot>
 
     <div class="max-w-3xl mx-auto">
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-8 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl space-y-6">
-            <h4 class="text-sm font-black text-gray-700 dark:text-gray-300 uppercase tracking-wider border-b border-gray-100 dark:border-gray-700/50 pb-2">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-8 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl space-y-6">
+            <h4 class="text-sm font-semibold text-gray-700 dark:text-gray-300 tracking-normal border-b border-gray-100 dark:border-gray-700/50 pb-2">
                  Parameter Pembuatan Massal
             </h4>
 
@@ -28,7 +28,7 @@
 
                 <!-- template_id -->
                 <div>
-                    <label for="template_id" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Pilih Template Surat</label>
+                    <label for="template_id" class="block text-xs font-bold tracking-normal text-gray-400 mb-1.5">Pilih Template Surat</label>
                     <select name="template_id" id="template_id" required class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-gray-200 focus:ring-1 focus:ring-primary-500">
                         <option value="">-- Pilih Template --</option>
                         @foreach($templates as $t)
@@ -39,7 +39,7 @@
 
                 <!-- classroom_id -->
                 <div>
-                    <label for="classroom_id" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Pilih Kelas Target</label>
+                    <label for="classroom_id" class="block text-xs font-bold tracking-normal text-gray-400 mb-1.5">Pilih Kelas Target</label>
                     <select name="classroom_id" id="classroom_id" required class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-gray-200 focus:ring-1 focus:ring-primary-500">
                         <option value="">-- Pilih Kelas --</option>
                         @foreach($classrooms as $c)
@@ -50,7 +50,7 @@
 
                 <!-- Common Field Values -->
                 <div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 space-y-4">
-                    <span class="block text-[11px] font-black uppercase text-gray-400 tracking-wider"> Variabel Isian Seragam</span>
+                    <span class="block text-[11px] font-semibold uppercase text-gray-400 tracking-wider"> Variabel Isian Seragam</span>
                     
                     <div>
                         <label for="purpose" class="block text-[11px] font-bold text-gray-500 mb-1">Keperluan (purpose)</label>
@@ -70,10 +70,10 @@
                 </div>
 
                 <div class="pt-4 border-t border-gray-100 dark:border-gray-700/50 flex gap-2">
-                    <a href="{{ route('letters.index') }}" class="w-1/2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-800 dark:text-white font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider text-center transition-all">
+                    <a href="{{ route('letters.index') }}" class="w-1/2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-800 dark:text-white font-bold py-3 px-4 rounded-xl text-xs tracking-normal text-center transition-all">
                         Batal
                     </a>
-                    <button type="submit" class="w-1/2 bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider text-center transition-all shadow-md shadow-teal-500/20">
+                    <button type="submit" class="w-1/2 bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-4 rounded-xl text-xs tracking-normal text-center transition-all shadow-md shadow-teal-500/20">
                         Generate Bulk
                     </button>
                 </div>

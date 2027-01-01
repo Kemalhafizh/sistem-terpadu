@@ -170,7 +170,7 @@
                 </div>
                 <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-sm">
                     <p class="text-xs font-medium text-slate-500 dark:text-slate-400">{{ __('Sinkronisasi PDSS') }}</p>
-                    <p class="mt-1 text-2xl font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">
+                    <p class="mt-1 text-2xl font-bold text-primary-700 dark:text-primary-400 tabular-nums">
                         {{ $summary['pdss_synced_count'] ?? 0 }} / {{ $summary['eligible_count'] ?? 0 }}
                     </p>
                 </div>
@@ -331,7 +331,7 @@
                 @else
                     <div class="overflow-x-auto">
                         <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-700 text-xs">
-                            <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 uppercase tracking-wider">
+                            <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 tracking-normal">
                                 <tr>
                                     <th class="px-4 py-3 text-start font-semibold">{{ __('Peringkat') }}</th>
                                     <th class="px-4 py-3 text-start font-semibold">{{ __('Siswa & NISN') }}</th>
@@ -412,7 +412,7 @@
                                         </td>
                                         <td class="px-4 py-3">
                                             @if ($ranking->pdss_synced_at)
-                                                <span class="inline-flex px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950/50 text-indigo-800 dark:text-indigo-300 font-semibold">
+                                                <span class="inline-flex px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-950/50 text-primary-800 dark:text-primary-300 font-semibold">
                                                     {{ __('Tersinkron') }}
                                                 </span>
                                                 <span class="block text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
@@ -428,7 +428,7 @@
                                                     @if ($canManage && $ranking->eligibility_status === \App\Models\SnbpEligibilityRanking::STATUS_ELIGIBLE && $ranking->pdss_synced_at === null)
                                                         <form method="POST" action="{{ route('snbp.rankings.pdss-sync', $ranking) }}">
                                                             @csrf
-                                                            <button type="submit" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold transition-colors">
+                                                            <button type="submit" class="px-2.5 py-1.5 rounded-lg bg-primary-600 hover:bg-primary-700 text-white text-[11px] font-semibold transition-colors">
                                                                 {{ __('Sinkron PDSS') }}
                                                             </button>
                                                         </form>
@@ -483,7 +483,7 @@
                 </div>
                 <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-sm">
                     <p class="text-xs font-medium text-slate-500 dark:text-slate-400">{{ __('Rata-rata Skor Tryout UTBK') }}</p>
-                    <p class="mt-1 text-2xl font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">
+                    <p class="mt-1 text-2xl font-bold text-primary-700 dark:text-primary-400 tabular-nums">
                         {{ ($analytics['average_tryout_score'] ?? null) !== null ? number_format((float) $analytics['average_tryout_score'], 2) : '-' }}
                     </p>
                 </div>
@@ -683,7 +683,7 @@
                 @else
                     <div class="overflow-x-auto">
                         <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-700 text-xs">
-                            <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 uppercase tracking-wider">
+                            <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 tracking-normal">
                                 <tr>
                                     <th class="px-4 py-3 text-start font-semibold">{{ __('Siswa & Kelas') }}</th>
                                     <th class="px-4 py-3 text-start font-semibold">{{ __('Jalur') }}</th>
@@ -710,7 +710,7 @@
                                             <p class="text-[11px] text-slate-500 dark:text-slate-400">{{ $plan->student?->classroom?->name ?? '-' }}</p>
                                         </td>
                                         <td class="px-4 py-3">
-                                            <span class="inline-flex px-2 py-0.5 rounded-md font-semibold {{ $isYbwsa ? 'bg-emerald-100 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300' : 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300' }}">
+                                            <span class="inline-flex px-2 py-0.5 rounded-md font-semibold {{ $isYbwsa ? 'bg-emerald-100 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300' : 'bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300' }}">
                                                 {{ $pathwayLabels[$plan->pathway] ?? $plan->pathway }}
                                             </span>
                                         </td>

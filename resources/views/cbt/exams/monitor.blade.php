@@ -17,20 +17,20 @@
         {{-- Stats Bar --}}
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-4 shadow-sm">
-                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Total Peserta</p>
-                <h3 class="text-2xl font-black text-slate-800 dark:text-white" x-text="students.length"></h3>
+                <p class="text-[10px] font-bold text-slate-400 tracking-normal">Total Peserta</p>
+                <h3 class="text-2xl font-semibold text-slate-800 dark:text-white" x-text="students.length"></h3>
             </div>
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-4 shadow-sm">
-                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Sedang Mengerjakan</p>
-                <h3 class="text-2xl font-black text-blue-600 dark:text-blue-400" x-text="students.filter(s => s.status === 'in_progress').length"></h3>
+                <p class="text-[10px] font-bold text-slate-400 tracking-normal">Sedang Mengerjakan</p>
+                <h3 class="text-2xl font-semibold text-blue-600 dark:text-blue-400" x-text="students.filter(s => s.status === 'in_progress').length"></h3>
             </div>
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-4 shadow-sm">
-                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Selesai</p>
-                <h3 class="text-2xl font-black text-emerald-600 dark:text-emerald-400" x-text="students.filter(s => ['graded','submitted'].includes(s.status)).length"></h3>
+                <p class="text-[10px] font-bold text-slate-400 tracking-normal">Selesai</p>
+                <h3 class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400" x-text="students.filter(s => ['graded','submitted'].includes(s.status)).length"></h3>
             </div>
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-4 shadow-sm">
-                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Diblokir</p>
-                <h3 class="text-2xl font-black text-red-600 dark:text-red-400" x-text="students.filter(s => s.status === 'blocked_violation').length"></h3>
+                <p class="text-[10px] font-bold text-slate-400 tracking-normal">Diblokir</p>
+                <h3 class="text-2xl font-semibold text-red-600 dark:text-red-400" x-text="students.filter(s => s.status === 'blocked_violation').length"></h3>
             </div>
         </div>
 
@@ -38,7 +38,7 @@
 
             {{-- Student Grid --}}
             <div class="lg:col-span-2 space-y-4">
-                <h4 class="text-sm font-black text-slate-800 dark:text-white">Peserta Ujian</h4>
+                <h4 class="text-sm font-semibold text-slate-800 dark:text-white">Peserta Ujian</h4>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <template x-for="(student, idx) in students" :key="student.uuid">
                         <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border rounded-2xl p-4 shadow-sm transition-all duration-300"
@@ -54,7 +54,7 @@
                                     <p class="text-xs font-bold text-slate-800 dark:text-white" x-text="student.student_name"></p>
                                     <p class="text-[10px] text-slate-400" x-text="'NIS: ' + student.student_nis"></p>
                                 </div>
-                                <span class="px-2 py-1 rounded-lg text-[9px] font-black uppercase tracking-wider border"
+                                <span class="px-2 py-1 rounded-lg text-[9px] font-semibold tracking-normal border"
                                     :class="{
                                         'bg-blue-500/10 text-blue-600 border-blue-500/20 animate-pulse': student.status === 'in_progress',
                                         'bg-emerald-500/10 text-emerald-600 border-emerald-500/20': ['graded','submitted'].includes(student.status),
@@ -76,10 +76,10 @@
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-1">
                                     <svg class="w-3.5 h-3.5" :class="student.violation_count > 0 ? 'text-red-500' : 'text-emerald-500'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                                    <span class="text-[10px] font-black" :class="student.violation_count > 0 ? 'text-red-600' : 'text-emerald-600'" x-text="student.violation_count + 'x pelanggaran'"></span>
+                                    <span class="text-[10px] font-semibold" :class="student.violation_count > 0 ? 'text-red-600' : 'text-emerald-600'" x-text="student.violation_count + 'x pelanggaran'"></span>
                                 </div>
                                 <template x-if="student.score !== null">
-                                    <span class="text-xs font-black" :class="student.score >= {{ $exam->passing_score }} ? 'text-emerald-600' : 'text-red-600'" x-text="'Nilai: ' + student.score"></span>
+                                    <span class="text-xs font-semibold" :class="student.score >= {{ $exam->passing_score }} ? 'text-emerald-600' : 'text-red-600'" x-text="'Nilai: ' + student.score"></span>
                                 </template>
                             </div>
                         </div>
@@ -92,7 +92,7 @@
 
             {{-- Live Alert Feed --}}
             <div class="space-y-4">
-                <h4 class="text-sm font-black text-slate-800 dark:text-white flex items-center gap-2">
+                <h4 class="text-sm font-semibold text-slate-800 dark:text-white flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
                     Alert Pelanggaran Live
                 </h4>
@@ -103,11 +103,11 @@
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01"></path></svg>
                             </div>
                             <div class="min-w-0 flex-1">
-                                <p class="text-[10px] font-black text-red-700 dark:text-red-400" x-text="alert.studentName"></p>
+                                <p class="text-[10px] font-semibold text-red-700 dark:text-red-400" x-text="alert.studentName"></p>
                                 <p class="text-[10px] text-slate-500" x-text="alert.violationType.replace('_', ' ')"></p>
                                 <p class="text-[9px] text-slate-400 mt-0.5" x-text="alert.timestamp"></p>
                             </div>
-                            <span class="text-[10px] font-black text-red-600 shrink-0" x-text="alert.violationCount + 'x'"></span>
+                            <span class="text-[10px] font-semibold text-red-600 shrink-0" x-text="alert.violationCount + 'x'"></span>
                         </div>
                     </template>
                     <div x-show="alerts.length === 0" class="text-center py-6 text-slate-400">

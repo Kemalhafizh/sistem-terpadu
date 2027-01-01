@@ -206,7 +206,7 @@
             </div>
             <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 shadow-sm">
                 <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">{{ __('Ijazah Tercatat') }}</p>
-                <p class="mt-1 text-xl font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">{{ $summary['ijazah_registered_count'] ?? 0 }}</p>
+                <p class="mt-1 text-xl font-bold text-primary-700 dark:text-primary-400 tabular-nums">{{ $summary['ijazah_registered_count'] ?? 0 }}</p>
             </div>
             <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 shadow-sm">
                 <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">{{ __('Cap 3 Jari') }}</p>
@@ -293,7 +293,7 @@
                 @else
                     <div class="overflow-x-auto">
                         <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-700 text-xs">
-                            <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 uppercase tracking-wider">
+                            <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 tracking-normal">
                                 <tr>
                                     <th class="px-4 py-3 text-start font-semibold">{{ __('Lulusan & Kelas') }}</th>
                                     <th class="px-4 py-3 text-start font-semibold">{{ __('SKL & QR') }}</th>
@@ -412,7 +412,7 @@
                                                             data-serial="{{ $doc->ijazah_serial_number ?? '' }}"
                                                             data-status="{{ $doc->handover_status }}"
                                                             @click="openIjazah($el)"
-                                                            class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold">
+                                                            class="px-2.5 py-1.5 rounded-lg bg-primary-600 hover:bg-primary-700 text-white text-[11px] font-semibold">
                                                         {{ __('Catat Seri Ijazah') }}
                                                     </button>
 
@@ -492,7 +492,7 @@
                 @else
                     <div class="overflow-x-auto">
                         <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-700 text-xs">
-                            <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 uppercase tracking-wider">
+                            <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 tracking-normal">
                                 <tr>
                                     <th class="px-4 py-3 text-start font-semibold">{{ __('Alumni / Pemohon') }}</th>
                                     <th class="px-4 py-3 text-start font-semibold">{{ __('Dokumen & Lembar') }}</th>
@@ -509,7 +509,7 @@
                                         $reqBadge = match ($req->status) {
                                             \App\Models\DocumentLegalizationRequest::STATUS_COMPLETED => 'bg-emerald-100 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300',
                                             \App\Models\DocumentLegalizationRequest::STATUS_READY_FOR_PICKUP => 'bg-blue-100 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300',
-                                            \App\Models\DocumentLegalizationRequest::STATUS_VERIFIED => 'bg-indigo-100 dark:bg-indigo-950/50 text-indigo-800 dark:text-indigo-300',
+                                            \App\Models\DocumentLegalizationRequest::STATUS_VERIFIED => 'bg-primary-100 dark:bg-primary-950/50 text-primary-800 dark:text-primary-300',
                                             \App\Models\DocumentLegalizationRequest::STATUS_REJECTED => 'bg-rose-100 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300',
                                             default => 'bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300',
                                         };
@@ -544,7 +544,7 @@
                                                         <form method="POST" action="{{ route('graduation-documents.legalizations.status', $req) }}">
                                                             @csrf
                                                             <input type="hidden" name="status" value="verified">
-                                                            <button type="submit" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold">
+                                                            <button type="submit" class="px-2.5 py-1.5 rounded-lg bg-primary-600 hover:bg-primary-700 text-white text-[11px] font-semibold">
                                                                 {{ __('Verifikasi TU') }}
                                                             </button>
                                                         </form>
@@ -622,7 +622,7 @@
                         </div>
                         <div class="flex justify-end gap-2 pt-2">
                             <button type="button" @click="ijazahModalOpen = false" class="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-semibold text-slate-700 dark:text-slate-200">{{ __('Batal') }}</button>
-                            <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">{{ __('Simpan Seri Ijazah') }}</button>
+                            <button type="submit" class="px-4 py-2 rounded-lg bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold">{{ __('Simpan Seri Ijazah') }}</button>
                         </div>
                     </form>
                 </div>

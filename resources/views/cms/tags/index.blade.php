@@ -2,8 +2,8 @@
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-teal-600">{{ mb_strtoupper(school_short_name()) }} • PENGELOLAAN KONTEN</p>
-                <h2 class="font-extrabold text-xl text-gray-800 dark:text-gray-100 leading-tight mt-1">
+                <p class="text-[10px] font-semibold tracking-normal text-teal-600">{{ mb_strtoupper(school_short_name()) }} • PENGELOLAAN KONTEN</p>
+                <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-100 leading-tight mt-1">
                     {{ __('Manajemen Tag & Kategori') }}
                 </h2>
             </div>
@@ -28,7 +28,7 @@
             @endif
 
             {{-- Info Card --}}
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-700 p-8 relative overflow-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] shadow-sm border border-gray-100 dark:border-gray-700 p-8 relative overflow-hidden">
                 {{-- Decorative gradient accent --}}
                 <div class="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-teal-50 to-transparent dark:from-teal-900/20 rounded-bl-full pointer-events-none"></div>
 
@@ -37,8 +37,8 @@
                         <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
                     </div>
                     <div>
-                        <p class="text-[10px] font-black uppercase tracking-widest text-teal-600 dark:text-teal-400 mb-1">PANDUAN TAG</p>
-                        <h3 class="text-lg font-extrabold text-gray-900 dark:text-gray-100">Kelola Tag Konten</h3>
+                        <p class="text-[10px] font-semibold tracking-normal text-teal-600 dark:text-teal-400 mb-1">PANDUAN TAG</p>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Kelola Tag Konten</h3>
                         <p class="text-sm text-gray-500 dark:text-gray-400 mt-2 leading-relaxed">
                             Tag digunakan untuk mengkategorikan dan mengelompokkan konten berita, artikel, dan halaman di website sekolah.
                             Tulis semua tag dalam satu kolom, <span class="font-bold text-gray-700 dark:text-gray-300">pisahkan dengan koma</span> untuk setiap tag baru.
@@ -48,15 +48,15 @@
             </div>
 
             {{-- Tag Management Form --}}
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
                 {{-- Card Header --}}
                 <div class="px-8 py-6 border-b border-gray-100 dark:border-gray-700 flex items-center space-x-3">
                     <div class="w-8 h-8 bg-teal-50 dark:bg-teal-900/40 rounded-xl flex items-center justify-center">
                         <svg class="w-4 h-4 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
                     </div>
                     <div>
-                        <h3 class="text-base font-extrabold text-gray-800 dark:text-gray-100">Editor Tag</h3>
-                        <p class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500 mt-0.5">INPUT & KONFIGURASI</p>
+                        <h3 class="text-base font-semibold text-gray-800 dark:text-gray-100">Editor Tag</h3>
+                        <p class="text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500 mt-0.5">INPUT & KONFIGURASI</p>
                     </div>
                 </div>
 
@@ -66,7 +66,7 @@
 
                     <div class="space-y-3">
                         <label for="tags" class="block">
-                            <span class="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400">Daftar Tag</span>
+                            <span class="text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-400">Daftar Tag</span>
                         </label>
                         <textarea
                             id="tags"
@@ -87,7 +87,7 @@
                     {{-- Tag Preview --}}
                     @if(!empty($tags))
                         <div class="pt-4 border-t border-gray-100 dark:border-gray-700">
-                            <p class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3">PREVIEW TAG AKTIF</p>
+                            <p class="text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500 mb-3">PREVIEW TAG AKTIF</p>
                             <div class="flex flex-wrap gap-2">
                                 @foreach(explode(',', $tags) as $tag)
                                     @if(trim($tag))

@@ -261,7 +261,7 @@
                 @else
                     <div class="overflow-x-auto">
                         <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-700 text-xs">
-                            <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 uppercase tracking-wider">
+                            <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 tracking-normal">
                                 <tr>
                                     <th class="px-4 py-3 text-start font-semibold">{{ __('Dokumen') }}</th>
                                     <th class="px-4 py-3 text-end font-semibold">{{ __('Lembar') }}</th>
@@ -276,7 +276,7 @@
                                         $reqBadge = match ($req->status) {
                                             \App\Models\DocumentLegalizationRequest::STATUS_COMPLETED => 'bg-emerald-100 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300',
                                             \App\Models\DocumentLegalizationRequest::STATUS_READY_FOR_PICKUP => 'bg-blue-100 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300',
-                                            \App\Models\DocumentLegalizationRequest::STATUS_VERIFIED => 'bg-indigo-100 dark:bg-indigo-950/50 text-indigo-800 dark:text-indigo-300',
+                                            \App\Models\DocumentLegalizationRequest::STATUS_VERIFIED => 'bg-primary-100 dark:bg-primary-950/50 text-primary-800 dark:text-primary-300',
                                             \App\Models\DocumentLegalizationRequest::STATUS_REJECTED => 'bg-rose-100 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300',
                                             default => 'bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300',
                                         };

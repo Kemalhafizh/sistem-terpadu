@@ -14,12 +14,12 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-8">
             
             <!-- Assignment Summary Card -->
-            <div class="bg-white dark:bg-slate-800 rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-slate-700 relative overflow-hidden group">
+            <div class="bg-white dark:bg-slate-800 rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-slate-700 relative overflow-hidden group">
                 <div class="relative z-10 space-y-3">
-                    <span class="inline-flex px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 rounded text-[10px] font-black uppercase tracking-wider">
+                    <span class="inline-flex px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 rounded text-[10px] font-semibold tracking-normal">
                         {{ $elearningAssignment->elearningClass->name }}
                     </span>
-                    <h3 class="text-xl sm:text-2xl font-black text-gray-900 dark:text-white tracking-tight leading-tight">
+                    <h3 class="text-xl sm:text-2xl font-semibold text-gray-900 dark:text-white tracking-tight leading-tight">
                         {{ $elearningAssignment->title }}
                     </h3>
                     <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs font-bold text-gray-400">
@@ -31,9 +31,9 @@
             </div>
 
             <!-- Submissions Table Section -->
-            <div class="bg-white dark:bg-slate-800 rounded-[2rem] shadow-sm border border-gray-100 dark:border-slate-700 overflow-hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-[18px] shadow-sm border border-gray-100 dark:border-slate-700 overflow-hidden">
                 <div class="p-6 border-b border-gray-100 dark:border-slate-700/50">
-                    <h4 class="text-base font-extrabold text-gray-900 dark:text-white">Daftar Pengumpulan Lembar Ujian Siswa</h4>
+                    <h4 class="text-base font-semibold text-gray-900 dark:text-white">Daftar Pengumpulan Lembar Ujian Siswa</h4>
                 </div>
 
                 @if($submissions->isEmpty())
@@ -47,7 +47,7 @@
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse text-xs font-bold">
                             <thead>
-                                <tr class="bg-gray-50 dark:bg-slate-900/50 text-gray-400 dark:text-slate-400 uppercase tracking-widest border-b border-gray-100 dark:border-slate-800">
+                                <tr class="bg-gray-50 dark:bg-slate-900/50 text-gray-400 dark:text-slate-400 tracking-normal border-b border-gray-100 dark:border-slate-800">
                                     <th class="py-4 px-6">Siswa</th>
                                     <th class="py-4 px-6">Waktu Pengumpulan</th>
                                     <th class="py-4 px-6">Deteksi Pelanggaran</th>
@@ -66,7 +66,7 @@
                                                     {{ substr($sub->student?->user?->name ?? 'S', 0, 1) }}
                                                 </div>
                                                 <div>
-                                                    <p class="text-sm font-extrabold text-gray-900 dark:text-white leading-none mb-1">{{ $sub->student?->user?->name ?? 'Siswa' }}</p>
+                                                    <p class="text-sm font-semibold text-gray-900 dark:text-white leading-none mb-1">{{ $sub->student?->user?->name ?? 'Siswa' }}</p>
                                                     <p class="text-[10px] font-bold text-gray-400">NIS: {{ $sub->student?->nis }}</p>
                                                 </div>
                                             </div>
@@ -89,21 +89,21 @@
                                         <!-- Integrity Status -->
                                         <td class="py-4 px-6">
                                             @if($sub->status === 'locked_cheated')
-                                                <span class="inline-flex px-2 py-0.5 bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-400 rounded-lg text-[10px] font-black uppercase tracking-wider">
+                                                <span class="inline-flex px-2 py-0.5 bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-400 rounded-lg text-[10px] font-semibold tracking-normal">
                                                     Locked (Cheated)
                                                 </span>
                                             @elseif($sub->status === 'graded')
-                                                <span class="inline-flex px-2 py-0.5 bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 rounded-lg text-[10px] font-black uppercase tracking-wider">
+                                                <span class="inline-flex px-2 py-0.5 bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 rounded-lg text-[10px] font-semibold tracking-normal">
                                                     Selesai Dinilai
                                                 </span>
                                             @else
-                                                <span class="inline-flex px-2 py-0.5 bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-400 rounded-lg text-[10px] font-black uppercase tracking-wider">
+                                                <span class="inline-flex px-2 py-0.5 bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-400 rounded-lg text-[10px] font-semibold tracking-normal">
                                                     Menunggu Koreksi
                                                 </span>
                                             @endif
                                         </td>
                                         <!-- Score -->
-                                        <td class="py-4 px-6 text-sm font-extrabold text-gray-900 dark:text-white">
+                                        <td class="py-4 px-6 text-sm font-semibold text-gray-900 dark:text-white">
                                             {{ $sub->score !== null ? $sub->score : 'Belum Dinilai' }}
                                         </td>
                                         <!-- Grading action -->
@@ -123,7 +123,7 @@
                                             <!-- Floating Grade Overlay Card (Alpine.js) -->
                                             <div x-show="openGrade" @click.away="openGrade = false" class="absolute right-6 mt-2 bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 p-6 rounded-2xl shadow-xl z-20 w-80 text-left space-y-4" style="display:none;">
                                                 <div class="flex items-center justify-between pb-2 border-b border-gray-100 dark:border-slate-700/50">
-                                                    <h5 class="text-xs font-black text-gray-800 dark:text-white uppercase tracking-wider">Input Nilai Siswa</h5>
+                                                    <h5 class="text-xs font-semibold text-gray-800 dark:text-white tracking-normal">Input Nilai Siswa</h5>
                                                     <button @click="openGrade = false" class="text-gray-400 hover:text-gray-600">&times;</button>
                                                 </div>
                                                 
@@ -138,7 +138,7 @@
                                                         <textarea name="feedback" rows="2" class="w-full rounded-xl border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-900 text-xs px-4 py-3" placeholder="Tuliskan masukan singkat...">{{ $sub->feedback }}</textarea>
                                                     </div>
                                                     <div class="pt-2">
-                                                        <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold shadow-md">
+                                                        <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold shadow-md">
                                                             Simpan Nilai
                                                         </button>
                                                     </div>

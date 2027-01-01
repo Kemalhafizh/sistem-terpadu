@@ -119,7 +119,7 @@
             @else
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-700 text-xs">
-                        <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 uppercase tracking-wider">
+                        <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 tracking-normal">
                             <tr>
                                 <th class="px-4 py-2.5 text-start font-semibold">{{ __('Mata Pelajaran') }}</th>
                                 <th class="px-4 py-2.5 text-start font-semibold">{{ __('Kategori') }}</th>

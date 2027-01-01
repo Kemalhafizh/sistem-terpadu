@@ -2,7 +2,7 @@
   <x-slot name="header">
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
       <div>
-        <h2 class="font-black text-3xl text-slate-900 dark:text-white leading-tight tracking-tight">
+        <h2 class="font-semibold text-3xl text-slate-900 dark:text-white leading-tight tracking-tight">
           Portal <span class="text-primary-600 dark:text-primary-400">Orang Tua</span>
         </h2>
         <p class="text-sm font-semibold text-gray-500 dark:text-gray-400 mt-1">{{ school_name() }}</p>
@@ -16,7 +16,7 @@
         <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-1.5 rounded-2xl border border-gray-200/60 dark:border-gray-700/60 flex gap-2 shadow-sm">
           @foreach($children as $child)
             <a href="{{ route('parent-portal.wallet', $child) }}" 
-              class="px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2 {{ $student->id === $child->id ? 'bg-primary-600 text-white shadow-lg shadow-primary-900/10' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700' }}">
+              class="px-4 py-2.5 rounded-xl text-xs font-semibold tracking-normal transition-all duration-300 flex items-center gap-2 {{ $student->id === $child->id ? 'bg-primary-600 text-white shadow-lg shadow-primary-900/10' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700' }}">
               <span class="w-2.5 h-2.5 rounded-full {{ $student->id === $child->id ? 'bg-white' : 'bg-primary-500' }}"></span>
               {{ $child->user->name }}
             </a>
@@ -53,19 +53,19 @@
         $classroom = $student->classroom;
         $teacher = $classroom?->teacher;
       @endphp
-      <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-10 shadow-lg text-white relative overflow-hidden">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 md:p-10 shadow-lg text-white relative overflow-hidden">
         
         <div class="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
           <!-- Profile Widget -->
           <div class="flex items-center gap-6">
-            <div class="w-20 h-20 bg-gradient-to-br from-primary-500 to-indigo-600 rounded-3xl flex items-center justify-center font-black text-3xl text-white shadow-xl shadow-indigo-900/40">
+            <div class="w-20 h-20 bg-gradient-to-br from-primary-500 to-primary-600 rounded-2xl flex items-center justify-center font-semibold text-3xl text-white shadow-xl shadow-primary-900/40">
               {{ substr($student->user->name, 0, 1) }}
             </div>
             <div>
-              <span class="px-3 py-1 bg-white/10 backdrop-blur-md border border-white/15 text-[10px] font-black uppercase tracking-widest rounded-full text-indigo-200">
+              <span class="px-3 py-1 bg-white/10 backdrop-blur-md border border-white/15 text-[10px] font-semibold tracking-normal rounded-full text-primary-200">
                 {{ $classroom->name ?? 'Belum Ada Kelas' }}
               </span>
-              <h3 class="text-3xl font-black mt-2 tracking-tight">{{ $student->user->name }}</h3>
+              <h3 class="text-3xl font-semibold mt-2 tracking-tight">{{ $student->user->name }}</h3>
               <p class="text-sm font-semibold text-gray-300 mt-1 flex items-center gap-4">
                 <span>NIS: <strong class="text-white">{{ $student->nis }}</strong></span>
                 <span class="opacity-30">|</span>
@@ -82,28 +82,28 @@
           
           <!-- Quick Menu Buttons -->
           <div class="flex flex-wrap gap-3 w-full lg:w-auto">
-            <a href="{{ route('parent-portal.dashboard', ['child_id' => $student->id]) }}" class="flex-1 lg:flex-none text-center px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 hover:border-white/25 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200">
+            <a href="{{ route('parent-portal.dashboard', ['child_id' => $student->id]) }}" class="flex-1 lg:flex-none text-center px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 hover:border-white/25 text-white rounded-xl text-xs font-bold tracking-normal transition-all duration-200">
                Dashboard
             </a>
-            <a href="{{ route('parent-portal.report-card', $student) }}" class="flex-1 lg:flex-none text-center px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 hover:border-white/25 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200">
+            <a href="{{ route('parent-portal.report-card', $student) }}" class="flex-1 lg:flex-none text-center px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 hover:border-white/25 text-white rounded-xl text-xs font-bold tracking-normal transition-all duration-200">
                Rapor Detail
             </a>
-            <a href="{{ route('parent-portal.daily-assessments', $student) }}" class="flex-1 lg:flex-none text-center px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 hover:border-white/25 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200">
+            <a href="{{ route('parent-portal.daily-assessments', $student) }}" class="flex-1 lg:flex-none text-center px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 hover:border-white/25 text-white rounded-xl text-xs font-bold tracking-normal transition-all duration-200">
                Nilai Harian
             </a>
-            <a href="{{ route('parent-portal.schedule', $student) }}" class="flex-1 lg:flex-none text-center px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 hover:border-white/25 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200">
+            <a href="{{ route('parent-portal.schedule', $student) }}" class="flex-1 lg:flex-none text-center px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 hover:border-white/25 text-white rounded-xl text-xs font-bold tracking-normal transition-all duration-200">
                Jadwal Mingguan
             </a>
-            <a href="{{ route('parent-portal.attendance', $student) }}" class="flex-1 lg:flex-none text-center px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 hover:border-white/25 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200">
+            <a href="{{ route('parent-portal.attendance', $student) }}" class="flex-1 lg:flex-none text-center px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 hover:border-white/25 text-white rounded-xl text-xs font-bold tracking-normal transition-all duration-200">
                Log Presensi
             </a>
-            <a href="{{ route('parent-portal.billings', $student) }}" class="flex-1 lg:flex-none text-center px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 hover:border-white/25 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200">
+            <a href="{{ route('parent-portal.billings', $student) }}" class="flex-1 lg:flex-none text-center px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 hover:border-white/25 text-white rounded-xl text-xs font-bold tracking-normal transition-all duration-200">
                Tagihan SPP
             </a>
-            <a href="{{ route('parent-portal.wallet', $student) }}" class="flex-1 lg:flex-none text-center px-5 py-3 bg-primary-600 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200">
+            <a href="{{ route('parent-portal.wallet', $student) }}" class="flex-1 lg:flex-none text-center px-5 py-3 bg-primary-600 text-white rounded-xl text-xs font-bold tracking-normal transition-all duration-200">
                Wadiah Wallet
             </a>
-            <a href="{{ route('parent-portal.messages', ['child_id' => $student->id]) }}" class="w-full lg:w-auto text-center px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 hover:border-white/25 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2">
+            <a href="{{ route('parent-portal.messages', ['child_id' => $student->id]) }}" class="w-full lg:w-auto text-center px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 hover:border-white/25 text-white rounded-xl text-xs font-bold tracking-normal transition-all duration-200 flex items-center justify-center gap-2">
                Chat Wali Kelas
             </a>
           </div>
@@ -117,15 +117,15 @@
         <div class="lg:col-span-7 space-y-8">
           
           <!-- Wallet Display -->
-          <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-10 shadow-lg text-white relative overflow-hidden">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 md:p-10 shadow-lg text-white relative overflow-hidden">
             
             <div class="relative z-10 flex flex-col justify-between h-full min-h-[220px]">
               <div class="flex justify-between items-start">
                 <div>
-                  <span class="text-[10px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">
+                  <span class="text-[10px] font-semibold tracking-normal text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">
                     Tabungan Wadiah Anak
                   </span>
-                  <h3 class="text-xs font-semibold text-slate-400 mt-4 uppercase tracking-wider">Nomor Rekening</h3>
+                  <h3 class="text-xs font-semibold text-slate-400 mt-4 tracking-normal">Nomor Rekening</h3>
                   <p class="text-lg font-mono font-bold tracking-widest text-slate-200 mt-1">
                     {{ implode(' ', str_split($account->account_number, 4)) }}
                   </p>
@@ -138,8 +138,8 @@
               </div>
               
               <div class="my-6">
-                <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Saldo E-Wallet</span>
-                <h2 class="text-4xl md:text-5xl font-black tracking-tight text-white mt-1 flex items-baseline gap-1">
+                <span class="text-[10px] font-semibold tracking-normal text-slate-400">Saldo E-Wallet</span>
+                <h2 class="text-4xl md:text-5xl font-semibold tracking-tight text-white mt-1 flex items-baseline gap-1">
                   <span class="text-xl font-bold text-slate-400">Rp</span>
                   <span>{{ number_format($account->balance, 0, ',', '.') }}</span>
                 </h2>
@@ -147,14 +147,14 @@
               
               <div class="border-t border-white/10 pt-4 flex justify-between items-center text-xs">
                 <div>
-                  <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest block">Status Akun</span>
+                  <span class="text-[8px] font-semibold text-slate-400 tracking-normal block">Status Akun</span>
                   <span class="inline-flex items-center gap-1 mt-1 text-emerald-400 font-bold">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                     {{ $account->is_active ? 'AKTIF' : 'NONAKTIF' }}
                   </span>
                 </div>
                 <div class="text-right">
-                  <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest block">Siswa</span>
+                  <span class="text-[8px] font-semibold text-slate-400 tracking-normal block">Siswa</span>
                   <span class="font-bold text-white block mt-0.5">{{ $student->user->name }}</span>
                 </div>
               </div>
@@ -164,10 +164,10 @@
 
         <!-- Right Grid: Spending Limit Form (lg:col-span-5) -->
         <div class="lg:col-span-5">
-          <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-xl border border-slate-100 dark:border-gray-700/60 flex flex-col justify-between h-full">
+          <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-xl border border-slate-100 dark:border-gray-700/60 flex flex-col justify-between h-full">
             <div>
-              <span class="text-[10px] font-black text-primary-600 dark:text-primary-400 uppercase tracking-widest block">Kontrol Orang Tua</span>
-              <h3 class="text-xl font-black text-gray-900 dark:text-white mt-1">Batasan Belanja Harian</h3>
+              <span class="text-[10px] font-semibold text-primary-600 dark:text-primary-400 tracking-normal block">Kontrol Orang Tua</span>
+              <h3 class="text-xl font-semibold text-gray-900 dark:text-white mt-1">Batasan Belanja Harian</h3>
               <p class="text-xs text-gray-400 dark:text-gray-400 mt-1 mb-6">Atur limit pengeluaran harian jajan cashless anak Anda</p>
               
               @php
@@ -182,8 +182,8 @@
                 @if($limit > 0)
                   <div class="bg-slate-50 dark:bg-gray-900/40 border border-slate-100 dark:border-gray-700/60 p-4 rounded-2xl space-y-3">
                     <div class="flex justify-between items-center text-[10px]">
-                      <span class="font-black text-slate-400 uppercase tracking-wider">Pemakaian Hari Ini</span>
-                      <span class="font-black text-primary-600 dark:text-primary-400">{{ round($percentSpent) }}%</span>
+                      <span class="font-semibold text-slate-400 tracking-normal">Pemakaian Hari Ini</span>
+                      <span class="font-semibold text-primary-600 dark:text-primary-400">{{ round($percentSpent) }}%</span>
                     </div>
                     <div class="w-full bg-slate-200 dark:bg-gray-700 h-2.5 rounded-full overflow-hidden">
                       <div class="bg-gradient-to-r from-primary-500 to-emerald-500 h-full rounded-full transition-all duration-500" style="width: {{ $percentSpent }}%"></div>
@@ -199,7 +199,7 @@
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
                     </div>
                     <div class="text-[11px]">
-                      <h4 class="font-black text-emerald-800 dark:text-emerald-400 uppercase tracking-widest">Bebas Tanpa Batasan</h4>
+                      <h4 class="font-semibold text-emerald-800 dark:text-emerald-400 tracking-normal">Bebas Tanpa Batasan</h4>
                       <p class="text-gray-500 dark:text-emerald-500 font-semibold mt-0.5">Siswa dapat bertransaksi tanpa batasan limit harian.</p>
                     </div>
                   </div>
@@ -210,7 +210,7 @@
               <form action="{{ route('parent-portal.wallet.limit', $student) }}" method="POST" class="space-y-4">
                 @csrf
                 <div>
-                  <label for="daily_spending_limit" class="block text-[10px] font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-2">Atur Limit Baru</label>
+                  <label for="daily_spending_limit" class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 tracking-normal mb-2">Atur Limit Baru</label>
                   <div class="relative rounded-2xl shadow-sm">
                     <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                       <span class="text-gray-500 dark:text-gray-400 text-sm font-bold">Rp</span>
@@ -227,7 +227,7 @@
                     Setel ke 0 jika ingin menonaktifkan batasan jajan harian siswa.
                   </p>
                 </div>
-                <button type="submit" class="w-full py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-2xl text-xs font-black uppercase tracking-wider shadow-lg shadow-primary-900/15 transition-all flex items-center justify-center gap-2">
+                <button type="submit" class="w-full py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-2xl text-xs font-semibold tracking-normal shadow-lg shadow-primary-900/15 transition-all flex items-center justify-center gap-2">
                   Simpan Batasan
                 </button>
               </form>
@@ -238,11 +238,11 @@
       </div>
 
       <!-- Full Width Bottom Grid: Transaction Table with Order Breakdown -->
-      <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-slate-200/60 dark:border-gray-700/60 animate-fade-in-up">
+      <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-slate-200/60 dark:border-gray-700/60 animate-fade-in-up">
         <div class="flex justify-between items-center mb-6">
           <div>
-            <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest block">Mutasi Rekening Anak</span>
-            <h3 class="text-xl font-black text-gray-900 dark:text-white mt-1">Riwayat Transaksi</h3>
+            <span class="text-[10px] font-semibold text-slate-400 tracking-normal block">Mutasi Rekening Anak</span>
+            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mt-1">Riwayat Transaksi</h3>
           </div>
           <span class="px-4 py-1.5 bg-slate-50 dark:bg-gray-900 text-gray-500 dark:text-slate-400 rounded-xl text-xs font-bold border border-slate-100 dark:border-gray-800">
             {{ $transactions->total() }} Transaksi Terdaftar
@@ -252,7 +252,7 @@
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="border-b border-slate-100 dark:border-gray-700/80 text-[10px] font-black uppercase tracking-widest text-slate-400">
+              <tr class="border-b border-slate-100 dark:border-gray-700/80 text-[10px] font-semibold tracking-normal text-slate-400">
                 <th class="pb-4 pl-4">Tanggal & Waktu</th>
                 <th class="pb-4">No. Referensi</th>
                 <th class="pb-4">Deskripsi</th>
@@ -266,7 +266,7 @@
                 <tr class="hover:bg-slate-50/50 dark:hover:bg-gray-700/30 transition-all">
                   <!-- Date -->
                   <td class="py-4 pl-4">
-                    <p class="text-sm font-black text-gray-800 dark:text-slate-100">
+                    <p class="text-sm font-semibold text-gray-800 dark:text-slate-100">
                       {{ $transaction->created_at->translatedFormat('d M Y') }}
                     </p>
                     <p class="text-[11px] font-semibold text-gray-400 dark:text-slate-500">
@@ -309,26 +309,26 @@
                   <!-- Type -->
                   <td class="py-4">
                     @if($transaction->type === 'deposit')
-                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400 border border-emerald-200/50 dark:border-emerald-900/30">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold tracking-normal bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400 border border-emerald-200/50 dark:border-emerald-900/30">
                         SETORAN
                       </span>
                     @elseif($transaction->type === 'withdrawal')
-                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-amber-50 text-amber-700 dark:bg-amber-950/30 dark:text-amber-400 border border-amber-200/50 dark:border-amber-900/30">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold tracking-normal bg-amber-50 text-amber-700 dark:bg-amber-950/30 dark:text-amber-400 border border-amber-200/50 dark:border-amber-900/30">
                         PENARIKAN
                       </span>
                     @elseif($transaction->type === 'purchase')
-                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-indigo-50 text-indigo-700 dark:bg-indigo-950/30 dark:text-indigo-400 border border-indigo-200/50 dark:border-indigo-900/30">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold tracking-normal bg-primary-50 text-primary-700 dark:bg-primary-950/30 dark:text-primary-400 border border-primary-200/50 dark:border-primary-900/30">
                         BELANJA
                       </span>
                     @else
-                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-slate-50 text-slate-700 dark:bg-slate-900 dark:text-slate-400 border border-slate-200/50">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold tracking-normal bg-slate-50 text-slate-700 dark:bg-slate-900 dark:text-slate-400 border border-slate-200/50">
                         {{ strtoupper($transaction->type) }}
                       </span>
                     @endif
                   </td>
                   <!-- Amount -->
                   <td class="py-4 pr-4 text-right">
-                    <strong class="text-base font-black {{ $transaction->type === 'deposit' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }}">
+                    <strong class="text-base font-semibold {{ $transaction->type === 'deposit' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }}">
                       {{ $transaction->type === 'deposit' ? '+' : '-' }} Rp {{ number_format($transaction->amount, 0, ',', '.') }}
                     </strong>
                   </td>

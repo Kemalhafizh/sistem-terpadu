@@ -55,11 +55,11 @@
 
     <!-- Tombol Cetak & Navigasi (Tidak Ikut Dicetak) -->
     <div class="no-print mb-8 flex gap-3">
-        <a href="{{ route('library.index') }}" class="px-5 py-3 bg-white text-gray-800 rounded-2xl font-black text-xs hover:bg-gray-50 border border-gray-200 shadow-xs transition-all flex items-center gap-2">
+        <a href="{{ route('library.index') }}" class="px-5 py-3 bg-white text-gray-800 rounded-2xl font-semibold text-xs hover:bg-gray-50 border border-gray-200 shadow-xs transition-all flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
             Kembali ke Katalog
         </a>
-        <button onclick="window.print()" class="px-5 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-2xl font-black text-xs shadow-lg shadow-primary-200 transition-all flex items-center gap-2">
+        <button onclick="window.print()" class="px-5 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-2xl font-semibold text-xs shadow-lg shadow-primary-200 transition-all flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-3a2 2 0 00-2-2H9a2 2 0 00-2 2v3a2 2 0 002 2zm5-17V4a1 1 0 011-1h2a1 1 0 011 1v3"></path></svg>
             Cetak Kartu (Print)
         </button>
@@ -76,8 +76,8 @@
                     <img src="{{ asset('images/logo-kotak.png') }}" alt="{{ school_short_name() }}" class="w-full h-full object-contain">
                 </div>
                 <div>
-                    <h2 class="text-[9px] font-black text-gray-800 uppercase tracking-widest leading-none">{{ school_short_name() }}</h2>
-                    <p class="text-[7px] font-bold text-emerald-600 uppercase tracking-wider mt-0.5">KARTU ANGGOTA PERPUSTAKAAN</p>
+                    <h2 class="text-[9px] font-semibold text-gray-800 tracking-normal leading-none">{{ school_short_name() }}</h2>
+                    <p class="text-[7px] font-bold text-emerald-600 tracking-normal mt-0.5">KARTU ANGGOTA PERPUSTAKAAN</p>
                 </div>
             </div>
 
@@ -89,9 +89,9 @@
                 </div>
                 <!-- Biodata -->
                 <div class="flex-1 min-w-0">
-                    <h3 class="text-xs font-black text-gray-900 leading-tight truncate uppercase">{{ $student->user->name }}</h3>
-                    <div class="mt-2 space-y-0.5 text-[8px] font-bold text-gray-400 uppercase tracking-wider">
-                        <div>NIS &bull; <span class="text-gray-700 font-black">{{ $student->nis }}</span></div>
+                    <h3 class="text-xs font-semibold text-gray-900 leading-tight truncate uppercase">{{ $student->user->name }}</h3>
+                    <div class="mt-2 space-y-0.5 text-[8px] font-bold text-gray-400 tracking-normal">
+                        <div>NIS &bull; <span class="text-gray-700 font-semibold">{{ $student->nis }}</span></div>
                         <div>NISN &bull; <span class="text-gray-700">{{ $student->nisn }}</span></div>
                         <div>Kelas &bull; <span class="text-gray-700">{{ $student->classroom->name ?? '-' }}</span></div>
                     </div>
@@ -100,8 +100,8 @@
 
             <!-- Footer Kartu -->
             <div class="flex items-center justify-between border-t border-emerald-100/50 pt-2 z-10">
-                <span class="text-[6px] font-bold text-gray-400 uppercase tracking-widest">SISTEM INTEGRASI SEKOLAH</span>
-                <span class="text-[7px] font-black text-emerald-600 uppercase tracking-wider">SMART CARD</span>
+                <span class="text-[6px] font-bold text-gray-400 tracking-normal">SISTEM INTEGRASI SEKOLAH</span>
+                <span class="text-[7px] font-semibold text-emerald-600 tracking-normal">SMART CARD</span>
             </div>
         </div>
 
@@ -109,7 +109,7 @@
         <div class="card-container glass-card w-[350px] h-[220px] rounded-[1.5rem] shadow-xl border border-emerald-100 flex flex-col justify-between p-5 relative select-none">
             <!-- Header Aturan -->
             <div class="border-b border-emerald-100/50 pb-2 z-10">
-                <h4 class="text-[8px] font-black text-gray-800 uppercase tracking-widest leading-none">Ketentuan Anggota</h4>
+                <h4 class="text-[8px] font-semibold text-gray-800 tracking-normal leading-none">Ketentuan Anggota</h4>
             </div>
 
             <!-- Isi Aturan & Barcode/QR Code -->
@@ -125,14 +125,14 @@
                 <!-- QR Code (Kanan) -->
                 <div class="flex flex-col items-center justify-center pr-2">
                     <div id="qrcode" class="p-1.5 bg-white border border-gray-200 rounded-xl shadow-xs"></div>
-                    <div class="text-[7px] font-black text-gray-800 tracking-widest mt-1.5">{{ $student->nis }}</div>
+                    <div class="text-[7px] font-semibold text-gray-800 tracking-widest mt-1.5">{{ $student->nis }}</div>
                 </div>
             </div>
 
             <!-- Footer Ttd/Stempel -->
             <div class="flex items-center justify-between border-t border-emerald-100/50 pt-2 z-10">
-                <span class="text-[6px] font-bold text-gray-400 uppercase tracking-widest">Validitas Otomatis via QR</span>
-                <span class="text-[6px] font-black text-gray-400 uppercase tracking-widest">Kepala Perpustakaan</span>
+                <span class="text-[6px] font-bold text-gray-400 tracking-normal">Validitas Otomatis via QR</span>
+                <span class="text-[6px] font-semibold text-gray-400 tracking-normal">Kepala Perpustakaan</span>
             </div>
         </div>
 

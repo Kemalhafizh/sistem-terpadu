@@ -2,10 +2,10 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <div>
-                <h2 class="font-black text-2xl text-gray-800 leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
                     {{ __('Buat Notulensi Rapat Baru') }}
                 </h2>
-                <p class="text-xs text-gray-400 font-bold uppercase tracking-wider mt-1">Langkah Dokumentasi Hasil Rapat</p>
+                <p class="text-xs text-gray-400 font-bold tracking-normal mt-1">Langkah Dokumentasi Hasil Rapat</p>
             </div>
             <a href="{{ route('meeting-notes.index') }}" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl font-bold text-xs transition-all flex items-center gap-1">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
@@ -16,26 +16,26 @@
 
     <div class="py-12">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white rounded-[2.5rem] p-8 md:p-10 shadow-sm border border-gray-100">
+            <div class="bg-white rounded-[18px] p-8 md:p-10 shadow-sm border border-gray-100">
 
                 <form action="{{ route('meeting-notes.store') }}" method="POST" class="space-y-8">
                     @csrf
 
                     <!-- 1. Informasi Umum Rapat -->
                     <div class="space-y-6">
-                        <h4 class="text-sm font-black text-gray-800 uppercase tracking-widest flex items-center border-b border-gray-50 pb-2">
+                        <h4 class="text-sm font-semibold text-gray-800 tracking-normal flex items-center border-b border-gray-50 pb-2">
                             <span class="w-1.5 h-4 bg-primary-600 rounded-full mr-2"></span> 1. Informasi Umum
                         </h4>
                         
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div class="md:col-span-2">
-                                <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Judul Rapat <span class="text-red-500">*</span></label>
+                                <label class="block text-[10px] font-semibold text-gray-400 tracking-normal mb-1.5">Judul Rapat <span class="text-red-500">*</span></label>
                                 <input type="text" name="title" value="{{ old('title') }}" required placeholder="Contoh: Rapat Koordinasi Kurikulum Semester Genap" class="w-full text-xs font-bold rounded-xl border-gray-100 focus:border-primary-500 focus:ring-primary-500">
                                 @error('title') <p class="text-red-500 text-[10px] font-bold mt-1">{{ $message }}</p> @enderror
                             </div>
 
                             <div>
-                                <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Jenis Rapat <span class="text-red-500">*</span></label>
+                                <label class="block text-[10px] font-semibold text-gray-400 tracking-normal mb-1.5">Jenis Rapat <span class="text-red-500">*</span></label>
                                 <select name="type" required class="w-full text-xs font-bold rounded-xl border-gray-100 focus:border-primary-500 focus:ring-primary-500">
                                     <option value="" disabled selected>Pilih Jenis Rapat</option>
                                     @foreach($types as $type)
@@ -48,25 +48,25 @@
                             </div>
 
                             <div>
-                                <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Lokasi Rapat</label>
+                                <label class="block text-[10px] font-semibold text-gray-400 tracking-normal mb-1.5">Lokasi Rapat</label>
                                 <input type="text" name="location" value="{{ old('location') }}" placeholder="Contoh: Aula Utama / Zoom Meeting" class="w-full text-xs font-bold rounded-xl border-gray-100 focus:border-primary-500 focus:ring-primary-500">
                                 @error('location') <p class="text-red-500 text-[10px] font-bold mt-1">{{ $message }}</p> @enderror
                             </div>
 
                             <div>
-                                <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Tanggal Rapat <span class="text-red-500">*</span></label>
+                                <label class="block text-[10px] font-semibold text-gray-400 tracking-normal mb-1.5">Tanggal Rapat <span class="text-red-500">*</span></label>
                                 <input type="date" name="meeting_date" value="{{ old('meeting_date', date('Y-m-d')) }}" required class="w-full text-xs font-bold rounded-xl border-gray-100 focus:border-primary-500 focus:ring-primary-500">
                                 @error('meeting_date') <p class="text-red-500 text-[10px] font-bold mt-1">{{ $message }}</p> @enderror
                             </div>
 
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
-                                    <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Jam Mulai <span class="text-red-500">*</span></label>
+                                    <label class="block text-[10px] font-semibold text-gray-400 tracking-normal mb-1.5">Jam Mulai <span class="text-red-500">*</span></label>
                                     <input type="time" name="start_time" value="{{ old('start_time') }}" required class="w-full text-xs font-bold rounded-xl border-gray-100 focus:border-primary-500 focus:ring-primary-500">
                                     @error('start_time') <p class="text-red-500 text-[10px] font-bold mt-1">{{ $message }}</p> @enderror
                                 </div>
                                 <div>
-                                    <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Jam Selesai</label>
+                                    <label class="block text-[10px] font-semibold text-gray-400 tracking-normal mb-1.5">Jam Selesai</label>
                                     <input type="time" name="end_time" value="{{ old('end_time') }}" class="w-full text-xs font-bold rounded-xl border-gray-100 focus:border-primary-500 focus:ring-primary-500">
                                     @error('end_time') <p class="text-red-500 text-[10px] font-bold mt-1">{{ $message }}</p> @enderror
                                 </div>
@@ -76,12 +76,12 @@
 
                     <!-- 2. Peserta Rapat -->
                     <div class="space-y-4">
-                        <h4 class="text-sm font-black text-gray-800 uppercase tracking-widest flex items-center border-b border-gray-50 pb-2">
+                        <h4 class="text-sm font-semibold text-gray-800 tracking-normal flex items-center border-b border-gray-50 pb-2">
                             <span class="w-1.5 h-4 bg-primary-600 rounded-full mr-2"></span> 2. Peserta Hadir
                         </h4>
                         
                         <div>
-                            <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Pilih Anggota Staff / Guru yang Hadir</label>
+                            <label class="block text-[10px] font-semibold text-gray-400 tracking-normal mb-2">Pilih Anggota Staff / Guru yang Hadir</label>
                             
                             <!-- Search box for list filtering -->
                             <div x-data="{ 
@@ -111,14 +111,14 @@
 
                     <!-- 3. Konten Rapat (Agenda, Pembahasan, Keputusan) -->
                     <div class="space-y-6">
-                        <h4 class="text-sm font-black text-gray-800 uppercase tracking-widest flex items-center border-b border-gray-50 pb-2">
+                        <h4 class="text-sm font-semibold text-gray-800 tracking-normal flex items-center border-b border-gray-50 pb-2">
                             <span class="w-1.5 h-4 bg-primary-600 rounded-full mr-2"></span> 3. Hasil & Rangkuman Rapat
                         </h4>
                         
                         <div class="space-y-4">
                             <div>
                                 <div class="flex justify-between items-center mb-1.5">
-                                    <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest">Agenda Rapat</label>
+                                    <label class="block text-[10px] font-semibold text-gray-400 tracking-normal">Agenda Rapat</label>
                                     <span class="text-[9px] text-gray-400 font-bold italic">Mendukung format Markdown</span>
                                 </div>
                                 <textarea name="agenda" rows="4" placeholder="Gunakan bullet lists (* poin) untuk agenda..." class="w-full text-xs font-bold rounded-xl border-gray-100 focus:border-primary-500 focus:ring-primary-500"></textarea>
@@ -126,7 +126,7 @@
 
                             <div>
                                 <div class="flex justify-between items-center mb-1.5">
-                                    <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest">Pembahasan & Diskusi</label>
+                                    <label class="block text-[10px] font-semibold text-gray-400 tracking-normal">Pembahasan & Diskusi</label>
                                     <span class="text-[9px] text-gray-400 font-bold italic">Mendukung format Markdown</span>
                                 </div>
                                 <textarea name="discussion" rows="6" placeholder="Catat poin-poin diskusi utama di sini..." class="w-full text-xs font-bold rounded-xl border-gray-100 focus:border-primary-500 focus:ring-primary-500"></textarea>
@@ -134,7 +134,7 @@
 
                             <div>
                                 <div class="flex justify-between items-center mb-1.5">
-                                    <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest">Keputusan Rapat</label>
+                                    <label class="block text-[10px] font-semibold text-gray-400 tracking-normal">Keputusan Rapat</label>
                                     <span class="text-[9px] text-gray-400 font-bold italic">Mendukung format Markdown</span>
                                 </div>
                                 <textarea name="decisions" rows="4" placeholder="Tulis keputusan penting yang disepakati..." class="w-full text-xs font-bold rounded-xl border-gray-100 focus:border-primary-500 focus:ring-primary-500"></textarea>
@@ -145,10 +145,10 @@
                     <!-- 4. Action Items (Tindak Lanjut Rapat) -->
                     <div class="space-y-4" x-data="{ items: [] }">
                         <div class="flex justify-between items-center border-b border-gray-50 pb-2">
-                            <h4 class="text-sm font-black text-gray-800 uppercase tracking-widest flex items-center">
+                            <h4 class="text-sm font-semibold text-gray-800 tracking-normal flex items-center">
                                 <span class="w-1.5 h-4 bg-primary-600 rounded-full mr-2"></span> 4. Tindak Lanjut (Action Items)
                             </h4>
-                            <button type="button" @click="items.push({ task: '', pic: '', deadline: '{{ date('Y-m-d') }}' })" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded-lg font-bold text-[10px] uppercase transition-all flex items-center gap-1">
+                            <button type="button" @click="items.push({ task: '', pic: '', deadline: '{{ date('Y-m-d') }}' })" class="px-3 py-1.5 bg-primary-50 hover:bg-primary-100 text-primary-600 rounded-lg font-bold text-[10px] uppercase transition-all flex items-center gap-1">
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                                 Tambah Item
                             </button>
@@ -158,15 +158,15 @@
                             <template x-for="(item, index) in items" :key="index">
                                 <div class="p-4 rounded-2xl border border-gray-100 bg-gray-50/50 flex flex-col md:flex-row md:items-center gap-3 relative group">
                                     <div class="flex-1">
-                                        <label class="block text-[8px] font-black text-gray-400 uppercase tracking-wider mb-1">Tugas / Tindak Lanjut</label>
+                                        <label class="block text-[8px] font-semibold text-gray-400 tracking-normal mb-1">Tugas / Tindak Lanjut</label>
                                         <input type="text" :name="'action_items['+index+'][task]'" x-model="item.task" required placeholder="Contoh: Mengirimkan draf kurikulum" class="w-full text-[11px] font-bold rounded-lg border-gray-100 focus:border-primary-500 focus:ring-primary-500">
                                     </div>
                                     <div class="w-full md:w-48">
-                                        <label class="block text-[8px] font-black text-gray-400 uppercase tracking-wider mb-1">PIC (Penanggung Jawab)</label>
+                                        <label class="block text-[8px] font-semibold text-gray-400 tracking-normal mb-1">PIC (Penanggung Jawab)</label>
                                         <input type="text" :name="'action_items['+index+'][pic]'" x-model="item.pic" required placeholder="Nama Guru / Staf" class="w-full text-[11px] font-bold rounded-lg border-gray-100 focus:border-primary-500 focus:ring-primary-500">
                                     </div>
                                     <div class="w-full md:w-36">
-                                        <label class="block text-[8px] font-black text-gray-400 uppercase tracking-wider mb-1">Batas Waktu</label>
+                                        <label class="block text-[8px] font-semibold text-gray-400 tracking-normal mb-1">Batas Waktu</label>
                                         <input type="date" :name="'action_items['+index+'][deadline]'" x-model="item.deadline" required class="w-full text-[11px] font-bold rounded-lg border-gray-100 focus:border-primary-500 focus:ring-primary-500">
                                     </div>
                                     <div class="pt-4 md:pt-0">

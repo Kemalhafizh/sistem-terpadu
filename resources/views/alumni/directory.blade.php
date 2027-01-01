@@ -4,7 +4,7 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
                      Direktori & Jaringan Alumni
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -12,7 +12,7 @@
                 </p>
             </div>
             <div class="flex gap-2">
-                <a href="{{ route('alumni.network-map') }}" class="inline-flex items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl py-2 px-4 text-xs font-bold transition-all shadow-md">
+                <a href="{{ route('alumni.network-map') }}" class="inline-flex items-center justify-center bg-primary-600 hover:bg-primary-700 text-white rounded-xl py-2 px-4 text-xs font-bold transition-all shadow-md">
                      Lihat Peta Sebaran
                 </a>
                 @if(in_array(auth()->user()->role, ['waka_humas', 'admin', 'superadmin']))
@@ -26,14 +26,14 @@
 
     <div class="space-y-6">
         <!-- Pencarian & Filter Instan -->
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl">
             <form method="GET" action="{{ route('alumni.directory') }}" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
                 <div>
-                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Cari Nama/Instansi</label>
+                    <label class="block text-xs font-bold text-gray-400 tracking-normal mb-2">Cari Nama/Instansi</label>
                     <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama, universitas, profesi..." class="w-full bg-gray-50/50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-xs text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Tahun Angkatan</label>
+                    <label class="block text-xs font-bold text-gray-400 tracking-normal mb-2">Tahun Angkatan</label>
                     <select name="year" class="w-full bg-gray-50/50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-xs text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">Semua Angkatan</option>
                         @foreach($graduationYears as $yr)
@@ -42,7 +42,7 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Aktivitas</label>
+                    <label class="block text-xs font-bold text-gray-400 tracking-normal mb-2">Aktivitas</label>
                     <select name="activity" class="w-full bg-gray-50/50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-xs text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">Semua Aktivitas</option>
                         <option value="study" {{ request('activity') == 'study' ? 'selected' : '' }}>Kuliah</option>
@@ -65,11 +65,11 @@
         <!-- Grid Card Kartu Alumni -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             @forelse($alumni as $al)
-                <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden flex flex-col justify-between hover:-translate-y-1 transition-all">
+                <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden flex flex-col justify-between hover:-translate-y-1 transition-all">
                     <div class="p-6 space-y-4">
                         <!-- Initials & Badge -->
                         <div class="flex justify-between items-start">
-                            <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-black text-sm">
+                            <div class="w-12 h-12 rounded-2xl bg-primary-50 dark:bg-primary-950/20 text-primary-600 dark:text-primary-400 flex items-center justify-center font-semibold text-sm">
                                 {{ strtoupper(substr($al->student->name, 0, 2)) }}
                             </div>
                             
@@ -86,7 +86,7 @@
 
                         <!-- Name & Angkatan -->
                         <div>
-                            <h4 class="font-extrabold text-sm text-gray-800 dark:text-white line-clamp-1">{{ $al->student->name }}</h4>
+                            <h4 class="font-semibold text-sm text-gray-800 dark:text-white line-clamp-1">{{ $al->student->name }}</h4>
                             <p class="text-[10px] text-gray-400 mt-0.5">Lulusan Angkatan {{ $al->graduation_year }}</p>
                         </div>
 
@@ -115,7 +115,7 @@
         </div>
 
         @if($alumni->hasPages())
-            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-3xl p-4 border border-gray-200/50 dark:border-gray-700/50 shadow-xl">
+            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl p-4 border border-gray-200/50 dark:border-gray-700/50 shadow-xl">
                 {{ $alumni->links() }}
             </div>
         @endif

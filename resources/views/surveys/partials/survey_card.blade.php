@@ -1,15 +1,15 @@
-<div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-3xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group">
+<div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-2xl p-6 shadow-xl hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col justify-between group">
     <div>
         <div class="flex items-center justify-between mb-4">
-            <span class="px-2.5 py-1 text-[9px] font-black uppercase tracking-wider rounded-full border {{ $badgeColor }}">
+            <span class="px-2.5 py-1 text-[9px] font-semibold tracking-normal rounded-full border {{ $badgeColor }}">
                 {{ $survey->status }}
             </span>
-            <span class="px-2.5 py-1 text-[9px] font-black uppercase tracking-wider bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300 rounded-full">
+            <span class="px-2.5 py-1 text-[9px] font-semibold tracking-normal bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300 rounded-full">
                 {{ $survey->is_anonymous ? 'Anonim' : 'Identitas Terbuka' }}
             </span>
         </div>
 
-        <h3 class="text-lg font-black tracking-tight text-slate-800 dark:text-white mb-2 leading-tight group-hover:text-emerald-500 transition-colors">
+        <h3 class="text-lg font-semibold tracking-tight text-slate-800 dark:text-white mb-2 leading-tight group-hover:text-emerald-500 transition-colors">
             {{ $survey->title }}
         </h3>
         <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 line-clamp-2 mb-4">
@@ -20,7 +20,7 @@
         <div class="space-y-2 border-t border-b border-slate-100 dark:border-slate-700/50 py-3 mb-6">
             <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                 <span class="font-bold">Target Stakeholder:</span>
-                <span class="font-black text-slate-700 dark:text-slate-300">
+                <span class="font-semibold text-slate-700 dark:text-slate-300">
                     {{ $survey->target_role ? ucfirst($survey->target_role) : 'Semua' }}
                     @if($survey->classroom)
                         ({{ $survey->classroom->name }})
@@ -29,7 +29,7 @@
             </div>
             <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                 <span class="font-bold">Total Respons:</span>
-                <span class="font-black text-emerald-500">{{ $survey->responses()->count() }} Jawaban</span>
+                <span class="font-semibold text-emerald-500">{{ $survey->responses()->count() }} Jawaban</span>
             </div>
             @if($survey->start_date)
                 <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">

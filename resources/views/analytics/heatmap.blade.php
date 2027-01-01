@@ -44,7 +44,7 @@
     <div class="py-8">
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-6">
             @if ($heatmap['dates'] === [])
-                <div class="bg-white dark:bg-gray-800 rounded-3xl p-10 text-center border border-gray-100 dark:border-gray-700">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-10 text-center border border-gray-100 dark:border-gray-700">
                     <p class="text-lg font-bold text-gray-900 dark:text-white">Belum ada presensi harian yang tercatat</p>
                     <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">Heatmap akan terisi otomatis setelah wali kelas mengisi presensi harian.</p>
                     <a href="{{ route('attendances.index') }}" class="inline-flex mt-5 px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold">Buka Presensi</a>
@@ -52,34 +52,34 @@
             @else
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                     <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700">
-                        <p class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Hari sekolah</p>
-                        <p class="text-3xl font-black text-gray-900 dark:text-white mt-1">{{ $summary['school_days'] }}</p>
+                        <p class="text-xs font-bold text-gray-500 dark:text-gray-400 tracking-normal">Hari sekolah</p>
+                        <p class="text-3xl font-semibold text-gray-900 dark:text-white mt-1">{{ $summary['school_days'] }}</p>
                         <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{ $dateLabels[0] }} – {{ end($dateLabels) }}</p>
                     </div>
                     <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700">
-                        <p class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Rata-rata tidak hadir</p>
-                        <p class="text-3xl font-black mt-1 {{ $toneOf($summary['average_rate']) }}">{{ $summary['average_rate'] !== null ? number_format($summary['average_rate'], 1, ',', '.').'%' : '—' }}</p>
+                        <p class="text-xs font-bold text-gray-500 dark:text-gray-400 tracking-normal">Rata-rata tidak hadir</p>
+                        <p class="text-3xl font-semibold mt-1 {{ $toneOf($summary['average_rate']) }}">{{ $summary['average_rate'] !== null ? number_format($summary['average_rate'], 1, ',', '.').'%' : '—' }}</p>
                         <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">seluruh kelas</p>
                     </div>
                     <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700">
-                        <p class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Perlu perhatian</p>
+                        <p class="text-xs font-bold text-gray-500 dark:text-gray-400 tracking-normal">Perlu perhatian</p>
                         @if ($summary['worst'])
-                            <p class="text-xl font-black text-gray-900 dark:text-white mt-1 truncate">{{ $summary['worst']['name'] }}</p>
+                            <p class="text-xl font-semibold text-gray-900 dark:text-white mt-1 truncate">{{ $summary['worst']['name'] }}</p>
                             <p class="text-xs mt-1 font-bold {{ $toneOf($summary['worst']['rate']) }}">{{ number_format($summary['worst']['rate'], 1, ',', '.') }}% tidak hadir</p>
                         @else
-                            <p class="text-xl font-black text-gray-400 mt-1">—</p>
+                            <p class="text-xl font-semibold text-gray-400 mt-1">—</p>
                         @endif
                     </div>
                     <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700">
-                        <p class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Belum diabsen</p>
-                        <p class="text-3xl font-black mt-1 {{ $summary['missing_cells'] > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400' }}">{{ $summary['missing_cells'] }}</p>
+                        <p class="text-xs font-bold text-gray-500 dark:text-gray-400 tracking-normal">Belum diabsen</p>
+                        <p class="text-3xl font-semibold mt-1 {{ $summary['missing_cells'] > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400' }}">{{ $summary['missing_cells'] }}</p>
                         <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">kelas × hari tanpa presensi</p>
                     </div>
                 </div>
 
-                <div class="bg-white dark:bg-gray-800 rounded-3xl p-6 border border-gray-100 dark:border-gray-700">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700">
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
-                        <h3 class="text-lg font-black text-gray-900 dark:text-white">Heatmap kelas × hari</h3>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Heatmap kelas × hari</h3>
                         <ul class="flex flex-wrap gap-3 text-xs font-bold text-gray-600 dark:text-gray-300" aria-label="Keterangan warna">
                             <li class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>≤ 5%</li>
                             <li class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-500"></span>5–15%</li>
@@ -93,12 +93,12 @@
                     </div>
                 </div>
 
-                <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 overflow-hidden">
-                    <h3 class="px-6 pt-6 text-lg font-black text-gray-900 dark:text-white">Peringkat kelas</h3>
+                <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden">
+                    <h3 class="px-6 pt-6 text-lg font-semibold text-gray-900 dark:text-white">Peringkat kelas</h3>
                     <p class="px-6 text-sm text-gray-500 dark:text-gray-400">Diurutkan dari persentase tidak hadir tertinggi.</p>
                     <div class="overflow-x-auto mt-4">
                         <table class="w-full text-sm">
-                            <thead class="bg-gray-50 dark:bg-gray-900/50 text-left text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                            <thead class="bg-gray-50 dark:bg-gray-900/50 text-left text-xs tracking-normal text-gray-500 dark:text-gray-400">
                                 <tr>
                                     <th scope="col" class="px-6 py-3">Kelas</th>
                                     <th scope="col" class="px-6 py-3 text-right">Tidak hadir</th>

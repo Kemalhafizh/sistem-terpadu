@@ -10,7 +10,7 @@
 @section('content')
 <div class="w-full px-6">
     <!-- Breadcrumb -->
-    <nav class="flex mb-8 text-xs font-semibold uppercase tracking-wider text-slate-400" aria-label="Breadcrumb">
+    <nav class="flex mb-8 text-xs font-semibold tracking-normal text-slate-400" aria-label="Breadcrumb">
         <ol class="inline-flex items-center space-x-1 md:space-x-3">
             <li class="inline-flex items-center">
                 <a href="{{ route('home') }}" class="hover:text-primary-600">Beranda</a>
@@ -35,8 +35,8 @@
         <article class="lg:col-span-2 space-y-8 animate-fade-in-up">
             <!-- Header -->
             <header class="space-y-4">
-                <span class="px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-xs font-black uppercase tracking-wider">{{ $post->category }}</span>
-                <h1 class="text-3xl md:text-5xl font-black text-slate-900 leading-tight">{{ $post->title }}</h1>
+                <span class="px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-xs font-semibold tracking-normal">{{ $post->category }}</span>
+                <h1 class="text-3xl md:text-5xl font-semibold text-slate-900 leading-tight">{{ $post->title }}</h1>
                 
                 <div class="flex items-center space-x-6 text-sm text-slate-400 font-bold border-b border-slate-200/80 pb-6">
                     <div class="flex items-center space-x-2">
@@ -53,26 +53,26 @@
             </header>
 
             <!-- Cover Image -->
-            <div class="w-full h-[400px] rounded-[2.5rem] overflow-hidden shadow-md">
+            <div class="w-full h-[400px] rounded-[18px] overflow-hidden shadow-md">
                 @if($post->cover_image)
                     <img src="{{ asset('storage/' . $post->cover_image) }}" alt="{{ $post->title }}" class="w-full h-full object-cover">
                 @else
-                    <div class="w-full h-full bg-gradient-to-br from-primary-400 to-indigo-600 flex items-center justify-center text-white text-lg font-black">
+                    <div class="w-full h-full bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center text-white text-lg font-semibold">
                         {{ $post->title }}
                     </div>
                 @endif
             </div>
 
             <!-- Body -->
-            <div class="glass rounded-[2rem] p-8 md:p-12 shadow-sm border border-slate-200/80">
-                <div class="prose prose-slate max-w-none prose-headings:font-black prose-headings:tracking-tight prose-a:text-primary-600 hover:prose-a:text-primary-700 prose-img:rounded-3xl leading-relaxed text-slate-600 font-medium text-base">
+            <div class="glass rounded-[18px] p-8 md:p-12 shadow-sm border border-slate-200/80">
+                <div class="prose prose-slate max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-primary-600 hover:prose-a:text-primary-700 prose-img:rounded-2xl leading-relaxed text-slate-600 font-medium text-base">
                     {!! \App\Support\SafeHtmlSanitizer::clean($post->body) !!}
                 </div>
             </div>
 
             <!-- Sharing Buttons -->
             <div class="flex items-center space-x-4 border-t border-slate-200 pt-8">
-                <span class="text-xs font-black text-slate-400 uppercase tracking-widest">Bagikan:</span>
+                <span class="text-xs font-semibold text-slate-400 tracking-normal">Bagikan:</span>
                 <a href="https://api.whatsapp.com/send?text={{ urlencode($post->title . ' ' . request()->url()) }}" target="_blank" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-emerald-500/10">WhatsApp</a>
                 <a href="https://twitter.com/intent/tweet?text={{ urlencode($post->title) }}&url={{ urlencode(request()->url()) }}" target="_blank" class="px-4 py-2 bg-sky-500 hover:bg-sky-600 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-sky-500/10">Twitter</a>
                 <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(request()->url()) }}" target="_blank" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-blue-600/10">Facebook</a>
@@ -81,8 +81,8 @@
 
         <!-- Sidebar (Related Posts) -->
         <aside class="space-y-8 animate-fade-in-up delay-100">
-            <div class="glass rounded-[2rem] p-8 shadow-sm border border-slate-200/80">
-                <h3 class="text-lg font-black text-slate-900 mb-6 flex items-center">
+            <div class="glass rounded-[18px] p-8 shadow-sm border border-slate-200/80">
+                <h3 class="text-lg font-semibold text-slate-900 mb-6 flex items-center">
                     <span class="w-2.5 h-6 bg-primary-600 rounded-full mr-3 inline-block"></span>
                     Rekomendasi Berita
                 </h3>
@@ -94,13 +94,13 @@
                                     @if($related->cover_image)
                                         <img src="{{ asset('storage/' . $related->cover_image) }}" alt="{{ $related->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                     @else
-                                        <div class="w-full h-full bg-gradient-to-tr from-slate-200 to-slate-300 flex items-center justify-center text-[10px] font-black text-slate-500">
+                                        <div class="w-full h-full bg-gradient-to-tr from-slate-200 to-slate-300 flex items-center justify-center text-[10px] font-semibold text-slate-500">
                                             SA
                                         </div>
                                     @endif
                                 </div>
                                 <div class="space-y-1">
-                                    <span class="text-[9px] font-black text-primary-600 uppercase tracking-widest">{{ $related->category }}</span>
+                                    <span class="text-[9px] font-semibold text-primary-600 tracking-normal">{{ $related->category }}</span>
                                     <h4 class="text-sm font-bold text-slate-800 leading-snug group-hover:text-primary-600 transition-colors line-clamp-2">
                                         <a href="{{ route('public.post', $related->slug) }}">{{ $related->title }}</a>
                                     </h4>

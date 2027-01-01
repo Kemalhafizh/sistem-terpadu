@@ -8,9 +8,9 @@
         'pending' => ['Menunggu', 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200'],
     ];
 @endphp
-<div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 shadow-sm overflow-hidden">
+<div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm overflow-hidden">
     <div class="p-6 border-b border-gray-100 dark:border-gray-700">
-        <h3 class="text-base font-black text-gray-900 dark:text-white">{{ $title }}</h3>
+        <h3 class="text-base font-semibold text-gray-900 dark:text-white">{{ $title }}</h3>
     </div>
 
     <div class="overflow-x-auto">

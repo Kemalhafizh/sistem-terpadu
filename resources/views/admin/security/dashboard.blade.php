@@ -11,7 +11,7 @@
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <h2 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight flex items-center gap-3">
+                <h2 class="text-2xl font-semibold text-gray-900 dark:text-white tracking-tight flex items-center gap-3">
                     <span class="p-2 bg-rose-500/10 text-rose-600 dark:text-rose-400 rounded-2xl border border-rose-500/20">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
@@ -36,15 +36,15 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-6">
 
             <!-- System Lockdown Banner -->
-            <div class="rounded-3xl p-6 border shadow-lg relative overflow-hidden transition-all duration-500 {{ $isLockdown ? 'bg-gradient-to-r from-rose-950 via-rose-900 to-rose-950 border-rose-500/50 text-white' : 'bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 border-gray-800 text-white' }}">
+            <div class="rounded-2xl p-6 border shadow-lg relative overflow-hidden transition-all duration-500 {{ $isLockdown ? 'bg-gradient-to-r from-rose-950 via-rose-900 to-rose-950 border-rose-500/50 text-white' : 'bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 border-gray-800 text-white' }}">
                 <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div class="space-y-2 max-w-2xl">
                         <div class="flex items-center gap-3">
-                            <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest {{ $isLockdown ? 'bg-rose-500 text-white shadow-lg shadow-rose-500/50 animate-pulse' : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' }}">
+                            <span class="px-3 py-1 rounded-full text-[10px] font-semibold tracking-normal {{ $isLockdown ? 'bg-rose-500 text-white shadow-lg shadow-rose-500/50 animate-pulse' : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' }}">
                                 {{ $isLockdown ? 'LOCKDOWN SISTEM AKTIF' : 'Sistem Beroperasi Normal' }}
                             </span>
                         </div>
-                        <h3 class="text-2xl font-black tracking-tight">
+                        <h3 class="text-2xl font-semibold tracking-tight">
                             {{ $isLockdown ? 'SISTEM SISTA DALAM MODE LOCKDOWN DARURAT!' : 'Kontrol Pertahanan Darurat Intrusi (Intrusion Prevention)' }}
                         </h3>
                         <p class="text-xs text-gray-300 leading-relaxed">
@@ -55,7 +55,7 @@
                     </div>
 
                     <div>
-                        <button @click="lockdownModalOpen = true" class="px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-wider transition-all duration-300 shadow-xl flex items-center gap-3 {{ $isLockdown ? 'bg-white text-rose-700 hover:bg-rose-50 shadow-white/10' : 'bg-rose-600 hover:bg-rose-700 text-white shadow-rose-600/30 border border-rose-500/30' }}">
+                        <button @click="lockdownModalOpen = true" class="px-6 py-3.5 rounded-2xl font-semibold text-xs tracking-normal transition-all duration-300 shadow-xl flex items-center gap-3 {{ $isLockdown ? 'bg-white text-rose-700 hover:bg-rose-50 shadow-white/10' : 'bg-rose-600 hover:bg-rose-700 text-white shadow-rose-600/30 border border-rose-500/30' }}">
                             <svg class="w-5 h-5 animate-spin-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
                             </svg>
@@ -67,10 +67,10 @@
 
             <!-- Stats Overview Cards -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div class="bg-white dark:bg-gray-800 p-5 rounded-3xl border border-gray-200 dark:border-gray-700/80 shadow-sm flex items-center justify-between">
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200 dark:border-gray-700/80 shadow-sm flex items-center justify-between">
                     <div>
-                        <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Status Lockdown</span>
-                        <h4 class="text-xl font-black mt-1 {{ $isLockdown ? 'text-rose-500' : 'text-emerald-500' }}">
+                        <span class="text-xs font-bold text-gray-400 tracking-normal">Status Lockdown</span>
+                        <h4 class="text-xl font-semibold mt-1 {{ $isLockdown ? 'text-rose-500' : 'text-emerald-500' }}">
                             {{ $isLockdown ? 'AKTIF (SISTEM DIKUNCI)' : 'NON-AKTIF (NORMAL)' }}
                         </h4>
                     </div>
@@ -81,10 +81,10 @@
                     </div>
                 </div>
 
-                <div class="bg-white dark:bg-gray-800 p-5 rounded-3xl border border-gray-200 dark:border-gray-700/80 shadow-sm flex items-center justify-between">
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200 dark:border-gray-700/80 shadow-sm flex items-center justify-between">
                     <div>
-                        <span class="text-xs font-bold text-amber-500 uppercase tracking-wider">Ancaman Unresolved</span>
-                        <h4 class="text-2xl font-black text-gray-900 dark:text-white mt-1">{{ number_format($unresolvedCount) }} Event</h4>
+                        <span class="text-xs font-bold text-amber-500 tracking-normal">Ancaman Unresolved</span>
+                        <h4 class="text-2xl font-semibold text-gray-900 dark:text-white mt-1">{{ number_format($unresolvedCount) }} Event</h4>
                     </div>
                     <div class="p-3 bg-amber-500/10 text-amber-500 rounded-2xl">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -93,10 +93,10 @@
                     </div>
                 </div>
 
-                <div class="bg-white dark:bg-gray-800 p-5 rounded-3xl border border-gray-200 dark:border-gray-700/80 shadow-sm flex items-center justify-between">
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200 dark:border-gray-700/80 shadow-sm flex items-center justify-between">
                     <div>
-                        <span class="text-xs font-bold text-rose-500 uppercase tracking-wider">IP Terblokir</span>
-                        <h4 class="text-2xl font-black text-gray-900 dark:text-white mt-1">{{ number_format($blockedIpsCount) }} IP</h4>
+                        <span class="text-xs font-bold text-rose-500 tracking-normal">IP Terblokir</span>
+                        <h4 class="text-2xl font-semibold text-gray-900 dark:text-white mt-1">{{ number_format($blockedIpsCount) }} IP</h4>
                     </div>
                     <div class="p-3 bg-rose-500/10 text-rose-500 rounded-2xl">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -105,10 +105,10 @@
                     </div>
                 </div>
 
-                <div class="bg-white dark:bg-gray-800 p-5 rounded-3xl border border-gray-200 dark:border-gray-700/80 shadow-sm flex items-center justify-between">
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200 dark:border-gray-700/80 shadow-sm flex items-center justify-between">
                     <div>
-                        <span class="text-xs font-bold text-blue-500 uppercase tracking-wider">Log Hari Ini</span>
-                        <h4 class="text-2xl font-black text-gray-900 dark:text-white mt-1">{{ number_format($todayThreatsCount) }} Event</h4>
+                        <span class="text-xs font-bold text-blue-500 tracking-normal">Log Hari Ini</span>
+                        <h4 class="text-2xl font-semibold text-gray-900 dark:text-white mt-1">{{ number_format($todayThreatsCount) }} Event</h4>
                     </div>
                     <div class="p-3 bg-blue-500/10 text-blue-500 rounded-2xl">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -122,9 +122,9 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
                 <!-- Left: Recent Threat Logs Table -->
-                <div class="lg:col-span-7 bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700/80 shadow-sm p-6 space-y-4">
+                <div class="lg:col-span-7 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700/80 shadow-sm p-6 space-y-4">
                     <div class="flex items-center justify-between">
-                        <h3 class="text-sm font-black text-gray-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+                        <h3 class="text-sm font-semibold text-gray-900 dark:text-white tracking-normal flex items-center gap-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
                             Aktivitas Ancaman Keamanan Terkini
                         </h3>
@@ -153,7 +153,7 @@
                                             <span class="text-[10px] text-gray-400 truncate max-w-[180px] block">{{ $threat->user->name ?? 'Anonim / Guest' }}</span>
                                         </td>
                                         <td class="p-3">
-                                            <span class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider {{ $threat->severity_badge }}">
+                                            <span class="px-2 py-0.5 rounded-full text-[9px] font-semibold tracking-normal {{ $threat->severity_badge }}">
                                                 {{ $threat->severity }}
                                             </span>
                                         </td>
@@ -181,9 +181,9 @@
                 </div>
 
                 <!-- Right: Blocked IPs Panel -->
-                <div class="lg:col-span-5 bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700/80 shadow-sm p-6 space-y-4">
+                <div class="lg:col-span-5 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700/80 shadow-sm p-6 space-y-4">
                     <div class="flex items-center justify-between">
-                        <h3 class="text-sm font-black text-gray-900 dark:text-white uppercase tracking-wider">Daftar IP Address Terblokir</h3>
+                        <h3 class="text-sm font-semibold text-gray-900 dark:text-white tracking-normal">Daftar IP Address Terblokir</h3>
                         <button @click="blockIpModalOpen = true" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold text-[10px] uppercase transition-all shadow-md">
                             + Blokir IP Manual
                         </button>
@@ -223,13 +223,13 @@
 
                 <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
 
-                <div x-show="lockdownModalOpen" x-transition.scale class="inline-block align-bottom bg-gray-900 text-white rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border border-rose-500/40 p-6 space-y-6">
+                <div x-show="lockdownModalOpen" x-transition.scale class="inline-block align-bottom bg-gray-900 text-white rounded-2xl text-left overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.08)] transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border border-rose-500/40 p-6 space-y-6">
                     <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-500 border border-rose-500/30 flex items-center justify-center font-black text-2xl">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-500 border border-rose-500/30 flex items-center justify-center font-semibold text-2xl">
                             
                         </div>
                         <div>
-                            <h3 class="text-lg font-black text-white leading-tight">
+                            <h3 class="text-lg font-semibold text-white leading-tight">
                                 {{ $isLockdown ? 'Nonaktifkan System Lockdown?' : 'Konfirmasi Darurat System Lockdown' }}
                             </h3>
                             <p class="text-xs text-rose-400 mt-1 font-semibold">Tindakan ini memiliki dampak tinggi pada akses pengguna sistem SISTA.</p>
@@ -245,7 +245,7 @@
                     <form action="{{ route('admin.security.lockdown') }}" method="POST" class="flex items-center justify-end gap-3 pt-4 border-t border-gray-800">
                         @csrf
                         <button type="button" @click="lockdownModalOpen = false" class="px-4 py-2.5 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-xl text-xs font-bold">Batal</button>
-                        <button type="submit" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-lg shadow-rose-600/30">
+                        <button type="submit" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-semibold tracking-normal shadow-lg shadow-rose-600/30">
                             Ya, Eksekusi Sekarang
                         </button>
                     </form>
@@ -260,8 +260,8 @@
 
                 <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
 
-                <div x-show="blockIpModalOpen" x-transition.scale class="inline-block align-bottom bg-white dark:bg-gray-800 rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-md sm:w-full border border-gray-200 dark:border-gray-700 p-6 space-y-4">
-                    <h3 class="text-base font-black text-gray-900 dark:text-white">Blokir IP Address Manual</h3>
+                <div x-show="blockIpModalOpen" x-transition.scale class="inline-block align-bottom bg-white dark:bg-gray-800 rounded-2xl text-left overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.08)] transform transition-all sm:my-8 sm:align-middle sm:max-w-md sm:w-full border border-gray-200 dark:border-gray-700 p-6 space-y-4">
+                    <h3 class="text-base font-semibold text-gray-900 dark:text-white">Blokir IP Address Manual</h3>
                     
                     <form action="{{ route('admin.security.block-ip') }}" method="POST" class="space-y-4">
                         @csrf

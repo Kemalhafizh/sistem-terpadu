@@ -6,11 +6,11 @@
     </x-slot>
 
     <div class="py-6 sm:py-12 max-w-4xl mx-auto px-4">
-        <div class="bg-white dark:bg-slate-800 rounded-[2.5rem] p-6 sm:p-10 shadow-xl border border-gray-100 dark:border-slate-700 relative overflow-hidden group">
+        <div class="bg-white dark:bg-slate-800 rounded-[18px] p-6 sm:p-10 shadow-xl border border-gray-100 dark:border-slate-700 relative overflow-hidden group">
 
             <div class="relative z-10 text-center space-y-6">
                 <!-- App Icon -->
-                <div class="mx-auto w-24 h-24 sm:w-28 sm:h-28 bg-emerald-600 dark:bg-emerald-700 rounded-3xl shadow-xl shadow-emerald-900/20 flex items-center justify-center text-white transform hover:scale-105 transition-transform duration-300">
+                <div class="mx-auto w-24 h-24 sm:w-28 sm:h-28 bg-emerald-600 dark:bg-emerald-700 rounded-2xl shadow-xl shadow-emerald-900/20 flex items-center justify-center text-white transform hover:scale-105 transition-transform duration-300">
                     <svg class="w-12 h-12 sm:w-16 sm:h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l9-5-9-5-9 5 9 5z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
@@ -18,8 +18,8 @@
                 </div>
 
                 <div class="space-y-2">
-                    <h3 class="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tight">E-Learning Sulaone</h3>
-                    <p class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 tracking-wider uppercase">SISTA • {{ school_short_name() }}</p>
+                    <h3 class="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-white tracking-tight">E-Learning Sulaone</h3>
+                    <p class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 tracking-normal">SISTA • {{ school_short_name() }}</p>
                 </div>
 
                 <p class="text-sm sm:text-base text-gray-600 dark:text-slate-300 max-w-lg mx-auto leading-relaxed">
@@ -48,17 +48,17 @@
                 <div id="install-actions" class="space-y-6 max-w-md mx-auto pt-4">
                     <!-- Standard Android/Chrome Prompt Button -->
                     <button id="btn-install-pwa" class="hidden w-full px-6 py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-sm font-bold shadow-lg shadow-emerald-900/20 transform hover:-translate-y-0.5 transition-all duration-150 flex items-center justify-center space-x-2">
-                        <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                         </svg>
                         <span>Pasang Aplikasi Secara Instan</span>
                     </button>
 
                     <!-- iOS Guide Card -->
-                    <div id="ios-guide" class="hidden bg-slate-50 dark:bg-slate-900 border border-gray-100 dark:border-slate-800 p-6 rounded-3xl text-left space-y-4 shadow-inner">
+                    <div id="ios-guide" class="hidden bg-slate-50 dark:bg-slate-900 border border-gray-100 dark:border-slate-800 p-6 rounded-2xl text-left space-y-4 shadow-inner">
                         <div class="flex items-center space-x-2 text-amber-500">
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"></path></svg>
-                            <span class="text-xs font-extrabold uppercase tracking-wider">Petunjuk Khusus Perangkat iOS (iPhone/iPad)</span>
+                            <span class="text-xs font-semibold tracking-normal">Petunjuk Khusus Perangkat iOS (iPhone/iPad)</span>
                         </div>
                         <p class="text-xs text-gray-500 dark:text-slate-400">Safari di iOS tidak mendukung tombol instalasi otomatis, silakan pasang secara manual dengan cara berikut:</p>
                         <ol class="space-y-3 text-xs text-gray-700 dark:text-slate-300 font-medium">
@@ -78,7 +78,7 @@
                     </div>
 
                     <!-- General Info Guide (Fallback) -->
-                    <div id="general-info" class="bg-gray-50 dark:bg-slate-900 border border-gray-100 dark:border-slate-800 p-5 rounded-3xl text-left space-y-2">
+                    <div id="general-info" class="bg-gray-50 dark:bg-slate-900 border border-gray-100 dark:border-slate-800 p-5 rounded-2xl text-left space-y-2">
                         <div class="flex items-center space-x-2 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                             <span>Mengapa Menggunakan PWA?</span>

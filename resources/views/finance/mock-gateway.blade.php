@@ -11,32 +11,32 @@
     </style>
 </head>
 <body class="bg-gray-100/50 flex items-center justify-center min-h-screen p-4">
-    <div class="bg-white w-full max-w-md rounded-[2.5rem] shadow-2xl overflow-hidden border border-gray-100 flex flex-col h-[600px] relative">
+    <div class="bg-white w-full max-w-md rounded-[18px] shadow-[0_12px_32px_rgba(0,0,0,0.08)] overflow-hidden border border-gray-100 flex flex-col h-[600px] relative">
         <!-- Header -->
         <div class="bg-primary-600 p-6 text-white text-center relative">
             <div class="absolute top-4 left-6 flex items-center">
                 <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse mr-2"></div>
-                <span class="text-[10px] font-bold uppercase tracking-widest opacity-80">Secure Session Active</span>
+                <span class="text-[10px] font-bold tracking-normal opacity-80">Secure Session Active</span>
             </div>
-            <h1 class="text-xl font-black mt-2 tracking-tight">Sulaone Payment Simulator</h1>
+            <h1 class="text-xl font-semibold mt-2 tracking-tight">Sulaone Payment Simulator</h1>
             <p class="text-[10px] uppercase font-bold opacity-60 tracking-widest mt-1">{{ school_short_name() }} • SISTA</p>
         </div>
 
         <!-- Order Summary -->
         <div class="p-6 bg-gray-50 border-b border-gray-100 flex justify-between items-center">
             <div>
-                <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Jumlah Tagihan</p>
-                <p class="text-2xl font-black text-gray-800 tracking-tighter">Rp {{ number_format($billing->remaining_balance, 0, ',', '.') }}</p>
+                <p class="text-[10px] font-semibold text-gray-400 tracking-normal">Jumlah Tagihan</p>
+                <p class="text-2xl font-semibold text-gray-800 tracking-tighter">Rp {{ number_format($billing->remaining_balance, 0, ',', '.') }}</p>
             </div>
             <div class="text-right">
-                <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Invoice</p>
+                <p class="text-[10px] font-semibold text-gray-400 tracking-normal">Invoice</p>
                 <p class="text-sm font-bold text-gray-600">{{ $billing->snap_token }}</p>
             </div>
         </div>
 
         <!-- Payment Methods -->
         <div class="flex-1 overflow-y-auto p-6 space-y-4">
-            <p class="text-xs font-black text-gray-400 uppercase tracking-widest mb-2">Pilih Metode Pembayaran</p>
+            <p class="text-xs font-semibold text-gray-400 tracking-normal mb-2">Pilih Metode Pembayaran</p>
             
             <!-- Method Item -->
             <div class="p-4 border border-gray-100 rounded-2xl flex items-center justify-between hover:border-primary-500 hover:bg-primary-50 cursor-pointer transition-all group active:scale-95">
@@ -68,17 +68,17 @@
         <div class="p-6 border-t border-gray-100 bg-white space-y-3">
              <form id="payForm" action="{{ route('finance.mock-callback', $billing->id) }}" method="POST">
                 @csrf
-                <button type="submit" class="w-full bg-primary-600 text-white py-4 rounded-2xl font-black text-sm shadow-xl shadow-primary-900/20 hover:scale-[1.02] active:scale-95 transition-all">
+                <button type="submit" class="w-full bg-primary-600 text-white py-4 rounded-2xl font-semibold text-sm shadow-xl shadow-primary-900/20 hover:scale-[1.02] active:scale-95 transition-all">
                     SIMULASI PEMBAYARAN BERHASIL
                 </button>
              </form>
-             <p class="text-[10px] text-gray-400 text-center uppercase tracking-widest font-bold">Tombol ini mensimulasikan Webhook dari Bank</p>
+             <p class="text-[10px] text-gray-400 text-center tracking-normal font-bold">Tombol ini mensimulasikan Webhook dari Bank</p>
         </div>
 
         <!-- Loading Overlay Concept -->
         <div id="loading" class="hidden absolute inset-0 bg-white/90 backdrop-blur-sm z-20 flex flex-col items-center justify-center p-10 text-center">
              <div class="w-12 h-12 border-4 border-primary-600 border-t-transparent rounded-full animate-spin mb-6"></div>
-             <p class="font-black text-gray-800 text-lg uppercase tracking-tight">Memproses Transaksi...</p>
+             <p class="font-semibold text-gray-800 text-lg uppercase tracking-tight">Memproses Transaksi...</p>
              <p class="text-xs text-gray-400 mt-2">Mohon tunggu sebentar, kami sedang menghubungkan Anda ke sistem perbankan aman.</p>
         </div>
     </div>

@@ -14,20 +14,20 @@
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             
             <!-- Main Detail Card -->
-            <div class="bg-white dark:bg-slate-800 rounded-[2.5rem] p-6 sm:p-10 shadow-sm border border-gray-100 dark:border-slate-700 space-y-6 relative overflow-hidden group">
+            <div class="bg-white dark:bg-slate-800 rounded-[18px] p-6 sm:p-10 shadow-sm border border-gray-100 dark:border-slate-700 space-y-6 relative overflow-hidden group">
                 
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="space-y-1">
-                        <span class="inline-flex px-2 py-0.5 bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 rounded text-[10px] font-black uppercase tracking-wider">
+                        <span class="inline-flex px-2 py-0.5 bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 rounded text-[10px] font-semibold tracking-normal">
                             {{ $elearningAssignment->elearningClass->name }}
                         </span>
-                        <h3 class="text-xl sm:text-2xl font-black text-gray-900 dark:text-white tracking-tight leading-tight">
+                        <h3 class="text-xl sm:text-2xl font-semibold text-gray-900 dark:text-white tracking-tight leading-tight">
                             {{ $elearningAssignment->title }}
                         </h3>
                     </div>
                     
                     @if($elearningAssignment->is_secure_mode)
-                        <div class="inline-flex items-center px-4 py-2 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400 rounded-2xl text-xs font-black uppercase tracking-widest border border-red-100 dark:border-red-900/30">
+                        <div class="inline-flex items-center px-4 py-2 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400 rounded-2xl text-xs font-semibold tracking-normal border border-red-100 dark:border-red-900/30">
                             <svg class="w-4 h-4 mr-1.5 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                             Sistem Lock-down Aktif
                         </div>
@@ -35,8 +35,8 @@
                 </div>
 
                 <!-- Assignment description box -->
-                <div class="p-6 bg-gray-50 dark:bg-slate-900/50 rounded-3xl border border-gray-100 dark:border-slate-800/80">
-                    <h4 class="text-xs font-black text-gray-400 uppercase tracking-widest mb-3">Soal / Instruksi Pengerjaan</h4>
+                <div class="p-6 bg-gray-50 dark:bg-slate-900/50 rounded-2xl border border-gray-100 dark:border-slate-800/80">
+                    <h4 class="text-xs font-semibold text-gray-400 tracking-normal mb-3">Soal / Instruksi Pengerjaan</h4>
                     <p class="text-xs sm:text-sm text-gray-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">{{ $elearningAssignment->description }}</p>
                 </div>
 
@@ -61,7 +61,7 @@
 
             <!-- SUBMISSION / ACTION CORNER -->
             <div class="space-y-6">
-                <h4 class="text-base font-extrabold text-gray-900 dark:text-white flex items-center">
+                <h4 class="text-base font-semibold text-gray-900 dark:text-white flex items-center">
                     <span class="w-8 h-8 bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-lg flex items-center justify-center mr-3">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </span>
@@ -71,13 +71,13 @@
                 @if($submission)
                     @if($submission->status === 'locked_cheated')
                         <!-- Lock Cheated Status Warning Card -->
-                        <div class="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/50 p-6 sm:p-8 rounded-[2.5rem] space-y-4 shadow-sm relative overflow-hidden">
+                        <div class="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/50 p-6 sm:p-8 rounded-[18px] space-y-4 shadow-sm relative overflow-hidden">
                             <div class="flex items-start space-x-4">
                                 <div class="flex-shrink-0 w-12 h-12 bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-200 rounded-2xl flex items-center justify-center">
-                                    <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                                 </div>
                                 <div class="space-y-1">
-                                    <h4 class="text-lg font-black text-red-800 dark:text-red-400">Lembar Ujian Anda Terkunci</h4>
+                                    <h4 class="text-lg font-semibold text-red-800 dark:text-red-400">Lembar Ujian Anda Terkunci</h4>
                                     <p class="text-xs text-red-700 dark:text-red-300 font-medium">Sistem mendeteksi upaya keluar layar atau pindah aplikasi sebanyak <strong class="text-sm">{{ $submission->violation_count }} kali</strong> selama ujian berlangsung.</p>
                                 </div>
                             </div>
@@ -87,41 +87,41 @@
                         </div>
                     @elseif($submission->status === 'graded')
                         <!-- Graded Status Card -->
-                        <div class="bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/50 p-6 sm:p-8 rounded-[2.5rem] grid grid-cols-1 md:grid-cols-3 gap-6 shadow-sm">
+                        <div class="bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/50 p-6 sm:p-8 rounded-[18px] grid grid-cols-1 md:grid-cols-3 gap-6 shadow-sm">
                             <div class="md:col-span-2 space-y-4">
                                 <div class="flex items-center space-x-3 text-emerald-800 dark:text-emerald-400">
                                     <div class="w-10 h-10 bg-emerald-100 dark:bg-emerald-900 text-emerald-600 rounded-xl flex items-center justify-center">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                     </div>
                                     <div>
-                                        <h4 class="text-base font-black">Tugas Telah Dinilai</h4>
-                                        <p class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest">Dikumpulkan pada {{ \Carbon\Carbon::parse($submission->submitted_at)->format('d M Y, H:i') }}</p>
+                                        <h4 class="text-base font-semibold">Tugas Telah Dinilai</h4>
+                                        <p class="text-[10px] font-bold text-emerald-600 tracking-normal">Dikumpulkan pada {{ \Carbon\Carbon::parse($submission->submitted_at)->format('d M Y, H:i') }}</p>
                                     </div>
                                 </div>
                                 
                                 @if($submission->feedback)
                                     <div class="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800">
-                                        <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest block mb-1">Feedback Guru</span>
+                                        <span class="text-[9px] font-semibold text-gray-400 tracking-normal block mb-1">Feedback Guru</span>
                                         <p class="text-xs text-gray-600 dark:text-slate-300 leading-relaxed italic">"{{ $submission->feedback }}"</p>
                                     </div>
                                 @endif
                             </div>
 
-                            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-emerald-100 dark:border-slate-800 p-6 flex flex-col items-center justify-center text-center shadow-inner">
-                                <span class="text-[10px] font-black text-gray-400 uppercase tracking-wider mb-2">Nilai Akhir</span>
-                                <span class="text-5xl font-black text-emerald-600 dark:text-emerald-400">{{ $submission->score }}</span>
+                            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 p-6 flex flex-col items-center justify-center text-center shadow-inner">
+                                <span class="text-[10px] font-semibold text-gray-400 tracking-normal mb-2">Nilai Akhir</span>
+                                <span class="text-5xl font-semibold text-emerald-600 dark:text-emerald-400">{{ $submission->score }}</span>
                                 <span class="text-[9px] font-bold text-gray-400 mt-2">KKM Mapel: {{ $elearningAssignment->elearningClass->subject?->kkm ?? 75 }}</span>
                             </div>
                         </div>
                     @else
                         <!-- Submitted but not graded -->
-                        <div class="bg-white dark:bg-slate-800 rounded-3xl border border-gray-100 dark:border-slate-700 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-slate-700 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div class="flex items-center space-x-3">
                                 <div class="w-10 h-10 bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 rounded-xl flex items-center justify-center">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                 </div>
                                 <div>
-                                    <h5 class="text-sm font-extrabold text-gray-900 dark:text-white leading-tight">Tugas Berhasil Dikumpulkan</h5>
+                                    <h5 class="text-sm font-semibold text-gray-900 dark:text-white leading-tight">Tugas Berhasil Dikumpulkan</h5>
                                     <p class="text-[10px] font-bold text-gray-400 uppercase">Menunggu penilaian dan koreksi dari guru pengajar.</p>
                                 </div>
                             </div>
@@ -136,20 +136,20 @@
                 @else
                     <!-- Not submitted yet -->
                     @if($elearningAssignment->isOverdue() && !$elearningAssignment->allow_late)
-                        <div class="bg-gray-100 dark:bg-slate-900 border border-gray-200 dark:border-slate-800 p-6 rounded-3xl text-center text-gray-500">
+                        <div class="bg-gray-100 dark:bg-slate-900 border border-gray-200 dark:border-slate-800 p-6 rounded-2xl text-center text-gray-500">
                             <p class="text-xs font-bold">Batas pengumpulan tugas telah berakhir. Tugas ini tidak mengizinkan pengumpulan terlambat.</p>
                         </div>
                     @else
                         <!-- Form Submission -->
                         @if($elearningAssignment->is_secure_mode)
                             <!-- SECURE MODE INSTRUCTIONS -->
-                            <div class="bg-slate-900 text-white rounded-[2.5rem] p-6 sm:p-10 shadow-xl space-y-6 relative overflow-hidden">
+                            <div class="bg-slate-900 text-white rounded-[18px] p-6 sm:p-10 shadow-xl space-y-6 relative overflow-hidden">
 
                                 <div class="space-y-2 text-center">
-                                    <div class="w-16 h-16 bg-red-600 rounded-3xl mx-auto flex items-center justify-center text-white shadow-lg shadow-red-950/50">
+                                    <div class="w-16 h-16 bg-red-600 rounded-2xl mx-auto flex items-center justify-center text-white shadow-lg shadow-red-950/50">
                                         <svg class="w-8 h-8 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                                     </div>
-                                    <h4 class="text-lg font-black tracking-tight text-red-500 uppercase">Ujian / Tugas Menggunakan Mode Aman Ujian</h4>
+                                    <h4 class="text-lg font-semibold tracking-tight text-red-500 uppercase">Ujian / Tugas Menggunakan Mode Aman Ujian</h4>
                                     <p class="text-xs text-gray-300 max-w-md mx-auto">Untuk menjaga integritas akademik, pengerjaan kuis ini diawasi dengan sistem pengetatan seluler PWA.</p>
                                 </div>
 
@@ -162,21 +162,21 @@
                                         <li>Layar browser akan dikunci penuh dalam mode <strong class="text-white">Fullscreen</strong>.</li>
                                         <li>Dilarang keras menyalin teks, menekan tombol kembali, membuka tab baru, atau meminimize aplikasi.</li>
                                         <li>Setiap aksi meninggalkan halaman / meminimize app dicatat sebagai pelanggaran.</li>
-                                        <li>Toleransi kesalahan pemindahan layar dibatasi maksimal <strong class="text-white font-extrabold">{{ $elearningAssignment->max_violations }} kali</strong> sebelum lembar ujian dikunci mati.</li>
+                                        <li>Toleransi kesalahan pemindahan layar dibatasi maksimal <strong class="text-white font-semibold">{{ $elearningAssignment->max_violations }} kali</strong> sebelum lembar ujian dikunci mati.</li>
                                     </ul>
                                 </div>
 
                                 <div class="text-center pt-2">
-                                    <a href="{{ route('elearning.assignment.secure', $elearningAssignment->uuid) }}" class="inline-flex px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-sm font-extrabold shadow-lg shadow-emerald-950/20 transform hover:-translate-y-0.5 transition-all">
+                                    <a href="{{ route('elearning.assignment.secure', $elearningAssignment->uuid) }}" class="inline-flex px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-sm font-semibold shadow-lg shadow-emerald-950/20 transform hover:-translate-y-0.5 transition-all">
                                         Mulai Ujian Mode Aman (Lock-down)
                                     </a>
                                 </div>
                             </div>
                         @else
                             <!-- STANDARD UPLOAD FORM -->
-                            <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border border-gray-100 dark:border-slate-700 shadow-sm space-y-4">
+                            <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-8 border border-gray-100 dark:border-slate-700 shadow-sm space-y-4">
                                 <div class="space-y-1">
-                                    <h4 class="text-base font-extrabold text-gray-900 dark:text-white">Kumpulkan Lembar Jawaban</h4>
+                                    <h4 class="text-base font-semibold text-gray-900 dark:text-white">Kumpulkan Lembar Jawaban</h4>
                                     <p class="text-xs text-gray-500 dark:text-slate-400">Silakan unggah foto lembar jawaban Anda (JPEG/PNG) atau dokumen berkas PDF hasil pengerjaan.</p>
                                 </div>
                                 
@@ -194,7 +194,7 @@
                                         <input type="file" name="file" accept=".pdf,image/*" required class="w-full text-xs text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100">
                                     </div>
                                     <div class="pt-2">
-                                        <button type="submit" class="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold shadow-md transition-all">
+                                        <button type="submit" class="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold shadow-md transition-all">
                                             Kumpulkan Jawaban Secara Aman
                                         </button>
                                     </div>

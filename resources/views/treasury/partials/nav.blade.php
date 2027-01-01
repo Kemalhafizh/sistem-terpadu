@@ -10,6 +10,6 @@
 <nav class="mb-6 flex flex-wrap gap-2 text-sm">
     @foreach($treasuryLinks as $route => [$label, $pattern])
         <a href="{{ route($route) }}"
-           class="px-3 py-1.5 rounded-full font-bold {{ request()->routeIs($pattern) ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300 hover:bg-gray-200' }}">{{ $label }}</a>
+           class="px-3 py-1.5 rounded-full font-bold {{ request()->routeIs($pattern) ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300 hover:bg-gray-200' }}">{{ $label }}</a>
     @endforeach
 </nav>

@@ -19,9 +19,9 @@
     <div class="text-center max-w-3xl mx-auto mb-16 animate-fade-in-up">
         <div class="inline-flex items-center px-5 py-2 rounded-full bg-gradient-to-r from-primary-50 to-emerald-50 border border-primary-200/60 mb-6">
             <svg class="w-4 h-4 text-primary-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-            <span class="text-[10px] font-black text-primary-700 uppercase tracking-[0.2em]">Tim Kami</span>
+            <span class="text-[10px] font-semibold text-primary-700 uppercase tracking-[0.2em]">Tim Kami</span>
         </div>
-        <h2 class="text-4xl md:text-5xl font-black text-slate-900 tracking-tight mb-6">Direktori Guru & Tenaga Kependidikan</h2>
+        <h2 class="text-4xl md:text-5xl font-semibold text-slate-900 tracking-tight mb-6">Direktori Guru & Tenaga Kependidikan</h2>
         <p class="text-slate-500 text-lg font-medium leading-relaxed">Para pendidik dan tenaga kependidikan yang berdedikasi dalam membentuk generasi unggul di {{ school_name() }}.</p>
     </div>
 
@@ -40,7 +40,7 @@
         $roleColors = [
             'kepala_sekolah' => 'from-amber-500 to-yellow-500 text-white',
             'waka_kesiswaan' => 'from-primary-500 to-emerald-500 text-white',
-            'waka_kurikulum' => 'from-blue-500 to-indigo-500 text-white',
+            'waka_kurikulum' => 'from-blue-500 to-primary-500 text-white',
             'waka_sarpras' => 'from-violet-500 to-purple-500 text-white',
             'waka_humas' => 'from-rose-500 to-pink-500 text-white',
             'bk' => 'from-cyan-500 to-teal-500 text-white',
@@ -50,7 +50,7 @@
 
         $avatarGradients = [
             'from-primary-400 to-emerald-500',
-            'from-blue-400 to-indigo-500',
+            'from-blue-400 to-primary-500',
             'from-violet-400 to-purple-500',
             'from-rose-400 to-pink-500',
             'from-amber-400 to-orange-500',
@@ -70,12 +70,12 @@
                     $roleLabel = $roleLabels[$roleKey] ?? ucfirst(str_replace('_', ' ', $roleKey));
                     $roleColor = $roleColors[$roleKey] ?? 'from-slate-100 to-slate-200 text-slate-700';
                 @endphp
-                <div class="glass rounded-[2rem] p-8 border border-slate-200/60 shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300 text-center group animate-fade-in-up" style="animation-delay: {{ ($index % 12) * 80 }}ms;">
+                <div class="glass rounded-[18px] p-8 border border-slate-200/60 shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300 text-center group animate-fade-in-up" style="animation-delay: {{ ($index % 12) * 80 }}ms;">
 
                     {{-- Avatar --}}
                     <div class="relative mx-auto mb-6 w-24 h-24">
                         <div class="w-24 h-24 rounded-full bg-gradient-to-br {{ $gradient }} flex items-center justify-center ring-4 ring-white shadow-lg group-hover:ring-primary-100 transition-all">
-                            <span class="text-white font-black text-2xl tracking-tight select-none">
+                            <span class="text-white font-semibold text-2xl tracking-tight select-none">
                                 {{ strtoupper(substr($member->name, 0, 1)) }}
                             </span>
                         </div>
@@ -86,10 +86,10 @@
                     </div>
 
                     {{-- Name --}}
-                    <h3 class="font-black text-slate-900 text-base mb-2 leading-snug">{{ $member->name }}</h3>
+                    <h3 class="font-semibold text-slate-900 text-base mb-2 leading-snug">{{ $member->name }}</h3>
 
                     {{-- Role Badge --}}
-                    <span class="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r {{ $roleColor }} text-[10px] font-black uppercase tracking-widest shadow-sm">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r {{ $roleColor }} text-[10px] font-semibold tracking-normal shadow-sm">
                         {{ $roleLabel }}
                     </span>
 
@@ -103,7 +103,7 @@
     @else
         {{-- Empty State --}}
         <div class="max-w-2xl mx-auto animate-fade-in-up">
-            <div class="glass rounded-[2.5rem] p-16 text-center border border-slate-200/80">
+            <div class="glass rounded-[18px] p-16 text-center border border-slate-200/80">
                 <div class="w-20 h-20 mx-auto mb-6 rounded-[1.5rem] bg-gradient-to-br from-primary-50 to-emerald-50 border border-primary-200/40 flex items-center justify-center">
                     <svg class="w-10 h-10 text-primary-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                 </div>

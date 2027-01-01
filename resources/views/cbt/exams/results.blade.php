@@ -17,28 +17,28 @@
         {{-- Stats KPI --}}
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm">
-                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Rata-rata Nilai</p>
-                <h3 class="text-3xl font-black text-slate-800 dark:text-white mt-1">{{ $stats['average'] }}</h3>
+                <p class="text-[10px] font-bold text-slate-400 tracking-normal">Rata-rata Nilai</p>
+                <h3 class="text-3xl font-semibold text-slate-800 dark:text-white mt-1">{{ $stats['average'] }}</h3>
                 <p class="text-[10px] text-slate-400 mt-1">dari {{ $stats['total_students'] }} peserta</p>
             </div>
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm">
-                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Nilai Tertinggi</p>
-                <h3 class="text-3xl font-black text-emerald-600 dark:text-emerald-400 mt-1">{{ $stats['highest'] }}</h3>
+                <p class="text-[10px] font-bold text-slate-400 tracking-normal">Nilai Tertinggi</p>
+                <h3 class="text-3xl font-semibold text-emerald-600 dark:text-emerald-400 mt-1">{{ $stats['highest'] }}</h3>
             </div>
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm">
-                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Nilai Terendah</p>
-                <h3 class="text-3xl font-black text-rose-600 dark:text-rose-400 mt-1">{{ $stats['lowest'] }}</h3>
+                <p class="text-[10px] font-bold text-slate-400 tracking-normal">Nilai Terendah</p>
+                <h3 class="text-3xl font-semibold text-rose-600 dark:text-rose-400 mt-1">{{ $stats['lowest'] }}</h3>
             </div>
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm">
-                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Tingkat Kelulusan</p>
-                <h3 class="text-3xl font-black mt-1 {{ $stats['pass_rate'] >= 70 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400' }}">{{ $stats['pass_rate'] }}%</h3>
+                <p class="text-[10px] font-bold text-slate-400 tracking-normal">Tingkat Kelulusan</p>
+                <h3 class="text-3xl font-semibold mt-1 {{ $stats['pass_rate'] >= 70 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400' }}">{{ $stats['pass_rate'] }}%</h3>
                 <p class="text-[10px] text-slate-400 mt-1">{{ $stats['passed_count'] }} lulus (KKM {{ $exam->passing_score }})</p>
             </div>
         </div>
 
         {{-- Score Distribution Visual --}}
         <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm">
-            <h4 class="text-sm font-black text-slate-800 dark:text-white mb-4">Distribusi Nilai</h4>
+            <h4 class="text-sm font-semibold text-slate-800 dark:text-white mb-4">Distribusi Nilai</h4>
             @php
                 $ranges = ['0-20' => 0, '21-40' => 0, '41-60' => 0, '61-80' => 0, '81-100' => 0];
                 $allAttempts = $attempts instanceof \Illuminate\Pagination\LengthAwarePaginator ? $attempts->items() : $attempts;
@@ -59,7 +59,7 @@
                         <span class="w-16 text-xs font-bold text-slate-500 dark:text-slate-400 text-right shrink-0">{{ $range }}</span>
                         <div class="flex-1 h-6 bg-slate-100 dark:bg-slate-800 rounded-lg overflow-hidden">
                             <div class="{{ $barColors[$range] }} h-full rounded-lg transition-all duration-500 flex items-center justify-end pr-2" style="width: {{ ($count / $maxCount) * 100 }}%; min-width: {{ $count > 0 ? '2rem' : '0' }}">
-                                @if($count > 0)<span class="text-[10px] font-black text-white">{{ $count }}</span>@endif
+                                @if($count > 0)<span class="text-[10px] font-semibold text-white">{{ $count }}</span>@endif
                             </div>
                         </div>
                     </div>
@@ -68,11 +68,11 @@
         </div>
 
         {{-- Results Table --}}
-        <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800 rounded-3xl shadow-sm overflow-hidden">
+        <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse min-w-[800px]">
                     <thead>
-                        <tr class="bg-slate-50/60 dark:bg-slate-950/40 border-b border-gray-100 dark:border-slate-800/80 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                        <tr class="bg-slate-50/60 dark:bg-slate-950/40 border-b border-gray-100 dark:border-slate-800/80 text-[10px] font-semibold tracking-normal text-slate-400">
                             <th class="px-6 py-4">#</th>
                             <th class="px-6 py-4">Nama Siswa</th>
                             <th class="px-6 py-4">NIS</th>
@@ -92,14 +92,14 @@
                                 <td class="px-6 py-4 font-bold text-slate-900 dark:text-white">{{ $a->student?->user?->name ?? 'Siswa' }}</td>
                                 <td class="px-6 py-4">{{ $a->student?->nis ?? '-' }}</td>
                                 <td class="px-6 py-4 text-center">
-                                    <span class="font-black text-lg {{ ($a->score ?? 0) >= $exam->passing_score ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }}">{{ $a->score ?? '-' }}</span>
+                                    <span class="font-semibold text-lg {{ ($a->score ?? 0) >= $exam->passing_score ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }}">{{ $a->score ?? '-' }}</span>
                                 </td>
                                 <td class="px-6 py-4 text-center text-emerald-600 font-bold">{{ $a->correct_count }}</td>
                                 <td class="px-6 py-4 text-center text-rose-600 font-bold">{{ $a->wrong_count }}</td>
                                 <td class="px-6 py-4 text-center text-slate-400 font-bold">{{ $a->unanswered_count }}</td>
                                 <td class="px-6 py-4 text-center">
                                     @if($a->violation_count > 0)
-                                        <span class="px-2 py-1 rounded-lg text-[10px] font-black border {{ $a->violation_count >= $exam->max_violations ? 'bg-red-500/15 text-red-600 border-red-500/30 animate-pulse' : 'bg-amber-500/10 text-amber-600 border-amber-500/20' }}">{{ $a->violation_count }}x</span>
+                                        <span class="px-2 py-1 rounded-lg text-[10px] font-semibold border {{ $a->violation_count >= $exam->max_violations ? 'bg-red-500/15 text-red-600 border-red-500/30 animate-pulse' : 'bg-amber-500/10 text-amber-600 border-amber-500/20' }}">{{ $a->violation_count }}x</span>
                                     @else
                                         <span class="text-emerald-500 text-[10px] font-bold">Bersih</span>
                                     @endif
@@ -115,7 +115,7 @@
                                             default => 'bg-slate-500/10 text-slate-600 border-slate-500/20'
                                         };
                                     @endphp
-                                    <span class="px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border {{ $sColor }}">{{ str_replace('_', ' ', $a->status) }}</span>
+                                    <span class="px-2 py-1 rounded-lg text-[10px] font-semibold tracking-normal border {{ $sColor }}">{{ str_replace('_', ' ', $a->status) }}</span>
                                 </td>
                                 <td class="px-6 py-4 text-slate-400">{{ $a->submitted_at?->format('H:i, d M') ?? '-' }}</td>
                             </tr>

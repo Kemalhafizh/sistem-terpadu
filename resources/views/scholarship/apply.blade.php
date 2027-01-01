@@ -2,9 +2,9 @@
 
 @section('content')
 <div class="max-w-3xl mx-auto space-y-6">
-    <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm">
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm">
         @if(isset($program))
-        <h1 class="text-xl font-black text-gray-900 dark:text-white mb-1">Pendaftaran Beasiswa: {{ $program->name }}</h1>
+        <h1 class="text-xl font-semibold text-gray-900 dark:text-white mb-1">Pendaftaran Beasiswa: {{ $program->name }}</h1>
         <p class="text-xs text-gray-500 mb-6">Besaran Bantuan: <strong class="text-emerald-600">Rp {{ number_format($program->amount_per_student, 0, ',', '.') }}</strong></p>
 
         <form action="{{ route('financial.scholarships.submit_application', $program->id) }}" method="POST" class="space-y-4">
@@ -31,11 +31,11 @@
 
             <div class="pt-4 flex justify-end gap-2">
                 <a href="{{ route('financial.scholarships.programs') }}" class="px-4 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-bold text-xs">Batal</a>
-                <button type="submit" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs shadow-md">Kirim Permohonan Beasiswa</button>
+                <button type="submit" class="px-6 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-xl font-bold text-xs shadow-md">Kirim Permohonan Beasiswa</button>
             </div>
         </form>
         @else
-        <h1 class="text-xl font-black text-gray-900 dark:text-white mb-2">Buat Program Beasiswa Baru</h1>
+        <h1 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Buat Program Beasiswa Baru</h1>
         <p class="text-xs text-gray-500 mb-6">Formulir pembukaan kuota beasiswa pemerintah, yayasan, atau corporate</p>
 
         <form action="{{ route('financial.scholarships.store_program') }}" method="POST" class="space-y-4">
@@ -95,7 +95,7 @@
 
             <div class="pt-4 flex justify-end gap-2">
                 <a href="{{ route('financial.scholarships.programs') }}" class="px-4 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-bold text-xs">Batal</a>
-                <button type="submit" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs shadow-md">Simpan Program Beasiswa</button>
+                <button type="submit" class="px-6 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-xl font-bold text-xs shadow-md">Simpan Program Beasiswa</button>
             </div>
         </form>
         @endif

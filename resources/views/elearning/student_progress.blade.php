@@ -22,13 +22,13 @@
             </div>
 
             <!-- Student Profile Summary -->
-            <div class="bg-white dark:bg-slate-800 rounded-[2rem] p-6 sm:p-8 border border-gray-100 dark:border-slate-700 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="bg-white dark:bg-slate-800 rounded-[18px] p-6 sm:p-8 border border-gray-100 dark:border-slate-700 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div class="flex items-center space-x-4">
-                    <div class="w-12 h-12 bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400 rounded-2xl flex items-center justify-center font-black text-lg uppercase shrink-0">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400 rounded-2xl flex items-center justify-center font-semibold text-lg uppercase shrink-0">
                         {{ substr($student->user?->name ?? 'S', 0, 1) }}
                     </div>
                     <div class="space-y-1">
-                        <h3 class="text-base sm:text-lg font-extrabold text-gray-900 dark:text-white leading-tight">{{ $student->user?->name }}</h3>
+                        <h3 class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white leading-tight">{{ $student->user?->name }}</h3>
                         <p class="text-xs text-gray-400 dark:text-slate-500 font-bold">
                             NIS: {{ $student->nis }} <span class="mx-1.5">|</span> Kelas Fisik: {{ $student->classroom?->name }}
                         </p>
@@ -39,12 +39,12 @@
                 <div class="space-y-2 max-w-xs w-full">
                     <div class="flex justify-between text-xs font-bold text-gray-700 dark:text-slate-300">
                         <span>Ketuntasan Belajar</span>
-                        <span class="text-emerald-600 dark:text-emerald-400 font-extrabold">{{ $progressData['completion_percentage'] }}%</span>
+                        <span class="text-emerald-600 dark:text-emerald-400 font-semibold">{{ $progressData['completion_percentage'] }}%</span>
                     </div>
                     <div class="w-full h-2 bg-gray-100 dark:bg-slate-900 rounded-full overflow-hidden">
                         <div class="h-full bg-emerald-500 rounded-full" style="width: {{ $progressData['completion_percentage'] }}%"></div>
                     </div>
-                    <div class="flex justify-between text-[9px] text-gray-400 font-bold uppercase tracking-wider">
+                    <div class="flex justify-between text-[9px] text-gray-400 font-bold tracking-normal">
                         <span>{{ $progressData['read_materials'] }} / {{ $progressData['total_materials'] }} Materi</span>
                         <span>{{ $progressData['submitted_assignments'] }} / {{ $progressData['total_assignments'] }} Tugas</span>
                     </div>
@@ -55,8 +55,8 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 
                 <!-- Materials Checklist Column -->
-                <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-gray-100 dark:border-slate-700 shadow-sm space-y-4">
-                    <h4 class="text-sm font-black text-gray-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-gray-100 dark:border-slate-700 shadow-sm space-y-4">
+                    <h4 class="text-sm font-semibold text-gray-900 dark:text-white tracking-normal flex items-center gap-2">
                         <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                         <span>Checklist Materi Pembelajaran</span>
                     </h4>
@@ -84,9 +84,9 @@
                                     </div>
                                     <div>
                                         @if($item['is_viewed'])
-                                            <span class="px-2.5 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-lg text-[9px] font-black uppercase tracking-wider border border-emerald-500/20">Selesai</span>
+                                            <span class="px-2.5 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-lg text-[9px] font-semibold tracking-normal border border-emerald-500/20">Selesai</span>
                                         @else
-                                            <span class="px-2.5 py-1 bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-lg text-[9px] font-black uppercase tracking-wider border border-amber-500/20">Belum</span>
+                                            <span class="px-2.5 py-1 bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-lg text-[9px] font-semibold tracking-normal border border-amber-500/20">Belum</span>
                                         @endif
                                     </div>
                                 </div>
@@ -96,8 +96,8 @@
                 </div>
 
                 <!-- Assignments Checklist Column -->
-                <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-gray-100 dark:border-slate-700 shadow-sm space-y-4">
-                    <h4 class="text-sm font-black text-gray-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-gray-100 dark:border-slate-700 shadow-sm space-y-4">
+                    <h4 class="text-sm font-semibold text-gray-900 dark:text-white tracking-normal flex items-center gap-2">
                         <svg class="w-5 h-5 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
                         <span>Checklist Tugas & Ujian</span>
                     </h4>
@@ -122,9 +122,9 @@
                                         </div>
                                         <div>
                                             @if($item['is_submitted'])
-                                                <span class="px-2.5 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-lg text-[9px] font-black uppercase tracking-wider border border-emerald-500/20">Diserahkan</span>
+                                                <span class="px-2.5 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-lg text-[9px] font-semibold tracking-normal border border-emerald-500/20">Diserahkan</span>
                                             @else
-                                                <span class="px-2.5 py-1 bg-red-500/10 text-red-600 dark:text-red-400 rounded-lg text-[9px] font-black uppercase tracking-wider border border-red-500/20">Belum</span>
+                                                <span class="px-2.5 py-1 bg-red-500/10 text-red-600 dark:text-red-400 rounded-lg text-[9px] font-semibold tracking-normal border border-red-500/20">Belum</span>
                                             @endif
                                         </div>
                                     </div>
@@ -138,7 +138,7 @@
                                             <div class="flex justify-between">
                                                 <span>Nilai:</span>
                                                 @if(!is_null($item['score']))
-                                                    <span class="text-emerald-600 dark:text-emerald-400 font-extrabold text-xs">{{ $item['score'] }}</span>
+                                                    <span class="text-emerald-600 dark:text-emerald-400 font-semibold text-xs">{{ $item['score'] }}</span>
                                                 @else
                                                     <span class="text-slate-400 font-bold">Belum Dinilai</span>
                                                 @endif

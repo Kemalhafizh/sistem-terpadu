@@ -2,17 +2,17 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-                <span class="text-[10px] font-black text-primary-600 dark:text-primary-400 uppercase tracking-widest bg-primary-50 dark:bg-primary-950/30 px-3 py-1 rounded-full border border-primary-200/50 dark:border-primary-800/30">
+                <span class="text-[10px] font-semibold text-primary-600 dark:text-primary-400 tracking-normal bg-primary-50 dark:bg-primary-950/30 px-3 py-1 rounded-full border border-primary-200/50 dark:border-primary-800/30">
                     Sistem Tabungan Wadiah
                 </span>
-                <h2 class="font-black text-3xl text-gray-900 dark:text-white leading-tight tracking-tight mt-2">
+                <h2 class="font-semibold text-3xl text-gray-900 dark:text-white leading-tight tracking-tight mt-2">
                     Dompet Digital <span class="text-primary-600 dark:text-primary-400">Wadiah</span>
                 </h2>
                 <p class="text-sm font-semibold text-gray-500 dark:text-gray-400 mt-1">Layanan transaksi cashless siswa {{ school_name() }}</p>
             </div>
             
             <div class="flex items-center gap-3">
-                <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-black uppercase tracking-wider {{ $account->is_active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/20 dark:text-emerald-400 dark:border-emerald-900/30' : 'bg-rose-50 text-rose-700 border border-rose-200/80 dark:bg-rose-950/20 dark:text-rose-400 dark:border-rose-900/30' }}">
+                <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-semibold tracking-normal {{ $account->is_active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/20 dark:text-emerald-400 dark:border-emerald-900/30' : 'bg-rose-50 text-rose-700 border border-rose-200/80 dark:bg-rose-950/20 dark:text-rose-400 dark:border-rose-900/30' }}">
                     <span class="w-2 h-2 rounded-full {{ $account->is_active ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500' }}"></span>
                     {{ $account->is_active ? 'Akun Aktif' : 'Nonaktif' }}
                 </span>
@@ -36,15 +36,15 @@
                 <!-- Left Grid: Wallet Card (lg:col-span-7) -->
                 <div class="lg:col-span-7 space-y-8">
                     <!-- Card Design -->
-                    <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 rounded-[2.5rem] p-8 md:p-10 shadow-2xl text-white relative overflow-hidden group border border-white/10">
+                    <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-primary-950 rounded-[18px] p-8 md:p-10 shadow-[0_12px_32px_rgba(0,0,0,0.08)] text-white relative overflow-hidden group border border-white/10">
                         <div class="relative z-10 flex flex-col justify-between h-full min-h-[300px]">
                             <!-- Card Header -->
                             <div class="flex justify-between items-start">
                                 <div>
-                                    <span class="text-[10px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">
+                                    <span class="text-[10px] font-semibold tracking-normal text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">
                                         Wadiah E-Wallet
                                     </span>
-                                    <h3 class="text-xs font-semibold text-slate-400 mt-3 uppercase tracking-wider">Nomor Rekening</h3>
+                                    <h3 class="text-xs font-semibold text-slate-400 mt-3 tracking-normal">Nomor Rekening</h3>
                                     <p class="text-xl font-mono font-bold tracking-widest text-slate-100 mt-1">
                                         {{ implode(' ', str_split($account->account_number, 4)) }}
                                     </p>
@@ -58,8 +58,8 @@
                             
                             <!-- Card Body: Balance -->
                             <div class="my-8">
-                                <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Saldo Wadiah</span>
-                                <h2 class="text-5xl md:text-6xl font-black tracking-tight text-white mt-1 flex items-baseline gap-1">
+                                <span class="text-[10px] font-semibold tracking-normal text-slate-400">Saldo Wadiah</span>
+                                <h2 class="text-5xl md:text-6xl font-semibold tracking-tight text-white mt-1 flex items-baseline gap-1">
                                     <span class="text-2xl font-bold text-slate-400">Rp</span>
                                     <span>{{ number_format($account->balance, 0, ',', '.') }}</span>
                                 </h2>
@@ -68,8 +68,8 @@
                             <!-- Card Footer: Student Info and Spending Limits -->
                             <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs">
                                 <div>
-                                    <span class="text-[9px] font-black text-slate-400 uppercase tracking-wider block">Pemegang Kartu</span>
-                                    <strong class="text-sm font-black text-white uppercase tracking-wide block mt-0.5">
+                                    <span class="text-[9px] font-semibold text-slate-400 tracking-normal block">Pemegang Kartu</span>
+                                    <strong class="text-sm font-semibold text-white uppercase tracking-wide block mt-0.5">
                                         {{ $account->student->user->name }}
                                     </strong>
                                     <span class="text-[10px] text-slate-400">NIS: {{ $account->student->nis }}</span>
@@ -77,18 +77,18 @@
                                 
                                 <div class="bg-white/5 border border-white/10 p-3 rounded-2xl backdrop-blur-sm flex gap-4">
                                     <div>
-                                        <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest block">Limit Jajan Harian</span>
+                                        <span class="text-[8px] font-semibold text-slate-400 tracking-normal block">Limit Jajan Harian</span>
                                         <strong class="text-white font-bold block mt-0.5">
                                             @if($account->daily_spending_limit > 0)
                                                 Rp {{ number_format($account->daily_spending_limit, 0, ',', '.') }}
                                             @else
-                                                <span class="text-emerald-400 font-black">UNLIMITED</span>
+                                                <span class="text-emerald-400 font-semibold">UNLIMITED</span>
                                             @endif
                                         </strong>
                                     </div>
                                     @if($account->daily_spending_limit > 0)
                                         <div class="border-l border-white/10 pl-4">
-                                            <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest block">Sisa Limit Hari Ini</span>
+                                            <span class="text-[8px] font-semibold text-slate-400 tracking-normal block">Sisa Limit Hari Ini</span>
                                             <strong class="text-emerald-400 font-bold block mt-0.5">
                                                 Rp {{ number_format($account->remaining_daily_limit, 0, ',', '.') }}
                                             </strong>
@@ -102,7 +102,7 @@
 
                 <!-- Right Grid: Interactive QR Card (lg:col-span-5) -->
                 <div class="lg:col-span-5">
-                    <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-xl border border-slate-100 dark:border-gray-700/60 relative overflow-hidden h-full flex flex-col justify-between"
+                    <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-xl border border-slate-100 dark:border-gray-700/60 relative overflow-hidden h-full flex flex-col justify-between"
                          x-data="{
                              revealed: false,
                              nis: '{{ $account->student->nis }}',
@@ -140,14 +140,14 @@
                         
                         <!-- Header -->
                         <div class="mb-6">
-                            <span class="text-[10px] font-black text-primary-600 dark:text-primary-400 uppercase tracking-widest block">Metode Pembayaran</span>
-                            <h3 class="text-xl font-black text-gray-900 dark:text-white mt-1">QR Code Pembayaran Cashless</h3>
+                            <span class="text-[10px] font-semibold text-primary-600 dark:text-primary-400 tracking-normal block">Metode Pembayaran</span>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mt-1">QR Code Pembayaran Cashless</h3>
                             <p class="text-xs text-gray-400 dark:text-gray-400 mt-1">Tunjukkan kode QR ini ke kasir kantin untuk membayar secara cashless</p>
                         </div>
                         
                         <!-- QR Container -->
                         <div class="flex-1 flex flex-col items-center justify-center my-6">
-                            <div class="relative w-64 h-64 bg-slate-50 dark:bg-gray-900/50 rounded-3xl p-4 border border-dashed border-slate-200 dark:border-gray-700/80 flex items-center justify-center overflow-hidden shadow-inner group">
+                            <div class="relative w-64 h-64 bg-slate-50 dark:bg-gray-900/50 rounded-2xl p-4 border border-dashed border-slate-200 dark:border-gray-700/80 flex items-center justify-center overflow-hidden shadow-inner group">
                                 
                                 <!-- Decorative Corners -->
                                 <div class="absolute top-2 left-2 w-6 h-6 border-t-4 border-l-4 border-primary-500 rounded-tl-lg"></div>
@@ -164,10 +164,10 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
                                         </svg>
                                     </div>
-                                    <h4 class="text-sm font-black text-gray-800 dark:text-slate-100 uppercase tracking-wide">QR Code Terkunci</h4>
+                                    <h4 class="text-sm font-semibold text-gray-800 dark:text-slate-100 uppercase tracking-wide">QR Code Terkunci</h4>
                                     <p class="text-[11px] text-gray-500 mt-2 font-semibold">Ketuk tombol di bawah untuk menampilkan kode QR transaksi aman Anda</p>
                                     
-                                    <button @click="revealQR()" class="mt-4 px-6 py-2.5 bg-primary-600 hover:bg-primary-700 text-white text-xs font-black uppercase tracking-wider rounded-xl shadow-md transition-all">
+                                    <button @click="revealQR()" class="mt-4 px-6 py-2.5 bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold tracking-normal rounded-xl shadow-md transition-all">
                                         Tampilkan QR Code
                                     </button>
                                 </div>
@@ -183,10 +183,10 @@
                         <!-- Footer Actions -->
                         <div class="mt-4 border-t border-slate-100 dark:border-gray-700/60 pt-4 text-center" x-show="revealed" x-cloak>
                             <div class="flex items-center justify-between mb-4">
-                                <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Pembaruan Otomatis</span>
+                                <span class="text-[10px] font-semibold tracking-normal text-slate-400">Pembaruan Otomatis</span>
                                 <span class="text-xs font-bold text-primary-600 dark:text-primary-400" x-text="`dalam ${secondsLeft} detik`"></span>
                             </div>
-                            <button @click="refreshQR()" class="w-full py-3 bg-slate-100 hover:bg-slate-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-white rounded-2xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                            <button @click="refreshQR()" class="w-full py-3 bg-slate-100 hover:bg-slate-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-white rounded-2xl text-xs font-semibold tracking-normal transition-all flex items-center justify-center gap-2">
                                 <svg class="w-4 h-4 animate-spin-slow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 7.89M9 11l3-3m0 0l3 3m-3-3v12"></path>
                                 </svg>
@@ -199,11 +199,11 @@
             </div>
 
             <!-- Full Width Bottom Grid: Recent Transactions -->
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-slate-200/60 dark:border-gray-700/60">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-slate-200/60 dark:border-gray-700/60">
                 <div class="flex justify-between items-center mb-6">
                     <div>
-                        <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest block">Mutasi Rekening</span>
-                        <h3 class="text-xl font-black text-gray-900 dark:text-white mt-1">Transaksi Terakhir</h3>
+                        <span class="text-[10px] font-semibold text-slate-400 tracking-normal block">Mutasi Rekening</span>
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mt-1">Transaksi Terakhir</h3>
                     </div>
                     <span class="px-4 py-1.5 bg-slate-50 dark:bg-gray-900 text-gray-500 dark:text-slate-400 rounded-xl text-xs font-bold border border-slate-100 dark:border-gray-800">
                         {{ count($transactions) }} Transaksi Terbaru
@@ -213,7 +213,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="border-b border-slate-100 dark:border-gray-700/80 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                            <tr class="border-b border-slate-100 dark:border-gray-700/80 text-[10px] font-semibold tracking-normal text-slate-400">
                                 <th class="pb-4 pl-4">Tanggal & Waktu</th>
                                 <th class="pb-4">No. Referensi</th>
                                 <th class="pb-4">Deskripsi</th>
@@ -226,7 +226,7 @@
                                 <tr class="hover:bg-slate-50/50 dark:hover:bg-gray-700/30 transition-all">
                                     <!-- Date -->
                                     <td class="py-4 pl-4">
-                                        <p class="text-sm font-black text-gray-800 dark:text-slate-100">
+                                        <p class="text-sm font-semibold text-gray-800 dark:text-slate-100">
                                             {{ $transaction->created_at->translatedFormat('d M Y') }}
                                         </p>
                                         <p class="text-[11px] font-semibold text-gray-400 dark:text-slate-500">
@@ -246,29 +246,29 @@
                                     <!-- Type -->
                                     <td class="py-4">
                                         @if($transaction->type === 'deposit')
-                                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400 border border-emerald-200/50 dark:border-emerald-900/30">
+                                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold tracking-normal bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400 border border-emerald-200/50 dark:border-emerald-900/30">
                                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                                 SETORAN
                                             </span>
                                         @elseif($transaction->type === 'withdrawal')
-                                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-amber-50 text-amber-700 dark:bg-amber-950/30 dark:text-amber-400 border border-amber-200/50 dark:border-amber-900/30">
+                                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold tracking-normal bg-amber-50 text-amber-700 dark:bg-amber-950/30 dark:text-amber-400 border border-amber-200/50 dark:border-amber-900/30">
                                                 <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                                                 PENARIKAN
                                             </span>
                                         @elseif($transaction->type === 'purchase')
-                                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-indigo-50 text-indigo-700 dark:bg-indigo-950/30 dark:text-indigo-400 border border-indigo-200/50 dark:border-indigo-900/30">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold tracking-normal bg-primary-50 text-primary-700 dark:bg-primary-950/30 dark:text-primary-400 border border-primary-200/50 dark:border-primary-900/30">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-primary-500"></span>
                                                 PEMBELIAN
                                             </span>
                                         @else
-                                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-slate-50 text-slate-700 dark:bg-slate-900 dark:text-slate-400 border border-slate-200/50">
+                                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold tracking-normal bg-slate-50 text-slate-700 dark:bg-slate-900 dark:text-slate-400 border border-slate-200/50">
                                                 {{ strtoupper($transaction->type) }}
                                             </span>
                                         @endif
                                     </td>
                                     <!-- Amount -->
                                     <td class="py-4 pr-4 text-right">
-                                        <strong class="text-base font-black {{ $transaction->type === 'deposit' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }}">
+                                        <strong class="text-base font-semibold {{ $transaction->type === 'deposit' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }}">
                                             {{ $transaction->type === 'deposit' ? '+' : '-' }} Rp {{ number_format($transaction->amount, 0, ',', '.') }}
                                         </strong>
                                     </td>

@@ -2,10 +2,10 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between py-2">
             <div>
-                <h2 class="font-extrabold text-3xl text-slate-800 dark:text-white leading-tight tracking-tight">
+                <h2 class="font-semibold text-3xl text-slate-800 dark:text-white leading-tight tracking-tight">
                     {{ __('Manajemen Alur Kerja') }}
                 </h2>
-                <p class="text-xs font-bold text-teal-600 dark:text-teal-400 tracking-widest uppercase mt-1">
+                <p class="text-xs font-bold text-teal-600 dark:text-teal-400 tracking-normal mt-1">
                     SISTA • DEFINISI ALUR PERSETUJUAN DINAMIS
                 </p>
             </div>
@@ -100,22 +100,22 @@
             
             <!-- Navigation Bar -->
             <nav class="flex flex-wrap gap-2 p-1.5 bg-white dark:bg-slate-800 rounded-[1.5rem] border border-slate-200/50 dark:border-slate-700/50 shadow-sm">
-                <a href="{{ route('workflows.dashboard') }}" class="px-5 py-2.5 text-xs font-bold uppercase tracking-widest rounded-[1.25rem] transition-all duration-300 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-900">
+                <a href="{{ route('workflows.dashboard') }}" class="px-5 py-2.5 text-xs font-bold tracking-normal rounded-[1.25rem] transition-all duration-300 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-900">
                     Dashboard
                 </a>
-                <a href="{{ route('workflows.pending') }}" class="px-5 py-2.5 text-xs font-bold uppercase tracking-widest rounded-[1.25rem] transition-all duration-300 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-900">
+                <a href="{{ route('workflows.pending') }}" class="px-5 py-2.5 text-xs font-bold tracking-normal rounded-[1.25rem] transition-all duration-300 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-900">
                     Pending Approvals
                 </a>
-                <a href="{{ route('workflows.my-requests') }}" class="px-5 py-2.5 text-xs font-bold uppercase tracking-widest rounded-[1.25rem] transition-all duration-300 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-900">
+                <a href="{{ route('workflows.my-requests') }}" class="px-5 py-2.5 text-xs font-bold tracking-normal rounded-[1.25rem] transition-all duration-300 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-900">
                     My Requests
                 </a>
-                <a href="{{ route('workflows.definitions') }}" class="px-5 py-2.5 text-xs font-bold uppercase tracking-widest rounded-[1.25rem] transition-all duration-300 bg-teal-500 text-white shadow-lg shadow-teal-500/25">
+                <a href="{{ route('workflows.definitions') }}" class="px-5 py-2.5 text-xs font-bold tracking-normal rounded-[1.25rem] transition-all duration-300 bg-teal-500 text-white shadow-lg shadow-teal-500/25">
                     Alur Dinamis
                 </a>
-                <a href="{{ route('workflows.history') }}" class="px-5 py-2.5 text-xs font-bold uppercase tracking-widest rounded-[1.25rem] transition-all duration-300 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-900">
+                <a href="{{ route('workflows.history') }}" class="px-5 py-2.5 text-xs font-bold tracking-normal rounded-[1.25rem] transition-all duration-300 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-900">
                     Riwayat
                 </a>
-                <a href="{{ route('workflows.analytics') }}" class="px-5 py-2.5 text-xs font-bold uppercase tracking-widest rounded-[1.25rem] transition-all duration-300 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-900">
+                <a href="{{ route('workflows.analytics') }}" class="px-5 py-2.5 text-xs font-bold tracking-normal rounded-[1.25rem] transition-all duration-300 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-900">
                     Analitik
                 </a>
             </nav>
@@ -135,10 +135,10 @@
             @endif
 
             <!-- Main Panel Container -->
-            <div class="bg-white dark:bg-slate-800 rounded-[2.5rem] border border-slate-100 dark:border-slate-700/50 shadow-xl overflow-hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-[18px] border border-slate-100 dark:border-slate-700/50 shadow-xl overflow-hidden">
                 <div class="p-8 border-b border-slate-100 dark:border-slate-700/50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div>
-                        <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">Daftar Alur Persetujuan</h3>
+                        <h3 class="text-xl font-semibold text-slate-900 dark:text-white">Daftar Alur Persetujuan</h3>
                         <p class="text-sm text-slate-500 dark:text-slate-400">Kelola langkah dan SLA persetujuan berdasarkan peran jabatan.</p>
                     </div>
                     <button @click="openCreate()" class="inline-flex items-center px-5 py-3 bg-teal-500 hover:bg-teal-600 text-white text-sm font-bold rounded-2xl transition-all duration-300 shadow-lg shadow-teal-500/20 hover:scale-105">
@@ -151,12 +151,12 @@
                     <table class="min-w-full divide-y divide-slate-100 dark:divide-slate-700/50">
                         <thead class="bg-slate-50 dark:bg-slate-900/50">
                             <tr>
-                                <th class="px-6 py-4 text-left text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Nama Alur</th>
-                                <th class="px-6 py-4 text-left text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Kode Unik</th>
-                                <th class="px-6 py-4 text-left text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Deskripsi</th>
-                                <th class="px-6 py-4 text-center text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Jumlah Langkah</th>
-                                <th class="px-6 py-4 text-center text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Status</th>
-                                <th class="px-6 py-4 text-right text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Aksi</th>
+                                <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Nama Alur</th>
+                                <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Kode Unik</th>
+                                <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Deskripsi</th>
+                                <th class="px-6 py-4 text-center text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Jumlah Langkah</th>
+                                <th class="px-6 py-4 text-center text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Status</th>
+                                <th class="px-6 py-4 text-right text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 dark:divide-slate-700/50">
@@ -233,7 +233,7 @@
             <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" @click="isOpen = false"></div>
 
             <!-- Modal Content Card -->
-            <div class="bg-white dark:bg-slate-800 rounded-[2.5rem] max-w-2xl w-full mx-4 overflow-hidden shadow-2xl border border-slate-100 dark:border-slate-700/50 z-10 max-h-[90vh] flex flex-col"
+            <div class="bg-white dark:bg-slate-800 rounded-[18px] max-w-2xl w-full mx-4 overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-slate-100 dark:border-slate-700/50 z-10 max-h-[90vh] flex flex-col"
                  x-transition:enter="transition ease-out duration-300 transform"
                  x-transition:enter-start="scale-95 translate-y-4"
                  x-transition:enter-end="scale-100 translate-y-0"
@@ -243,7 +243,7 @@
                  
                 <div class="px-8 py-6 border-b border-slate-100 dark:border-slate-700/50 flex items-center justify-between">
                     <div>
-                        <h4 class="text-xl font-extrabold text-slate-900 dark:text-white" x-text="isEdit ? 'Perbarui Alur Kerja' : 'Tambah Alur Baru'"></h4>
+                        <h4 class="text-xl font-semibold text-slate-900 dark:text-white" x-text="isEdit ? 'Perbarui Alur Kerja' : 'Tambah Alur Baru'"></h4>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Konfigurasi info utama dan urutan langkah persetujuan.</p>
                     </div>
                     <button @click="isOpen = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
@@ -260,25 +260,25 @@
                     <!-- Info fields -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-[0.65rem] font-extrabold tracking-widest text-slate-400 uppercase mb-2">Nama Alur Kerja *</label>
+                            <label class="block text-[0.65rem] font-semibold tracking-widest text-slate-400 uppercase mb-2">Nama Alur Kerja *</label>
                             <input type="text" name="name" x-model="name" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent text-sm text-slate-900 dark:text-white font-medium" placeholder="Contoh: Pengajuan RABS Sekolah">
                         </div>
 
                         <div>
-                            <label class="block text-[0.65rem] font-extrabold tracking-widest text-slate-400 uppercase mb-2">Kode Unik (Hanya Create) *</label>
+                            <label class="block text-[0.65rem] font-semibold tracking-widest text-slate-400 uppercase mb-2">Kode Unik (Hanya Create) *</label>
                             <input type="text" name="code" x-model="code" :disabled="isEdit" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent text-sm text-slate-900 dark:text-white font-medium disabled:opacity-50 disabled:cursor-not-allowed" placeholder="Contoh: RABS_APPROVAL">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-[0.65rem] font-extrabold tracking-widest text-slate-400 uppercase mb-2">Deskripsi</label>
+                        <label class="block text-[0.65rem] font-semibold tracking-widest text-slate-400 uppercase mb-2">Deskripsi</label>
                         <textarea name="description" x-model="description" rows="2" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent text-sm text-slate-900 dark:text-white" placeholder="Penjelasan singkat mengenai peruntukan alur persetujuan ini..."></textarea>
                     </div>
 
                     <!-- Steps Dynamic List -->
                     <div class="space-y-4">
                         <div class="flex items-center justify-between">
-                            <span class="block text-[0.65rem] font-extrabold tracking-widest text-slate-400 uppercase">Langkah Persetujuan *</span>
+                            <span class="block text-[0.65rem] font-semibold tracking-widest text-slate-400 uppercase">Langkah Persetujuan *</span>
                             <button type="button" @click="addStep()" class="inline-flex items-center text-xs font-bold text-teal-600 dark:text-teal-400 hover:text-teal-800 dark:hover:text-teal-300">
                                 <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
                                 Tambah Langkah

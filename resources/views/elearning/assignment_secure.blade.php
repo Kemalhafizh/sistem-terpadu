@@ -40,17 +40,17 @@
 
     <!-- CRITICAL LOCKOUT OVERLAY (Violations exceeded) -->
     <div id="cheated-overlay" class="{{ ($submission && $submission->status === 'locked_cheated') ? '' : 'hidden' }} fixed inset-0 z-[9999] bg-red-950/98 backdrop-blur-md flex flex-col items-center justify-center text-center p-6 space-y-6">
-        <div class="w-24 h-24 bg-red-700/20 text-red-500 border border-red-500/30 rounded-3xl flex items-center justify-center shadow-lg shadow-red-950/80 animate-pulse">
+        <div class="w-24 h-24 bg-red-700/20 text-red-500 border border-red-500/30 rounded-2xl flex items-center justify-center shadow-lg shadow-red-950/80 animate-pulse">
             <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
             </svg>
         </div>
         <div class="space-y-2">
-            <h1 class="text-3xl font-black tracking-tight text-red-500 uppercase">Akses Ujian Dikunci</h1>
+            <h1 class="text-3xl font-semibold tracking-tight text-red-500 uppercase">Akses Ujian Dikunci</h1>
             <p class="text-sm font-semibold text-red-400">Terdeteksi Upaya Pelanggaran Integritas Ujian</p>
         </div>
         <p class="text-xs text-slate-400 max-w-md leading-relaxed">
-            Anda telah melampaui batas toleransi perpindahan layar (switch aplikasi/tab/menu) sebanyak <span id="overlay-violation-count" class="font-extrabold text-white text-sm">{{ $submission ? $submission->violation_count : 0 }}</span> kali. Sesuai regulasi sekolah, lembar jawaban Anda telah dibekukan.
+            Anda telah melampaui batas toleransi perpindahan layar (switch aplikasi/tab/menu) sebanyak <span id="overlay-violation-count" class="font-semibold text-white text-sm">{{ $submission ? $submission->violation_count : 0 }}</span> kali. Sesuai regulasi sekolah, lembar jawaban Anda telah dibekukan.
         </p>
         <div class="pt-4">
             <a href="{{ route('elearning.assignment.show', $elearningAssignment->uuid) }}" class="px-6 py-3 bg-red-800 hover:bg-red-900 text-white rounded-xl text-xs font-bold transition-all shadow-md">
@@ -61,16 +61,16 @@
 
     <!-- FULLSCREEN REQUIREMENT OVERLAY -->
     <div id="fullscreen-overlay" class="fixed inset-0 z-[9990] bg-slate-950/98 flex flex-col items-center justify-center text-center p-6 space-y-6">
-        <div class="w-20 h-20 bg-emerald-600/10 text-emerald-500 border border-emerald-500/20 rounded-3xl flex items-center justify-center">
-            <svg class="w-10 h-10 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="w-20 h-20 bg-emerald-600/10 text-emerald-500 border border-emerald-500/20 rounded-2xl flex items-center justify-center">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5"></path>
             </svg>
         </div>
         <div class="space-y-2">
-            <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight">MASUK MODE UJIAN AMAN</h2>
+            <h2 class="text-xl sm:text-2xl font-semibold text-white tracking-tight">MASUK MODE UJIAN AMAN</h2>
             <p class="text-xs text-slate-400 max-w-sm">Halaman ini harus berjalan dalam layar penuh (fullscreen) untuk mencegah interaksi luar selama pengerjaan.</p>
         </div>
-        <button id="btn-enter-fullscreen" class="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold transition-all shadow-lg shadow-emerald-950/50">
+        <button id="btn-enter-fullscreen" class="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold transition-all shadow-lg shadow-emerald-950/50">
             Aktifkan Layar Penuh & Mulai Ujian
         </button>
         <div>
@@ -87,16 +87,16 @@
         <header class="bg-slate-900 border-b border-slate-800 py-4 px-6 flex justify-between items-center flex-shrink-0">
             <div class="flex items-center space-x-2">
                 <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full"></span>
-                <span class="text-xs font-black text-emerald-500 uppercase tracking-widest">Sistem Pengawasan Aktif</span>
+                <span class="text-xs font-semibold text-emerald-500 tracking-normal">Sistem Pengawasan Aktif</span>
             </div>
             <div class="text-right">
-                <h3 class="text-xs font-black text-slate-300 truncate max-w-[180px] sm:max-w-xs">{{ $elearningAssignment->title }}</h3>
+                <h3 class="text-xs font-semibold text-slate-300 truncate max-w-[180px] sm:max-w-xs">{{ $elearningAssignment->title }}</h3>
                 <p class="text-[9px] font-bold text-slate-500">Target Siswa: {{ $student?->user?->name ?? 'Administrator Bypass' }}</p>
             </div>
         </header>
 
         <!-- Notification Warning Bar -->
-        <div id="violation-warning-bar" class="hidden bg-amber-600 text-white py-2 px-4 text-center text-[10px] font-black uppercase tracking-widest animate-pulse flex-shrink-0">
+        <div id="violation-warning-bar" class="hidden bg-amber-600 text-white py-2 px-4 text-center text-[10px] font-semibold tracking-normal animate-pulse flex-shrink-0">
              PERINGATAN: Perpindahan layar terdeteksi! Pelanggaran: <span id="warning-violation-count">0</span> / {{ $elearningAssignment->max_violations }}
         </div>
 
@@ -105,7 +105,7 @@
             
             <!-- Welcome Alert Mode -->
             <div class="bg-gradient-to-r from-red-950/30 to-slate-900 border border-red-900/30 p-5 rounded-2xl space-y-2">
-                <h4 class="text-xs font-black text-red-500 uppercase tracking-wider">INSTRUKSI PENGERJAAN PENTING</h4>
+                <h4 class="text-xs font-semibold text-red-500 tracking-normal">INSTRUKSI PENGERJAAN PENTING</h4>
                 <ol class="list-decimal list-inside text-[11px] text-slate-300 space-y-1 leading-relaxed">
                     <li>Kerjakan soal yang tertera pada lembar kertas fisik buram Anda secara mandiri.</li>
                     <li>Selesai mengerjakan, potret lembar pengerjaan Anda langsung menggunakan kamera ponsel Anda.</li>
@@ -115,9 +115,9 @@
             </div>
 
             <!-- Exam Questions Card -->
-            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-4">
-                <span class="text-[9px] font-black text-gray-500 uppercase tracking-widest block">Lembar Soal Ujian</span>
-                <h4 class="text-lg font-black tracking-tight text-white leading-tight">Soal & Petunjuk Masalah</h4>
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4">
+                <span class="text-[9px] font-semibold text-gray-500 tracking-normal block">Lembar Soal Ujian</span>
+                <h4 class="text-lg font-semibold tracking-tight text-white leading-tight">Soal & Petunjuk Masalah</h4>
                 <div class="p-6 bg-slate-950/50 rounded-2xl border border-slate-800">
                     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line select-none">{{ $elearningAssignment->description }}</p>
                 </div>
@@ -133,10 +133,10 @@
                 @csrf
                 <div class="flex flex-col sm:flex-row items-end gap-3">
                     <div class="flex-1 w-full space-y-1.5 text-left">
-                        <label class="text-[10px] font-black text-slate-400 uppercase tracking-wider block">Unggah Foto / PDF Lembar Jawaban (Maks 5MB)</label>
-                        <input type="file" name="file" accept=".pdf,image/*" required class="w-full text-xs text-slate-400 bg-slate-950 border border-slate-800 rounded-xl py-2 px-3 focus:outline-none focus:border-emerald-600 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-[10px] file:font-black file:bg-emerald-600/20 file:text-emerald-400">
+                        <label class="text-[10px] font-semibold text-slate-400 tracking-normal block">Unggah Foto / PDF Lembar Jawaban (Maks 5MB)</label>
+                        <input type="file" name="file" accept=".pdf,image/*" required class="w-full text-xs text-slate-400 bg-slate-950 border border-slate-800 rounded-xl py-2 px-3 focus:outline-none focus:border-emerald-600 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-[10px] file:font-semibold file:bg-emerald-600/20 file:text-emerald-400">
                     </div>
-                    <button type="submit" class="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-emerald-950/30 flex items-center justify-center space-x-2">
+                    <button type="submit" class="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all shadow-md shadow-emerald-950/30 flex items-center justify-center space-x-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                         <span>Kumpulkan Jawaban</span>
                     </button>

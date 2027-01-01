@@ -16,7 +16,7 @@
                         Dashboard Analitik
                     </a>
                 @endif
-                <a href="{{ route('helpdesk.tickets.create') }}" class="px-4 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl text-xs font-extrabold shadow-md hover:-translate-y-0.5 transition-all flex items-center gap-1.5 border border-blue-500/25">
+                <a href="{{ route('helpdesk.tickets.create') }}" class="px-4 py-2.5 bg-gradient-to-r from-blue-600 to-primary-600 hover:from-blue-700 hover:to-primary-700 text-white rounded-xl text-xs font-semibold shadow-md hover:-translate-y-0.5 transition-all flex items-center gap-1.5 border border-blue-500/25">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
                     </svg>
@@ -34,8 +34,8 @@
             <!-- Card Total -->
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm flex items-center justify-between group hover:shadow-md transition-all">
                 <div class="space-y-1">
-                    <p class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Total Laporan</p>
-                    <h3 class="text-2xl font-black text-slate-800 dark:text-white">{{ $metrics['total'] ?? 0 }}</h3>
+                    <p class="text-[10px] font-bold text-slate-400 dark:text-slate-500 tracking-normal">Total Laporan</p>
+                    <h3 class="text-2xl font-semibold text-slate-800 dark:text-white">{{ $metrics['total'] ?? 0 }}</h3>
                 </div>
                 <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -47,10 +47,10 @@
             <!-- Card Open / Active -->
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm flex items-center justify-between group hover:shadow-md transition-all">
                 <div class="space-y-1">
-                    <p class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Tiket Aktif</p>
-                    <h3 class="text-2xl font-black text-indigo-600 dark:text-indigo-400">{{ $metrics['open'] ?? 0 }}</h3>
+                    <p class="text-[10px] font-bold text-slate-400 dark:text-slate-500 tracking-normal">Tiket Aktif</p>
+                    <h3 class="text-2xl font-semibold text-primary-600 dark:text-primary-400">{{ $metrics['open'] ?? 0 }}</h3>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-primary-500/10 text-primary-500 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
@@ -60,8 +60,8 @@
             <!-- Card Resolved -->
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm flex items-center justify-between group hover:shadow-md transition-all">
                 <div class="space-y-1">
-                    <p class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Terselesaikan</p>
-                    <h3 class="text-2xl font-black text-emerald-600 dark:text-emerald-400">{{ $metrics['resolved'] ?? 0 }}</h3>
+                    <p class="text-[10px] font-bold text-slate-400 dark:text-slate-500 tracking-normal">Terselesaikan</p>
+                    <h3 class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400">{{ $metrics['resolved'] ?? 0 }}</h3>
                 </div>
                 <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -73,11 +73,11 @@
             <!-- Card Overdue -->
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm flex items-center justify-between group hover:shadow-md transition-all">
                 <div class="space-y-1">
-                    <p class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">SLA Overdue</p>
-                    <h3 class="text-2xl font-black text-rose-600 dark:text-rose-400">{{ $metrics['overdue'] ?? 0 }}</h3>
+                    <p class="text-[10px] font-bold text-slate-400 dark:text-slate-500 tracking-normal">SLA Overdue</p>
+                    <h3 class="text-2xl font-semibold text-rose-600 dark:text-rose-400">{{ $metrics['overdue'] ?? 0 }}</h3>
                 </div>
                 <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0">
-                    <svg class="w-5 h-5 {{ ($metrics['overdue'] ?? 0) > 0 ? 'animate-bounce' : '' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-5 h-5 {{ ($metrics['overdue'] ?? 0) > 0 ? '' : '' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
                     </svg>
                 </div>
@@ -86,12 +86,12 @@
         </div>
 
         <!-- Dynamic Filter Panel -->
-        <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800 rounded-3xl p-5 shadow-sm">
+        <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
             <form action="{{ route('helpdesk.tickets.index') }}" method="GET" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
                 
                 <!-- Search -->
                 <div class="space-y-1.5">
-                    <label for="search" class="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Cari Tiket</label>
+                    <label for="search" class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Cari Tiket</label>
                     <div class="relative">
                         <input type="text" name="search" id="search" value="{{ request('search') }}" placeholder="Cari judul, deskripsi, #..." class="w-full text-xs font-semibold rounded-xl border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-950/50 text-gray-800 dark:text-white pl-9 pr-4 py-2.5 focus:border-blue-500 transition-all">
                         <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -102,7 +102,7 @@
 
                 <!-- Category filter -->
                 <div class="space-y-1.5">
-                    <label for="category" class="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Kategori</label>
+                    <label for="category" class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Kategori</label>
                     <select name="category" id="category" class="w-full text-xs font-semibold rounded-xl border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-950/50 text-gray-800 dark:text-white py-2.5 focus:border-blue-500 transition-all">
                         <option value="">-- Semua Kategori --</option>
                         <option value="it" {{ request('category') === 'it' ? 'selected' : '' }}>IT Support</option>
@@ -115,7 +115,7 @@
 
                 <!-- Priority filter -->
                 <div class="space-y-1.5">
-                    <label for="priority" class="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Prioritas</label>
+                    <label for="priority" class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Prioritas</label>
                     <select name="priority" id="priority" class="w-full text-xs font-semibold rounded-xl border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-950/50 text-gray-800 dark:text-white py-2.5 focus:border-blue-500 transition-all">
                         <option value="">-- Semua Prioritas --</option>
                         <option value="low" {{ request('priority') === 'low' ? 'selected' : '' }}>Low (Rendah)</option>
@@ -128,7 +128,7 @@
                 <!-- Status filter & Submit -->
                 <div class="grid grid-cols-5 gap-2 items-end">
                     <div class="col-span-3 space-y-1.5">
-                        <label for="status" class="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Status</label>
+                        <label for="status" class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tracking-normal">Status</label>
                         <select name="status" id="status" class="w-full text-xs font-semibold rounded-xl border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-950/50 text-gray-800 dark:text-white py-2.5 focus:border-blue-500 transition-all">
                             <option value="">-- Semua Status --</option>
                             <option value="open" {{ request('status') === 'open' ? 'selected' : '' }}>Open</option>
@@ -139,7 +139,7 @@
                         </select>
                     </div>
                     <div class="col-span-2">
-                        <button type="submit" class="w-full py-2.5 bg-slate-800 dark:bg-slate-700 text-white rounded-xl text-xs font-black uppercase tracking-wider hover:bg-slate-700 dark:hover:bg-slate-600 transition-all text-center">
+                        <button type="submit" class="w-full py-2.5 bg-slate-800 dark:bg-slate-700 text-white rounded-xl text-xs font-semibold tracking-normal hover:bg-slate-700 dark:hover:bg-slate-600 transition-all text-center">
                             Filter
                         </button>
                     </div>
@@ -149,11 +149,11 @@
         </div>
 
         <!-- Ticket Listing Card Table -->
-        <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800 rounded-3xl shadow-sm overflow-hidden animate-fade-in">
+        <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden animate-fade-in">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse min-w-[900px]">
                     <thead>
-                        <tr class="bg-slate-50/60 dark:bg-slate-950/40 border-b border-gray-100 dark:border-slate-800/80 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                        <tr class="bg-slate-50/60 dark:bg-slate-950/40 border-b border-gray-100 dark:border-slate-800/80 text-[10px] font-semibold tracking-normal text-slate-400">
                             <th class="px-6 py-4">No. Tiket</th>
                             <th class="px-6 py-4">Subjek Masalah</th>
                             <th class="px-6 py-4 text-center">Kategori</th>
@@ -170,7 +170,7 @@
                             <tr class="hover:bg-slate-50/30 dark:hover:bg-slate-950/10 transition-colors">
                                 <!-- Ticket Number -->
                                 <td class="px-6 py-4 whitespace-nowrap">
-                                    <span class="font-extrabold text-slate-900 dark:text-white uppercase">#{{ $t->ticket_number }}</span>
+                                    <span class="font-semibold text-slate-900 dark:text-white uppercase">#{{ $t->ticket_number }}</span>
                                     <span class="block text-[10px] text-slate-400 mt-0.5">{{ $t->created_at->format('d M Y H:i') }}</span>
                                 </td>
                                 
@@ -200,7 +200,7 @@
                                             default => 'bg-slate-500/10 text-slate-600 border-slate-500/20',
                                         };
                                     @endphp
-                                    <span class="px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border {{ $catColors }}">{{ $catLabel }}</span>
+                                    <span class="px-2 py-1 rounded-lg text-[10px] font-semibold tracking-normal border {{ $catColors }}">{{ $catLabel }}</span>
                                 </td>
                                 
                                 <!-- Priority -->
@@ -221,7 +221,7 @@
                                             default => 'bg-slate-500/10 text-slate-600 border-slate-500/20',
                                         };
                                     @endphp
-                                    <span class="px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border {{ $priColors }}">{{ $priLabel }}</span>
+                                    <span class="px-2 py-1 rounded-lg text-[10px] font-semibold tracking-normal border {{ $priColors }}">{{ $priLabel }}</span>
                                 </td>
 
                                 <!-- Status -->
@@ -236,22 +236,22 @@
                                             default => 'bg-slate-500/10 text-slate-600 border-slate-500/20',
                                         };
                                     @endphp
-                                    <span class="px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border {{ $statColors }}">{{ strtoupper($t->status) }}</span>
+                                    <span class="px-2 py-1 rounded-lg text-[10px] font-semibold tracking-normal border {{ $statColors }}">{{ strtoupper($t->status) }}</span>
                                 </td>
                                 
                                 <!-- Reporter -->
                                 <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="font-extrabold text-slate-900 dark:text-white">{{ $t->reporter?->name ?? 'User Deleted' }}</div>
+                                    <div class="font-semibold text-slate-900 dark:text-white">{{ $t->reporter?->name ?? 'User Deleted' }}</div>
                                     <div class="text-[10px] text-slate-400 capitalize mt-0.5">{{ $t->reporter?->role }}</div>
                                 </td>
                                 
                                 <!-- Assignee -->
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     @if($t->assignee)
-                                        <div class="font-extrabold text-slate-900 dark:text-white">{{ $t->assignee->name }}</div>
+                                        <div class="font-semibold text-slate-900 dark:text-white">{{ $t->assignee->name }}</div>
                                         <div class="text-[10px] text-slate-400 mt-0.5">Teknisi</div>
                                     @else
-                                        <span class="text-[10px] font-extrabold text-slate-400 dark:text-slate-500 italic uppercase">Belum Ditugaskan</span>
+                                        <span class="text-[10px] font-semibold text-slate-400 dark:text-slate-500 italic uppercase">Belum Ditugaskan</span>
                                     @endif
                                 </td>
                                 
@@ -260,7 +260,7 @@
                                     @if(in_array($t->status, ['resolved', 'closed']))
                                         <span class="text-[10px] font-bold text-slate-400">SLA Selesai</span>
                                     @elseif($t->isOverdue())
-                                        <span class="px-2 py-0.5 bg-red-500/10 text-red-500 border border-red-500/20 rounded-md text-[9px] font-black uppercase tracking-wider animate-pulse">SLA Breached (Overdue)</span>
+                                        <span class="px-2 py-0.5 bg-red-500/10 text-red-500 border border-red-500/20 rounded-md text-[9px] font-semibold tracking-normal animate-pulse">SLA Breached (Overdue)</span>
                                         <span class="block text-[10px] text-red-400 mt-1">{{ $t->due_date ? $t->due_date->format('d M Y H:i') : '-' }}</span>
                                     @else
                                         <span class="text-slate-700 dark:text-slate-300 font-bold">{{ $t->due_date ? $t->due_date->format('d M Y H:i') : '-' }}</span>
@@ -270,7 +270,7 @@
                                 
                                 <!-- Actions -->
                                 <td class="px-6 py-4 text-right whitespace-nowrap">
-                                    <a href="{{ route('helpdesk.tickets.show', $t->uuid) }}" class="px-3 py-1.5 bg-slate-100 hover:bg-indigo-600 dark:bg-slate-800 dark:hover:bg-indigo-600 text-slate-700 hover:text-white dark:text-slate-300 dark:hover:text-white rounded-lg text-[10px] font-black uppercase tracking-wider transition-all border border-slate-200 dark:border-slate-700/60 hover:border-indigo-600">
+                                    <a href="{{ route('helpdesk.tickets.show', $t->uuid) }}" class="px-3 py-1.5 bg-slate-100 hover:bg-primary-600 dark:bg-slate-800 dark:hover:bg-primary-600 text-slate-700 hover:text-white dark:text-slate-300 dark:hover:text-white rounded-lg text-[10px] font-semibold tracking-normal transition-all border border-slate-200 dark:border-slate-700/60 hover:border-primary-600">
                                         Detail
                                     </a>
                                 </td>

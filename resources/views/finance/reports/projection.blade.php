@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex justify-between items-center">
-            <h2 class="font-black text-2xl text-gray-800 leading-tight">
+            <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
                 {{ __('Proyeksi Pendapatan Keuangan') }}
             </h2>
             <div class="flex items-center space-x-3">
@@ -32,50 +32,50 @@
             <!-- Projection KPI Cards -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <!-- Collection Rate -->
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
-                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Rasio Kolektabilitas (6 Bln)</p>
-                    <h3 class="text-2xl font-black text-gray-900">{{ number_format($collectionRate, 1) }}%</h3>
+                <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100">
+                    <p class="text-[10px] font-semibold text-gray-400 tracking-normal mb-1">Rasio Kolektabilitas (6 Bln)</p>
+                    <h3 class="text-2xl font-semibold text-gray-900">{{ number_format($collectionRate, 1) }}%</h3>
                     <p class="text-[10px] text-emerald-600 mt-2 font-bold italic">Rasio efisiensi kas masuk historis</p>
                 </div>
                 <!-- Total Forecast Billings -->
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
-                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Tagihan 6 Bulan Depan</p>
-                    <h3 class="text-2xl font-black text-gray-900">Rp {{ number_format(array_sum($billingAmounts), 0, ',', '.') }}</h3>
+                <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100">
+                    <p class="text-[10px] font-semibold text-gray-400 tracking-normal mb-1">Tagihan 6 Bulan Depan</p>
+                    <h3 class="text-2xl font-semibold text-gray-900">Rp {{ number_format(array_sum($billingAmounts), 0, ',', '.') }}</h3>
                     <p class="text-[10px] text-gray-400 mt-2 font-bold italic">Total tagihan akan jatuh tempo</p>
                 </div>
                 <!-- Projected Cash Inflow -->
-                <div class="bg-emerald-600 p-6 rounded-[2rem] shadow-xl text-white">
-                    <p class="text-[10px] font-black text-emerald-100 uppercase tracking-widest mb-1">Estimasi Kas Masuk</p>
-                    <h3 class="text-2xl font-black">Rp {{ number_format(array_sum($projectedCollections), 0, ',', '.') }}</h3>
+                <div class="bg-emerald-600 p-6 rounded-[18px] shadow-xl text-white">
+                    <p class="text-[10px] font-semibold text-emerald-100 tracking-normal mb-1">Estimasi Kas Masuk</p>
+                    <h3 class="text-2xl font-semibold">Rp {{ number_format(array_sum($projectedCollections), 0, ',', '.') }}</h3>
                     <p class="text-[10px] text-emerald-100 mt-2 font-bold italic">Berdasarkan rasio kolektabilitas {{ number_format($collectionRate, 1) }}%</p>
                 </div>
                 <!-- Projected Outstanding -->
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
-                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Estimasi Outstanding (Tunggakan)</p>
-                    <h3 class="text-2xl font-black text-red-600">Rp {{ number_format(array_sum($projectedOutstandings), 0, ',', '.') }}</h3>
+                <div class="bg-white p-6 rounded-[18px] shadow-sm border border-gray-100">
+                    <p class="text-[10px] font-semibold text-gray-400 tracking-normal mb-1">Estimasi Outstanding (Tunggakan)</p>
+                    <h3 class="text-2xl font-semibold text-red-600">Rp {{ number_format(array_sum($projectedOutstandings), 0, ',', '.') }}</h3>
                     <p class="text-[10px] text-red-400 mt-2 font-bold italic">Potensi sisa piutang tertunda</p>
                 </div>
             </div>
 
             <!-- Chart Section -->
-            <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100 space-y-4">
-                <h4 class="text-base font-black text-gray-800 uppercase tracking-wider flex items-center">
+            <div class="bg-white rounded-[18px] p-8 shadow-sm border border-gray-100 space-y-4">
+                <h4 class="text-base font-semibold text-gray-800 tracking-normal flex items-center">
                     <span class="w-2 h-5 bg-emerald-500 rounded-full mr-2.5"></span> Grafik Proyeksi Aliran Kas Masuk (6 Bulan Mendatang)
                 </h4>
                 <div id="projectionChart"></div>
             </div>
 
             <!-- Projection Table -->
-            <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
+            <div class="bg-white rounded-[18px] shadow-sm border border-gray-100 overflow-hidden">
                 <div class="p-8 border-b border-gray-50 flex justify-between items-center">
-                    <h4 class="text-base font-black text-gray-800 uppercase tracking-wider flex items-center">
-                        <span class="w-2 h-5 bg-indigo-500 rounded-full mr-2.5"></span> Rincian Proyeksi Bulanan
+                    <h4 class="text-base font-semibold text-gray-800 tracking-normal flex items-center">
+                        <span class="w-2 h-5 bg-primary-500 rounded-full mr-2.5"></span> Rincian Proyeksi Bulanan
                     </h4>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left">
                         <thead>
-                            <tr class="bg-gray-50/50 text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                            <tr class="bg-gray-50/50 text-[10px] font-semibold text-gray-400 tracking-normal">
                                 <th class="px-8 py-4">Bulan Tagihan</th>
                                 <th class="px-8 py-4 text-center">Total Tagihan Rencana</th>
                                 <th class="px-8 py-4 text-center">Proyeksi Dana Terkumpul ({{ number_format($collectionRate, 1) }}%)</th>
@@ -85,10 +85,10 @@
                         <tbody class="divide-y divide-gray-50">
                             @foreach($months as $index => $monthLabel)
                                 <tr class="text-xs text-gray-700 hover:bg-gray-50/50 transition-all">
-                                    <td class="px-8 py-5 font-black text-gray-900 uppercase">{{ $monthLabel }}</td>
+                                    <td class="px-8 py-5 font-semibold text-gray-900 uppercase">{{ $monthLabel }}</td>
                                     <td class="px-8 py-5 text-center font-bold text-gray-700">Rp {{ number_format($billingAmounts[$index], 0, ',', '.') }}</td>
-                                    <td class="px-8 py-5 text-center font-black text-emerald-600">Rp {{ number_format($projectedCollections[$index], 0, ',', '.') }}</td>
-                                    <td class="px-8 py-5 text-center font-black text-red-600">Rp {{ number_format($projectedOutstandings[$index], 0, ',', '.') }}</td>
+                                    <td class="px-8 py-5 text-center font-semibold text-emerald-600">Rp {{ number_format($projectedCollections[$index], 0, ',', '.') }}</td>
+                                    <td class="px-8 py-5 text-center font-semibold text-red-600">Rp {{ number_format($projectedOutstandings[$index], 0, ',', '.') }}</td>
                                 </tr>
                             @endforeach
                         </tbody>

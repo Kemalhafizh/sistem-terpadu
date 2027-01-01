@@ -15,11 +15,11 @@
                     <p class="text-sm text-gray-500">Mencatat ulangan harian, kuis, kriteria penilaian, dan penugasan Kurikulum Merdeka.</p>
                 </div>
                 <div class="flex gap-2">
-                    <a href="{{ route('daily-assessments.create') }}" class="inline-flex items-center px-4 py-2.5 bg-gray-900 border border-transparent rounded-xl font-bold text-xs text-white uppercase tracking-widest hover:bg-gray-800 active:bg-gray-900 focus:outline-none focus:ring ring-gray-300 transition duration-150 shadow-md">
+                    <a href="{{ route('daily-assessments.create') }}" class="inline-flex items-center px-4 py-2.5 bg-gray-900 border border-transparent rounded-xl font-bold text-xs text-white tracking-normal hover:bg-gray-800 active:bg-gray-900 focus:outline-none focus:ring ring-gray-300 transition duration-150 shadow-md">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                         Buat Penilaian Baru
                     </a>
-                    <a href="{{ route('daily-assessments.remedial') }}" class="inline-flex items-center px-4 py-2.5 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl font-bold text-xs uppercase tracking-widest hover:bg-amber-100 transition duration-150 shadow-sm">
+                    <a href="{{ route('daily-assessments.remedial') }}" class="inline-flex items-center px-4 py-2.5 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl font-bold text-xs tracking-normal hover:bg-amber-100 transition duration-150 shadow-sm">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                         Daftar Remedial
                     </a>
@@ -63,14 +63,14 @@
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-gray-50">
                                 <tr>
-                                    <th class="px-6 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Judul Penilaian</th>
-                                    <th class="px-6 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Kelas</th>
-                                    <th class="px-6 py-4 text-left text-xs font-black text-gray-500 uppercase tracking-wider">Mata Pelajaran</th>
-                                    <th class="px-6 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider">Tipe</th>
-                                    <th class="px-6 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider">Tanggal</th>
-                                    <th class="px-6 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider w-16">KKM</th>
-                                    <th class="px-6 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider">Status Nilai</th>
-                                    <th class="px-6 py-4 text-center text-xs font-black text-gray-500 uppercase tracking-wider w-40">Aksi</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal">Judul Penilaian</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal">Kelas</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 tracking-normal">Mata Pelajaran</th>
+                                    <th class="px-6 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal">Tipe</th>
+                                    <th class="px-6 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal">Tanggal</th>
+                                    <th class="px-6 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal w-16">KKM</th>
+                                    <th class="px-6 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal">Status Nilai</th>
+                                    <th class="px-6 py-4 text-center text-xs font-semibold text-gray-500 tracking-normal w-40">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody class="bg-white divide-y divide-gray-200">
@@ -79,7 +79,7 @@
                                         $typeColors = [
                                             'ulangan_harian' => 'bg-red-50 text-red-700 border-red-200',
                                             'kuis' => 'bg-blue-50 text-blue-700 border-blue-200',
-                                            'praktikum' => 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                                            'praktikum' => 'bg-primary-50 text-primary-700 border-primary-200',
                                             'project' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
                                             'presentasi' => 'bg-purple-50 text-purple-700 border-purple-200',
                                             'tugas' => 'bg-amber-50 text-amber-700 border-amber-200',
@@ -155,7 +155,7 @@
                     <svg class="mx-auto h-12 w-12 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                     <h3 class="mt-4 font-bold text-gray-700 text-lg">Belum Ada Penilaian</h3>
                     <p class="text-sm text-gray-400 mt-1">Anda belum membuat rencana penilaian harian untuk kelas dan pelajaran ini.</p>
-                    <a href="{{ route('daily-assessments.create') }}" class="mt-6 inline-flex items-center px-4 py-2.5 bg-gray-900 border border-transparent rounded-xl font-bold text-xs text-white uppercase tracking-widest hover:bg-gray-800 active:bg-gray-900 focus:outline-none transition duration-150">
+                    <a href="{{ route('daily-assessments.create') }}" class="mt-6 inline-flex items-center px-4 py-2.5 bg-gray-900 border border-transparent rounded-xl font-bold text-xs text-white tracking-normal hover:bg-gray-800 active:bg-gray-900 focus:outline-none transition duration-150">
                         Buat Penilaian Baru
                     </a>
                 </div>

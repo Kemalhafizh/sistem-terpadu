@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between">
             <div>
-                <h2 class="font-black text-3xl text-gray-900 tracking-tight">Manajemen Payroll</h2>
+                <h2 class="font-semibold text-3xl text-gray-900 tracking-tight">Manajemen Payroll</h2>
                 <p class="text-sm text-gray-500 font-medium mt-1">Kelola penggajian bulanan, tunjangan manual, pemotongan absensi, dan penerbitan slip gaji pegawai.</p>
             </div>
             <div class="mt-4 md:mt-0 flex space-x-3">
@@ -34,57 +34,57 @@
             <!-- Statistik Summary Cards -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <!-- Total Expenditure -->
-                <div class="bg-white border border-gray-100 rounded-[2rem] p-6 flex items-center shadow-sm">
+                <div class="bg-white border border-gray-100 rounded-[18px] p-6 flex items-center shadow-sm">
                     <div class="w-12 h-12 rounded-2xl bg-primary-50 text-primary-600 flex items-center justify-center mr-4">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                     </div>
                     <div>
-                        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Estimasi Pengeluaran</p>
-                        <h4 class="text-lg font-black text-gray-900 font-mono mt-0.5">Rp {{ number_format($stats['total_expenditure'], 0, ',', '.') }}</h4>
+                        <p class="text-xs font-bold text-gray-400 tracking-normal">Estimasi Pengeluaran</p>
+                        <h4 class="text-lg font-semibold text-gray-900 font-mono mt-0.5">Rp {{ number_format($stats['total_expenditure'], 0, ',', '.') }}</h4>
                     </div>
                 </div>
 
                 <!-- Draft Count -->
-                <div class="bg-white border border-gray-100 rounded-[2rem] p-6 flex items-center shadow-sm">
+                <div class="bg-white border border-gray-100 rounded-[18px] p-6 flex items-center shadow-sm">
                     <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mr-4">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
                     </div>
                     <div>
-                        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Belum Terbit (Draft)</p>
-                        <h4 class="text-2xl font-black text-gray-900 mt-0.5">{{ $stats['draft_count'] }} <span class="text-xs text-gray-400 font-medium">pegawai</span></h4>
+                        <p class="text-xs font-bold text-gray-400 tracking-normal">Belum Terbit (Draft)</p>
+                        <h4 class="text-2xl font-semibold text-gray-900 mt-0.5">{{ $stats['draft_count'] }} <span class="text-xs text-gray-400 font-medium">pegawai</span></h4>
                     </div>
                 </div>
 
                 <!-- Approved Count -->
-                <div class="bg-white border border-gray-100 rounded-[2rem] p-6 flex items-center shadow-sm">
+                <div class="bg-white border border-gray-100 rounded-[18px] p-6 flex items-center shadow-sm">
                     <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mr-4">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
                     <div>
-                        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Disetujui (Approved)</p>
-                        <h4 class="text-2xl font-black text-gray-900 mt-0.5">{{ $stats['approved_count'] }} <span class="text-xs text-gray-400 font-medium">pegawai</span></h4>
+                        <p class="text-xs font-bold text-gray-400 tracking-normal">Disetujui (Approved)</p>
+                        <h4 class="text-2xl font-semibold text-gray-900 mt-0.5">{{ $stats['approved_count'] }} <span class="text-xs text-gray-400 font-medium">pegawai</span></h4>
                     </div>
                 </div>
 
                 <!-- Paid Count -->
-                <div class="bg-white border border-gray-100 rounded-[2rem] p-6 flex items-center shadow-sm">
+                <div class="bg-white border border-gray-100 rounded-[18px] p-6 flex items-center shadow-sm">
                     <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mr-4">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
                     </div>
                     <div>
-                        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Telah Dibayar (Paid)</p>
-                        <h4 class="text-2xl font-black text-gray-900 mt-0.5">{{ $stats['paid_count'] }} <span class="text-xs text-gray-400 font-medium">pegawai</span></h4>
+                        <p class="text-xs font-bold text-gray-400 tracking-normal">Telah Dibayar (Paid)</p>
+                        <h4 class="text-2xl font-semibold text-gray-900 mt-0.5">{{ $stats['paid_count'] }} <span class="text-xs text-gray-400 font-medium">pegawai</span></h4>
                     </div>
                 </div>
             </div>
 
             <!-- Filter Panel -->
-            <div class="bg-white rounded-[2rem] border border-gray-100 p-6 shadow-sm">
+            <div class="bg-white rounded-[18px] border border-gray-100 p-6 shadow-sm">
                 <form action="{{ route('hrd.payrolls.index') }}" method="GET" class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div class="flex flex-wrap md:flex-nowrap gap-4 items-end flex-grow">
                         <!-- Filter Bulan -->
                         <div class="w-full md:w-44">
-                            <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-1.5">Bulan</label>
+                            <label class="block text-xs font-bold text-gray-400 tracking-normal mb-1.5">Bulan</label>
                             <select name="month" class="w-full rounded-xl border-gray-200 bg-gray-50 p-3 focus:ring-primary-500 font-bold text-sm">
                                 @foreach(['01' => 'Januari', '02' => 'Februari', '03' => 'Maret', '04' => 'April', '05' => 'Mei', '06' => 'Juni', '07' => 'Juli', '08' => 'Agustus', '09' => 'September', '10' => 'Oktober', '11' => 'November', '12' => 'Desember'] as $key => $name)
                                     <option value="{{ $key }}" {{ $month == $key ? 'selected' : '' }}>{{ $name }}</option>
@@ -94,7 +94,7 @@
 
                         <!-- Filter Tahun -->
                         <div class="w-full md:w-32">
-                            <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-1.5">Tahun</label>
+                            <label class="block text-xs font-bold text-gray-400 tracking-normal mb-1.5">Tahun</label>
                             <select name="year" class="w-full rounded-xl border-gray-200 bg-gray-50 p-3 focus:ring-primary-500 font-bold text-sm">
                                 @for($y = date('Y') - 2; $y <= date('Y') + 1; $y++)
                                     <option value="{{ $y }}" {{ $year == $y ? 'selected' : '' }}>{{ $y }}</option>
@@ -104,12 +104,12 @@
 
                         <!-- Cari Nama -->
                         <div class="w-full md:w-64">
-                            <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-1.5">Nama Pegawai</label>
+                            <label class="block text-xs font-bold text-gray-400 tracking-normal mb-1.5">Nama Pegawai</label>
                             <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama pegawai..." class="w-full rounded-xl border-gray-200 bg-gray-50 p-3 focus:ring-primary-500 text-sm font-semibold">
                         </div>
 
                         <div>
-                            <button type="submit" class="px-5 py-3 bg-primary-600 text-white font-black text-sm rounded-xl hover:bg-primary-700 transition-colors shadow-md flex items-center">
+                            <button type="submit" class="px-5 py-3 bg-primary-600 text-white font-semibold text-sm rounded-xl hover:bg-primary-700 transition-colors shadow-md flex items-center">
                                 <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
                                 FILTER
                             </button>
@@ -124,7 +124,7 @@
                                     @csrf
                                     <input type="hidden" name="month" value="{{ $month }}">
                                     <input type="hidden" name="year" value="{{ $year }}">
-                                    <button type="submit" class="px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-black shadow-md flex items-center transition-colors">
+                                    <button type="submit" class="px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-md flex items-center transition-colors">
                                         <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
                                         TERBITKAN SEMUA
                                     </button>
@@ -136,7 +136,7 @@
                                     @csrf
                                     <input type="hidden" name="month" value="{{ $month }}">
                                     <input type="hidden" name="year" value="{{ $year }}">
-                                    <button type="submit" class="px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black shadow-md flex items-center transition-colors">
+                                    <button type="submit" class="px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold shadow-md flex items-center transition-colors">
                                         <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                                         BAYAR MASSAL
                                     </button>
@@ -148,11 +148,11 @@
             </div>
 
             <!-- Data Table Payroll -->
-            <div class="bg-white rounded-[2rem] border border-gray-100 overflow-hidden shadow-sm">
+            <div class="bg-white rounded-[18px] border border-gray-100 overflow-hidden shadow-sm">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-gray-50/50 text-[10px] font-black text-gray-400 uppercase tracking-widest border-b border-gray-100">
+                            <tr class="bg-gray-50/50 text-[10px] font-semibold text-gray-400 tracking-normal border-b border-gray-100">
                                 <th class="p-4 pl-6">Pegawai</th>
                                 <th class="p-4">Gaji Pokok</th>
                                 <th class="p-4">Tunjangan</th>
@@ -173,7 +173,7 @@
                                             </div>
                                             <div>
                                                 <p class="font-bold text-gray-900">{{ $pay->employee->name }}</p>
-                                                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">{{ $pay->employee->employee_number }} | {{ $pay->employee->position }}</p>
+                                                <p class="text-[10px] text-gray-400 font-bold tracking-normal">{{ $pay->employee->employee_number }} | {{ $pay->employee->position }}</p>
                                             </div>
                                         </div>
                                     </td>
@@ -192,7 +192,7 @@
                                         @endif
                                     </td>
                                     <td class="p-4">
-                                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-semibold tracking-normal
                                             @if($pay->status == 'paid') bg-emerald-50 text-emerald-700 border border-emerald-100
                                             @elseif($pay->status == 'approved') bg-blue-50 text-blue-700 border border-blue-100
                                             @else bg-amber-50 text-amber-700 border border-amber-100 @endif">

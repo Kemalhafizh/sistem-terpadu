@@ -12,7 +12,7 @@
                     </div>
                     {{ __('Analitik Akademik & Nilai') }}
                 </h2>
-                <p class="text-xs text-gray-400 font-bold uppercase tracking-widest mt-1">Drill-Down Distribusi Nilai & Peringkat Kelas</p>
+                <p class="text-xs text-gray-400 font-bold tracking-normal mt-1">Drill-Down Distribusi Nilai & Peringkat Kelas</p>
             </div>
             <form action="{{ route('analytics.academic') }}" method="GET" class="w-64">
                 <select name="classroom_id" onchange="this.form.submit()" class="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm font-bold text-gray-700 dark:text-gray-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500">
@@ -33,15 +33,15 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <!-- Distribution Column Chart -->
-                <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
-                    <h4 class="text-lg font-black text-gray-900 dark:text-white mb-2">Distribusi Nilai Siswa</h4>
+                <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+                    <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Distribusi Nilai Siswa</h4>
                     <p class="text-xs text-gray-400 font-bold mb-6">Jumlah siswa pada rentang nilai (0-100)</p>
                     <div id="distributionChart" class="w-full h-80"></div>
                 </div>
 
                 <!-- Class Averages Bar Chart -->
-                <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
-                    <h4 class="text-lg font-black text-gray-900 dark:text-white mb-2">Rata-Rata Nilai per Kelas</h4>
+                <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+                    <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Rata-Rata Nilai per Kelas</h4>
                     <p class="text-xs text-gray-400 font-bold mb-6">Komparasi nilai rata-rata antar rombongan belajar</p>
                     <div id="classAverageChart" class="w-full h-80"></div>
                 </div>

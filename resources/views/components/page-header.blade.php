@@ -5,7 +5,7 @@
     'breadcrumbs' => null,
 ])
 
-<div class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-[#DAD7CC] dark:border-[#2D3531] pb-5">
+<div class="mb-6 flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b border-black/[0.07] dark:border-white/[0.08] pb-5">
     <div>
         {{-- Breadcrumbs --}}
         @if($breadcrumbs)
@@ -15,7 +15,7 @@
         @endif
 
         {{-- Title & Subtitle --}}
-        <h1 class="text-xl md:text-2xl font-semibold text-[#141815] dark:text-[#ECEEEB] tracking-tight">
+        <h1 class="text-[24px] md:text-[28px] font-semibold text-[#0B0B0F] dark:text-white tracking-[-0.02em] leading-tight">
             @if($title)
                 {{ $title }}
             @else
@@ -24,7 +24,7 @@
         </h1>
 
         @if($subtitle)
-            <p class="mt-1 text-sm text-[#4B524D] dark:text-[#A7B0AA] leading-relaxed">
+            <p class="mt-1 text-sm text-[#5C5C62] dark:text-[#98989F] leading-relaxed">
                 {{ $subtitle }}
             </p>
         @endif

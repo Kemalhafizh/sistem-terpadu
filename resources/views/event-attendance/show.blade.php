@@ -2,23 +2,23 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row md:items-center justify-between space-y-4 md:space-y-0">
             <div>
-                <h2 class="font-black text-2xl text-gray-800 tracking-tighter">
+                <h2 class="font-semibold text-2xl text-gray-800 tracking-tighter">
                     {{ __('Detail Presensi Kegiatan') }}
                 </h2>
-                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">
+                <p class="text-xs font-bold text-gray-400 tracking-normal mt-1">
                     Detail & Status Kehadiran Acara
                 </p>
             </div>
             <div class="flex items-center space-x-2">
-                <a href="{{ route('event-attendance.index') }}" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all">
+                <a href="{{ route('event-attendance.index') }}" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl text-[10px] font-semibold tracking-normal transition-all">
                     ⬅ KEMBALI
                 </a>
                 
                 @if(in_array(auth()->user()->role, ['guru', 'admin', 'superadmin']))
-                    <a href="{{ route('event-attendance.export-pdf', $event->id) }}" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg shadow-amber-500/20 hover:scale-[1.02] transition-all">
+                    <a href="{{ route('event-attendance.export-pdf', $event->id) }}" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-[10px] font-semibold tracking-normal shadow-lg shadow-amber-500/20 hover:scale-[1.02] transition-all">
                          CETAK PDF
                     </a>
-                    <a href="{{ route('event-attendance.input', $event->id) }}" class="px-5 py-2 bg-primary-600 text-white rounded-xl text-[10px] font-black uppercase tracking-widest shadow-xl shadow-primary-900/20 hover:scale-[1.04] transition-all">
+                    <a href="{{ route('event-attendance.input', $event->id) }}" class="px-5 py-2 bg-primary-600 text-white rounded-xl text-[10px] font-semibold tracking-normal shadow-xl shadow-primary-900/20 hover:scale-[1.04] transition-all">
                          EDIT ABSENSI
                     </a>
                 @endif
@@ -38,21 +38,21 @@
             {{-- Summary Grid --}}
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {{-- Left Card: Event Details --}}
-                <div class="bg-white p-6 sm:p-8 rounded-[2.5rem] shadow-sm border border-gray-100 space-y-5">
+                <div class="bg-white p-6 sm:p-8 rounded-[18px] shadow-sm border border-gray-100 space-y-5">
                     <div class="border-b border-gray-50 pb-3">
-                        <span class="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-primary-50 text-primary-600 border border-primary-100">
+                        <span class="px-2.5 py-0.5 rounded-full text-[9px] font-semibold tracking-normal bg-primary-50 text-primary-600 border border-primary-100">
                             {{ str_replace('_', ' ', $event->type) }}
                         </span>
-                        <h3 class="font-black text-lg text-gray-800 mt-2 tracking-tight">{{ $event->name }}</h3>
+                        <h3 class="font-semibold text-lg text-gray-800 mt-2 tracking-tight">{{ $event->name }}</h3>
                     </div>
 
                     <div class="space-y-4 text-xs font-bold text-gray-700">
                         <div>
-                            <span class="text-gray-400 block text-[9px] font-black uppercase tracking-widest">Tanggal Pelaksanaan</span>
+                            <span class="text-gray-400 block text-[9px] font-semibold tracking-normal">Tanggal Pelaksanaan</span>
                             <span class="text-gray-800 text-sm mt-0.5 block">{{ $event->event_date?->format('d M Y') }}</span>
                         </div>
                         <div>
-                            <span class="text-gray-400 block text-[9px] font-black uppercase tracking-widest">Waktu Acara</span>
+                            <span class="text-gray-400 block text-[9px] font-semibold tracking-normal">Waktu Acara</span>
                             <span class="text-gray-800 mt-0.5 block">
                                 @if($event->start_time)
                                     {{ \Carbon\Carbon::parse($event->start_time)->format('H:i') }}{{ $event->end_time ? ' - ' . \Carbon\Carbon::parse($event->end_time)->format('H:i') : '' }} WIB
@@ -62,7 +62,7 @@
                             </span>
                         </div>
                         <div>
-                            <span class="text-gray-400 block text-[9px] font-black uppercase tracking-widest">Sasaran / Target Peserta</span>
+                            <span class="text-gray-400 block text-[9px] font-semibold tracking-normal">Sasaran / Target Peserta</span>
                             <span class="text-gray-800 mt-0.5 block">
                                 @if($event->target === 'all_students')
                                     Semua Murid
@@ -76,12 +76,12 @@
                             </span>
                         </div>
                         <div>
-                            <span class="text-gray-400 block text-[9px] font-black uppercase tracking-widest">Dibuat Oleh</span>
+                            <span class="text-gray-400 block text-[9px] font-semibold tracking-normal">Dibuat Oleh</span>
                             <span class="text-gray-800 mt-0.5 block">{{ $event->creator->name ?? 'Sistem' }}</span>
                         </div>
                         @if($event->notes)
                             <div class="border-t border-gray-50 pt-3">
-                                <span class="text-gray-400 block text-[9px] font-black uppercase tracking-widest">Catatan Tambahan</span>
+                                <span class="text-gray-400 block text-[9px] font-semibold tracking-normal">Catatan Tambahan</span>
                                 <span class="text-gray-600 font-medium block mt-1 leading-relaxed">{{ $event->notes }}</span>
                             </div>
                         @endif
@@ -89,38 +89,38 @@
                 </div>
 
                 {{-- Right Card: Attendance Charts & Statistics --}}
-                <div class="lg:col-span-2 bg-white p-6 sm:p-8 rounded-[2.5rem] shadow-sm border border-gray-100 flex flex-col md:flex-row gap-8">
+                <div class="lg:col-span-2 bg-white p-6 sm:p-8 rounded-[18px] shadow-sm border border-gray-100 flex flex-col md:flex-row gap-8">
                     
                     {{-- Stats Counters --}}
                     <div class="flex-1 flex flex-col justify-between space-y-6">
                         <div>
-                            <h3 class="font-black text-gray-800 text-lg tracking-tight">Metrik Kehadiran</h3>
+                            <h3 class="font-semibold text-gray-800 text-lg tracking-tight">Metrik Kehadiran</h3>
                             <p class="text-[10px] text-gray-400 font-bold uppercase mt-1">Ringkasan status kehadiran seluruh sasaran peserta</p>
                         </div>
 
                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
                             <div class="bg-gray-50 p-4 rounded-2xl text-center">
-                                <span class="text-[9px] text-gray-400 block font-black uppercase tracking-widest">Total Peserta</span>
-                                <span class="text-2xl font-black text-gray-800 block mt-1">{{ count($records) }}</span>
+                                <span class="text-[9px] text-gray-400 block font-semibold tracking-normal">Total Peserta</span>
+                                <span class="text-2xl font-semibold text-gray-800 block mt-1">{{ count($records) }}</span>
                             </div>
                             <div class="bg-emerald-50 p-4 rounded-2xl text-center border border-emerald-100">
-                                <span class="text-[9px] text-emerald-600 block font-black uppercase tracking-widest">Hadir + Late</span>
-                                <span class="text-2xl font-black text-emerald-700 block mt-1">{{ $stats['hadir'] + $stats['terlambat'] }}</span>
+                                <span class="text-[9px] text-emerald-600 block font-semibold tracking-normal">Hadir + Late</span>
+                                <span class="text-2xl font-semibold text-emerald-700 block mt-1">{{ $stats['hadir'] + $stats['terlambat'] }}</span>
                             </div>
                             <div class="bg-rose-50 p-4 rounded-2xl text-center border border-rose-100 col-span-2 sm:col-span-1">
-                                <span class="text-[9px] text-rose-600 block font-black uppercase tracking-widest">Mangkir (Alpa)</span>
-                                <span class="text-2xl font-black text-rose-700 block mt-1">{{ $stats['alpa'] }}</span>
+                                <span class="text-[9px] text-rose-600 block font-semibold tracking-normal">Mangkir (Alpa)</span>
+                                <span class="text-2xl font-semibold text-rose-700 block mt-1">{{ $stats['alpa'] }}</span>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-2 gap-4">
                             <div class="bg-amber-50/50 p-3 rounded-xl border border-amber-100 flex items-center justify-between">
-                                <span class="text-[10px] text-amber-700 font-black uppercase tracking-widest">Izin</span>
-                                <span class="text-sm font-black text-amber-800">{{ $stats['izin'] }}</span>
+                                <span class="text-[10px] text-amber-700 font-semibold tracking-normal">Izin</span>
+                                <span class="text-sm font-semibold text-amber-800">{{ $stats['izin'] }}</span>
                             </div>
                             <div class="bg-red-50/50 p-3 rounded-xl border border-red-100 flex items-center justify-between">
-                                <span class="text-[10px] text-red-600 font-black uppercase tracking-widest">Sakit</span>
-                                <span class="text-sm font-black text-red-700">{{ $stats['sakit'] }}</span>
+                                <span class="text-[10px] text-red-600 font-semibold tracking-normal">Sakit</span>
+                                <span class="text-sm font-semibold text-red-700">{{ $stats['sakit'] }}</span>
                             </div>
                         </div>
                     </div>
@@ -133,15 +133,15 @@
             </div>
 
             {{-- Attendees Detailed Table --}}
-            <div class="bg-white rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 overflow-x-auto">
+            <div class="bg-white rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 overflow-x-auto">
                 <div class="flex items-center justify-between border-b border-gray-50 pb-4 mb-4">
-                    <h3 class="font-black text-lg text-gray-800">Daftar Kehadiran Peserta</h3>
-                    <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest">Jumlah: {{ count($records) }} Peserta</span>
+                    <h3 class="font-semibold text-lg text-gray-800">Daftar Kehadiran Peserta</h3>
+                    <span class="text-[9px] font-semibold text-gray-400 tracking-normal">Jumlah: {{ count($records) }} Peserta</span>
                 </div>
                 
                 <table class="w-full text-left border-collapse min-w-[700px]">
                     <thead>
-                        <tr class="border-b border-gray-100 text-[10px] font-black text-gray-400 uppercase tracking-wider">
+                        <tr class="border-b border-gray-100 text-[10px] font-semibold text-gray-400 tracking-normal">
                             <th class="pb-3 w-16 text-center">No</th>
                             <th class="pb-3">Peserta</th>
                             <th class="pb-3">Kelas / Peran</th>
@@ -172,17 +172,17 @@
                                 $userTypeLabel = $record->user?->role === 'student' ? ($record->user?->student?->classroom?->name ?? 'Siswa') : 'Guru/Staf';
                             @endphp
                             <tr class="hover:bg-gray-50/50 transition-colors">
-                                <td class="py-4 text-center text-gray-400 font-black">
+                                <td class="py-4 text-center text-gray-400 font-semibold">
                                     {{ $index + 1 }}
                                 </td>
                                 <td class="py-4">
                                     <div class="flex items-center space-x-3">
-                                        <div class="w-8 h-8 rounded-full bg-primary-50 text-primary-700 border border-primary-100 flex items-center justify-center text-[10px] font-black uppercase">
+                                        <div class="w-8 h-8 rounded-full bg-primary-50 text-primary-700 border border-primary-100 flex items-center justify-center text-[10px] font-semibold uppercase">
                                             {{ substr($record->user?->name ?? 'X', 0, 2) }}
                                         </div>
                                         <div class="text-left">
-                                            <p class="font-black text-gray-800">{{ $record->user?->name }}</p>
-                                            <p class="text-[9px] text-gray-400 uppercase font-black">ID: #{{ $record->user_id }}</p>
+                                            <p class="font-semibold text-gray-800">{{ $record->user?->name }}</p>
+                                            <p class="text-[9px] text-gray-400 uppercase font-semibold">ID: #{{ $record->user_id }}</p>
                                         </div>
                                     </div>
                                 </td>
@@ -190,7 +190,7 @@
                                     {{ $userTypeLabel }}
                                 </td>
                                 <td class="py-4 text-center">
-                                    <span class="px-3 py-1 rounded-xl text-[9px] font-black uppercase tracking-wider {{ $statusColors[$record->status] ?? 'bg-gray-100' }}">
+                                    <span class="px-3 py-1 rounded-xl text-[9px] font-semibold tracking-normal {{ $statusColors[$record->status] ?? 'bg-gray-100' }}">
                                         {{ $statusLabels[$record->status] ?? $record->status }}
                                     </span>
                                 </td>

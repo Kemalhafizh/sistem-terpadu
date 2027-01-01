@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
-                <h2 class="font-extrabold text-2xl text-slate-900 dark:text-white tracking-tight leading-tight">
+                <h2 class="font-semibold text-2xl text-slate-900 dark:text-white tracking-tight leading-tight">
                     Integrasi Sistem Pemerintah &amp; Yayasan
                 </h2>
                 <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">
@@ -40,8 +40,8 @@
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
                     <div>
-                        <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Sukses Ekspor / Sinkron</p>
-                        <h3 class="text-2xl font-black text-slate-900 dark:text-white mt-0.5">{{ $totalSuccess }}</h3>
+                        <p class="text-xs font-bold tracking-normal text-emerald-700 dark:text-emerald-400">Sukses Ekspor / Sinkron</p>
+                        <h3 class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ $totalSuccess }}</h3>
                     </div>
                 </div>
 
@@ -50,8 +50,8 @@
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                     </div>
                     <div>
-                        <p class="text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400">Gagal Ekspor / Sinkron</p>
-                        <h3 class="text-2xl font-black text-slate-900 dark:text-white mt-0.5">{{ $totalFailed }}</h3>
+                        <p class="text-xs font-bold tracking-normal text-rose-700 dark:text-rose-400">Gagal Ekspor / Sinkron</p>
+                        <h3 class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ $totalFailed }}</h3>
                     </div>
                 </div>
 
@@ -60,8 +60,8 @@
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
                     </div>
                     <div>
-                        <p class="text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">Webhook Outgoing Aktif</p>
-                        <h3 class="text-2xl font-black text-slate-900 dark:text-white mt-0.5">{{ $webhooks->where('is_active', true)->count() }}</h3>
+                        <p class="text-xs font-bold tracking-normal text-cyan-700 dark:text-cyan-400">Webhook Outgoing Aktif</p>
+                        <h3 class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ $webhooks->where('is_active', true)->count() }}</h3>
                     </div>
                 </div>
             </div>
@@ -173,7 +173,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-start border-collapse">
                         <thead>
-                            <tr class="border-b border-slate-200 dark:border-slate-700 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            <tr class="border-b border-slate-200 dark:border-slate-700 text-xs font-bold tracking-normal text-slate-500 dark:text-slate-400">
                                 <th class="pb-3 text-start">Provider</th>
                                 <th class="pb-3 text-start">Waktu</th>
                                 <th class="pb-3 text-start">Aksi</th>

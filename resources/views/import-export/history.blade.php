@@ -2,19 +2,19 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-gray-100 leading-tight uppercase tracking-tight flex items-center">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-gray-100 leading-tight uppercase tracking-tight flex items-center">
                     <a href="{{ route('import-export.index') }}" class="mr-3 hover:text-blue-500 transition-colors" title="Kembali ke Hub">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
                     </a>
                     Riwayat Import & Rollback Hub
                 </h2>
-                <p class="text-xs font-semibold text-gray-400 mt-1 uppercase tracking-wider">
+                <p class="text-xs font-semibold text-gray-400 mt-1 tracking-normal">
                     Pantau log audit batch dan pulihkan data terimpor secara aman
                 </p>
             </div>
             <div>
                 <a href="{{ route('import-export.index') }}" 
-                   class="px-5 py-2.5 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white rounded-xl text-xs font-bold uppercase tracking-widest shadow-lg shadow-blue-500/10 transition-all flex items-center"
+                   class="px-5 py-2.5 bg-gradient-to-r from-blue-500 to-primary-600 hover:from-blue-600 hover:to-primary-700 text-white rounded-xl text-xs font-bold tracking-normal shadow-lg shadow-blue-500/10 transition-all flex items-center"
                 >
                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
@@ -26,12 +26,12 @@
     </x-slot>
 
     <div class="py-6 w-full">
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-3xl border border-gray-100 dark:border-gray-700 shadow-2xl p-6 md:p-8 overflow-hidden">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl border border-gray-100 dark:border-gray-700 shadow-[0_12px_32px_rgba(0,0,0,0.08)] p-6 md:p-8 overflow-hidden">
             
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="border-b border-gray-200 dark:border-gray-700 text-gray-400 dark:text-gray-500 text-[10px] font-black uppercase tracking-wider">
+                        <tr class="border-b border-gray-200 dark:border-gray-700 text-gray-400 dark:text-gray-500 text-[10px] font-semibold tracking-normal">
                             <th class="pb-3 text-center w-12">#</th>
                             <th class="pb-3">Modul</th>
                             <th class="pb-3">Nama Berkas</th>
@@ -47,7 +47,7 @@
                             <tr class="hover:bg-gray-50/50 dark:hover:bg-gray-900/30 transition-colors">
                                 <td class="py-4 text-center text-gray-400 font-bold">{{ $logs->firstItem() + $index }}</td>
                                 <td class="py-4">
-                                    <span class="px-2.5 py-1 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-lg text-[10px] font-black uppercase tracking-wider">
+                                    <span class="px-2.5 py-1 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-lg text-[10px] font-semibold tracking-normal">
                                         {{ $log->module }}
                                     </span>
                                 </td>
@@ -66,19 +66,19 @@
                                 </td>
                                 <td class="py-4 text-center">
                                     @if($log->status === 'completed')
-                                        <span class="px-2 py-0.5 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 rounded-full text-[9px] font-black uppercase tracking-widest border border-emerald-200/50">
+                                        <span class="px-2 py-0.5 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 rounded-full text-[9px] font-semibold tracking-normal border border-emerald-200/50">
                                             Ran
                                         </span>
                                     @elseif($log->status === 'rolled_back')
-                                        <span class="px-2 py-0.5 bg-gray-100 dark:bg-gray-700/60 text-gray-500 dark:text-gray-400 rounded-full text-[9px] font-black uppercase tracking-widest border border-gray-200/50">
+                                        <span class="px-2 py-0.5 bg-gray-100 dark:bg-gray-700/60 text-gray-500 dark:text-gray-400 rounded-full text-[9px] font-semibold tracking-normal border border-gray-200/50">
                                             Rolled Back
                                         </span>
                                     @elseif($log->status === 'failed')
-                                        <span class="px-2 py-0.5 bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 rounded-full text-[9px] font-black uppercase tracking-widest border border-red-200/50">
+                                        <span class="px-2 py-0.5 bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 rounded-full text-[9px] font-semibold tracking-normal border border-red-200/50">
                                             Failed
                                         </span>
                                     @else
-                                        <span class="px-2 py-0.5 bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 rounded-full text-[9px] font-black uppercase tracking-widest border border-blue-200/50 animate-pulse">
+                                        <span class="px-2 py-0.5 bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 rounded-full text-[9px] font-semibold tracking-normal border border-blue-200/50 animate-pulse">
                                             Running
                                         </span>
                                     @endif
@@ -89,7 +89,7 @@
                                         <!-- Error Diagnostics Toggle -->
                                         @if(!empty($log->error_details))
                                             <button @click="openErrors = !openErrors" 
-                                                    class="px-2.5 py-1 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 hover:bg-amber-100 rounded-lg text-[9px] font-black uppercase tracking-wider transition-all border border-amber-200/30"
+                                                    class="px-2.5 py-1 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 hover:bg-amber-100 rounded-lg text-[9px] font-semibold tracking-normal transition-all border border-amber-200/30"
                                                     title="Lihat Detail Error"
                                             >
                                                 Logs Error
@@ -101,9 +101,9 @@
                                                  class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
                                                  style="display: none;"
                                             >
-                                                <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 max-w-lg w-full p-6 shadow-2xl text-left max-h-[80vh] overflow-y-auto">
+                                                <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 max-w-lg w-full p-6 shadow-[0_12px_32px_rgba(0,0,0,0.08)] text-left max-h-[80vh] overflow-y-auto">
                                                     <div class="flex justify-between items-center border-b border-gray-100 dark:border-gray-700 pb-4 mb-4">
-                                                        <h3 class="text-sm font-black text-gray-800 dark:text-gray-100 uppercase tracking-widest">
+                                                        <h3 class="text-sm font-semibold text-gray-800 dark:text-gray-100 tracking-normal">
                                                             Detail Error Validasi Berkas
                                                         </h3>
                                                         <button @click="openErrors = false" class="text-gray-400 hover:text-gray-500">
@@ -114,7 +114,7 @@
                                                     <div class="space-y-4">
                                                         @foreach($log->error_details as $rowNum => $errorsList)
                                                             <div class="border border-red-100 dark:border-red-900/40 bg-red-50/20 dark:bg-red-950/20 rounded-xl p-3">
-                                                                <h5 class="text-[10px] font-black text-red-600 dark:text-red-400 uppercase">Baris File Ke-{{ $rowNum }}</h5>
+                                                                <h5 class="text-[10px] font-semibold text-red-600 dark:text-red-400 uppercase">Baris File Ke-{{ $rowNum }}</h5>
                                                                 <ul class="list-disc list-inside mt-1.5 space-y-1">
                                                                     @foreach($errorsList as $err)
                                                                         <li class="text-[10px] font-semibold text-gray-600 dark:text-gray-300 leading-normal">{{ $err }}</li>
@@ -131,12 +131,12 @@
                                         @if($log->status === 'completed')
                                             <form action="{{ route('import-export.rollback', $log->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin membatalkan/rollback seluruh data batch dari file ini? Semua siswa/karyawan baru yang terdaftar akan dihapus secara permanen.')">
                                                 @csrf
-                                                <button type="submit" class="px-2.5 py-1 bg-red-600 hover:bg-red-700 text-white rounded-lg text-[9px] font-black uppercase tracking-wider transition-all shadow-md shadow-red-500/10">
+                                                <button type="submit" class="px-2.5 py-1 bg-red-600 hover:bg-red-700 text-white rounded-lg text-[9px] font-semibold tracking-normal transition-all shadow-md shadow-red-500/10">
                                                     Rollback
                                                 </button>
                                             </form>
                                         @else
-                                            <span class="text-[9px] font-black text-gray-400 uppercase tracking-wider">Tidak Aktif</span>
+                                            <span class="text-[9px] font-semibold text-gray-400 tracking-normal">Tidak Aktif</span>
                                         @endif
                                     </div>
                                 </td>

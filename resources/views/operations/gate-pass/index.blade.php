@@ -454,7 +454,7 @@
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl" @click.away="qrModalOpen = false">
                 <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
                     <div>
-                        <p class="text-[11px] font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">{{ school_short_name() }}</p>
+                        <p class="text-[11px] font-semibold tracking-normal text-primary-600 dark:text-primary-400">{{ school_short_name() }}</p>
                         <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">{{ __('Slip Gate Pass QR Siswa') }}</h3>
                     </div>
                     <button type="button" @click="qrModalOpen = false" class="text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 print:hidden">

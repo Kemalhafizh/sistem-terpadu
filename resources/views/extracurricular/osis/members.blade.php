@@ -4,7 +4,7 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <div>
-                <h2 class="font-extrabold text-2xl text-gray-800 dark:text-white leading-tight">
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight">
                      Struktur Kepengurusan OSIS
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -19,13 +19,13 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Form Daftarkan Pengurus -->
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl self-start">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl self-start">
             <h3 class="font-bold text-gray-800 dark:text-white text-sm mb-4"> Daftarkan Pengurus Baru</h3>
             
             <form action="{{ route('osis.members.store') }}" method="POST" class="space-y-4">
                 @csrf
                 <div>
-                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Pilih Siswa</label>
+                    <label class="block text-xs font-bold text-gray-400 tracking-normal mb-2">Pilih Siswa</label>
                     <select name="student_id" required class="w-full bg-gray-50/50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-xs text-gray-800 dark:text-white focus:outline-none">
                         @foreach($students as $st)
                             <option value="{{ $st->id }}">{{ $st->name }} (Class: {{ $st->classroom->name ?? '-' }})</option>
@@ -34,7 +34,7 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Jabatan Kepengurusan</label>
+                    <label class="block text-xs font-bold text-gray-400 tracking-normal mb-2">Jabatan Kepengurusan</label>
                     <select name="position" required class="w-full bg-gray-50/50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-xs text-gray-800 dark:text-white focus:outline-none">
                         <option value="Ketua Umum">Ketua Umum</option>
                         <option value="Wakil Ketua">Wakil Ketua</option>
@@ -61,7 +61,7 @@
         </div>
 
         <!-- Daftar Pengurus OSIS -->
-        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-3xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl lg:col-span-2 overflow-hidden">
+        <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl lg:col-span-2 overflow-hidden">
             <div class="p-6 border-b border-gray-100 dark:border-gray-700/50">
                 <h3 class="font-bold text-gray-800 dark:text-white text-sm"> Daftar Pengurus Aktif</h3>
             </div>
@@ -70,10 +70,10 @@
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-gray-50 dark:bg-gray-900/50 border-b border-gray-200/50 dark:border-gray-700/50">
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Nama Pengurus</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Jabatan</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-center">Status</th>
-                            <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-right">Aksi</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">Nama Pengurus</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal">Jabatan</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal text-center">Status</th>
+                            <th class="px-6 py-4 text-xs font-bold text-gray-400 tracking-normal text-right">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100 dark:divide-gray-700/50 text-sm">
@@ -87,7 +87,7 @@
                                     {{ $mb->position }}
                                 </td>
                                 <td class="px-6 py-4 text-center text-xs">
-                                    <span class="px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-400 font-extrabold text-[9px] rounded-lg">
+                                    <span class="px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-400 font-semibold text-[9px] rounded-lg">
                                         {{ strtoupper($mb->status) }}
                                     </span>
                                 </td>

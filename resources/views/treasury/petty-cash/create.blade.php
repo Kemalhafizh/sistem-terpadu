@@ -2,11 +2,11 @@
 @section('content')
 <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
     @include('treasury.partials.nav')
-    <h1 class="text-2xl font-black text-gray-900 dark:text-white mb-6">{{ school_name() }} - Tambah Kas Kecil</h1>
+    <h1 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6">{{ school_name() }} - Tambah Kas Kecil</h1>
     @include('treasury.partials.alerts')
-    <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm p-6">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6">
         @if($funds->isEmpty())
-            <p class="text-gray-600 dark:text-gray-300">Belum ada dana kas kecil yang aktif. <a href="{{ route('treasury.petty-cash.funds.create') }}" class="text-indigo-600 font-bold">Buat dana</a> terlebih dahulu.</p>
+            <p class="text-gray-600 dark:text-gray-300">Belum ada dana kas kecil yang aktif. <a href="{{ route('treasury.petty-cash.funds.create') }}" class="text-primary-600 font-bold">Buat dana</a> terlebih dahulu.</p>
         @else
         <form action="{{ route('treasury.petty-cash.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
@@ -39,7 +39,7 @@
                 <textarea name="description" rows="3" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">{{ old('description') }}</textarea></div>
             </div>
             <p class="mt-4 text-xs text-gray-500">Transaksi menunggu persetujuan pejabat lain; saldo dana baru berubah setelah disetujui.</p>
-            <div class="mt-6"><button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded-md font-bold">Simpan</button></div>
+            <div class="mt-6"><button type="submit" class="bg-primary-600 text-white px-4 py-2 rounded-md font-bold">Simpan</button></div>
         </form>
         @endif
     </div>

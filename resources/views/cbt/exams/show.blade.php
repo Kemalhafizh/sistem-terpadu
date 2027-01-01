@@ -7,7 +7,7 @@
                     @php
                         $statColor = match($exam->status) { 'draft' => 'bg-slate-500/10 text-slate-500 border-slate-500/20', 'published' => 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20', 'completed' => 'bg-blue-500/10 text-blue-600 border-blue-500/20', default => 'bg-slate-500/10 text-slate-600 border-slate-500/20' };
                     @endphp
-                    <span class="px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border {{ $statColor }}">{{ strtoupper($exam->status) }}</span>
+                    <span class="px-2 py-1 rounded-lg text-[10px] font-semibold tracking-normal border {{ $statColor }}">{{ strtoupper($exam->status) }}</span>
                     <span class="text-xs text-slate-400">oleh {{ $exam->creator?->name }}</span>
                 </div>
             </div>
@@ -16,14 +16,14 @@
             @endphp
             <div class="flex items-center gap-2">
                 @if($exam->status === 'published' && $canManageCbtExam)
-                    <a href="{{ route('cbt.exams.monitor', $exam) }}" class="px-4 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl text-xs font-extrabold shadow-md transition-all flex items-center gap-1.5">
+                    <a href="{{ route('cbt.exams.monitor', $exam) }}" class="px-4 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl text-xs font-semibold shadow-md transition-all flex items-center gap-1.5">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                         Monitor Live
                     </a>
                 @endif
-                <a href="{{ route('cbt.exams.results', $exam) }}" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-extrabold shadow-md transition-all flex items-center gap-1.5">Lihat Hasil</a>
+                <a href="{{ route('cbt.exams.results', $exam) }}" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-md transition-all flex items-center gap-1.5">Lihat Hasil</a>
                 @if($canManageCbtExam)
-                    <a href="{{ route('cbt.exams.analysis', $exam) }}" class="px-4 py-2.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-extrabold shadow-md transition-all flex items-center gap-1.5">Analisis Butir Soal</a>
+                    <a href="{{ route('cbt.exams.analysis', $exam) }}" class="px-4 py-2.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-semibold shadow-md transition-all flex items-center gap-1.5">Analisis Butir Soal</a>
                 @endif
                 @can('update', $exam)
                     <a href="{{ route('cbt.exams.edit', $exam) }}" class="px-4 py-2.5 bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition-all border border-slate-200 dark:border-slate-700">Edit</a>
@@ -44,8 +44,8 @@
                 ['label' => 'Total Soal', 'value' => $exam->total_questions . ' soal', 'icon' => 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4', 'color' => 'indigo'],
             ] as $info)
                 <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-4 shadow-sm">
-                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{{ $info['label'] }}</p>
-                    <p class="text-sm font-black text-slate-800 dark:text-white mt-1">{{ $info['value'] }}</p>
+                    <p class="text-[10px] font-bold text-slate-400 tracking-normal">{{ $info['label'] }}</p>
+                    <p class="text-sm font-semibold text-slate-800 dark:text-white mt-1">{{ $info['value'] }}</p>
                 </div>
             @endforeach
         </div>
@@ -53,7 +53,7 @@
         {{-- Schedule & Security --}}
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm space-y-3">
-                <h4 class="text-xs font-black text-slate-800 dark:text-white">Jadwal Ujian</h4>
+                <h4 class="text-xs font-semibold text-slate-800 dark:text-white">Jadwal Ujian</h4>
                 <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
                     <p><span class="font-bold text-slate-400">Mulai:</span> {{ $exam->start_time->format('d M Y, H:i') }} WIB</p>
                     <p><span class="font-bold text-slate-400">Selesai:</span> {{ $exam->end_time->format('d M Y, H:i') }} WIB</p>
@@ -61,7 +61,7 @@
                 </div>
             </div>
             <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm space-y-3">
-                <h4 class="text-xs font-black text-slate-800 dark:text-white">Pengaturan Keamanan</h4>
+                <h4 class="text-xs font-semibold text-slate-800 dark:text-white">Pengaturan Keamanan</h4>
                 <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
                     <p>Acak Soal: <span class="font-bold {{ $exam->shuffle_questions ? 'text-emerald-600' : 'text-red-500' }}">{{ $exam->shuffle_questions ? 'Aktif' : 'Nonaktif' }}</span></p>
                     <p>Acak Opsi: <span class="font-bold {{ $exam->shuffle_options ? 'text-emerald-600' : 'text-red-500' }}">{{ $exam->shuffle_options ? 'Aktif' : 'Nonaktif' }}</span></p>
@@ -74,18 +74,18 @@
 
         {{-- Questions List --}}
         <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-gray-100 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm space-y-4">
-            <h4 class="text-sm font-black text-slate-800 dark:text-white">Daftar Soal ({{ $exam->questions->count() }})</h4>
+            <h4 class="text-sm font-semibold text-slate-800 dark:text-white">Daftar Soal ({{ $exam->questions->count() }})</h4>
             <div class="space-y-3">
                 @foreach($exam->questions->sortBy('pivot.order') as $i => $q)
                     <div class="flex items-start gap-3 p-4 rounded-xl border border-gray-200 dark:border-slate-700 hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-all" x-data="{ showAnswer: false }">
-                        <span class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 flex items-center justify-center text-xs font-black shrink-0">{{ $i + 1 }}</span>
+                        <span class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 flex items-center justify-center text-xs font-semibold shrink-0">{{ $i + 1 }}</span>
                         <div class="flex-1 min-w-0">
                             <p class="text-xs font-semibold text-slate-800 dark:text-white">{{ $q->question_text }}</p>
                             <div class="flex flex-wrap gap-1.5 mt-2">
                                 @php $dColor = match($q->difficulty) { 'easy' => 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20', 'medium' => 'bg-amber-500/10 text-amber-600 border-amber-500/20', 'hard' => 'bg-red-500/10 text-red-600 border-red-500/20', default => '' }; @endphp
-                                <span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase border {{ $dColor }}">{{ $q->difficulty }}</span>
-                                <span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-slate-500/10 text-slate-500 border border-slate-500/20">{{ $q->type === 'multiple_choice' ? 'PG' : ($q->type === 'true_false' ? 'B/S' : 'Esai') }}</span>
-                                <span class="px-1.5 py-0.5 rounded text-[9px] font-black text-slate-400">Bobot: {{ $q->pivot->weight }}</span>
+                                <span class="px-1.5 py-0.5 rounded text-[9px] font-semibold uppercase border {{ $dColor }}">{{ $q->difficulty }}</span>
+                                <span class="px-1.5 py-0.5 rounded text-[9px] font-semibold uppercase bg-slate-500/10 text-slate-500 border border-slate-500/20">{{ $q->type === 'multiple_choice' ? 'PG' : ($q->type === 'true_false' ? 'B/S' : 'Esai') }}</span>
+                                <span class="px-1.5 py-0.5 rounded text-[9px] font-semibold text-slate-400">Bobot: {{ $q->pivot->weight }}</span>
                             </div>
                             <div x-show="showAnswer" x-transition class="mt-2 p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50">
                                 <p class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400">Jawaban: {{ $q->correct_answer }}</p>

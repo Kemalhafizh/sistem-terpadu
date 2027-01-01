@@ -35,7 +35,7 @@
             @endif
 
             <!-- Filter Section -->
-            <div class="bg-white dark:bg-gray-800 p-6 rounded-[2rem] shadow-sm border border-gray-100 dark:border-gray-700">
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-[18px] shadow-sm border border-gray-100 dark:border-gray-700">
                 <form action="{{ route('finance.billings.index') }}" method="GET" class="flex flex-col md:flex-row items-center gap-4">
                     <div class="relative w-full md:w-96">
                         <div class="absolute inset-y-0 start-0 ps-3 flex items-center pointer-events-none">
@@ -61,7 +61,7 @@
                             <option value="paid" {{ request('status') == 'paid' ? 'selected' : '' }}>Lunas</option>
                         </select>
 
-                        <button type="submit" class="inline-flex items-center px-6 py-2 bg-gray-800 dark:bg-primary-600 border border-transparent rounded-xl font-bold text-xs text-white uppercase tracking-widest hover:bg-gray-700 dark:hover:bg-primary-700 transition ease-in-out duration-150 shadow-md">
+                        <button type="submit" class="inline-flex items-center px-6 py-2 bg-gray-800 dark:bg-primary-600 border border-transparent rounded-xl font-bold text-xs text-white tracking-normal hover:bg-gray-700 dark:hover:bg-primary-700 transition ease-in-out duration-150 shadow-md">
                             Filter
                         </button>
                         
@@ -73,11 +73,11 @@
             </div>
 
             <!-- Billings Table -->
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
                 <div class="overflow-x-auto animate-fade-in">
                     <table class="min-w-full">
                         <thead>
-                            <tr class="bg-gray-50/50 dark:bg-gray-900/50 text-start text-[11px] font-black text-gray-400 dark:text-gray-400 uppercase tracking-[0.2em]">
+                            <tr class="bg-gray-50/50 dark:bg-gray-900/50 text-start text-[11px] font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-[0.2em]">
                                 <th class="p-6">Siswa</th>
                                 <th class="p-6">Kategori</th>
                                 <th class="p-6 text-end">Total Tagihan</th>
@@ -90,30 +90,30 @@
                             @forelse($billings ?? [] as $billing)
                                 <tr class="hover:bg-gray-50/30 dark:hover:bg-gray-700/40 transition-colors">
                                     <td class="p-6">
-                                        <p class="font-black text-gray-800 dark:text-white">{{ $billing->student?->user?->name }}</p>
+                                        <p class="font-semibold text-gray-800 dark:text-white">{{ $billing->student?->user?->name }}</p>
                                         <p class="text-[10px] text-gray-400 dark:text-gray-400 font-bold uppercase tracking-tighter">{{ $billing->student->nis }} • {{ $billing->student?->classroom?->name ?? 'N/A' }}</p>
                                     </td>
                                     <td class="p-6">
-                                        <span class="inline-block px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-[10px] font-black text-gray-500 dark:text-gray-300 uppercase">
+                                        <span class="inline-block px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-[10px] font-semibold text-gray-500 dark:text-gray-300 uppercase">
                                             {{ $billing?->category?->name }} {{ $billing->month ? '- ' . $billing->month : '' }}
                                         </span>
                                     </td>
                                     <td class="p-6 text-end font-bold text-gray-700 dark:text-gray-200">
                                         Rp {{ number_format($billing->amount, 0, ',', '.') }}
                                     </td>
-                                    <td class="p-6 text-end font-black {{ $billing->remaining_balance > 0 ? 'text-red-500 dark:text-red-400' : 'text-emerald-600 dark:text-emerald-400' }}">
+                                    <td class="p-6 text-end font-semibold {{ $billing->remaining_balance > 0 ? 'text-red-500 dark:text-red-400' : 'text-emerald-600 dark:text-emerald-400' }}">
                                         Rp {{ number_format($billing->remaining_balance, 0, ',', '.') }}
                                     </td>
                                     <td class="p-6 text-center">
                                         @switch($billing->status)
                                             @case('paid')
-                                                <span class="px-3 py-1 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 rounded-full text-[10px] font-black tracking-widest uppercase">Lunas</span>
+                                                <span class="px-3 py-1 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 rounded-full text-[10px] font-semibold tracking-normal">Lunas</span>
                                                 @break
                                             @case('partial')
-                                                <span class="px-3 py-1 bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 rounded-full text-[10px] font-black tracking-widest uppercase">Cicilan</span>
+                                                <span class="px-3 py-1 bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 rounded-full text-[10px] font-semibold tracking-normal">Cicilan</span>
                                                 @break
                                             @default
-                                                <span class="px-3 py-1 bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300 rounded-full text-[10px] font-black tracking-widest uppercase">Belum Bayar</span>
+                                                <span class="px-3 py-1 bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300 rounded-full text-[10px] font-semibold tracking-normal">Belum Bayar</span>
                                         @endswitch
                                     </td>
                                     <td class="p-6 text-end">
@@ -167,17 +167,17 @@
 
     <!-- Modal Category -->
     <div id="modal-category" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-gray-800 rounded-[2rem] p-8 sm:p-10 max-w-md w-full shadow-2xl border border-gray-100 dark:border-gray-700 relative overflow-hidden">
-            <h3 class="text-xl font-black text-gray-800 dark:text-gray-100 mb-6">Master Kategori Pembayaran</h3>
+        <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 sm:p-10 max-w-md w-full shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-gray-100 dark:border-gray-700 relative overflow-hidden">
+            <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-6">Master Kategori Pembayaran</h3>
             <form action="{{ route('finance.categories.store') }}" method="POST">
                 @csrf
                 <div class="space-y-4">
                     <div>
-                        <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1">Nama Iuran</label>
+                        <label class="block text-xs font-semibold text-gray-400 tracking-normal mb-1">Nama Iuran</label>
                         <input type="text" name="name" class="w-full rounded-xl border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 dark:text-gray-100 focus:ring-primary-500" placeholder="Contoh: SPP Bulanan" required>
                     </div>
                     <div>
-                        <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1">Nominal Default</label>
+                        <label class="block text-xs font-semibold text-gray-400 tracking-normal mb-1">Nominal Default</label>
                         <input type="number" name="default_amount" class="w-full rounded-xl border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 dark:text-gray-100 focus:ring-primary-500" placeholder="500000" required>
                     </div>
                     <div class="flex items-center">
@@ -187,7 +187,7 @@
                 </div>
                 <div class="flex gap-3 mt-8">
                     <button type="button" onclick="closeModal('modal-category')" class="flex-1 py-3 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-200 font-bold rounded-xl text-sm">Batal</button>
-                    <button type="submit" class="flex-1 py-3 bg-primary-600 hover:bg-primary-700 text-white font-black rounded-xl text-sm shadow-lg shadow-primary-900/20">Simpan</button>
+                    <button type="submit" class="flex-1 py-3 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl text-sm shadow-lg shadow-primary-900/20">Simpan</button>
                 </div>
             </form>
         </div>
@@ -195,13 +195,13 @@
 
     <!-- Modal Bulk Generate -->
     <div id="modal-bulk" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-gray-800 rounded-[2rem] p-8 sm:p-10 max-w-lg w-full shadow-2xl border border-gray-100 dark:border-gray-700 relative overflow-hidden">
-            <h3 class="text-xl font-black text-gray-800 dark:text-gray-100 mb-6">Generate Tagihan Masal</h3>
+        <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 sm:p-10 max-w-lg w-full shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-gray-100 dark:border-gray-700 relative overflow-hidden">
+            <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-6">Generate Tagihan Masal</h3>
             <form action="{{ route('finance.billings.bulk') }}" method="POST">
                 @csrf
                 <div class="space-y-4">
                     <div>
-                        <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1">Pilih Kategori</label>
+                        <label class="block text-xs font-semibold text-gray-400 tracking-normal mb-1">Pilih Kategori</label>
                         <select name="payment_category_id" class="w-full rounded-xl border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 dark:text-gray-100 focus:ring-primary-500 text-sm" required>
                             @foreach($categories ?? [] as $cat)
                                 <option value="{{ $cat->id }}">{{ $cat->name }}</option>
@@ -210,7 +210,7 @@
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1">Tahun Ajaran</label>
+                            <label class="block text-xs font-semibold text-gray-400 tracking-normal mb-1">Tahun Ajaran</label>
                             <select name="academic_year_id" class="w-full rounded-xl border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 dark:text-gray-100 focus:ring-primary-500 text-sm" required>
                                 @foreach(\App\Models\AcademicYear::all() as $ay)
                                     <option value="{{ $ay->id }}">{{ $ay->year }} / {{ $ay->semester }}</option>
@@ -218,7 +218,7 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1">Bulan (Opsional)</label>
+                            <label class="block text-xs font-semibold text-gray-400 tracking-normal mb-1">Bulan (Opsional)</label>
                             <select name="month" class="w-full rounded-xl border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 dark:text-gray-100 focus:ring-primary-500 text-sm">
                                 <option value="">N/A</option>
                                 @foreach(['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'] ?? [] as $m)
@@ -228,17 +228,17 @@
                         </div>
                     </div>
                     <div>
-                        <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1">Nominal Tagihan</label>
+                        <label class="block text-xs font-semibold text-gray-400 tracking-normal mb-1">Nominal Tagihan</label>
                         <input type="number" name="amount" class="w-full rounded-xl border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 dark:text-gray-100 focus:ring-primary-500" placeholder="500000" required>
                     </div>
                     <div>
-                        <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1">Jatuh Tempo</label>
+                        <label class="block text-xs font-semibold text-gray-400 tracking-normal mb-1">Jatuh Tempo</label>
                         <input type="date" name="due_date" class="w-full rounded-xl border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 dark:text-gray-100 focus:ring-primary-500" required>
                     </div>
                 </div>
                 <div class="flex gap-3 mt-8">
                     <button type="button" onclick="closeModal('modal-bulk')" class="flex-1 py-3 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-200 font-bold rounded-xl text-sm">Batal</button>
-                    <button type="submit" class="flex-1 py-3 bg-primary-600 hover:bg-primary-700 text-white font-black rounded-xl text-sm shadow-lg shadow-primary-900/20">Eksekusi Massal</button>
+                    <button type="submit" class="flex-1 py-3 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl text-sm shadow-lg shadow-primary-900/20">Eksekusi Massal</button>
                 </div>
                 <p class="text-[10px] text-gray-400 mt-4 text-center italic">Satu klik akan membuat tagihan untuk SEMUA siswa yang belum memiliki tagihan di periode/bulan tersebut.</p>
             </form>
@@ -247,8 +247,8 @@
 
     <!-- Modal Payment -->
     <div id="modal-payment" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 sm:p-10 max-w-lg w-full shadow-2xl border border-gray-100 dark:border-gray-700 relative overflow-hidden">
-            <h3 class="text-2xl font-black text-gray-800 dark:text-gray-100 mb-2">Input Pembayaran</h3>
+        <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 sm:p-10 max-w-lg w-full shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-gray-100 dark:border-gray-700 relative overflow-hidden">
+            <h3 class="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-2">Input Pembayaran</h3>
             <p class="text-primary-600 dark:text-primary-400 font-bold text-sm mb-8" id="pay-info">Tagihan: -</p>
 
             <form action="{{ route('finance.payments.store') }}" method="POST">
@@ -256,34 +256,34 @@
                 <input type="hidden" name="billing_id" id="pay-billing-id">
                 <div class="space-y-5">
                     <div>
-                        <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1">Sisa Hutang</label>
-                        <div class="text-3xl font-black text-red-500" id="pay-remaining-text">Rp 0</div>
+                        <label class="block text-xs font-semibold text-gray-400 tracking-normal mb-1">Sisa Hutang</label>
+                        <div class="text-3xl font-semibold text-red-500" id="pay-remaining-text">Rp 0</div>
                     </div>
                     <div>
-                        <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1">Jumlah Bayar</label>
-                        <input type="number" name="amount_paid" id="pay-amount-input" class="w-full rounded-2xl border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 dark:text-gray-100 focus:ring-primary-500 text-xl font-black" required>
+                        <label class="block text-xs font-semibold text-gray-400 tracking-normal mb-1">Jumlah Bayar</label>
+                        <input type="number" name="amount_paid" id="pay-amount-input" class="w-full rounded-2xl border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 dark:text-gray-100 focus:ring-primary-500 text-xl font-semibold" required>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1">Metode</label>
+                            <label class="block text-xs font-semibold text-gray-400 tracking-normal mb-1">Metode</label>
                             <select name="payment_method" class="w-full rounded-xl border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 dark:text-gray-100 focus:ring-primary-500 text-sm">
                                 <option value="cash">Tunai / Cash</option>
                                 <option value="transfer">Transfer Bank</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1">Tanggal Bayar</label>
+                            <label class="block text-xs font-semibold text-gray-400 tracking-normal mb-1">Tanggal Bayar</label>
                             <input type="date" name="payment_date" value="{{ date('Y-m-d') }}" class="w-full rounded-xl border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 dark:text-gray-100 focus:ring-primary-500 text-sm" required>
                         </div>
                     </div>
                     <div>
-                        <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1">Catatan Tambahan</label>
+                        <label class="block text-xs font-semibold text-gray-400 tracking-normal mb-1">Catatan Tambahan</label>
                         <textarea name="note" rows="2" class="w-full rounded-xl border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 dark:text-gray-100 focus:ring-primary-500 text-sm" placeholder="Contoh: Titipan orang tua via staf"></textarea>
                     </div>
                 </div>
                 <div class="flex gap-3 mt-10">
                     <button type="button" onclick="closeModal('modal-payment')" class="flex-1 py-4 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-200 font-bold rounded-2xl text-sm">Batal</button>
-                    <button type="submit" class="flex-1 py-4 bg-primary-600 hover:bg-primary-700 text-white font-black rounded-2xl text-sm shadow-xl shadow-primary-900/20 transition-all">SIMPAN & CETAK KWITANSI</button>
+                    <button type="submit" class="flex-1 py-4 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-2xl text-sm shadow-xl shadow-primary-900/20 transition-all">SIMPAN & CETAK KWITANSI</button>
                 </div>
             </form>
         </div>
@@ -291,10 +291,10 @@
 
     <!-- Modal History -->
     <div id="modal-history" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 sm:p-10 max-w-2xl w-full shadow-2xl border border-gray-100 dark:border-gray-700 relative overflow-hidden">
+        <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 sm:p-10 max-w-2xl w-full shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-gray-100 dark:border-gray-700 relative overflow-hidden">
             <div class="flex justify-between items-start mb-8">
                 <div>
-                    <h3 class="text-2xl font-black text-gray-800 dark:text-gray-100">Riwayat Pembayaran</h3>
+                    <h3 class="text-2xl font-semibold text-gray-800 dark:text-gray-100">Riwayat Pembayaran</h3>
                     <p class="text-primary-600 dark:text-primary-400 font-bold text-sm" id="history-info">Siswa: -</p>
                 </div>
                 <button type="button" aria-label="Tutup riwayat pembayaran" onclick="closeModal('modal-history')" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
@@ -305,7 +305,7 @@
             <div class="overflow-hidden border border-gray-100 dark:border-gray-700 rounded-2xl">
                 <table class="min-w-full divide-y divide-gray-100 dark:divide-gray-700">
                     <thead class="bg-gray-50 dark:bg-gray-900/60">
-                        <tr class="text-start text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                        <tr class="text-start text-[10px] font-semibold text-gray-400 tracking-normal">
                             <th class="px-6 py-4">Tgl Bayar</th>
                             <th class="px-6 py-4">No. Kuitansi</th>
                             <th class="px-6 py-4 text-end">Nominal</th>
@@ -318,7 +318,7 @@
                 </table>
             </div>
             <div class="mt-8">
-                <button type="button" onclick="closeModal('modal-history')" class="w-full py-4 bg-gray-800 dark:bg-gray-700 hover:bg-gray-900 dark:hover:bg-gray-600 text-white font-black rounded-2xl text-sm transition-colors">TUTUP</button>
+                <button type="button" onclick="closeModal('modal-history')" class="w-full py-4 bg-gray-800 dark:bg-gray-700 hover:bg-gray-900 dark:hover:bg-gray-600 text-white font-semibold rounded-2xl text-sm transition-colors">TUTUP</button>
             </div>
         </div>
     </div>
@@ -425,7 +425,7 @@
                     <tr class="hover:bg-gray-50/50 dark:hover:bg-gray-700/30">
                         <td class="px-6 py-4 text-sm font-bold text-gray-700 dark:text-gray-200">${escapeHtml(date)}</td>
                         <td class="px-6 py-4 text-sm text-gray-500 dark:text-gray-400 font-mono">${escapeHtml(pay.receipt_number)}</td>
-                        <td class="px-6 py-4 text-end text-sm font-black text-emerald-600 dark:text-emerald-400">Rp ${escapeHtml(amount)}</td>
+                        <td class="px-6 py-4 text-end text-sm font-semibold text-emerald-600 dark:text-emerald-400">Rp ${escapeHtml(amount)}</td>
                         <td class="px-6 py-4 text-center">
                             <a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Cetak kuitansi ${escapeHtml(pay.receipt_number)}" class="inline-flex p-2 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-200 rounded-lg hover:bg-primary-600 hover:text-white transition-all shadow-sm">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 012-2H5a2 2 0 012 2v4a2 2 0 002 2m8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>

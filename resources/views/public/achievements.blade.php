@@ -19,9 +19,9 @@
     <div class="text-center max-w-3xl mx-auto mb-20 animate-fade-in-up">
         <div class="inline-flex items-center px-5 py-2 rounded-full bg-gradient-to-r from-amber-50 to-yellow-50 border border-amber-200/60 mb-6">
             <svg class="w-4 h-4 text-amber-500 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
-            <span class="text-[10px] font-black text-amber-700 uppercase tracking-[0.2em]">Hall of Fame</span>
+            <span class="text-[10px] font-semibold text-amber-700 uppercase tracking-[0.2em]">Hall of Fame</span>
         </div>
-        <h2 class="text-4xl md:text-5xl font-black text-slate-900 tracking-tight mb-6">Prestasi & Pencapaian</h2>
+        <h2 class="text-4xl md:text-5xl font-semibold text-slate-900 tracking-tight mb-6">Prestasi & Pencapaian</h2>
         <p class="text-slate-500 text-lg font-medium leading-relaxed">Catatan gemilang perjalanan siswa-siswi dan civitas akademika {{ school_name() }} dalam menorehkan prestasi di berbagai bidang.</p>
     </div>
 
@@ -45,7 +45,7 @@
 
                     {{-- Card — Desktop: alternates left/right, Mobile: always right of line --}}
                     <div class="ml-16 md:ml-0 md:w-[calc(50%-2.5rem)] {{ $isLeft ? 'md:mr-auto md:pr-0' : 'md:ml-auto md:pl-0' }}">
-                        <div class="glass rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl border border-slate-200/60 transition-all duration-300 group hover:-translate-y-1">
+                        <div class="glass rounded-[18px] overflow-hidden shadow-sm hover:shadow-xl border border-slate-200/60 transition-all duration-300 group hover:-translate-y-1">
 
                             {{-- Cover Image --}}
                             @if($achievement->cover_image)
@@ -65,13 +65,13 @@
                                 {{-- Date --}}
                                 <div class="flex items-center space-x-2 mb-3">
                                     <svg class="w-3.5 h-3.5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                                    <span class="text-[11px] font-bold text-slate-400 tracking-normal">
                                         {{ $achievement->published_at ? $achievement->published_at->format('d M Y') : '-' }}
                                     </span>
                                 </div>
 
                                 {{-- Title --}}
-                                <h3 class="text-lg font-black text-slate-900 mb-3 leading-snug group-hover:text-primary-600 transition-colors">
+                                <h3 class="text-lg font-semibold text-slate-900 mb-3 leading-snug group-hover:text-primary-600 transition-colors">
                                     {{ $achievement->title }}
                                 </h3>
 
@@ -83,7 +83,7 @@
                                 {{-- Read More --}}
                                 @if($achievement->slug)
                                     <div class="mt-5 pt-4 border-t border-slate-100">
-                                        <a href="{{ route('public.post', $achievement->slug) }}" class="inline-flex items-center text-primary-600 hover:text-primary-700 font-bold text-xs uppercase tracking-wider transition-colors">
+                                        <a href="{{ route('public.post', $achievement->slug) }}" class="inline-flex items-center text-primary-600 hover:text-primary-700 font-bold text-xs tracking-normal transition-colors">
                                             Selengkapnya
                                             <svg class="w-3.5 h-3.5 ml-1.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                                         </a>
@@ -104,7 +104,7 @@
     @else
         {{-- Empty State --}}
         <div class="max-w-2xl mx-auto animate-fade-in-up">
-            <div class="glass rounded-[2.5rem] p-16 text-center border border-slate-200/80">
+            <div class="glass rounded-[18px] p-16 text-center border border-slate-200/80">
                 <div class="w-20 h-20 mx-auto mb-6 rounded-[1.5rem] bg-gradient-to-br from-amber-50 to-yellow-50 border border-amber-200/40 flex items-center justify-center">
                     <svg class="w-10 h-10 text-amber-300" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
                 </div>

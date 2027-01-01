@@ -2,13 +2,13 @@
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-                <span class="text-[10px] font-black uppercase tracking-widest text-teal-700 dark:text-teal-400">Integrasi Data Eksternal</span>
-                <h2 class="font-black text-3xl text-gray-800 dark:text-white leading-tight tracking-tight mt-1">
+                <span class="text-[10px] font-semibold tracking-normal text-teal-700 dark:text-teal-400">Integrasi Data Eksternal</span>
+                <h2 class="font-semibold text-3xl text-gray-800 dark:text-white leading-tight tracking-tight mt-1">
                     Dapodik & EMIS Sync Mapper
                 </h2>
             </div>
             <a href="{{ route('admin.integration.sync.history') }}" 
-               class="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-2xl text-xs font-black uppercase tracking-wider transition-all duration-200 active:scale-95 shadow-lg shadow-teal-600/25 flex items-center gap-2">
+               class="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-2xl text-xs font-semibold tracking-normal transition-all duration-200 active:scale-95 shadow-lg shadow-teal-600/25 flex items-center gap-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 <span>Riwayat Sinkronisasi</span>
             </a>
@@ -20,7 +20,7 @@
             
             {{-- Notification Banners --}}
             @if(session('success'))
-                <div class="bg-gradient-to-r from-emerald-500/10 to-teal-500/10 border border-emerald-500/30 rounded-3xl p-5 shadow-sm flex items-center gap-4 animate-fade-in-up">
+                <div class="bg-gradient-to-r from-emerald-500/10 to-teal-500/10 border border-emerald-500/30 rounded-2xl p-5 shadow-sm flex items-center gap-4 animate-fade-in-up">
                     <div class="w-10 h-10 bg-emerald-500/20 border border-emerald-500/40 rounded-2xl flex items-center justify-center text-emerald-600 shrink-0">
                         
                     </div>
@@ -31,7 +31,7 @@
             @endif
 
             @if(session('error'))
-                <div class="bg-gradient-to-r from-rose-500/10 to-red-500/10 border border-rose-500/30 rounded-3xl p-5 shadow-sm flex items-center gap-4 animate-fade-in-up">
+                <div class="bg-gradient-to-r from-rose-500/10 to-red-500/10 border border-rose-500/30 rounded-2xl p-5 shadow-sm flex items-center gap-4 animate-fade-in-up">
                     <div class="w-10 h-10 bg-rose-500/20 border border-rose-500/40 rounded-2xl flex items-center justify-center text-rose-600 shrink-0">
                         
                     </div>
@@ -43,15 +43,15 @@
 
             {{-- Audit Issues Summary Indicator Block --}}
             @if($totalIssuesCount > 0)
-                <div class="bg-rose-50 dark:bg-rose-950/20 border-2 border-rose-500/30 rounded-3xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
+                <div class="bg-rose-50 dark:bg-rose-950/20 border-2 border-rose-500/30 rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
                     <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
                         <div class="flex items-center gap-5">
                             <div class="w-14 h-14 bg-rose-500/15 border border-rose-500/30 rounded-2xl flex items-center justify-center text-rose-600 dark:text-rose-400 shrink-0">
                                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                             </div>
                             <div>
-                                <span class="text-[10px] font-black uppercase tracking-widest text-rose-600 dark:text-rose-400">Peringatan Integritas Data</span>
-                                <h3 class="text-xl font-black text-gray-900 dark:text-white mt-1">Ditemukan {{ $totalIssuesCount }} Masalah Data</h3>
+                                <span class="text-[10px] font-semibold tracking-normal text-rose-600 dark:text-rose-400">Peringatan Integritas Data</span>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mt-1">Ditemukan {{ $totalIssuesCount }} Masalah Data</h3>
                                 <p class="text-sm text-gray-600 dark:text-gray-300 mt-1 max-w-2xl">
                                     Beberapa data siswa atau guru memiliki ketidaksesuaian dengan format validasi kementerian. Direkomendasikan untuk melakukan audit dan perbaikan data sebelum melakukan ekspor sinkronisasi.
                                 </p>
@@ -70,14 +70,14 @@
                     </div>
                 </div>
             @else
-                <div class="bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-emerald-500/10 border border-emerald-500/30 rounded-[2.5rem] p-8 shadow-md relative overflow-hidden">
+                <div class="bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-emerald-500/10 border border-emerald-500/30 rounded-[18px] p-8 shadow-md relative overflow-hidden">
                     <div class="relative z-10 flex items-center gap-5">
-                        <div class="w-16 h-16 bg-emerald-500/20 border border-emerald-500/40 rounded-3xl flex items-center justify-center text-3xl shrink-0 shadow-lg shadow-emerald-500/20">
+                        <div class="w-16 h-16 bg-emerald-500/20 border border-emerald-500/40 rounded-2xl flex items-center justify-center text-3xl shrink-0 shadow-lg shadow-emerald-500/20">
                             
                         </div>
                         <div>
-                            <span class="text-[10px] font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Status Integritas Data</span>
-                            <h3 class="text-xl font-black text-gray-900 dark:text-white mt-1">Data Bersih & Sinkron</h3>
+                            <span class="text-[10px] font-semibold tracking-normal text-emerald-600 dark:text-emerald-400">Status Integritas Data</span>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mt-1">Data Bersih & Sinkron</h3>
                             <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">
                                 Semua data lokal siswa dan guru valid dan siap untuk disinkronisasi ke Dapodik & EMIS.
                             </p>
@@ -90,18 +90,18 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 
                 <!-- Dapodik Integration Card -->
-                <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700 relative overflow-hidden group hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-gray-100 dark:border-gray-700 relative overflow-hidden group hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
                     <!-- Accent top line -->
                     <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-blue-500 to-teal-500"></div>
                     
                     <div>
                         <div class="flex justify-between items-start mb-6">
                             <div>
-                                <span class="text-[10px] font-black uppercase tracking-widest text-blue-600 dark:text-blue-400">Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi</span>
-                                <h3 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight mt-1">Dapodik Integration</h3>
+                                <span class="text-[10px] font-semibold tracking-normal text-blue-600 dark:text-blue-400">Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi</span>
+                                <h3 class="text-2xl font-semibold text-gray-900 dark:text-white tracking-tight mt-1">Dapodik Integration</h3>
                                 <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Sinkronisasi data siswa & PTK dengan sistem Data Pokok Pendidikan.</p>
                             </div>
-                            <span class="px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/50 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shrink-0">
+                            <span class="px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/50 rounded-xl text-xs font-semibold tracking-normal flex items-center gap-1.5 shrink-0">
                                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                                 Aktif
                             </span>
@@ -109,7 +109,7 @@
 
                         <div class="space-y-6 mt-8">
                             <!-- Siswa Section -->
-                            <div class="bg-slate-50 dark:bg-gray-900/40 border border-slate-100 dark:border-gray-800 rounded-3xl p-6 hover:border-blue-500/30 transition-all duration-200">
+                            <div class="bg-slate-50 dark:bg-gray-900/40 border border-slate-100 dark:border-gray-800 rounded-2xl p-6 hover:border-blue-500/30 transition-all duration-200">
                                 <div class="flex justify-between items-center mb-4">
                                     <div class="flex items-center gap-3">
                                         <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/40 rounded-2xl flex items-center justify-center text-blue-600 dark:text-blue-400 text-lg font-bold">
@@ -121,27 +121,27 @@
                                         </div>
                                     </div>
                                     @if($dapodikStudentIssuesCount > 0)
-                                        <span class="px-2.5 py-1 bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 text-[10px] font-black uppercase tracking-wider rounded-lg border border-rose-200 dark:border-rose-900/30">
+                                        <span class="px-2.5 py-1 bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 text-[10px] font-semibold tracking-normal rounded-lg border border-rose-200 dark:border-rose-900/30">
                                             {{ $dapodikStudentIssuesCount }} Isu
                                         </span>
                                     @else
-                                        <span class="px-2.5 py-1 bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 text-[10px] font-black uppercase tracking-wider rounded-lg border border-emerald-200 dark:border-emerald-900/30">
+                                        <span class="px-2.5 py-1 bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 text-[10px] font-semibold tracking-normal rounded-lg border border-emerald-200 dark:border-emerald-900/30">
                                             Valid
                                         </span>
                                     @endif
                                 </div>
                                 <div class="grid grid-cols-2 gap-3 mt-4">
-                                    <a href="{{ route('admin.integration.sync.mapping', ['dapodik', 'students']) }}" class="flex items-center justify-center px-4 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-blue-500 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-150 hover:bg-blue-50/20 shadow-sm">
+                                    <a href="{{ route('admin.integration.sync.mapping', ['dapodik', 'students']) }}" class="flex items-center justify-center px-4 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-blue-500 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-semibold tracking-normal transition-all duration-150 hover:bg-blue-50/20 shadow-sm">
                                         Kelola Pemetaan
                                     </a>
-                                    <a href="{{ route('admin.integration.sync.validation', ['dapodik', 'students']) }}" class="flex items-center justify-center px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-150 shadow-md shadow-blue-600/10">
+                                    <a href="{{ route('admin.integration.sync.validation', ['dapodik', 'students']) }}" class="flex items-center justify-center px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all duration-150 shadow-md shadow-blue-600/10">
                                         Mulai Audit
                                     </a>
                                 </div>
                             </div>
 
                             <!-- Guru Section -->
-                            <div class="bg-slate-50 dark:bg-gray-900/40 border border-slate-100 dark:border-gray-800 rounded-3xl p-6 hover:border-teal-500/30 transition-all duration-200">
+                            <div class="bg-slate-50 dark:bg-gray-900/40 border border-slate-100 dark:border-gray-800 rounded-2xl p-6 hover:border-teal-500/30 transition-all duration-200">
                                 <div class="flex justify-between items-center mb-4">
                                     <div class="flex items-center gap-3">
                                         <div class="w-10 h-10 bg-teal-100 dark:bg-teal-900/40 rounded-2xl flex items-center justify-center text-teal-600 dark:text-teal-400 text-lg font-bold">
@@ -153,20 +153,20 @@
                                         </div>
                                     </div>
                                     @if($dapodikTeacherIssuesCount > 0)
-                                        <span class="px-2.5 py-1 bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 text-[10px] font-black uppercase tracking-wider rounded-lg border border-rose-200 dark:border-rose-900/30">
+                                        <span class="px-2.5 py-1 bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 text-[10px] font-semibold tracking-normal rounded-lg border border-rose-200 dark:border-rose-900/30">
                                             {{ $dapodikTeacherIssuesCount }} Isu
                                         </span>
                                     @else
-                                        <span class="px-2.5 py-1 bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 text-[10px] font-black uppercase tracking-wider rounded-lg border border-emerald-200 dark:border-emerald-900/30">
+                                        <span class="px-2.5 py-1 bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 text-[10px] font-semibold tracking-normal rounded-lg border border-emerald-200 dark:border-emerald-900/30">
                                             Valid
                                         </span>
                                     @endif
                                 </div>
                                 <div class="grid grid-cols-2 gap-3 mt-4">
-                                    <a href="{{ route('admin.integration.sync.mapping', ['dapodik', 'teachers']) }}" class="flex items-center justify-center px-4 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-teal-500 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-150 hover:bg-teal-50/20 shadow-sm">
+                                    <a href="{{ route('admin.integration.sync.mapping', ['dapodik', 'teachers']) }}" class="flex items-center justify-center px-4 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-teal-500 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-semibold tracking-normal transition-all duration-150 hover:bg-teal-50/20 shadow-sm">
                                         Kelola Pemetaan
                                     </a>
-                                    <a href="{{ route('admin.integration.sync.validation', ['dapodik', 'teachers']) }}" class="flex items-center justify-center px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-150 shadow-md shadow-teal-600/10">
+                                    <a href="{{ route('admin.integration.sync.validation', ['dapodik', 'teachers']) }}" class="flex items-center justify-center px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all duration-150 shadow-md shadow-teal-600/10">
                                         Mulai Audit
                                     </a>
                                 </div>
@@ -176,18 +176,18 @@
                 </div>
 
                 <!-- EMIS Integration Card -->
-                <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700 relative overflow-hidden group hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-gray-100 dark:border-gray-700 relative overflow-hidden group hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
                     <!-- Accent top line -->
                     <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-emerald-500 to-cyan-500"></div>
                     
                     <div>
                         <div class="flex justify-between items-start mb-6">
                             <div>
-                                <span class="text-[10px] font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-bold font-black">Kementerian Agama RI</span>
-                                <h3 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight mt-1">EMIS Integration</h3>
+                                <span class="text-[10px] font-semibold tracking-normal text-emerald-600 dark:text-emerald-400 font-bold font-semibold">Kementerian Agama RI</span>
+                                <h3 class="text-2xl font-semibold text-gray-900 dark:text-white tracking-tight mt-1">EMIS Integration</h3>
                                 <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Sinkronisasi data siswa & PTK dengan Education Management Information System.</p>
                             </div>
-                            <span class="px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/50 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shrink-0">
+                            <span class="px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/50 rounded-xl text-xs font-semibold tracking-normal flex items-center gap-1.5 shrink-0">
                                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                                 Aktif
                             </span>
@@ -195,7 +195,7 @@
 
                         <div class="space-y-6 mt-8">
                             <!-- Siswa Section -->
-                            <div class="bg-slate-50 dark:bg-gray-900/40 border border-slate-100 dark:border-gray-800 rounded-3xl p-6 hover:border-emerald-500/30 transition-all duration-200">
+                            <div class="bg-slate-50 dark:bg-gray-900/40 border border-slate-100 dark:border-gray-800 rounded-2xl p-6 hover:border-emerald-500/30 transition-all duration-200">
                                 <div class="flex justify-between items-center mb-4">
                                     <div class="flex items-center gap-3">
                                         <div class="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/40 rounded-2xl flex items-center justify-center text-emerald-600 dark:text-emerald-400 text-lg font-bold">
@@ -207,27 +207,27 @@
                                         </div>
                                     </div>
                                     @if($emisStudentIssuesCount > 0)
-                                        <span class="px-2.5 py-1 bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 text-[10px] font-black uppercase tracking-wider rounded-lg border border-rose-200 dark:border-rose-900/30">
+                                        <span class="px-2.5 py-1 bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 text-[10px] font-semibold tracking-normal rounded-lg border border-rose-200 dark:border-rose-900/30">
                                             {{ $emisStudentIssuesCount }} Isu
                                         </span>
                                     @else
-                                        <span class="px-2.5 py-1 bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 text-[10px] font-black uppercase tracking-wider rounded-lg border border-emerald-200 dark:border-emerald-900/30">
+                                        <span class="px-2.5 py-1 bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 text-[10px] font-semibold tracking-normal rounded-lg border border-emerald-200 dark:border-emerald-900/30">
                                             Valid
                                         </span>
                                     @endif
                                 </div>
                                 <div class="grid grid-cols-2 gap-3 mt-4">
-                                    <a href="{{ route('admin.integration.sync.mapping', ['emis', 'students']) }}" class="flex items-center justify-center px-4 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-emerald-500 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-150 hover:bg-emerald-50/20 shadow-sm">
+                                    <a href="{{ route('admin.integration.sync.mapping', ['emis', 'students']) }}" class="flex items-center justify-center px-4 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-emerald-500 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-semibold tracking-normal transition-all duration-150 hover:bg-emerald-50/20 shadow-sm">
                                         Kelola Pemetaan
                                     </a>
-                                    <a href="{{ route('admin.integration.sync.validation', ['emis', 'students']) }}" class="flex items-center justify-center px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-150 shadow-md shadow-emerald-600/10">
+                                    <a href="{{ route('admin.integration.sync.validation', ['emis', 'students']) }}" class="flex items-center justify-center px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all duration-150 shadow-md shadow-emerald-600/10">
                                         Mulai Audit
                                     </a>
                                 </div>
                             </div>
 
                             <!-- Guru Section -->
-                            <div class="bg-slate-50 dark:bg-gray-900/40 border border-slate-100 dark:border-gray-800 rounded-3xl p-6 hover:border-cyan-500/30 transition-all duration-200">
+                            <div class="bg-slate-50 dark:bg-gray-900/40 border border-slate-100 dark:border-gray-800 rounded-2xl p-6 hover:border-cyan-500/30 transition-all duration-200">
                                 <div class="flex justify-between items-center mb-4">
                                     <div class="flex items-center gap-3">
                                         <div class="w-10 h-10 bg-cyan-100 dark:bg-cyan-900/40 rounded-2xl flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-lg font-bold">
@@ -239,20 +239,20 @@
                                         </div>
                                     </div>
                                     @if($emisTeacherIssuesCount > 0)
-                                        <span class="px-2.5 py-1 bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 text-[10px] font-black uppercase tracking-wider rounded-lg border border-rose-200 dark:border-rose-900/30">
+                                        <span class="px-2.5 py-1 bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 text-[10px] font-semibold tracking-normal rounded-lg border border-rose-200 dark:border-rose-900/30">
                                             {{ $emisTeacherIssuesCount }} Isu
                                         </span>
                                     @else
-                                        <span class="px-2.5 py-1 bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 text-[10px] font-black uppercase tracking-wider rounded-lg border border-emerald-200 dark:border-emerald-900/30">
+                                        <span class="px-2.5 py-1 bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 text-[10px] font-semibold tracking-normal rounded-lg border border-emerald-200 dark:border-emerald-900/30">
                                             Valid
                                         </span>
                                     @endif
                                 </div>
                                 <div class="grid grid-cols-2 gap-3 mt-4">
-                                    <a href="{{ route('admin.integration.sync.mapping', ['emis', 'teachers']) }}" class="flex items-center justify-center px-4 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-cyan-500 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-150 hover:bg-cyan-50/20 shadow-sm">
+                                    <a href="{{ route('admin.integration.sync.mapping', ['emis', 'teachers']) }}" class="flex items-center justify-center px-4 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-cyan-500 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-semibold tracking-normal transition-all duration-150 hover:bg-cyan-50/20 shadow-sm">
                                         Kelola Pemetaan
                                     </a>
-                                    <a href="{{ route('admin.integration.sync.validation', ['emis', 'teachers']) }}" class="flex items-center justify-center px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-150 shadow-md shadow-emerald-600/10">
+                                    <a href="{{ route('admin.integration.sync.validation', ['emis', 'teachers']) }}" class="flex items-center justify-center px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all duration-150 shadow-md shadow-emerald-600/10">
                                         Mulai Audit
                                     </a>
                                 </div>
@@ -264,13 +264,13 @@
             </div>
 
             {{-- 10 Recent Sync Reports --}}
-            <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+            <div class="bg-white dark:bg-gray-800 rounded-[18px] p-8 shadow-sm border border-gray-100 dark:border-gray-700">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
                     <div>
-                        <span class="text-[10px] font-black uppercase tracking-widest text-teal-600 dark:text-teal-400">Log Aktivitas</span>
-                        <h3 class="text-xl font-black text-gray-900 dark:text-white mt-1">10 Aktivitas Sinkronisasi Terakhir</h3>
+                        <span class="text-[10px] font-semibold tracking-normal text-teal-600 dark:text-teal-400">Log Aktivitas</span>
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mt-1">10 Aktivitas Sinkronisasi Terakhir</h3>
                     </div>
-                    <a href="{{ route('admin.integration.sync.history') }}" class="text-xs font-black uppercase tracking-widest text-teal-700 dark:text-teal-400 hover:text-teal-700 dark:hover:text-teal-300 flex items-center gap-1">
+                    <a href="{{ route('admin.integration.sync.history') }}" class="text-xs font-semibold tracking-normal text-teal-700 dark:text-teal-400 hover:text-teal-700 dark:hover:text-teal-300 flex items-center gap-1">
                         <span>Riwayat Selengkapnya</span>
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                     </a>
@@ -278,17 +278,17 @@
 
                 <div class="overflow-x-auto -mx-8 sm:-mx-8">
                     <div class="inline-block min-w-full align-middle px-8">
-                        <div class="overflow-hidden border border-gray-100 dark:border-gray-700 rounded-3xl">
+                        <div class="overflow-hidden border border-gray-100 dark:border-gray-700 rounded-2xl">
                             <table class="min-w-full divide-y divide-gray-100 dark:divide-gray-700">
                                 <thead class="bg-gray-50 dark:bg-gray-900/50">
                                     <tr>
-                                        <th scope="col" class="px-6 py-4 text-left text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-500">Sistem Target</th>
-                                        <th scope="col" class="px-6 py-4 text-left text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-500">Tabel Lokal</th>
-                                        <th scope="col" class="px-6 py-4 text-left text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-500">Tanggal Run</th>
-                                        <th scope="col" class="px-6 py-4 text-center text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-500">Total Data</th>
-                                        <th scope="col" class="px-6 py-4 text-center text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-500">Sukses</th>
-                                        <th scope="col" class="px-6 py-4 text-center text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-500">Gagal</th>
-                                        <th scope="col" class="px-6 py-4 text-left text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-500">Operator</th>
+                                        <th scope="col" class="px-6 py-4 text-left text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-500">Sistem Target</th>
+                                        <th scope="col" class="px-6 py-4 text-left text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-500">Tabel Lokal</th>
+                                        <th scope="col" class="px-6 py-4 text-left text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-500">Tanggal Run</th>
+                                        <th scope="col" class="px-6 py-4 text-center text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-500">Total Data</th>
+                                        <th scope="col" class="px-6 py-4 text-center text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-500">Sukses</th>
+                                        <th scope="col" class="px-6 py-4 text-center text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-500">Gagal</th>
+                                        <th scope="col" class="px-6 py-4 text-left text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-500">Operator</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-gray-100 dark:divide-gray-700 bg-white dark:bg-gray-800">

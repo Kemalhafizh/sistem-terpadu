@@ -2,13 +2,13 @@
 
 @section('content')
 <div class="max-w-xl mx-auto space-y-6">
-    <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm">
-        <h1 class="text-xl font-black text-gray-900 dark:text-white mb-2">Pencairan Dana Beasiswa</h1>
-        <p class="text-xs text-gray-500 mb-4">Penerima: <strong class="text-indigo-600">{{ $application->student->name }}</strong> | Program: {{ $application->program->name }}</p>
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm">
+        <h1 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Pencairan Dana Beasiswa</h1>
+        <p class="text-xs text-gray-500 mb-4">Penerima: <strong class="text-primary-600">{{ $application->student->name }}</strong> | Program: {{ $application->program->name }}</p>
 
         <div class="bg-emerald-50 dark:bg-emerald-950/30 p-4 rounded-2xl border border-emerald-200 mb-6 flex justify-between items-center">
             <span class="text-xs font-bold text-gray-600 uppercase">Nominal Pencairan:</span>
-            <span class="text-xl font-black text-emerald-600">Rp {{ number_format($application->program->amount_per_student, 0, ',', '.') }}</span>
+            <span class="text-xl font-semibold text-emerald-600">Rp {{ number_format($application->program->amount_per_student, 0, ',', '.') }}</span>
         </div>
 
         <form action="{{ route('financial.scholarships.disburse_action', $application->id) }}" method="POST" class="space-y-4">

@@ -9,14 +9,14 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-8 animate-fade-in">
             
             <!-- Welcome Info Box / Install Banner -->
-            <div class="bg-gray-900 rounded-[2rem] p-6 sm:p-8 text-white relative overflow-hidden shadow-xl">
+            <div class="bg-gray-900 rounded-[18px] p-6 sm:p-8 text-white relative overflow-hidden shadow-xl">
                 
                 <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div class="space-y-2">
-                        <span class="inline-flex px-3 py-1 bg-emerald-600/30 text-emerald-400 rounded-full text-[10px] font-black uppercase tracking-widest">
+                        <span class="inline-flex px-3 py-1 bg-emerald-600/30 text-emerald-400 rounded-full text-[10px] font-semibold tracking-normal">
                             E-Learning Sulaone
                         </span>
-                        <h3 class="text-xl sm:text-2xl font-black tracking-tight">Selamat Datang di Portal E-Learning Sulaone</h3>
+                        <h3 class="text-xl sm:text-2xl font-semibold tracking-tight">Selamat Datang di Portal E-Learning Sulaone</h3>
                         <p class="text-xs sm:text-sm text-gray-300 max-w-xl">
                             Ruang kelas digital untuk mempelajari materi dan menyelesaikan kuis/tugas Anda dengan mudah di mana saja.
                         </p>
@@ -34,8 +34,8 @@
 
             <!-- Top Dashboard Actions: Teachers & Admins can Create Class -->
             @if(\App\Http\Middleware\RoleMiddleware::allowsUser(auth()->user(), [...\App\Support\Access\StudentDataAccess::TEACHER_ROLES, 'staf_tu', 'admin', 'superadmin']))
-                <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 shadow-sm border border-gray-100 dark:border-slate-700">
-                    <h4 class="text-lg font-black text-gray-900 dark:text-white mb-4 flex items-center">
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-slate-700">
+                    <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center">
                         <span class="w-8 h-8 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-lg flex items-center justify-center me-3">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                         </span>
@@ -67,7 +67,7 @@
                             </select>
                         </div>
                         <div>
-                            <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                            <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
                                 <span>Buat Kelas</span>
                             </button>
@@ -79,7 +79,7 @@
             <!-- Enrolled / Taught Classes Grid -->
             <div class="space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <h3 class="text-xl font-extrabold text-gray-900 dark:text-white flex items-center">
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white flex items-center">
                         <span class="w-8 h-8 bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-lg flex items-center justify-center me-3">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"></path></svg>
                         </span>
@@ -102,21 +102,21 @@
                 </div>
 
                 @if($classes->isEmpty())
-                    <div class="bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-3xl p-12 text-center max-w-xl mx-auto space-y-4">
+                    <div class="bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl p-12 text-center max-w-xl mx-auto space-y-4">
                         <svg class="w-16 h-16 text-gray-300 dark:text-slate-600 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
                         </svg>
-                        <h4 class="text-base font-black text-gray-800 dark:text-white">Tidak ada kelas virtual yang aktif</h4>
+                        <h4 class="text-base font-semibold text-gray-800 dark:text-white">Tidak ada kelas virtual yang aktif</h4>
                         <p class="text-xs text-gray-500 dark:text-slate-400">Hubungi guru pengajar atau admin kurikulum untuk ditambahkan ke dalam kelas virtual materi Anda.</p>
                     </div>
                 @else
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                         @foreach($classes as $class)
-                            <div class="bg-white dark:bg-slate-800 rounded-3xl border border-gray-100 dark:border-slate-700 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between overflow-hidden relative group">
+                            <div class="bg-white dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-slate-700 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between overflow-hidden relative group">
                                 <div class="p-6 space-y-4">
                                     <!-- Badges -->
                                     <div class="flex items-center justify-between">
-                                        <span class="inline-flex px-2 py-1 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 rounded text-[10px] font-black uppercase tracking-wider">
+                                        <span class="inline-flex px-2 py-1 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 rounded text-[10px] font-semibold tracking-normal">
                                             {{ $class->subject?->name ?? 'Mapel' }}
                                         </span>
                                         <span class="text-[10px] font-bold text-gray-400 dark:text-slate-500">
@@ -126,7 +126,7 @@
 
                                     <!-- Class Info -->
                                     <div class="space-y-1">
-                                        <h4 class="text-base font-extrabold text-gray-900 dark:text-white leading-tight group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                                        <h4 class="text-base font-semibold text-gray-900 dark:text-white leading-tight group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                                             {{ $class->name }}
                                         </h4>
                                         <p class="text-xs text-gray-400 dark:text-slate-500 font-medium">
@@ -143,7 +143,7 @@
 
                                 <!-- Class Footer with Action -->
                                 <div class="px-6 py-4 bg-gray-50 dark:bg-slate-900 border-t border-gray-100 dark:border-slate-800 flex justify-between items-center">
-                                    <div class="flex space-x-3 text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest">
+                                    <div class="flex space-x-3 text-[10px] font-semibold text-gray-400 dark:text-slate-500 tracking-normal">
                                         <span class="flex items-center">
                                             <svg class="w-3.5 h-3.5 mr-1 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                                             {{ $class->materials->count() }} Materi

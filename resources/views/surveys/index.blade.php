@@ -11,7 +11,7 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
             <div>
-                <h1 class="text-3xl font-black tracking-tight text-slate-800 dark:text-white">
+                <h1 class="text-3xl font-semibold tracking-tight text-slate-800 dark:text-white">
                     Survei & Kuesioner Digital
                 </h1>
                 <p class="text-sm font-semibold text-slate-500 dark:text-slate-400 mt-1">
@@ -81,10 +81,10 @@
         @else
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @forelse($surveys as $survey)
-                    <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-3xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+                    <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 rounded-2xl p-6 shadow-xl hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-4">
-                                <span class="px-3 py-1 text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-200/30 rounded-full">
+                                <span class="px-3 py-1 text-[10px] font-semibold tracking-normal bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-200/30 rounded-full">
                                     {{ $survey->is_anonymous ? 'ANONIM (PDP Protected)' : 'IDENTITAS TERBUKA' }}
                                 </span>
                                 @if($survey->end_date)
@@ -94,7 +94,7 @@
                                     </span>
                                 @endif
                             </div>
-                            <h3 class="text-lg font-black tracking-tight text-slate-800 dark:text-white mb-2 leading-tight">
+                            <h3 class="text-lg font-semibold tracking-tight text-slate-800 dark:text-white mb-2 leading-tight">
                                 {{ $survey->title }}
                             </h3>
                             <p class="text-sm font-semibold text-slate-500 dark:text-slate-400 line-clamp-3 mb-6">
@@ -103,7 +103,7 @@
                         </div>
                         <div>
                             <a href="{{ route('surveys.show', $survey->uuid) }}" 
-                               class="w-full inline-flex items-center justify-center px-4 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-md hover:shadow-lg shadow-emerald-500/10 transition-all border border-emerald-400/20">
+                               class="w-full inline-flex items-center justify-center px-4 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white rounded-xl text-xs font-semibold tracking-normal shadow-md hover:shadow-lg shadow-emerald-500/10 transition-all border border-emerald-400/20">
                                 Mulai Mengisi Kuesioner
                                 <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                             </a>

@@ -22,17 +22,17 @@
             </div>
 
             <!-- Material Core Card -->
-            <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-slate-700 space-y-6">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-slate-700 space-y-6">
                 <div class="flex items-start justify-between gap-4">
                     <div class="flex items-center space-x-3">
                         <div class="w-12 h-12 bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 rounded-2xl flex items-center justify-center shrink-0">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                         </div>
                         <div>
-                            <h3 class="text-lg sm:text-xl font-extrabold text-gray-900 dark:text-white leading-tight">
+                            <h3 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white leading-tight">
                                 {{ $material->title }}
                             </h3>
-                            <p class="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest mt-1">
+                            <p class="text-[10px] font-bold text-gray-400 dark:text-slate-500 tracking-normal mt-1">
                                 DITERBITKAN {{ $material->created_at->format('d M Y, H:i') }} ({{ $material->created_at->diffForHumans() }})
                             </p>
                         </div>
@@ -48,7 +48,7 @@
                 <!-- Attachment Details & Video -->
                 @if($material->file_path || $material->video_url)
                     <div class="space-y-4 pt-4 border-t border-gray-100 dark:border-slate-700">
-                        <h4 class="text-xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest">Media Pembelajaran</h4>
+                        <h4 class="text-xs font-semibold text-gray-400 dark:text-slate-500 tracking-normal">Media Pembelajaran</h4>
                         <div class="flex flex-col sm:flex-row gap-3">
                             @if($material->file_path)
                                 <a href="{{ route('elearning.material.download', [$elearningClass->uuid, $material->uuid]) }}" class="flex-1 p-4 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 rounded-2xl text-xs font-bold border border-emerald-500/20 transition-all flex items-center justify-between">
@@ -76,13 +76,13 @@
 
             <!-- Discussion Forum Comments section -->
             <div class="space-y-4">
-                <h4 class="text-base font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
+                <h4 class="text-base font-semibold text-gray-900 dark:text-white flex items-center gap-2">
                     <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path></svg>
                     <span>Forum Diskusi Kelas ({{ $comments->count() }})</span>
                 </h4>
 
                 <!-- Comments Feed -->
-                <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-gray-100 dark:border-slate-700 shadow-sm space-y-6">
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-gray-100 dark:border-slate-700 shadow-sm space-y-6">
                     @if($comments->isEmpty())
                         <div class="text-center py-6 text-gray-500 space-y-2">
                             <p class="text-xs font-bold">Belum ada diskusi untuk materi ini.</p>
@@ -99,13 +99,13 @@
                                         $isStudentComment = array_intersect($commentRoles, \App\Support\Access\StudentDataAccess::STUDENT_ROLES) !== [];
                                         $avatarColor = $isStaff ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400' : 'bg-slate-100 text-slate-700 dark:bg-slate-900 dark:text-slate-400';
                                     @endphp
-                                    <div class="w-8 h-8 rounded-full flex items-center justify-center font-black text-xs shrink-0 {{ $avatarColor }} uppercase">
+                                    <div class="w-8 h-8 rounded-full flex items-center justify-center font-semibold text-xs shrink-0 {{ $avatarColor }} uppercase">
                                         {{ $initial }}
                                     </div>
                                     <div class="flex-1 min-w-0 space-y-1">
                                         <div class="flex justify-between items-center gap-2">
                                             <div class="flex items-baseline gap-1.5 flex-wrap">
-                                                <span class="text-xs font-black text-gray-900 dark:text-white">{{ $comment->user?->name }}</span>
+                                                <span class="text-xs font-semibold text-gray-900 dark:text-white">{{ $comment->user?->name }}</span>
                                                 <span class="px-1.5 py-0.2 bg-slate-50 dark:bg-slate-950 text-slate-500 rounded text-[8px] font-bold uppercase border border-slate-200/50 dark:border-slate-800">
                                                     {{ $isStudentComment ? 'Siswa' : 'Pengajar' }}
                                                 </span>
@@ -140,10 +140,10 @@
                         <form action="{{ route('elearning.comment.store', $material->uuid) }}" method="POST" class="flex items-end gap-3">
                             @csrf
                             <div class="flex-1 space-y-1">
-                                <label class="text-[10px] font-bold text-gray-400 dark:text-slate-400 uppercase tracking-widest">Kirim Pertanyaan / Komentar</label>
+                                <label class="text-[10px] font-bold text-gray-400 dark:text-slate-400 tracking-normal">Kirim Pertanyaan / Komentar</label>
                                 <textarea name="content" required rows="2" placeholder="Tuliskan komentar atau pertanyaan diskusi Anda di sini..." class="w-full rounded-2xl border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-900 text-xs px-4 py-3 focus:border-emerald-500"></textarea>
                             </div>
-                            <button type="submit" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-black shrink-0 shadow-md transition-all flex items-center space-x-1">
+                            <button type="submit" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-semibold shrink-0 shadow-md transition-all flex items-center space-x-1">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
                                 <span>Kirim</span>
                             </button>

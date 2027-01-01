@@ -9,8 +9,8 @@
                 </svg>
             </a>
             <div>
-                <span class="text-[10px] font-black uppercase tracking-widest text-teal-600 dark:text-teal-400">Penggalangan Dana</span>
-                <h2 class="font-black text-2xl text-gray-800 dark:text-white leading-tight tracking-tight">
+                <span class="text-[10px] font-semibold tracking-normal text-teal-600 dark:text-teal-400">Penggalangan Dana</span>
+                <h2 class="font-semibold text-2xl text-gray-800 dark:text-white leading-tight tracking-tight">
                     Edit Kampanye Donasi
                 </h2>
             </div>
@@ -20,7 +20,7 @@
     <div class="max-w-3xl mx-auto py-4">
         @if($errors->any())
             <div class="bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/50 p-4 rounded-2xl shadow-sm text-red-800 dark:text-red-300 font-bold text-sm mb-6">
-                <p class="font-black mb-1">Periksa kembali isian Anda:</p>
+                <p class="font-semibold mb-1">Periksa kembali isian Anda:</p>
                 <ul class="list-disc pl-5 space-y-1 font-semibold">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -29,9 +29,9 @@
             </div>
         @endif
 
-        <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+        <div class="bg-white dark:bg-gray-800 rounded-[18px] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
             <div class="p-8 border-b border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-900/20">
-                <h3 class="font-black text-lg text-gray-800 dark:text-white">Ubah Informasi Kampanye</h3>
+                <h3 class="font-semibold text-lg text-gray-800 dark:text-white">Ubah Informasi Kampanye</h3>
                 <p class="text-xs text-gray-400 mt-1">Perbarui data, tenggat waktu, target, atau status keaktifan dari program.</p>
             </div>
 
@@ -41,7 +41,7 @@
 
                 <!-- Title -->
                 <div class="space-y-2">
-                    <label for="title" class="block text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">
+                    <label for="title" class="block text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">
                         Nama / Judul Kampanye <span class="text-red-500">*</span>
                     </label>
                     <input type="text" name="title" id="title" value="{{ old('title', $campaign->title) }}" required
@@ -56,7 +56,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <!-- Type -->
                     <div class="space-y-2">
-                        <label for="type" class="block text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">
+                        <label for="type" class="block text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">
                             Tipe Kampanye <span class="text-red-500">*</span>
                         </label>
                         <select name="type" id="type" required
@@ -73,7 +73,7 @@
 
                     <!-- End Date -->
                     <div class="space-y-2">
-                        <label for="end_date" class="block text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">
+                        <label for="end_date" class="block text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">
                             Tanggal Selesai (Opsional)
                         </label>
                         <input type="date" name="end_date" id="end_date" 
@@ -88,11 +88,11 @@
 
                 <!-- Target Amount -->
                 <div class="space-y-2">
-                    <label for="target_amount" class="block text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">
+                    <label for="target_amount" class="block text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">
                         Target Dana (Rupiah - Opsional)
                     </label>
                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400 font-black text-sm pointer-events-none">Rp</span>
+                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400 font-semibold text-sm pointer-events-none">Rp</span>
                         <input type="number" name="target_amount" id="target_amount" 
                                value="{{ old('target_amount', $campaign->target_amount ? (int) $campaign->target_amount : '') }}" min="0" step="1"
                                class="block w-full pl-10 pr-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900/50 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent dark:text-white font-bold text-sm transition-all"
@@ -106,7 +106,7 @@
 
                 <!-- Description -->
                 <div class="space-y-2">
-                    <label for="description" class="block text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">
+                    <label for="description" class="block text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500">
                         Deskripsi Kampanye <span class="text-red-500">*</span>
                     </label>
                     <textarea name="description" id="description" rows="5" required
@@ -119,7 +119,7 @@
 
                 <!-- Status Active Toggle -->
                 <div class="space-y-2 py-2">
-                    <span class="block text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-2">
+                    <span class="block text-[10px] font-semibold tracking-normal text-gray-400 dark:text-gray-500 mb-2">
                         Status Publikasi Kampanye
                     </span>
                     <div class="flex items-center space-x-3" x-data="{ active: {{ $campaign->is_active ? 'true' : 'false' }} }">

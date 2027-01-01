@@ -2,7 +2,7 @@
   <x-slot name="header">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div>
-        <h2 class="font-black text-2xl text-gray-900 dark:text-gray-100 leading-tight tracking-tight flex items-center space-x-2">
+        <h2 class="font-semibold text-2xl text-gray-900 dark:text-gray-100 leading-tight tracking-tight flex items-center space-x-2">
           <span>{{ __('Menunggu Persetujuan Saya') }}</span>
         </h2>
         <p class="mt-1 text-xs text-gray-500 dark:text-gray-400 font-medium">
@@ -57,26 +57,26 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
       <div class="bg-white/90 dark:bg-slate-900/70 border border-gray-100 dark:border-slate-800 rounded-2xl p-5 flex items-center justify-between shadow-sm">
         <div>
-          <span class="text-[10px] font-black text-amber-600 dark:text-amber-400 uppercase tracking-widest block">Total Tugas Aktif</span>
-          <span class="text-3xl font-black text-gray-900 dark:text-gray-100 mt-1 block">{{ $moduleSummary['all'] ?? $unifiedItems->count() }}</span>
+          <span class="text-[10px] font-semibold text-amber-600 dark:text-amber-400 tracking-normal block">Total Tugas Aktif</span>
+          <span class="text-3xl font-semibold text-gray-900 dark:text-gray-100 mt-1 block">{{ $moduleSummary['all'] ?? $unifiedItems->count() }}</span>
         </div>
         <span class="px-3 py-1 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60 text-xs font-bold">Lintas Modul</span>
       </div>
 
       <div class="bg-white/90 dark:bg-slate-900/70 border border-gray-100 dark:border-slate-800 rounded-2xl p-5 flex items-center justify-between shadow-sm">
         <div>
-          <span class="text-[10px] font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest block">Peran &amp; Jabatan Aktif</span>
-          <span class="text-xs font-black text-gray-800 dark:text-gray-200 mt-1.5 block uppercase tracking-wider">
+          <span class="text-[10px] font-semibold text-primary-600 dark:text-primary-400 tracking-normal block">Peran &amp; Jabatan Aktif</span>
+          <span class="text-xs font-semibold text-gray-800 dark:text-gray-200 mt-1.5 block tracking-normal">
             {{ collect(auth()->user()->effectiveRoles())->map(fn ($r) => str_replace('_', ' ', $r))->implode(', ') }}
           </span>
         </div>
-        <span class="px-3 py-1 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 text-xs font-bold">Berwenang</span>
+        <span class="px-3 py-1 rounded-xl bg-primary-50 dark:bg-primary-950/50 text-primary-700 dark:text-primary-300 border border-primary-200/70 dark:border-primary-800/60 text-xs font-bold">Berwenang</span>
       </div>
 
       <div class="bg-white/90 dark:bg-slate-900/70 border border-gray-100 dark:border-slate-800 rounded-2xl p-5 flex items-center justify-between shadow-sm">
         <div>
-          <span class="text-[10px] font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-widest block">Menunggu di Alur Kerja</span>
-          <span class="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1 block">{{ $requests->count() }}</span>
+          <span class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 tracking-normal block">Menunggu di Alur Kerja</span>
+          <span class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 mt-1 block">{{ $requests->count() }}</span>
         </div>
         <span class="px-3 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60 text-xs font-bold">Inline Action</span>
       </div>
@@ -91,7 +91,7 @@
         @endphp
         @if($groupKey === 'all' || $count > 0 || $isSelected)
           <a href="{{ route('workflows.pending', ['module' => $groupKey]) }}"
-             class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border transition {{ $isSelected ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-800' }}">
+             class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border transition {{ $isSelected ? 'bg-primary-600 text-white border-primary-600 shadow-sm' : 'bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-800' }}">
             <span>{{ $groupLabel }}</span>
             <span class="px-1.5 py-0.5 rounded-md text-[10px] {{ $isSelected ? 'bg-white/20 text-white' : 'bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300' }}">{{ $count }}</span>
           </a>
@@ -109,15 +109,15 @@
         <div class="bg-white/90 dark:bg-slate-900/70 border border-gray-100 dark:border-slate-800 rounded-2xl p-6 transition-all flex flex-col md:flex-row justify-between gap-6 shadow-sm border-s-4 {{ ($item['urgency'] ?? 'normal') === 'high' ? 'border-s-rose-500' : 'border-s-amber-500' }}">
           <div class="space-y-2.5 flex-grow max-w-4xl">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-900/50">
+              <span class="px-2.5 py-1 rounded-lg text-[10px] font-semibold tracking-normal bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 border border-primary-200 dark:border-primary-900/50">
                 {{ $item['module_label'] }}
               </span>
               @if(($item['is_overdue'] ?? false))
-                <span class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900/60">
+                <span class="px-2.5 py-1 rounded-lg text-[10px] font-semibold tracking-normal bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900/60">
                   Melewati Tenggat
                 </span>
               @elseif(($item['urgency'] ?? 'normal') === 'high')
-                <span class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-900/60">
+                <span class="px-2.5 py-1 rounded-lg text-[10px] font-semibold tracking-normal bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-900/60">
                   Prioritas Tinggi
                 </span>
               @endif
@@ -128,7 +128,7 @@
               @endif
             </div>
 
-            <h3 class="text-base font-black text-gray-900 dark:text-gray-100">
+            <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100">
               {{ $item['title'] }}
             </h3>
             <p class="text-xs text-gray-600 dark:text-gray-300 font-medium">
@@ -163,7 +163,7 @@
 
           <div class="flex flex-row md:flex-col items-center justify-end gap-2 flex-shrink-0 w-full md:w-48 pt-4 md:pt-0 border-t border-gray-100 dark:border-slate-800 md:border-t-0">
             <a href="{{ $item['url'] }}"
-              class="flex-1 md:w-full text-center px-4 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-gray-800 dark:text-gray-200 rounded-xl text-xs font-black uppercase tracking-wider transition">
+              class="flex-1 md:w-full text-center px-4 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-gray-800 dark:text-gray-200 rounded-xl text-xs font-semibold tracking-normal transition">
               {{ $item['can_decide_inline'] ? 'Detail & Audit Trail' : 'Tinjau & Putuskan' }}
             </a>
 
@@ -172,7 +172,7 @@
                 data-title="{{ $item['title'] }}"
                 data-requester="{{ $item['requester_name'] }}"
                 @click="showActionModal = true; modalType = 'approve'; activeRequestId = '{{ $wfReq->getRouteKey() }}'; activeRequestTitle = $el.dataset.title; activeRequester = $el.dataset.requester; remarks = ''"
-                  class="flex-grow md:w-full px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black uppercase tracking-widest transition">
+                  class="flex-grow md:w-full px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold tracking-normal transition">
                 Setujui
               </button>
 
@@ -180,7 +180,7 @@
                 data-title="{{ $item['title'] }}"
                 data-requester="{{ $item['requester_name'] }}"
                 @click="showActionModal = true; modalType = 'reject'; activeRequestId = '{{ $wfReq->getRouteKey() }}'; activeRequestTitle = $el.dataset.title; activeRequester = $el.dataset.requester; remarks = ''"
-                  class="flex-grow md:w-full px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-black uppercase tracking-widest transition">
+                  class="flex-grow md:w-full px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-semibold tracking-normal transition">
                 Tolak
               </button>
             @endif
@@ -188,7 +188,7 @@
         </div>
       @empty
         <div class="bg-white/80 dark:bg-slate-900/70 border-2 border-dashed border-gray-200 dark:border-slate-700 rounded-2xl p-14 text-center">
-          <h3 class="text-lg font-black text-gray-800 dark:text-gray-200 mb-2">Kotak Masuk Persetujuan Kosong</h3>
+          <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Kotak Masuk Persetujuan Kosong</h3>
           <p class="text-xs text-gray-500 dark:text-gray-400 max-w-md mx-auto leading-relaxed">
             Tidak ada pengajuan persetujuan, disposisi surat masuk, atau tinjauan modul lain yang menanti keputusan Anda saat ini.
           </p>
@@ -200,18 +200,18 @@
     <div x-show="showActionModal" x-transition.opacity x-cloak
        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
       <div @click.away="showActionModal = false"
-         class="bg-white dark:bg-slate-900 rounded-3xl border border-gray-100 dark:border-slate-800 max-w-md w-full p-6 space-y-6 shadow-2xl">
+         class="bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800 max-w-md w-full p-6 space-y-6 shadow-[0_12px_32px_rgba(0,0,0,0.08)]">
         <div class="space-y-1">
-          <h4 class="text-lg font-black text-gray-900 dark:text-gray-100">
+          <h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100">
             <span x-text="modalType === 'approve' ? 'Persetujuan Pengajuan' : 'Penolakan Pengajuan'"></span>
           </h4>
-          <p class="text-[11px] font-bold text-gray-400 uppercase tracking-wider" x-text="activeRequestTitle + ' oleh ' + activeRequester"></p>
+          <p class="text-[11px] font-bold text-gray-400 tracking-normal" x-text="activeRequestTitle + ' oleh ' + activeRequester"></p>
         </div>
 
         <form :action="'/workflows/' + activeRequestId + '/' + modalType" method="POST" class="space-y-4">
           @csrf
           <div class="space-y-2">
-            <label class="block text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400">
+            <label class="block text-[10px] font-semibold tracking-normal text-gray-500 dark:text-gray-400">
               Catatan Tindak Lanjut <span x-show="modalType === 'reject'" class="text-rose-500">*</span>
             </label>
             <textarea name="remarks" :required="modalType === 'reject'" rows="4" x-model="remarks"
@@ -226,7 +226,7 @@
             </button>
             <button type="submit"
                 :class="modalType === 'approve' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-rose-600 hover:bg-rose-700'"
-                class="px-6 py-2.5 text-white rounded-xl text-xs font-black uppercase tracking-wider transition">
+                class="px-6 py-2.5 text-white rounded-xl text-xs font-semibold tracking-normal transition">
               <span x-text="modalType === 'approve' ? 'Konfirmasi Setujui' : 'Konfirmasi Tolak'"></span>
             </button>
           </div>

@@ -2,15 +2,15 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row md:items-center justify-between space-y-4 md:space-y-0">
             <div>
-                <h2 class="font-black text-2xl text-gray-800 tracking-tighter">
+                <h2 class="font-semibold text-2xl text-gray-800 tracking-tighter">
                     {{ __('Input Presensi Kegiatan') }}
                 </h2>
-                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">
+                <p class="text-xs font-bold text-gray-400 tracking-normal mt-1">
                     {{ $event->name }} • {{ $event->event_date?->format('d M Y') }}
                 </p>
             </div>
             <div>
-                <a href="{{ route('event-attendance.show', $event->id) }}" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all">
+                <a href="{{ route('event-attendance.show', $event->id) }}" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl text-[10px] font-semibold tracking-normal transition-all">
                     ⬅ KEMBALI
                 </a>
             </div>
@@ -32,25 +32,25 @@
         <div class="w-full px-4 sm:px-6 lg:px-8 space-y-6">
 
             {{-- Event Details Glassmorphic Card --}}
-            <div class="bg-gradient-to-r from-primary-950 to-primary-900 rounded-[2.5rem] p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+            <div class="bg-gradient-to-r from-primary-950 to-primary-900 rounded-[18px] p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
                 <div class="absolute right-0 bottom-0 translate-y-12 translate-x-12 opacity-10 pointer-events-none">
                     <span class="text-[12rem]"></span>
                 </div>
                 <div class="relative z-10 grid grid-cols-1 md:grid-cols-4 gap-6">
                     <div>
-                        <p class="text-[9px] font-black uppercase tracking-widest text-primary-300">Nama Kegiatan</p>
-                        <h3 class="font-black text-lg mt-1 tracking-tight">{{ $event->name }}</h3>
+                        <p class="text-[9px] font-semibold tracking-normal text-primary-300">Nama Kegiatan</p>
+                        <h3 class="font-semibold text-lg mt-1 tracking-tight">{{ $event->name }}</h3>
                         <p class="text-[10px] opacity-75 mt-1">{{ $event->notes ?? 'Tidak ada catatan tambahan.' }}</p>
                     </div>
                     <div>
-                        <p class="text-[9px] font-black uppercase tracking-widest text-primary-300">Tipe Kegiatan</p>
-                        <p class="font-black text-sm mt-1 uppercase tracking-wider">
+                        <p class="text-[9px] font-semibold tracking-normal text-primary-300">Tipe Kegiatan</p>
+                        <p class="font-semibold text-sm mt-1 tracking-normal">
                             {{ str_replace('_', ' ', $event->type) }}
                         </p>
                     </div>
                     <div>
-                        <p class="text-[9px] font-black uppercase tracking-widest text-primary-300">Target Sasaran</p>
-                        <p class="font-black text-sm mt-1">
+                        <p class="text-[9px] font-semibold tracking-normal text-primary-300">Target Sasaran</p>
+                        <p class="font-semibold text-sm mt-1">
                             @if($event->target === 'all_students')
                                 Semua Murid
                             @elseif($event->target === 'all_teachers')
@@ -63,8 +63,8 @@
                         </p>
                     </div>
                     <div>
-                        <p class="text-[9px] font-black uppercase tracking-widest text-primary-300">Waktu Acara</p>
-                        <p class="font-black text-sm mt-1">
+                        <p class="text-[9px] font-semibold tracking-normal text-primary-300">Waktu Acara</p>
+                        <p class="font-semibold text-sm mt-1">
                             {{ $event->event_date?->format('d M Y') }}
                             @if($event->start_time)
                                 <span class="block text-[10px] opacity-75 font-normal mt-0.5">
@@ -80,20 +80,20 @@
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 {{-- Bulk Select Buttons --}}
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest mr-2">Set Semua Ke:</span>
-                    <button type="button" @click="allStatus('hadir')" class="px-3 py-1.5 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all">
+                    <span class="text-[9px] font-semibold text-gray-400 tracking-normal mr-2">Set Semua Ke:</span>
+                    <button type="button" @click="allStatus('hadir')" class="px-3 py-1.5 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 rounded-xl text-[9px] font-semibold tracking-normal transition-all">
                          HADIR
                     </button>
-                    <button type="button" @click="allStatus('terlambat')" class="px-3 py-1.5 bg-teal-50 text-teal-600 hover:bg-teal-100 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all">
+                    <button type="button" @click="allStatus('terlambat')" class="px-3 py-1.5 bg-teal-50 text-teal-600 hover:bg-teal-100 rounded-xl text-[9px] font-semibold tracking-normal transition-all">
                          TERLAMBAT
                     </button>
-                    <button type="button" @click="allStatus('izin')" class="px-3 py-1.5 bg-amber-50 text-amber-700 hover:bg-amber-100 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all">
+                    <button type="button" @click="allStatus('izin')" class="px-3 py-1.5 bg-amber-50 text-amber-700 hover:bg-amber-100 rounded-xl text-[9px] font-semibold tracking-normal transition-all">
                          IZIN
                     </button>
-                    <button type="button" @click="allStatus('sakit')" class="px-3 py-1.5 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all">
+                    <button type="button" @click="allStatus('sakit')" class="px-3 py-1.5 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-xl text-[9px] font-semibold tracking-normal transition-all">
                          SAKIT
                     </button>
-                    <button type="button" @click="allStatus('alpa')" class="px-3 py-1.5 bg-gray-100 text-gray-600 hover:bg-gray-200 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all">
+                    <button type="button" @click="allStatus('alpa')" class="px-3 py-1.5 bg-gray-100 text-gray-600 hover:bg-gray-200 rounded-xl text-[9px] font-semibold tracking-normal transition-all">
                          ALPA
                     </button>
                 </div>
@@ -108,10 +108,10 @@
             <form method="POST" action="{{ route('event-attendance.store-attendance', $event->id) }}" class="space-y-6">
                 @csrf
 
-                <div class="bg-white rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-100 overflow-x-auto">
+                <div class="bg-white rounded-[18px] p-6 sm:p-8 shadow-sm border border-gray-100 overflow-x-auto">
                     <table class="w-full text-left border-collapse min-w-[950px]">
                         <thead>
-                            <tr class="border-b border-gray-100 text-[10px] font-black text-gray-400 uppercase tracking-wider">
+                            <tr class="border-b border-gray-100 text-[10px] font-semibold text-gray-400 tracking-normal">
                                 <th class="pb-3 w-12 text-center">No.</th>
                                 <th class="pb-3">Nama Lengkap</th>
                                 <th class="pb-3 w-32">Kelas / Peran</th>
@@ -132,15 +132,15 @@
                                     }">
                                     
                                     {{-- Index Number --}}
-                                    <td class="py-4 text-center text-gray-400 font-black">
+                                    <td class="py-4 text-center text-gray-400 font-semibold">
                                         {{ $loop->iteration }}
                                     </td>
 
                                     {{-- Name --}}
                                     <td class="py-4">
                                         <div class="flex flex-col">
-                                            <span class="font-black text-gray-800">{{ $record->user?->name }}</span>
-                                            <span class="text-[9px] text-gray-400 uppercase font-black">ID: #{{ $record->user_id }}</span>
+                                            <span class="font-semibold text-gray-800">{{ $record->user?->name }}</span>
+                                            <span class="text-[9px] text-gray-400 uppercase font-semibold">ID: #{{ $record->user_id }}</span>
                                         </div>
                                         <input type="hidden" name="records[{{ $index }}][user_id]" value="{{ $record->user_id }}">
                                     </td>
@@ -159,7 +159,7 @@
                                                    :class="status === 'hadir' ? 'border-emerald-500 bg-emerald-50/20 text-emerald-600' : 'border-gray-100 text-gray-400'">
                                                 <input type="radio" name="records[{{ $index }}][status]" value="hadir" x-model="status" 
                                                        @change="if(!checkIn) { checkIn = '{{ date('H:i') }}'; }" class="sr-only">
-                                                <span class="text-[9px] font-black uppercase tracking-wider">Hadir</span>
+                                                <span class="text-[9px] font-semibold tracking-normal">Hadir</span>
                                             </label>
 
                                             {{-- Terlambat --}}
@@ -167,7 +167,7 @@
                                                    :class="status === 'terlambat' ? 'border-teal-500 bg-teal-50/20 text-teal-600' : 'border-gray-100 text-gray-400'">
                                                 <input type="radio" name="records[{{ $index }}][status]" value="terlambat" x-model="status"
                                                        @change="if(!checkIn) { checkIn = '{{ date('H:i') }}'; }" class="sr-only">
-                                                <span class="text-[9px] font-black uppercase tracking-wider">Late</span>
+                                                <span class="text-[9px] font-semibold tracking-normal">Late</span>
                                             </label>
 
                                             {{-- Izin --}}
@@ -175,7 +175,7 @@
                                                    :class="status === 'izin' ? 'border-amber-500 bg-amber-50/20 text-amber-700' : 'border-gray-100 text-gray-400'">
                                                 <input type="radio" name="records[{{ $index }}][status]" value="izin" x-model="status" 
                                                        @change="checkIn = ''" class="sr-only">
-                                                <span class="text-[9px] font-black uppercase tracking-wider">Izin</span>
+                                                <span class="text-[9px] font-semibold tracking-normal">Izin</span>
                                             </label>
 
                                             {{-- Sakit --}}
@@ -183,7 +183,7 @@
                                                    :class="status === 'sakit' ? 'border-rose-500 bg-rose-50/20 text-rose-600' : 'border-gray-100 text-gray-400'">
                                                 <input type="radio" name="records[{{ $index }}][status]" value="sakit" x-model="status"
                                                        @change="checkIn = ''" class="sr-only">
-                                                <span class="text-[9px] font-black uppercase tracking-wider">Sakit</span>
+                                                <span class="text-[9px] font-semibold tracking-normal">Sakit</span>
                                             </label>
 
                                             {{-- Alpa --}}
@@ -191,7 +191,7 @@
                                                    :class="status === 'alpa' ? 'border-gray-700 bg-gray-50 text-gray-700 font-bold' : 'border-gray-100 text-gray-400'">
                                                 <input type="radio" name="records[{{ $index }}][status]" value="alpa" x-model="status"
                                                        @change="checkIn = ''" class="sr-only">
-                                                <span class="text-[9px] font-black uppercase tracking-wider">Alpa</span>
+                                                <span class="text-[9px] font-semibold tracking-normal">Alpa</span>
                                             </label>
                                         </div>
                                     </td>
@@ -224,10 +224,10 @@
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center justify-between">
                     <span class="text-xs text-gray-400 font-bold">Pastikan semua data kehadiran telah diperiksa dengan benar sebelum menyimpan.</span>
                     <div class="flex items-center space-x-3">
-                        <a href="{{ route('event-attendance.show', $event->id) }}" class="px-5 py-3 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl text-xs font-black uppercase tracking-widest transition-all">
+                        <a href="{{ route('event-attendance.show', $event->id) }}" class="px-5 py-3 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl text-xs font-semibold tracking-normal transition-all">
                             Batal
                         </a>
-                        <button type="submit" class="px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-xl shadow-primary-900/10">
+                        <button type="submit" class="px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-xs font-semibold tracking-normal transition-all shadow-xl shadow-primary-900/10">
                              Simpan Presensi
                         </button>
                     </div>

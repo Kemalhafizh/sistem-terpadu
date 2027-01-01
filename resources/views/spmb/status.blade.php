@@ -28,7 +28,7 @@
 </head>
 <body class="bg-slate-50 flex items-center justify-center min-h-screen p-4" x-data="{ copied: false }">
 
-  <div class="max-w-xl w-full bg-white rounded-[2.5rem] p-8 md:p-10 shadow-2xl border border-slate-200/60 relative glass-card">
+  <div class="max-w-xl w-full bg-white rounded-[18px] p-8 md:p-10 shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-slate-200/60 relative glass-card">
     <!-- Back button -->
     <!-- Back button & Language Selector -->
     <div class="absolute top-8 left-8 right-8 flex justify-between items-center z-50">
@@ -37,7 +37,7 @@
       </a>
       <!-- Language Selector Dropdown -->
       <div class="relative font-sans" x-data="{ open: false }">
-        <button @click="open = !open" class="flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 hover:bg-slate-200 transition-all text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+        <button @click="open = !open" class="flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 hover:bg-slate-200 transition-all text-xs font-bold tracking-normal text-slate-700 dark:text-slate-300">
           <span>{{ app()->getLocale() === 'id' ? ' ID' : (app()->getLocale() === 'en' ? ' EN' : ' AR') }}</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
         </button>
@@ -48,7 +48,7 @@
            x-transition:leave="transition ease-in duration-75"
            x-transition:leave-start="transform opacity-100 scale-100"
            x-transition:leave-end="transform opacity-0 scale-95"
-           class="absolute right-0 rtl:left-0 rtl:right-auto mt-2 w-36 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 z-50 overflow-hidden" 
+           class="absolute right-0 rtl:left-0 rtl:right-auto mt-2 w-36 bg-white dark:bg-slate-900 rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-slate-200 dark:border-slate-800 z-50 overflow-hidden" 
            style="display:none">
           <div class="p-1.5 space-y-1">
             <form action="{{ route('preferences.locale', 'id') }}" method="POST" class="block">
@@ -78,8 +78,8 @@
       <div class="mx-auto w-14 h-14 bg-white rounded-2xl flex items-center justify-center p-1.5 shadow-sm border border-slate-100 mb-4">
         <img src="{{ asset('images/logo-kotak.png') }}" alt="{{ school_short_name() }}" class="h-full object-contain">
       </div>
-      <h2 class="text-2xl font-black text-slate-900 tracking-tight">{{ __('spmb.status_header') }}</h2>
-      <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider mt-1">{{ __('spmb.status_subheader') }}</p>
+      <h2 class="text-2xl font-semibold text-slate-900 tracking-tight">{{ __('spmb.status_header') }}</h2>
+      <p class="text-xs text-slate-400 font-semibold tracking-normal mt-1">{{ __('spmb.status_subheader') }}</p>
     </div>
 
     @if(session('error'))
@@ -91,7 +91,7 @@
     <form action="{{ route('spmb.status') }}" method="GET" class="space-y-4">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">{{ __('spmb.label_reg_number') }}</label>
+          <label class="block text-[10px] font-bold text-slate-400 tracking-normal mb-1.5">{{ __('spmb.label_reg_number') }}</label>
           <input 
             type="text" 
             name="registration_number" 
@@ -102,7 +102,7 @@
           >
         </div>
         <div>
-          <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">NISN</label>
+          <label class="block text-[10px] font-bold text-slate-400 tracking-normal mb-1.5">NISN</label>
           <input 
             type="text" 
             name="nisn" 
@@ -114,14 +114,14 @@
         </div>
       </div>
 
-      <button type="submit" class="w-full py-4 bg-slate-900 hover:bg-black text-white rounded-2xl font-black text-xs uppercase tracking-wider shadow-lg hover:shadow-black/25 transition-all">
+      <button type="submit" class="w-full py-4 bg-slate-900 hover:bg-black text-white rounded-2xl font-semibold text-xs tracking-normal shadow-lg hover:shadow-black/25 transition-all">
         {{ __('spmb.btn_track') }}
       </button>
     </form>
 
     @if(isset($registration))
       <div class="mt-8 pt-8 border-t border-slate-100">
-        <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-6 text-center">{{ __('spmb.results_header') }}</h3>
+        <h3 class="text-[10px] font-semibold text-slate-400 tracking-normal mb-6 text-center">{{ __('spmb.results_header') }}</h3>
         
         <!-- Vertical/Horizontal Status Timeline -->
         <div class="mb-8">
@@ -139,25 +139,25 @@
 
             <!-- Step 1: Submit -->
             <div class="flex flex-col items-center relative z-10">
-              <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-black bg-emerald-500 text-white border border-emerald-500 ring-4 ring-emerald-50"></div>
-              <span class="text-[8px] font-black uppercase tracking-wider mt-2 text-emerald-600 text-center">{{ __('spmb.step_submitted') }}</span>
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold bg-emerald-500 text-white border border-emerald-500 ring-4 ring-emerald-50"></div>
+              <span class="text-[8px] font-semibold tracking-normal mt-2 text-emerald-600 text-center">{{ __('spmb.step_submitted') }}</span>
             </div>
 
             <!-- Step 2: Review -->
             <div class="flex flex-col items-center relative z-10">
-              <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-black transition-all duration-300
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold transition-all duration-300
                 @if($step2) bg-emerald-500 text-white border-emerald-500 ring-4 ring-emerald-50
                 @else bg-white text-slate-400 border-slate-200
                 @endif">
                 @if($step2) @else 2 @endif
               </div>
-              <span class="text-[8px] font-black uppercase tracking-wider mt-2 text-center
+              <span class="text-[8px] font-semibold tracking-normal mt-2 text-center
                 @if($step2) text-emerald-600 @else text-slate-400 @endif">{{ __('spmb.step_verification') }}</span>
             </div>
 
             <!-- Step 3: Result -->
             <div class="flex flex-col items-center relative z-10">
-              <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-black transition-all duration-300
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold transition-all duration-300
                 @if($step3) 
                   @if($status == 'accepted') bg-emerald-500 text-white border-emerald-500 ring-4 ring-emerald-50
                   @else bg-rose-500 text-white border-rose-500 ring-4 ring-rose-50
@@ -166,7 +166,7 @@
                 @endif">
                 @if($step3) @else 3 @endif
               </div>
-              <span class="text-[8px] font-black uppercase tracking-wider mt-2 text-center
+              <span class="text-[8px] font-semibold tracking-normal mt-2 text-center
                 @if($step3) 
                   @if($status == 'accepted') text-emerald-600 @else text-rose-500 @endif
                 @else text-slate-400 @endif">{{ __('spmb.step_graduation') }}</span>
@@ -175,11 +175,11 @@
         </div>
 
         <!-- Result Card -->
-        <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200/50 text-center">
-          <p class="font-black text-slate-900 text-base leading-none">{{ $registration->full_name }}</p>
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/50 text-center">
+          <p class="font-semibold text-slate-900 text-base leading-none">{{ $registration->full_name }}</p>
           <p class="text-[10px] text-slate-400 font-bold mt-1.5 leading-none">{{ $registration->previous_school }}</p>
 
-          <div class="mt-6 inline-flex items-center px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider border
+          <div class="mt-6 inline-flex items-center px-4 py-2 rounded-xl text-xs font-semibold tracking-normal border
             @if($status == 'pending') bg-slate-100 text-slate-600 border-slate-200
             @elseif($status == 'reviewing') bg-amber-50 text-amber-700 border-amber-200/50
             @elseif($status == 'accepted') bg-emerald-50 text-emerald-700 border-emerald-200/50
@@ -197,11 +197,11 @@
           <!-- Safe Account Activation Instructions for Admitted Candidates -->
           @if($status == 'accepted' && $registration->user_id)
             <div class="mt-6 pt-6 border-t border-slate-200 border-dashed text-left space-y-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <span class="text-[9px] font-black text-emerald-600 uppercase tracking-widest block">{{ __('spmb.account_info_header') }}</span>
+              <span class="text-[9px] font-semibold text-emerald-600 tracking-normal block">{{ __('spmb.account_info_header') }}</span>
               <p class="text-xs text-slate-600 leading-relaxed">
                 Akun siswa &amp; orang tua telah aktif. Gunakan <strong>NISN ({{ $registration->nisn ?: $registration->registration_number }})</strong> atau email terdaftar untuk masuk, lalu ambil <strong>Lembar Akun Awal</strong> resmi dari Panitia SPMB / Wali Kelas / Tata Usaha.
               </p>
-              <a href="{{ route('login') }}" class="mt-3 block text-center py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-sm transition-all">
+              <a href="{{ route('login') }}" class="mt-3 block text-center py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold tracking-normal shadow-sm transition-all">
                 {{ __('spmb.btn_login_dashboard') }} &rarr;
               </a>
             </div>
